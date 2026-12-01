@@ -558,5 +558,16 @@ t('touch-sized More menu rows and concentration buttons', /@media \(pointer: coa
 t('guide does not say Quick Save fills the Encounters library',
   !/More → Quick Save\. (?:Saves everything|Next session: Encounters)/.test(html) && !/More → Quick Save at any point/.test(html));
 
+// ── v1.119: shared files are data, never markup. Log entries, descriptions and
+// loaded encounters once reached the page as raw HTML (run-escape.js proves the
+// behaviour; these stop the obvious regressions at a glance).
+t('text escaper escapes & < > and nothing else',
+  /function escText\(s\) \{\n  if \(s == null\) return '';\n  return String\(s\)\.replace\(\/&\/g, '&amp;'\)\.replace\(\/<\/g, '&lt;'\)\.replace\(\/>\/g, '&gt;'\);\n\}/.test(html));
+t('combat log shows entries as text',
+  (html.match(/escText\(e\.text\)/g) || []).length === 2 && !/\+ e\.text \+/.test(html) && /function _logType\(e\)/.test(html));
+t('stat block descriptions are escaped before formatting', /function fmtSpellText\(text, edition\)\{\n  if\(!text\) return '';\n  const t = escText\(text\)/.test(html));
+t('loaded encounters get numeric fields back on every load path',
+  /function ensureCbDefaults\(c\) \{\n  _normaliseCbTypes\(c\);/.test(html) && /combatLog=Array\.isArray\(d\.combatLog\)\?d\.combatLog:\[\];\n\s+cbs\.forEach\(c => _normaliseCbTypes\(c\)\); \}/.test(html));
+
 console.log(`\nInvariants: ${pass} passed, ${fail} failed (${path.basename(target)} as ${buildKind})`);
 process.exit(fail ? 1 : 0);

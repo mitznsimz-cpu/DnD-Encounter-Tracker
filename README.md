@@ -45,6 +45,8 @@ This is a **tracker**, not a virtual tabletop. There’s deliberately no map or 
 
 Everything lives in your browser (via `localStorage` and `IndexedDB`). You need to be online **once**, for the initial database download (roughly 30–60 seconds); after that the tracker runs entirely offline at the table. You'll only need a connection again to refresh the database on demand, or to re‑fetch it on a new browser or device. Nothing you create is uploaded anywhere — there’s no account and no server. Player portraits and mini photos, for example, are shrunk to a small copy and stored only on your device; the original image is never kept or sent.
 
+Files from other people are treated purely as data. Encounters, parties, custom monsters and spells you import — and stat blocks you paste from the web — are only ever shown as text: a name or description containing code displays as plain characters and can't run in your browser.
+
 Stat blocks in the Monster DB end with one optional link that searches the MitzNSimz miniatures shop for that creature. It's an ordinary link: nothing is sent unless you click it, it carries no tracking, and it can be switched off under **More → Mini Shop Links**.
 
 > Because all data is local, it can be lost if you clear your browser storage, uninstall the browser, or change devices. Safari can also clear a site's data after about a week without a visit, unless you've added it to your Home Screen. Use **More → Full Backup** now and then to keep a copy.
@@ -68,7 +70,7 @@ Stat blocks in the Monster DB end with one optional link that searches the MitzN
 
 ## Tests
 
-Eight Node runners guard every release, run against both the dev and the live build. They use
+Nine Node runners guard every release, run against both the dev and the live build. They use
 [Playwright](https://playwright.dev/) (Chromium) and run against the built file directly — there's
 nothing to compile:
 
@@ -85,6 +87,7 @@ node tests/run-generator.js   index.html   # encounter difficulty band adherence
 node tests/run-boot.js        index.html   # cold start with a saved mid-combat encounter
 node tests/run-viewport.js    index.html   # layout sweep: phone, tablet, laptop, desktop
 node tests/run-damage.js      index.html   # damage, healing, damage types and concentration
+node tests/run-escape.js      index.html   # shared files and pasted text show as text, never as code
 ```
 
 `run-cardhtml.js --record` deliberately re‑records the golden hashes when card markup is meant to
