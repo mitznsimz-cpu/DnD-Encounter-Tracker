@@ -13,7 +13,7 @@ Both are also built into the app under **Help**.
 
 ## What it does
 
-- **Initiative & turn tracking** — add players and monsters, roll initiative and step through turns. **Roll Init** rolls the monster side from each creature's own initiative bonus — a mob of identical creatures shares one roll by default, or switch to individual rolls — while players keep the numbers they call out. Round counter, current‑turn highlight, an optional turn timer, and **Restart Encounter** to run the same fight again from round 1 at full health.
+- **Initiative & turn tracking** — add players and monsters, roll initiative and step through turns. **Roll Init** offers three ways to start: roll everyone, roll the monsters and type in the players' rolls, or type in every roll yourself. The entry list holds still until **Sort & start**, so nothing jumps while the table calls out numbers. Monsters roll with their own initiative bonus; a mob of identical creatures shares one roll by default, or switch to individual rolls. Round counter, current‑turn highlight, an optional turn timer, and **Restart Encounter** to run the same fight again from round 1 at full health.
 - **HP, damage & healing** — apply damage or healing in a click, with quick maths, temporary HP, bloodied indicators and death/unconscious handling.
 - **Damage types, only when they matter** — damage is untyped unless you choose otherwise. On a creature whose stat block lists resistances, immunities or vulnerabilities, a small **Type** button lets you pick the damage type, and the hit is halved, doubled or ignored accordingly. Conditional defences ("from nonmagical attacks") are never applied without your say‑so.
 - **Never lose the turn** — the active combatant's card carries a pulsing marker, a highlight ring and an inverted initiative circle; click the name in the turn banner to scroll straight back to it after wandering off. In a big fight, the **☰** list beside Next Turn jumps to anyone — type a few letters to filter.
@@ -26,7 +26,7 @@ Both are also built into the app under **Help**.
 - **Spell reference** — full spell stat blocks, including 2014 / 2024 versions where they differ, viewable inline.
 - **Monster machinery tracked for you** — legendary action budgets (multi‑cost actions spend correctly), lair actions on initiative count 20 which can be promoted to their own combatant card, recharge abilities, spell slots, innate and at‑will casting, X/Day abilities, and wild shape / polymorph that swaps the stat block and swaps it back. Small reminder pills flag each creature's defences, easily forgotten traits (Multiattack, Magic Resistance, Pack Tactics) and start‑ or end‑of‑turn abilities such as regeneration.
 - **Concentration & death saves** — concentration prompts the saving throw with the right DC when the caster takes damage. A hit entered in parts (slashing, then fire) still gets one save, casters caught in the same blast each get their check in turn, and the 2024 cap of DC 30 applies when you play by the 2024 rules. Death saves track successes, failures, stabilisation and a Revivify countdown.
-- **Combat log & exports** — a timestamped log by round, exportable as plain text, Markdown (Obsidian‑ready) or JSON, plus an AI‑ready recap prompt and an end‑of‑session summary for your players.
+- **Combat log & quick notes** — a timestamped log by round that runs for the whole session, with a divider for each new fight. A floating **📝 Notes** box (or **L**) lets you jot things down mid-fight without opening the log; each note is stamped with whose turn it is. Exportable as plain text, Markdown (Obsidian‑ready) or JSON, plus an AI‑ready recap prompt and an end‑of‑session summary for your players.
 - **Custom content** — create your own monsters and spells, or paste a stat block (D&D Beyond, PDF, Homebrewery, plain text or **Tetra‑cube** Markdown / `.monster` JSON) and let the parser do the work — it's a time‑saver rather than a guarantee, so give AC, HP, attacks and recharge text a glance before saving.
 - **Random encounter generator** — a bit of cheeky fun for when you can't decide what to throw at the party. Build by difficulty and shape (horde, skirmish, boss, boss + minions), filtered by environment and by its own independent source‑book selection. Every result is checked against the real XP thresholds for *your* party before it's offered, and minions are picked to suit the boss — a Hobgoblin Captain arrives with hobgoblins, not random wildlife. It's a prompt to run or adapt, not a ruling.
 - **Parties** — save your regular party once (levels, AC, HP, portraits, and optionally passive Perception, Investigation and Insight, which then show on each player's card), then drop them into any encounter at full health. Your roster is remembered between sessions, so XP thresholds and generated encounters always use your real party. Update a saved party in place, and export / import parties between devices.
@@ -35,7 +35,7 @@ Both are also built into the app under **Help**.
 - **Photos of your painted minis** — attach a photo of your own miniature to any monster and it appears in the stat block and on that creature's card, so the table sees the real thing. Photos are cropped, shrunk and kept on your device only.
 - **Backup & transfer** — everything you create (encounters, parties, monster groups, custom monsters and custom spells) can be exported to a JSON file and re‑imported on another device.
 - **Appearance** — Day / Night themes, six accent colours, a high‑legibility font option, and respect for your device’s reduce‑motion and text‑size settings.
-- **Keyboard** — **N** next turn, **H** hide/show defeated, **S** the active creature's stat block, **/** search the Monster DB, **Space** pause the turn timer, **Ctrl/Cmd+Z** undo, **Esc** close.
+- **Keyboard** — **N** next turn, **H** hide/show defeated, **S** the active creature's stat block, **/** search the Monster DB, **L** quick notes, **Space** pause the turn timer, **Ctrl/Cmd+Z** undo, **Esc** close.
 
 ## Designed for the table
 
@@ -70,7 +70,7 @@ Stat blocks in the Monster DB end with one optional link that searches the MitzN
 
 ## Tests
 
-Nine Node runners guard every release, run against both the dev and the live build. They use
+Eleven Node runners guard every release, run against both the dev and the live build. They use
 [Playwright](https://playwright.dev/) (Chromium) and run against the built file directly — there's
 nothing to compile:
 
@@ -88,6 +88,8 @@ node tests/run-boot.js        index.html   # cold start with a saved mid-combat 
 node tests/run-viewport.js    index.html   # layout sweep: phone, tablet, laptop, desktop
 node tests/run-damage.js      index.html   # damage, healing, damage types and concentration
 node tests/run-escape.js      index.html   # shared files and pasted text show as text, never as code
+node tests/run-initiative.js  index.html   # Roll Initiative dialog, entry list, player rolls
+node tests/run-log.js         index.html   # session-long log and quick notes
 ```
 
 `run-cardhtml.js --record` deliberately re‑records the golden hashes when card markup is meant to
