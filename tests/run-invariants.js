@@ -150,7 +150,7 @@ t('generator verifies band and classifies honestly', /classify\(adj2\) === diffi
 // ── 22. Undoable New Encounter (v1.66 guards)
 t('new encounter snapshots before wipe, keeps history', /if \(cbs\.length\) pushHistory\(\);\n  cbs=\[\];round=1/.test(html) && !/cbs=\[\];round=1;active=-1;uid=0;selectedIds\.clear\(\);collapsedGroups\.clear\(\);\n  combatLog=\[\]; actionHistory=\[\]/.test(html));
 t('history-clearing sites refresh the undo badge', (html.match(/actionHistory=\[\]; updateUndoBtn\(\);/g)||[]).length === 2);
-t('new-encounter dialogs mention Undo', (html.match(/Undo can bring the combatants back|brought back with Undo/g)||[]).length >= 3);
+t('new-encounter dialog mentions Undo and that the log carries on (v1.120)', /Start a new encounter\? Undo can bring the combatants back\. The combat log carries on/.test(html));
 // ── 23. Environment pipeline (v1.67 guards)
 t('cache version 6 (environments in shape)', /const CACHE_VERSION = 6;/.test(html));
 t('environments kept by both normalizers', (html.match(/environments:\(m\.environments\|\|\[\]\)\.map/g)||[]).length === 2);
@@ -411,7 +411,7 @@ t('popup/resize init wired at DOM ready', (() => {
 })());
 if (buildKind === 'prod') t('dev diagnostic inert in prod build', /const STORAGE_NS = '';/.test(html));
 t('per-card tie arrows still present (v1.79 must not replace them)', /data-action="moveCard"/.test(html) && /function moveCard\(id, dir\)/.test(html));
-t('sample loader clears stale UI state', /selectedIds\.clear\(\); collapsedGroups\.clear\(\); combatLog = \[\];\s+\/\/ stale UI state/.test(html));
+t('sample loader clears stale UI state, keeps the session log (v1.120)', /selectedIds\.clear\(\); collapsedGroups\.clear\(\);\s+\/\/ stale UI state/.test(html) && /_logEncounterStart\('⚔ Sample encounter loaded'\)/.test(html));
 t('env dropdown wired once per load path', (html.match(/populateEnvDropdown\(\);/g)||[]).length === 2 && !/populateEnvDropdown\(\);\n\s*populateEnvDropdown\(\);/.test(html));
 // ── 25. Spell-field defaults (v1.70 guard)
 t('ensureCbDefaults completes spell fields before DB detection', /if \(!c\.spellSlots\) c\.spellSlots = \{\};[\s\S]{0,400}if \(c\.statSlug && dbReady/.test(html));
@@ -557,6 +557,22 @@ t('touch-sized More menu rows and concentration buttons', /@media \(pointer: coa
 }
 t('guide does not say Quick Save fills the Encounters library',
   !/More → Quick Save\. (?:Saves everything|Next session: Encounters)/.test(html) && !/More → Quick Save at any point/.test(html));
+
+// ── v1.120: Roll Initiative dialog, session-long log, quick notes
+// (run-initiative.js and run-log.js prove the behaviour; these catch the
+// obvious regressions at a glance.)
+t('Add form uses a typed initiative exactly (no ±1 spread)', /const iv = init;/.test(html) && !/init\+Math\.floor\(Math\.random\(\)\*3\)-1/.test(html));
+t('player characters never share a roll', /if \(m === 'individual' \|\| c\.type === 'player'\)/.test(html));
+t('Roll Initiative opens the dialog: three choices, roll everyone by default',
+  /function rollAll\(\) \{[\s\S]{0,160}openInitDialog\(\);/.test(html) && /const INIT_CHOICES = \['all', 'monsters', 'manual'\];/.test(html) &&
+  /localStorage\.getItem\('enc_init_choice'\) \|\| 'all'/.test(html));
+t('every initiative path is one undo step', (html.match(/pushHistory\(\);\n\s+_doRollAll\(\);/g) || []).length === 1 && /function _initCommit\(blankMode\) \{\n  pushHistory\(\);/.test(html));
+t('no encounter path wipes the log', (html.match(/combatLog\s*=\s*\[\]/g) || []).length === 2 && (html.match(/_logEncounterStart\(/g) || []).length === 5);
+t('quick notes never block the shortcuts (not an overlay)', (() => { const m = html.match(/const _overlayOpen = \(([\s\S]*?)\);/); return !!m && !/qnotes/.test(m[1]); })());
+t('L leaves Ctrl/Cmd+L to the browser', /\(e\.key==='l'\|\|e\.key==='L'\) && !e\.ctrlKey && !e\.metaKey/.test(html));
+t('quick notes shown as text', /'<span class="qn-t">' \+ escText\(/.test(html));
+t('DM notes are saved straight away', /function addDmNote\(text\) \{[\s\S]{0,300}\{ dm: true \}\);\n  save\(\);/.test(html));
+t('guide no longer claims Roll Init leaves players alone', !/players keep their own rolls/.test(html));
 
 // ── v1.119: shared files are data, never markup. Log entries, descriptions and
 // loaded encounters once reached the page as raw HTML (run-escape.js proves the
