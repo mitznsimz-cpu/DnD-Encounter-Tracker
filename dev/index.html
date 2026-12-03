@@ -1998,6 +1998,7 @@ html.td-display-mode,html.td-display-mode body{height:100%;margin:0;padding:0;ov
 html.td-display-mode body > :not(#tdRoot){display:none!important}
 #tdRoot{--s:1;--hs:1;position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-family:var(--font-body);overflow:hidden}
 #tdRoot [hidden]{display:none!important}
+#tdRoot,#tdRoot *{scroll-behavior:auto!important}
 #tdRoot.tdd-idle,#tdRoot.tdd-idle *{cursor:none}
 .tdd-stage{flex:1;display:flex;flex-direction:column;min-height:0;padding:2.4vh 3vw 2vh}
 .tdd-banner{font-family:var(--font-display);font-size:calc(2.8vh*var(--hs));color:var(--on-accent);background:var(--accent);border-radius:1vh;padding:1vh 2vw;margin-bottom:1.8vh;text-align:center;letter-spacing:.02em;line-height:1.25}
@@ -2006,6 +2007,7 @@ html.td-display-mode body > :not(#tdRoot){display:none!important}
 .tdd-lbl{display:block;font-size:calc(1.6vh*var(--hs));letter-spacing:.14em;text-transform:uppercase;color:var(--text3);min-height:1em}
 .tdd-now{min-width:0}
 .tdd-now-name{display:block;font-family:var(--font-display);font-weight:700;font-size:calc(5.4vh*var(--hs));color:var(--accent-bright);line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdd-now-conds{display:flex;flex-wrap:wrap;gap:.35em .5em;margin-top:.5vh;font-size:calc(2.1vh*var(--hs))}
 .tdd-next{text-align:right;max-width:32vw;min-width:0}
 .tdd-next-name{display:block;font-family:var(--font-display);font-size:calc(3.2vh*var(--hs));color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tdd-timer{display:flex;align-items:center;gap:1.4vw;margin-top:1.4vh}
@@ -2265,7 +2267,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
         <button class="td-dock-btn" data-action="tdPanel" title="Table display settings">📺 <span id="tdDockState">Live</span></button>
         <button class="td-dock-btn" id="tdDockHold" data-action="tdHold" aria-pressed="false">⏸</button>
         <button class="td-dock-btn" id="tdDockCurtain" data-action="tdCurtain" aria-pressed="false">🎭</button>
-        <button class="td-dock-btn" id="tdDockBanner" data-action="tdBannerClear" hidden>📣 ✕</button>
+        <button class="td-dock-btn" id="tdDockBanner" data-action="tdBannerClear" hidden>📣 Clear</button>
       </div>
       <div class="jump-wrap">
         <button class="jump-btn" id="jumpBtn" data-action="toggleJumpList" aria-expanded="false" aria-haspopup="true" title="Jump to a combatant" aria-label="Jump to a combatant">☰</button>
@@ -3084,7 +3086,7 @@ function tdDisplayBoot() {
       '<div class="tdd-banner" id="tddBanner" hidden></div>' +
       '<div class="tdd-head">' +
         '<div class="tdd-round" id="tddRound"></div>' +
-        '<div class="tdd-now"><span class="tdd-lbl" id="tddNowLbl">Now</span><span class="tdd-now-name" id="tddNow"></span></div>' +
+        '<div class="tdd-now"><span class="tdd-lbl" id="tddNowLbl">Now</span><span class="tdd-now-name" id="tddNow"></span><span class="tdd-now-conds" id="tddNowConds"></span></div>' +
         '<div class="tdd-next"><span class="tdd-lbl">Up next</span><span class="tdd-next-name" id="tddNext"></span></div>' +
       '</div>' +
       '<div class="tdd-timer" id="tddTimer" hidden><div class="tdd-timer-track"><div class="tdd-timer-bar" id="tddTimerBar"></div></div><span class="tdd-timer-txt" id="tddTimerTxt"></span></div>' +
@@ -3109,9 +3111,10 @@ function tdDisplayBoot() {
   document.addEventListener('keydown', _tddKey);
   document.addEventListener('dblclick', _tddFullscreen);
   document.addEventListener('mousemove', _tddWake);
-  window.addEventListener('resize', () => requestAnimationFrame(_tddFit));
+  const refit = () => requestAnimationFrame(() => { _tddFit(_tddEl('tddList').scrollTop); _tddKeepCurInView(false); });
+  window.addEventListener('resize', refit);
   // Web fonts arriving late change the text width: fit again when they land.
-  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => requestAnimationFrame(_tddFit));
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') _tddHello(); });
   window.addEventListener('pagehide', () => _tddPost({ k: 'bye' }));
   _tddWake();
@@ -3224,18 +3227,20 @@ function _tddHpHTML(h) {
   return out ? '<div class="tdd-hp st-' + st + '">' + out + '</div>' : '';
 }
 
+function _tddCondsHTML(list) {
+  if (!Array.isArray(list)) return '';
+  return list.map(x => {
+    if (!x || typeof x.n !== 'string') return '';
+    const st = (TD_COLOUR_RE.test(x.c || '') ? 'color:' + x.c + ';' : '') + (TD_COLOUR_RE.test(x.bg || '') ? 'background:' + x.bg + ';' : '');
+    return '<span class="tdd-cond"' + (st ? ' style="' + st + '"' : '') + '>' + escText(x.n) + '</span>';
+  }).join('');
+}
+
 function _tddRowHTML(r, look) {
   if (!r || typeof r !== 'object') return '';
   const kind = ['party', 'foe', 'other', 'unknown'].includes(r.kind) ? r.kind : 'other';
   const cls = 'tdd-row k-' + kind + (r.cur ? ' cur' : '') + (r.dead ? ' dead' : '');
-  let sub = '';
-  if (Array.isArray(r.conds)) {
-    sub += r.conds.map(x => {
-      if (!x || typeof x.n !== 'string') return '';
-      const st = (TD_COLOUR_RE.test(x.c || '') ? 'color:' + x.c + ';' : '') + (TD_COLOUR_RE.test(x.bg || '') ? 'background:' + x.bg + ';' : '');
-      return '<span class="tdd-cond"' + (st ? ' style="' + st + '"' : '') + '>' + escText(x.n) + '</span>';
-    }).join('');
-  }
+  let sub = _tddCondsHTML(r.conds);
   if (r.conc) sub += '<span class="tdd-cond tdd-conc">◉ Concentrating</span>';
   if (r.ds && typeof r.ds === 'object') {
     const s = Math.max(0, Math.min(3, r.ds.s | 0)), f = Math.max(0, Math.min(3, r.ds.f | 0));
@@ -3253,7 +3258,7 @@ function _tddRowHTML(r, look) {
   } else {
     hp = _tddHpHTML(r.hp);
   }
-  return '<div class="' + cls + '">' +
+  return '<div class="' + cls + '" data-row="' + escapeHtml(String(r.id || '')) + '">' +
     '<span class="tdd-mark" aria-hidden="true">▶</span>' +
     _tddImgHTML(r) +
     (look.init && Number.isFinite(r.init) ? '<span class="tdd-init">' + (r.init | 0) + '</span>' : '') +
@@ -3290,20 +3295,64 @@ function _tddRender() {
   _tddEl('tddRound').textContent = s.now ? 'Round ' + (s.round | 0) : '';
   _tddEl('tddNowLbl').textContent = s.now ? 'Now' : '';
   _tddEl('tddNow').textContent = s.now && s.now.name ? s.now.name : 'Get ready…';
+  const nc = _tddEl('tddNowConds');
+  nc.innerHTML = s.now ? _tddCondsHTML(s.now.conds) : '';
+  nc.hidden = !nc.innerHTML;
   _tddEl('tddNext').textContent = s.next && s.next.name ? s.next.name : '—';
   const rows = Array.isArray(s.rows) ? s.rows : [];
   const list = _tddEl('tddList');
-  list.innerHTML = rows.length ? rows.map(r => _tddRowHTML(r, look)).join('')
-                               : '<div class="tdd-empty">No one on the table yet.</div>';
+  // A big fight can scroll. Rebuilding the whole list sent it back to the top
+  // on every update, and the scroll back down then showed as a jump. Rows are
+  // now kept when unchanged (their pictures too), and the scroll position is
+  // held; the list moves only when the turn moves out of view (_tddKeepCurInView).
+  const keepTop = list.scrollTop;
+  const prevCurEl = list.querySelector('.tdd-row.cur');
+  const prevCurId = prevCurEl ? prevCurEl.dataset.row : null;
+  _tddRows(list, rows, look);
   list.style.gridTemplateRows = 'repeat(' + (Math.ceil(rows.length / 2) || 1) + ', auto)';   // two columns read down, then across
   _tddImages();
-  _tddFit();
+  _tddFit(keepTop);
+  const cur = list.querySelector('.tdd-row.cur');
+  _tddKeepCurInView(!!cur && cur.dataset.row !== prevCurId);
+}
+
+function _tddRows(list, rows, look) {
+  if (!rows.length) { list.innerHTML = '<div class="tdd-empty">No one on the table yet.</div>'; return; }
+  const old = new Map();
+  for (const el of list.children) if (el.dataset && el.dataset.row) old.set(el.dataset.row, el);
+  const tmp = document.createElement('div');
+  const next = rows.map(r => {
+    const html = _tddRowHTML(r, look);
+    const el = old.get(String(r && r.id));
+    if (el && el._tddHtml === html) return el;
+    tmp.innerHTML = html;
+    const ne = tmp.firstElementChild || document.createElement('div');
+    ne._tddHtml = html;
+    return ne;
+  });
+  next.forEach((el, i) => { if (list.children[i] !== el) list.insertBefore(el, list.children[i] || null); });
+  while (list.children.length > next.length) list.removeChild(list.lastChild);
+}
+
+// When the list scrolls, keep the acting creature in view: on a new turn (or
+// if it has drifted out of sight) it's placed a quarter of the way down, so the
+// creatures after it show too. Otherwise the list stays exactly where it is.
+function _tddKeepCurInView(turnMoved) {
+  const list = _tddEl('tddList');
+  if (!list || !list.classList.contains('scroll')) return;
+  const cur = list.querySelector('.tdd-row.cur');
+  if (!cur) return;
+  const lr = list.getBoundingClientRect(), cr = cur.getBoundingClientRect();
+  const outOfView = cr.top < lr.top || cr.bottom > lr.bottom;
+  if (!outOfView && !(turnMoved && cr.bottom > lr.top + lr.height * 0.75)) return;
+  const want = list.scrollTop + (cr.top - lr.top) - lr.height * 0.25;
+  list.scrollTo({ top: Math.max(0, Math.round(want)), behavior: 'auto' });
 }
 
 // Text size: auto-fit finds the largest size at which the whole order fits,
 // and moves to two columns when one would be too small to read. A size set
 // by the DM (75–250%) is used as it is, with two columns if it overflows.
-function _tddFit() {
+function _tddFit(keepTop) {
   const s = _tdd && _tdd.s;
   const list = _tddEl('tddList'), root = _tddEl('tdRoot');
   if (!s || !list || !root || list.closest('[hidden]')) return;
@@ -3343,8 +3392,8 @@ function _tddFit() {
     _tdd.autoScale = k;
     if (!fits()) list.classList.add('scroll');
   }
-  const cur = list.querySelector('.tdd-row.cur');
-  if (cur && list.classList.contains('scroll')) cur.scrollIntoView({ block: 'nearest' });
+  // Trying sizes can clamp the scroll position; put it back where it was.
+  if (list.classList.contains('scroll') && typeof keepTop === 'number') list.scrollTo({ top: keepTop, behavior: 'auto' });
 }
 
 function _tddImages() {
@@ -3404,7 +3453,7 @@ function _tddKey(e) {
   // The size is the DM's setting, remembered with the others: ask the tracker
   // to change it, and show it here straight away.
   _tddPost({ k: 'size', v });
-  if (_tdd.s) { _tdd.s.look = Object.assign({}, look, { size: v }); _tddFit(); }
+  if (_tdd.s) { _tdd.s.look = Object.assign({}, look, { size: v }); _tddFit(_tddEl('tddList').scrollTop); _tddKeepCurInView(false); }
   const h = _tddEl('tddHint');
   if (h) {
     h.textContent = v ? 'Text size ' + v + '%' : 'Text size: auto-fit';
@@ -9216,13 +9265,26 @@ function _tdGroupRow(members, S, curId) {
   if (S.init && Number.isFinite(+first.initiative)) r.init = +first.initiative;
   if (members.some(c => c.id === curId)) r.cur = true;
   if (!r.group.up) r.dead = true;
+  // The members' conditions, counted: "Prone ×2 · Poisoned".
+  const tally = new Map();
+  members.filter(c => !c.dead).forEach(c => _tdConds(c).forEach(x => {
+    const t = tally.get(x.n); if (t) t.k++; else tally.set(x.n, Object.assign({ k: 1 }, x));
+  }));
+  if (tally.size) r.conds = [...tally.values()].slice(0, 12).map(x => ({ n: x.k > 1 ? x.n + ' \u00d7' + x.k : x.n, c: x.c, bg: x.bg }));
   const pic = _tdPicture(first);
   if (pic.ph) r.ph = pic.ph; else if (pic.img) r.img = pic.img;
   return r;
 }
 
-function _tdFace(c, name) {
+function _tdFace(c, name, S) {
   const f = { id: 'c' + c.id, name, ini: _tdInitials(name) };
+  // The acting creature's conditions also show under its name at the top, so
+  // they're seen even when it's one of a group sharing a row.
+  if (S) {
+    const conds = _tdConds(c);
+    if (S.conc && c.concentrating) conds.push({ n: '\u25c9 Concentrating', c: '', bg: '' });
+    if (conds.length) f.conds = conds;
+  }
   const pic = _tdPicture(c);
   if (pic.ph) f.ph = pic.ph; else if (pic.img) f.img = pic.img;
   return f;
@@ -9269,7 +9331,7 @@ function tdBuildSummary() {
   }
   if (curId != null) {
     const c = cbs.find(x => x.id === curId);
-    if (c) out.now = _tdFace(c, names.get(c.id));
+    if (c) out.now = _tdFace(c, names.get(c.id), S);
   }
   const nx = _tdNextAfter(visIds, curId);
   if (nx) out.next = _tdFace(nx, names.get(nx.id));
@@ -16716,41 +16778,107 @@ function closeGuidePanel() {
 
     <div class="td-only" id="g-display-wrap">
     <h2 id="g-display">Table Display <span style="color:var(--gold);font-size:14px">(preview)</span></h2>
-    <p>A second window for a screen the players can see: whose turn it is, who&rsquo;s up next, the turn order, and as much about each creature as you choose to show. It runs on this computer, in this browser; nothing leaves it.</p>
-    <h3>Setting it up</h3>
+    <p>The Table Display is a second window for a screen the players can see. It shows whose turn it is, who&rsquo;s up next, the turn order, and as much about each creature as you choose to share. You keep running the fight in the tracker as usual, and the display follows every change straight away.</p>
+    <p>It&rsquo;s entirely optional: nothing changes unless you open it. It runs on this computer, in this browser, with no account and no server, and nothing is sent anywhere. The display window never holds the encounter itself. It only receives a summary built for the players, so your notes, AC and stat blocks can never appear on it, whatever you click.</p>
+
+    <h3>What you need</h3>
+    <ul>
+      <li><b>One computer</b> running the tracker, and <b>a second screen</b> the players can see: a monitor or a TV. Set the computer to <i>extend</i> the desktop onto it, not mirror it, so the display window can sit there on its own.</li>
+      <li><b>One browser</b> for both windows: Chrome, Brave, Edge, Firefox or Safari. Both windows must be in the same browser and profile, and not in a private (incognito) window.</li>
+      <li>It works on the website and from a downloaded copy of the tracker.</li>
+      <li><b>Tablets:</b> on an iPad, Split View or Stage Manager can show the tracker and the display side by side. <b>Phones</b> can&rsquo;t show both at once, so the tracker explains this before opening the display.</li>
+    </ul>
+
+    <h3>Opening the display</h3>
     <ol>
-      <li>Choose <b>More ▸ Table Display…</b> and press <b>Open display window</b>.</li>
-      <li>Drag the new window onto the players&rsquo; screen (a monitor or TV set to <i>extend</i> the desktop, not mirror it) and press <b>F</b> there for full screen.</li>
-      <li>Run the fight here as usual. Every change shows on the display straight away: damage, healing, conditions, reveals, new combatants and turns.</li>
+      <li>Choose <b>More ▸ Table Display…</b> to open the panel.</li>
+      <li>Press <b>Open display window</b>. If your browser asks, allow pop-ups for the tracker.</li>
+      <li>Drag the new window onto the players&rsquo; screen and press <b>F</b> in it (or double-click it) for full screen. F or Esc leaves full screen again.</li>
+      <li>The panel&rsquo;s status line says <b>Display connected</b>. While the display is open, a small group of controls sits in the toolbar, beside the ☰ jump list: <b>📺 Live</b>, <b>⏸</b> Hold and <b>🎭</b> Curtain, and every card gains a small 📺 <b>display chip</b>.</li>
     </ol>
-    <p>For online or hybrid games, share the display window in your call, or capture it in OBS.</p>
-    <h3>What players see</h3>
+    <div class="tip">Still setting up? Turn on the Curtain first, in the panel or the toolbar, and the players see a &ldquo;Prepare for battle…&rdquo; screen until you lift it.</div>
+
+    <h3>What the players see</h3>
     <ul>
-      <li><b>Party health:</b> exact, a bar, or hidden. Down and Dead always show, with death saves if you like.</li>
-      <li><b>Monster health:</b> hidden, status (Healthy, Bloodied, Defeated), damage taken (&ldquo;12 damage&rdquo;) or exact. Defeated always shows.</li>
-      <li><b>Never shown:</b> AC, stat blocks, your notes on cards, the log, XP and difficulty.</li>
-      <li><b>Hidden creatures</b> are left off the display, or shown as &ldquo;???&rdquo;. The turn marker never lands on one: during its turn the display stays on the last creature it showed, and its numbered companions are counted without it.</li>
-      <li><b>Lair cards</b> show as &ldquo;Lair actions&rdquo;, so they don&rsquo;t give their monster away.</li>
-      <li><b>Identical monsters</b> sharing a roll (Grouped initiative) share one row, &ldquo;3 of 5 standing&rdquo;, or get a row each with their own name, number and health: your choice in the panel.</li>
+      <li><b>Across the top:</b> the round, who&rsquo;s acting <b>now</b> (with its conditions underneath) and who&rsquo;s <b>up next</b>, with the turn timer&rsquo;s countdown underneath when More ▸ Turn Timer is on. A banner, if you send one, runs above them.</li>
+      <li><b>The turn order:</b> each creature with its picture, name, health and conditions. The acting creature is marked with an arrow and an outline; defeated creatures are struck through.</li>
+      <li><b>A turn announcement</b> each time a new turn starts: the creature&rsquo;s picture and &ldquo;Brakka&rsquo;s turn&rdquo; for a couple of seconds.</li>
+      <li>The display follows this screen&rsquo;s <b>theme and accent</b>, and its <b>Hide defeated</b> setting (H). Absent players are left off, as they are out of the turn order.</li>
     </ul>
+
+    <h3>Choosing what players see</h3>
+    <p>These settings are in the panel under <b>What players see</b>. They apply to everyone, and each creature can override its health setting (see below).</p>
+    <table>
+      <tr><th>Setting</th><th>Choices</th><th>Starts as</th></tr>
+      <tr><td>Party health (players and allies)</td><td>Exact (HP and temporary HP), Bar, or Hidden. Down, Stable and Dead always show.</td><td>Exact</td></tr>
+      <tr><td>Monster health</td><td>Hidden; Status (Healthy, Bloodied, Defeated); Damage taken (&ldquo;12 damage&rdquo;); or Exact (&ldquo;47 / 59&rdquo;). Defeated always shows.</td><td>Status</td></tr>
+      <tr><td>Identical monsters</td><td>One row with a count (&ldquo;3 of 5 standing&rdquo;, with a dot for each, and their conditions counted, such as &ldquo;Prone ×2&rdquo;), or a row each with its own name, number and health. Applies to monsters sharing a roll in Grouped initiative.</td><td>One row</td></tr>
+      <tr><td>Hidden creatures</td><td>Left off the display, or shown as &ldquo;???&rdquo;.</td><td>Left off</td></tr>
+      <tr><td>Party death saves</td><td>Shown or not, for anyone at 0 HP with death saves.</td><td>Shown</td></tr>
+      <tr><td>Concentration</td><td>Shown or not.</td><td>Not shown</td></tr>
+      <tr><td>Initiative numbers</td><td>Shown beside each name, or the order alone.</td><td>Not shown</td></tr>
+    </table>
+    <p><b>Never shown, whatever the settings:</b> AC, stat blocks, resistances and immunities, legendary and lair action counts, your notes on cards, the combat log, XP and difficulty.</p>
+
+    <h3>Hiding a creature</h3>
+    <ul>
+      <li>Hide a creature with its <b>Shown / Hidden</b> switch in the panel&rsquo;s Creatures list, or with <b>Hide from the table</b> on its card&rsquo;s 📺 display chip. The chip then reads &ldquo;Hidden&rdquo;.</li>
+      <li>A hidden creature is left off the display (or shown as &ldquo;???&rdquo;, if you chose that). <b>The turn marker never lands on it:</b> during its turn the display stays on the last creature it showed, so the players can&rsquo;t tell something else is acting.</li>
+      <li>Hidden creatures don&rsquo;t leave gaps in numbering: with Goblin 2 hidden, the players see Goblin 1 and Goblin 2, not Goblin 1 and Goblin 3.</li>
+      <li>Show it again the same way when it steps out of the shadows.</li>
+    </ul>
+
     <h3>Names, pictures and reveals</h3>
-    <p>In the panel&rsquo;s Creatures list, give any creature a name for the players (&ldquo;Old woman&rdquo;) and a placeholder picture: Hooded figure, Horned beast, Claw marks or a question mark. A new name hides the creature&rsquo;s own picture too. The name and the picture reveal separately: the panel shows both names side by side, the highlighted one being what the players see, and the Picture list offers the creature&rsquo;s own mini photo or portrait as well as the placeholders, so a mini photo can show while the name stays hidden. During the fight, click the 📺 chip on a card for quick reveals; each reveal is noted in the log. These choices are saved with the encounter, and Undo leaves them alone.</p>
-    <h3>Curtain, Hold and the banner</h3>
+    <p>Each creature in the panel&rsquo;s Creatures list has these choices, saved with the encounter.</p>
     <ul>
-      <li><b>🎭 Curtain:</b> covers the display with a &ldquo;Prepare for battle…&rdquo; screen while you set up.</li>
-      <li><b>⏸ Hold:</b> freezes the display while you fix a mistake; letting go sends every change at once.</li>
-      <li><b>📣 Banner:</b> a message across the top of the display. Type it in the panel, or press 📺 in Quick notes (L) before writing a note. Clear it with 📣 ✕.</li>
+      <li><b>Name for the players:</b> what the players see instead of the real name, such as &ldquo;Old woman&rdquo; for a green hag. Leave it empty to show the real name. A new name also switches its picture to a placeholder, so a photo doesn&rsquo;t give it away.</li>
+      <li><b>Name on the display:</b> both names side by side, with the one the players see highlighted. Click the real name to reveal it; click the other name to hide it again.</li>
+      <li><b>Picture:</b> its own picture (<b>Mini photo</b> for a monster whose miniature you&rsquo;ve photographed, <b>Their portrait</b> for a player, otherwise initials), or a placeholder: <b>Hooded figure</b>, <b>Horned beast</b>, <b>Claw marks</b> or <b>Question mark</b>. The name and the picture are separate, so a mini photo can show while the name stays hidden.</li>
+      <li><b>Health:</b> Default follows the setting above; any other choice applies to this creature alone, such as Exact for a boss everyone has been studying.</li>
+      <li><b>Note for the table:</b> a short line shown under the name, such as &ldquo;Blessed until round 5&rdquo;. Your own card notes are never shown.</li>
     </ul>
-    <p>While a display is open, these controls sit in the toolbar beside ☰, and each card has its 📺 chip.</p>
-    <h3>Turns, timer and initiative</h3>
-    <p>Each new turn is announced with the creature&rsquo;s name and picture: animated, simple or off, and your computer&rsquo;s reduce-motion setting is respected. The Turn Timer shows as a countdown. While you type rolls into Roll Initiative, the display calls &ldquo;Roll for initiative!&rdquo; and lists the players who haven&rsquo;t called out their number yet.</p>
-    <h3>Size and readability</h3>
-    <p>The display has its own text size, separate from this screen, because it&rsquo;s read from across the table. Auto-fit makes the text as large as it can while the whole order fits, and moves to two columns for a crowd; or choose 75&ndash;250%. On the display, <b>+</b> and <b>&minus;</b> change the size and <b>0</b> goes back to auto-fit. The display follows this screen&rsquo;s theme and accent; the font and high contrast can be set separately. The settings are remembered.</p>
-    <h3>Good to know</h3>
+    <p><b>Mid-fight reveals:</b> click a card&rsquo;s 📺 display chip for the quick actions: <b>Reveal the name</b>, <b>Show the mini photo</b> (or portrait), <b>Hide from the table</b>, and <b>More settings…</b> for the full list. Each reveal is noted in the combat log. Undo never takes back a reveal.</p>
+    <p><b>Lair cards</b> show as &ldquo;Lair actions&rdquo;, so they don&rsquo;t name their monster; reveal the name if you want it shown.</p>
+
+    <h3>During the fight</h3>
     <ul>
-      <li>Both windows must be in the same browser on the same computer, and not in a private window.</li>
-      <li>Reloading either window reconnects by itself.</li>
-      <li>A phone can&rsquo;t show the display beside the tracker; it works best from a laptop or desktop with a second screen. On an iPad, Split View or Stage Manager can show both.</li>
+      <li><b>Live updates:</b> damage, healing, conditions, new combatants, reveals and turns all show as you make them.</li>
+      <li><b>🎭 Curtain</b> covers the display with a &ldquo;Prepare for battle…&rdquo; screen. Lift it and the display shows the fight exactly as it stands; nothing in the fight changes. The curtain stays up across a reload, to be safe.</li>
+      <li><b>⏸ Hold</b> freezes the display while you fix a mistake or add creatures. Let go and every change arrives at once. Size and readability changes still apply while held.</li>
+      <li><b>📣 Banner:</b> a message across the top of the display, such as &ldquo;The bridge is collapsing!&rdquo;. Type it under <b>Banner for the table</b> in the panel, or press the 📺 table button in Quick notes (L) before writing a note: the note goes in the log and on the display. Clear it with the toolbar&rsquo;s <b>📣 Clear</b> button or <b>Clear</b> in the panel; a new banner replaces the old one.</li>
+      <li><b>Roll for initiative:</b> while you type rolls into the Roll Initiative list (&ldquo;Roll monsters, I&rsquo;ll enter players&rdquo; or &ldquo;Enter everyone myself&rdquo;), the display calls &ldquo;Roll for initiative!&rdquo; and lists the players still to call out their number. Each name drops off as you type it in.</li>
+      <li><b>Turn timer:</b> More ▸ Turn Timer shows on the display as a countdown bar, with &ldquo;Paused&rdquo; and &ldquo;Time!&rdquo;. The Next turn / Stay question stays on your screen.</li>
+    </ul>
+
+    <h3>Size and readability</h3>
+    <p>The display has its own size and readability settings, in the panel under <b>Size and readability</b>, because it&rsquo;s read from across the table by other people. Browser zoom isn&rsquo;t a substitute: browsers remember zoom for the whole site, so zooming the display would zoom your tracker too. The settings are remembered on this computer.</p>
+    <ul>
+      <li><b>Text size:</b> <b>Auto-fit</b> makes the text as large as it can while the whole turn order fits, and moves to two columns for a crowd rather than shrinking it too far. Or set a fixed size from 75% to 250%; if that doesn&rsquo;t fit, the list scrolls to keep the acting creature in view.</li>
+      <li><b>On the display itself:</b> <b>+</b> and <b>&minus;</b> change the size, and <b>0</b> goes back to auto-fit. The panel follows.</li>
+      <li><b>Font:</b> the same as this screen (More ▸ Legible Font), Legible, or Standard.</li>
+      <li><b>Turn announcement:</b> Animated, Simple or Off. Your computer&rsquo;s reduce-motion setting is respected.</li>
+      <li><b>High contrast:</b> plain black and white with heavier borders. Health and conditions are always words as well as colours, so nothing depends on colour vision.</li>
+    </ul>
+
+    <h3>Online and hybrid games</h3>
+    <p>For players joining remotely, share the display window itself (not your whole screen) in Discord, Zoom or Meet, or add it to OBS as a Window Capture. The window&rsquo;s title is &ldquo;Table Display&rdquo;, so it&rsquo;s easy to pick from the list. Auto-fit adapts to the window&rsquo;s size, so a window that isn&rsquo;t full screen works too.</p>
+
+    <h3>Keys on the display window</h3>
+    <table>
+      <tr><th>Key</th><th>Does</th></tr>
+      <tr><td><b>F</b> (or double-click)</td><td>Full screen on or off</td></tr>
+      <tr><td><b>+</b> / <b>&minus;</b></td><td>Larger or smaller text</td></tr>
+      <tr><td><b>0</b></td><td>Back to auto-fit</td></tr>
+    </table>
+    <p>The mouse pointer hides itself over the display when it isn&rsquo;t moving.</p>
+
+    <h3>If something isn&rsquo;t right</h3>
+    <ul>
+      <li><b>The display says &ldquo;Waiting for the tracker…&rdquo;</b>: the tracker isn&rsquo;t open in this browser. Open it, in the same browser and profile and not in a private window, and the display connects by itself.</li>
+      <li><b>Nothing opened:</b> the browser blocked the pop-up. Allow pop-ups for the tracker, then press Open display window again.</li>
+      <li><b>The display isn&rsquo;t changing:</b> check the toolbar for <b>⏸ Held</b> or <b>🎭 Curtain up</b>.</li>
+      <li><b>The toolbar says 📺 Closed:</b> the display window was closed. Open it again from the panel.</li>
+      <li><b>Reloading</b> either window is safe: they find each other again. If the tracker is open in two tabs, the one opened most recently drives the display.</li>
     </ul>
     <!-- /td-only --></div>
 
