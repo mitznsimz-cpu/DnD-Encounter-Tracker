@@ -227,6 +227,21 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
   await dm.evaluate(() => { tdSetSetting('groups', 'grouped'); const g = cbs.find(x => x.name === 'Goblin 3'); g.currentHP = 7; render(); save(); });
   await wait(dm, 150);
   t('back to one row with a count', /3 of 3 standing/.test(await txt(disp)), await txt(disp));
+  // Conditions on grouped monsters: counted on the group row, and the acting
+  // one's conditions under its name at the top.
+  await dm.evaluate(() => { cbs.find(x => x.name === 'Goblin 1').conditions = [{ n: 'Poisoned' }]; cbs.find(x => x.name === 'Goblin 2').conditions = [{ n: 'Prone' }];
+    cbs.find(x => x.name === 'Goblin 3').conditions = [{ n: 'Prone' }]; render(); save(); });
+  await wait(dm, 150);
+  const grp = await disp.evaluate(() => { const r = [...document.querySelectorAll('.tdd-row')].find(x => /standing/.test(x.textContent)); return r ? r.innerText.replace(/\s+/g, ' ') : ''; });
+  t('group row tallies its members\' conditions', /Prone ×2/.test(grp) && /Poisoned/.test(grp), grp);
+  const wasActive = await dm.evaluate(() => active);
+  await dm.evaluate(() => { active = cbs.findIndex(x => x.name === 'Goblin 2'); render(); save(); });
+  await wait(dm, 150);
+  t('the acting creature\'s conditions show under its name at the top', (await nowName(disp)) === 'Goblin 2' &&
+    await disp.evaluate(() => !document.getElementById('tddNowConds').hidden && /Prone/.test(document.getElementById('tddNowConds').textContent)));
+  await dm.evaluate((a) => { cbs.filter(x => /^Goblin/.test(x.name)).forEach(x => { x.conditions = []; }); active = a; render(); save(); }, wasActive);
+  await wait(dm, 150);
+  t('…and none shown when it has none', await disp.evaluate(() => document.getElementById('tddNowConds').hidden));
   await dm.evaluate(() => tdSetSetting('hiddenAs', 'unknown')); await wait(dm, 150);
   t('"???" preset: the hidden creature appears as ??? only', /\?\?\?/.test(await txt(disp)) && !/Ogre/.test(await txt(disp)));
   await dm.evaluate(() => tdSetSetting('hiddenAs', 'off'));
@@ -470,6 +485,26 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     t('a crowd moves to two columns rather than tiny text', await disp4.evaluate(() => document.getElementById('tddList').classList.contains('two')));
     await dm4.evaluate(() => tdSetSetting('size', 250)); await wait(dm4, 180);
     t('a large fixed size that overflows scrolls, keeping the current row in view', await disp4.evaluate(() => document.getElementById('tddList').classList.contains('scroll')));
+    // A big fight that scrolls must not jump on every update (v1.121).
+    await dm4.evaluate(({ MK }) => { const mk = eval(MK); cbs = []; for (let i = 0; i < 40; i++) cbs.push(mk({ name: 'Rat ' + (i + 1), initiative: 60 - i })); round = 1; active = -1; render(); save(); nextTurn(); }, { MK });
+    await wait(dm4, 250);
+    const sc = () => disp4.evaluate(() => document.getElementById('tddList').scrollTop);
+    const rowOf = (n) => `[data-row="c${n}"]`;
+    const ids = await dm4.evaluate(() => cbs.map(c => c.id));
+    await disp4.evaluate(([a, b]) => { document.querySelector(a)._keep = 1; document.querySelector(b)._keep = 1; }, [rowOf(ids[0]), rowOf(ids[30])]);
+    const top0 = await sc();
+    await dm4.evaluate(() => { cbs[30].currentHP = 3; render(); save(); }); await wait(dm4, 200);
+    t('big fight: an update elsewhere leaves the scroll where it was', (await sc()) === top0, top0 + ' → ' + await sc());
+    t('big fight: unchanged rows are kept, not rebuilt (pictures don\'t flicker)', await disp4.evaluate(([a, b]) => document.querySelector(a)._keep === 1 && document.querySelector(b)._keep !== 1, [rowOf(ids[0]), rowOf(ids[30])]));
+    for (let i = 0; i < 17; i++) { await dm4.evaluate(() => nextTurn()); await wait(dm4, 30); }
+    await wait(dm4, 200);
+    t('big fight: the list follows the turn when it moves out of view', await disp4.evaluate(() => {
+      const l = document.getElementById('tddList'), c = l.querySelector('.tdd-row.cur'); const lr = l.getBoundingClientRect(), cr = c.getBoundingClientRect();
+      return /Rat 18/.test(c.textContent) && cr.top >= lr.top && cr.bottom <= lr.bottom && l.scrollTop > 0; }));
+    const top1 = await sc();
+    await dm4.evaluate(() => { cbs[1].currentHP = 2; cbs[35].conditions = [{ n: 'Prone' }]; render(); save(); }); await wait(dm4, 200);
+    t('big fight: damage and conditions mid-turn don\'t move the list', (await sc()) === top1, top1 + ' → ' + await sc());
+    t('no smooth scrolling on the display', await disp4.evaluate(() => getComputedStyle(document.getElementById('tddList')).scrollBehavior === 'auto'));
     await c4.close();
   }
 

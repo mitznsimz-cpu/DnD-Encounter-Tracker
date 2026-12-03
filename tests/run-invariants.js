@@ -606,6 +606,9 @@ t('table display: lifting the curtain does not replay the turn announcement',
 t('table display panel: controls are updated in place, not rebuilt under the pointer',
   /function _tdPatchCreature\(row, c, names, S\)/.test(html) && /if \(box\.dataset\.key !== key\)/.test(html));
 
+t('table display: a big fight keeps its scroll (rows reused, no smooth scrolling)',
+  /function _tddRows\(list, rows, look\)/.test(html) && /_tddFit\(keepTop\);/.test(html) && /#tdRoot,#tdRoot \*\{scroll-behavior:auto!important\}/.test(html) && !/list\.innerHTML = rows\.length \? rows\.map/.test(html));
+
 // ── v1.119: shared files are data, never markup. Log entries, descriptions and
 // loaded encounters once reached the page as raw HTML (run-escape.js proves the
 // behaviour; these stop the obvious regressions at a glance).
