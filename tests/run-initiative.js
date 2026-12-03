@@ -99,7 +99,10 @@ const target = process.argv[2] || 'tracker.html';
   t('leave at the bottom: Brakka 0, Lyra 17, the edited Ogre 99', I.Brakka === 0 && I.Lyra === 17 && I.Ogre === 99, JSON.stringify(I));
   t('goblin group: all three share the row value', I['Goblin 1'] === I['Goblin 2'] && I['Goblin 2'] === I['Goblin 3'] && I['Goblin 1'] === +rows[2].val);
   t('absent player and lair untouched', I.Cora === 5 && I.Lair === 20);
-  t('sorted once at the end, round 1, no active turn', await ev(() => cbs[0].name === 'Ogre' && cbs[1].name === 'Lair' && cbs.at(-1).name === 'Brakka' && round === 1 && active === -1));
+  // The goblins' roll is random and can beat the lair's 20, so only the ends of
+  // the order are fixed; the rest must simply be in initiative order.
+  t('sorted once at the end, round 1, no active turn', await ev(() => cbs[0].name === 'Ogre' && cbs.at(-1).name === 'Brakka' &&
+    cbs.every((c, i) => !i || cbs[i - 1].initiative >= c.initiative) && round === 1 && active === -1));
   t('one undo step and one log line', (await ev(() => actionHistory.length)) === histBefore + 1 &&
     await ev(() => /^🎲 Initiative set — Lyra 17 · Brakka 0 · Goblin ×3 \d+ · Ogre 99 · Guard \d+ — round reset to 1$/.test(combatLog.at(-1).text)));
   t('dialog closed afterwards', !(await open()));

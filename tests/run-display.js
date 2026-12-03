@@ -1,0 +1,441 @@
+// Table display runner (v1.121). Two real browser windows: the tracker and the
+// player-facing display it opens, talking over BroadcastChannel (and, in one
+// pass, over the direct window link alone).
+//
+// The guarantees it checks, from the plan:
+//  * The display window never runs the tracker: no state is loaded, nothing is
+//    written to storage, and the tracker's own markup never shows.
+//  * Never sent: every message the tracker posts is inspected, and it fails if
+//    AC, notes, unchosen monster HP, hidden creatures or real names under an
+//    alias appear — by key or by value.
+//  * Live updates with no turn change, the hidden-turn rule, reveals, health
+//    options, Curtain, Hold, re-sync after either window reloads, the timer
+//    mirror, the initiative call-out, the banner, escaping, and auto-fit at
+//    several screen sizes with 4 to 24 combatants.
+//  * On the live build the entry points are hidden.
+//
+// Usage: node tests/run-display.js <file.html> [dev|prod]
+const { chromium } = require('playwright');
+const path = require('path');
+const target = path.resolve(process.argv[2] || 'tracker.html');
+const url = 'file://' + target;
+let pass = 0, fail = 0;
+const t = (name, ok, extra) => { ok ? pass++ : fail++; console.log((ok ? '  ✓ ' : '  ✗ ') + name + (ok || extra === undefined ? '' : '  → ' + String(extra).slice(0, 300))); };
+const wait = (p, ms) => p.waitForTimeout(ms);
+
+// One combatant, with everything the card needs.
+const MK = `(o) => Object.assign({ id: ++uid, type: 'monster', initiative: 10, ac: 13, maxHP: 10, currentHP: 10, tempHP: 0,
+  conditions: [], concentrating: false, note: '', dead: false, absent: false, deathSaves: { success: 0, failure: 0 },
+  deathSavesEnabled: false, statSlug: null, showSB: false }, o)`;
+
+async function setup(dm, list) {
+  await dm.evaluate(({ MK, list }) => {
+    const mk = eval(MK);
+    cbs = list.map(o => mk(o));
+    cbs.forEach(c => ensureCbDefaults(c));
+    round = 1; active = -1; sortInit(true); render(); save();
+  }, { MK, list });
+}
+
+const SCENE = [
+  { name: 'Lyra', type: 'player', initiative: 18, maxHP: 24, currentHP: 24, ac: 17, deathSavesEnabled: true, note: 'SECRET-NOTE-LYRA' },
+  { name: 'Brakka', type: 'player', initiative: 12, maxHP: 31, currentHP: 31, ac: 16, deathSavesEnabled: true },
+  { name: 'Goblin 1', initiative: 14, maxHP: 7, currentHP: 7, ac: 15, note: 'SECRET-GOBLIN-TACTICS' },
+  { name: 'Goblin 2', initiative: 14, maxHP: 7, currentHP: 7, ac: 15 },
+  { name: 'Goblin 3', initiative: 14, maxHP: 7, currentHP: 7, ac: 15 },
+  { name: 'Ogre Ambusher', initiative: 9, maxHP: 59, currentHP: 59, ac: 11, td: { off: true } },
+  { name: 'Green Hag', initiative: 16, maxHP: 82, currentHP: 82, ac: 17, td: { alias: 'Old woman', imgHidden: true, ph: 'hooded' } },
+  { name: 'Harn Jarl — Lair', type: 'other', initiative: 20, statSlug: 'lair-harn-jarl', maxHP: 1, currentHP: 1 }
+];
+
+// Everything the display must never be sent, as keys and as text.
+const FORBIDDEN_KEYS = ['ac', 'note', 'statSlug', 'maxHP', 'currentHP', 'tempHP', 'conditions', 'td', 'avatar', 'deathSaves',
+                        'initiative', 'legendaryMax', 'spellSlots', 'rechargeState', 'readyAction', 'type'];
+const FORBIDDEN_TEXT = ['SECRET', 'Ogre', 'Green Hag', 'Harn Jarl'];
+function scan(msgs, texts) {
+  const bad = [];
+  texts = texts || FORBIDDEN_TEXT;
+  const walk = (v, where) => {
+    if (Array.isArray(v)) v.forEach((x, i) => walk(x, where + '[' + i + ']'));
+    else if (v && typeof v === 'object') Object.keys(v).forEach(k => { if (FORBIDDEN_KEYS.includes(k)) bad.push(where + '.' + k); walk(v[k], where + '.' + k); });
+    else if (typeof v === 'string' && !/^data:image\//.test(v)) texts.forEach(f => { if (v.includes(f)) bad.push(where + ' = ' + v); });
+  };
+  msgs.forEach((m, i) => walk(m, '#' + i));
+  return bad;
+}
+
+async function openPair(ctx) {
+  const dm = await ctx.newPage();
+  await dm.goto(url); await wait(dm, 500);
+  // Record every message the tracker sends towards a display.
+  await dm.evaluate(() => {
+    window.__sent = [];
+    const orig = _tdPost;
+    _tdPost = function (m) { window.__sent.push(JSON.parse(JSON.stringify(m))); return orig(m); };
+  });
+  return dm;
+}
+async function openDisplay(ctx, dm) {
+  const [disp] = await Promise.all([ctx.waitForEvent('page'), dm.evaluate(() => tdOpenWindow())]);
+  await disp.waitForLoadState(); await wait(dm, 450);
+  return disp;
+}
+const txt = (disp) => disp.evaluate(() => { const r = document.getElementById('tdRoot'); return r ? r.innerText.replace(/\s+/g, ' ') : 'NO ROOT'; });
+const rowText = (disp, name) => disp.evaluate((n) => {
+  const r = [...document.querySelectorAll('#tddList .tdd-row')].find(x => x.querySelector('.tdd-name').textContent === n);
+  return r ? r.innerText.replace(/\s+/g, ' ') : null;
+}, name);
+const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').textContent);
+
+(async () => {
+  const build = process.argv[3] || 'dev';
+  const browser = await chromium.launch();
+
+  // ── Live build: the entry points stay hidden ─────────────────────────
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const errs = []; ctx.on('weberror', e => errs.push(e.error().message));
+    const dm = await ctx.newPage();
+    await dm.goto(url); await wait(dm, 400);
+    const st = await dm.evaluate(() => ({ ns: STORAGE_NS, on: TD_ENABLED, cls: document.documentElement.classList.contains('td-on') }));
+    if (!st.ns) {
+      console.log('Live build: entry points');
+      await dm.click('#moreMenuBtn'); await wait(dm, 150);
+      t('More ▸ Table Display is not shown', !(await dm.locator('[data-action="mTableDisplay"]').isVisible()));
+      t('feature flag off on the live build', st.on === false && st.cls === false);
+      t('no toolbar dock and no quick-notes 📺', !(await dm.locator('#tdDock').isVisible()) && !(await dm.locator('#qnotesTable').isVisible()));
+      t('no channel is opened', await dm.evaluate(() => _tdChan === null && _tdSid === ''));
+      await setup(dm, SCENE);
+      t('cards carry no 📺 chip', await dm.evaluate(() => !document.querySelector('.td-chip')));
+      t('no page errors', errs.length === 0, errs.join(' | '));
+      await ctx.close(); await browser.close();
+      console.log(`Display: ${pass} passed, ${fail} failed (${path.basename(target)} as ${build})`);
+      if (fail) process.exit(1);
+      console.log('✓ table display hidden on the live build');
+      return;
+    }
+    await ctx.close();
+  }
+
+  // ── The display window on its own: no tracker runs there ──────────────
+  console.log('Display window alone');
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } });
+    const errs = []; ctx.on('weberror', e => errs.push(e.error().message));
+    const seed = await ctx.newPage();
+    await seed.goto(url); await wait(seed, 300);
+    await seed.evaluate(({ MK }) => { const mk = eval(MK); cbs = [mk({ name: 'Stored Goblin' })]; save(); }, { MK });
+    const before = await seed.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k.replace(/^dev_/, ''))])));
+    await seed.close();
+    const disp = await ctx.newPage();
+    await disp.goto(url + '#table-display'); await wait(disp, 1800);
+    t('waiting screen when no tracker answers', /Waiting for the tracker/.test(await txt(disp)));
+    t('the tracker script stopped: its state was never created', await disp.evaluate(() => { try { return typeof cbs === 'undefined' ? 'undef' : 'ran'; } catch (e) { return 'stopped'; } }) === 'stopped');
+    t('the tracker\'s own screen is hidden', await disp.evaluate(() => getComputedStyle(document.getElementById('appHeader')).display === 'none' && !!document.getElementById('tdRoot')));
+    t('nothing written to storage', await disp.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k.replace(/^dev_/, ''))]))) === before);
+    t('the stop is silent: no page errors', errs.length === 0, errs.join(' | '));
+    t('window title names the display', (await disp.title()).startsWith('Table Display'));
+    await ctx.close();
+  }
+
+  // ── Live sync ─────────────────────────────────────────────────────────
+  console.log('Live sync');
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'dark' });
+  const errs = []; ctx.on('weberror', e => errs.push(e.error().message));
+  const dm = await openPair(ctx);
+  await setup(dm, SCENE);
+  const disp = await openDisplay(ctx, dm);
+  let d = await txt(disp);
+  t('display shows the party, the goblins and the lair', /Lyra/.test(d) && /Brakka/.test(d) && /Goblin/.test(d) && /Lair actions/.test(d), d);
+  t('alias shown instead of the real name', /Old woman/.test(d) && !/Green Hag/.test(d), d);
+  t('hidden creature left off', !/Ogre/.test(d), d);
+  t('grouped goblins share a row with a survivor count', /3 of 3 standing/.test(d), d);
+  t('placeholder picture for the aliased monster', await disp.evaluate(() => {
+    const r = [...document.querySelectorAll('.tdd-row')].find(x => /Old woman/.test(x.textContent)); return !!r && !!r.querySelector('.tdd-img.ph svg'); }));
+  t('party HP exact by default, monster status by default', /Lyra 24 \/ 24/.test(d) && /Old woman Healthy/.test(d), d);
+  t('toolbar dock shows Live', /Live/.test(await dm.locator('#tdDock').innerText()) && await dm.locator('#tdDock').isVisible());
+  t('cards gain a 📺 chip; hidden and aliased ones say so', await dm.evaluate(() => {
+    const chips = [...document.querySelectorAll('.td-chip')].map(x => x.textContent);
+    return chips.length === cbs.length && chips.some(x => /Hidden/.test(x)) && chips.some(x => /Old woman/.test(x)); }));
+
+  // A change with no turn change shows straight away.
+  await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Green Hag'); c.currentHP = 30; render(); save(); });
+  await wait(dm, 150);
+  t('live update: damage shows without a turn change', /Old woman Bloodied/.test(await txt(disp)), await txt(disp));
+  // The real damage path too.
+  await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Lyra'); document.getElementById('dmg_' + c.id).value = '5'; quickDmg(c.id, false); });
+  await wait(dm, 150);
+  t('live update: DMG button on a card', /Lyra 19 \/ 24/.test(await txt(disp)), await txt(disp));
+
+  // Turns: Lair 20 → Lyra 18 → Old woman 16 → Goblins 14 → Brakka 12 → Ogre 9 (hidden)
+  await dm.evaluate(() => nextTurn()); await wait(dm, 150);
+  t('first turn: the lair, under its generic name', (await nowName(disp)) === 'Lair actions');
+  await dm.evaluate(() => nextTurn()); await wait(dm, 150);
+  t('turn banner: Lyra now, Old woman up next', (await nowName(disp)) === 'Lyra' && await disp.evaluate(() => document.getElementById('tddNext').textContent) === 'Old woman');
+  t('turn announcement splash with the name', await disp.evaluate(() => !document.getElementById('tddSplash').hidden && /Lyra’s turn/.test(document.getElementById('tddSplash').textContent)));
+  t('current row marked', await disp.evaluate(() => /Lyra/.test(document.querySelector('.tdd-row.cur').textContent)));
+  for (let i = 0; i < 6; i++) { await dm.evaluate(() => nextTurn()); await wait(dm, 60); }
+  const activeName = await dm.evaluate(() => cbs[active].name);
+  await wait(dm, 120);
+  t('hidden creature\'s turn: the display stays on the last one shown', activeName === 'Ogre Ambusher' && (await nowName(disp)) === 'Brakka', activeName + ' / ' + await nowName(disp));
+  t('…and the hidden creature is still nowhere on the display', !/Ogre/.test(await txt(disp)));
+  await dm.evaluate(() => nextTurn()); await wait(dm, 150);
+  t('round 2 begins on the display', /Round 2/i.test(await txt(disp)) && (await nowName(disp)) === 'Lair actions');
+
+  // Reveals: name and picture separately.
+  await dm.evaluate(() => tdRevealName(cbs.find(x => x.name === 'Green Hag').id, true)); await wait(dm, 150);
+  d = await txt(disp);
+  t('reveal name: the real name shows, picture still hidden', /Green Hag/.test(d) && await disp.evaluate(() => {
+    const r = [...document.querySelectorAll('.tdd-row')].find(x => /Green Hag/.test(x.textContent)); return !!r && !!r.querySelector('.tdd-img.ph'); }), d);
+  t('reveal is logged', await dm.evaluate(() => combatLog.some(e => /Revealed to the table: Green Hag/.test(e.text))));
+  // Undo takes back the damage but not the reveal.
+  await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Brakka'); pushHistory(); c.currentHP = 20; render(); save(); undo(); });
+  await wait(dm, 150);
+  t('undo keeps display choices (the reveal stays)', /Green Hag/.test(await txt(disp)) && await dm.evaluate(() => cbs.find(x => x.name === 'Green Hag').td.nameShown === true));
+
+  // Show a hidden creature; hidden-creature numbering.
+  await dm.evaluate(() => { const g = cbs.find(x => x.name === 'Goblin 2'); tdEdit(g.id, { off: true }); initRollMode = 'individual'; render(); });
+  await wait(dm, 150);
+  d = await txt(disp);
+  t('numbered set with one hidden: the rest renumbered 1, 2 (no gap)', /Goblin 1/.test(d) && /Goblin 2/.test(d) && !/Goblin 3/.test(d), d);
+  await dm.evaluate(() => { tdEdit(cbs.find(x => x.name === 'Goblin 2').id, { off: false }); initRollMode = 'group'; render(); });
+  await dm.evaluate(() => tdSetSetting('hiddenAs', 'unknown')); await wait(dm, 150);
+  t('"???" preset: the hidden creature appears as ??? only', /\?\?\?/.test(await txt(disp)) && !/Ogre/.test(await txt(disp)));
+  await dm.evaluate(() => tdSetSetting('hiddenAs', 'off'));
+
+  // Health options.
+  const goblinRow = () => disp.evaluate(() => { const r = [...document.querySelectorAll('.tdd-row')].find(x => /Old woman|Green Hag/.test(x.textContent)); return r ? r.innerText.replace(/\s+/g, ' ') : ''; });
+  await dm.evaluate(() => tdSetSetting('foes', 'damage')); await wait(dm, 150);
+  t('monster health: damage taken ("52 damage")', /52 damage/.test(await goblinRow()), await goblinRow());
+  await dm.evaluate(() => tdSetSetting('foes', 'exact')); await wait(dm, 150);
+  t('monster health: exact ("30 / 82")', /30 \/ 82/.test(await goblinRow()), await goblinRow());
+  await dm.evaluate(() => tdSetSetting('foes', 'hidden')); await wait(dm, 150);
+  t('monster health: hidden', !/Healthy|Bloodied|damage|\d+ \/ \d+/.test(await goblinRow()), await goblinRow());
+  await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Green Hag'); tdEdit(c.id, { hp: 'exact' }); }); await wait(dm, 150);
+  t('per-creature health override beats the setting', /30 \/ 82/.test(await goblinRow()), await goblinRow());
+  await dm.evaluate(() => { tdEdit(cbs.find(x => x.name === 'Green Hag').id, { hp: '' }); tdSetSetting('foes', 'status'); tdSetSetting('party', 'bar'); });
+  await wait(dm, 150);
+  const lyra = await rowText(disp, 'Lyra');
+  t('party health: bar, no numbers', lyra !== null && !/\d+ \/ \d+/.test(lyra) && await disp.evaluate(() => !!document.querySelector('.tdd-row.k-party .tdd-bar')), lyra);
+  await dm.evaluate(() => tdSetSetting('party', 'exact'));
+  await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Brakka'); c.currentHP = 0; c.deathSaves = { success: 1, failure: 2 }; render(); save(); });
+  await wait(dm, 150);
+  t('party at 0 HP: Down, with death saves', /Brakka .*Down/.test(await rowText(disp, 'Brakka')) && await disp.evaluate(() => !!document.querySelector('.tdd-ds')));
+  await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Brakka'); c.currentHP = 31; c.deathSaves = { success: 0, failure: 0 }; c.concentrating = true; render(); save(); });
+  await wait(dm, 150);
+  t('concentration hidden by default', !/Concentrating/.test(await txt(disp)));
+  await dm.evaluate(() => tdSetSetting('conc', true)); await wait(dm, 150);
+  t('concentration shown when switched on', /Concentrating/.test(await rowText(disp, 'Brakka')));
+  await dm.evaluate(() => tdSetSetting('init', true)); await wait(dm, 150);
+  t('initiative numbers when switched on', await disp.evaluate(() => document.querySelectorAll('.tdd-init').length > 0));
+  await dm.evaluate(() => { tdSetSetting('init', false); tdSetSetting('conc', false); });
+
+  // Public note and banner.
+  await dm.evaluate(() => tdEdit(cbs.find(x => x.name === 'Lyra').id, { pub: 'Blessed until round 5' })); await wait(dm, 150);
+  t('note for the table under the name', /Blessed until round 5/.test(await rowText(disp, 'Lyra')));
+  await dm.evaluate(() => { qnSetOpen(true); qnTableToggle(); document.getElementById('qnotesIn').value = 'The ceiling starts to crack'; qnAdd(); });
+  await wait(dm, 150);
+  t('quick note with 📺: banner on the display and a note in the log', await disp.evaluate(() => document.getElementById('tddBanner').textContent) === 'The ceiling starts to crack' &&
+    await dm.evaluate(() => /ceiling/.test(combatLog.at(-1).text) && _tdQnTable === false));
+  await dm.click('#tdDockBanner'); await wait(dm, 150);
+  t('banner cleared from the toolbar dock', await disp.evaluate(() => document.getElementById('tddBanner').hidden));
+
+  // Curtain and Hold.
+  await dm.click('#tdDockCurtain'); await wait(dm, 150);
+  t('curtain: "Prepare for battle" covers the display', /Prepare for battle/.test(await txt(disp)) && await disp.evaluate(() => document.getElementById('tddStage').hidden));
+  t('curtain message carries no rows at all', await dm.evaluate(() => { const m = __sent.filter(x => x.k === 'state').at(-1); return m.s.curtain === true && !m.s.rows && !m.s.now; }));
+  await dm.click('#tdDockCurtain'); await wait(dm, 150);
+  t('curtain lifted: the fight shows again', !/Prepare for battle/.test(await txt(disp)) && /Lyra/.test(await txt(disp)));
+  await dm.click('#tdDockHold'); await wait(dm, 100);
+  await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Green Hag'); c.currentHP = 82; render(); save(); });
+  await wait(dm, 150);
+  t('hold: the display stays as it was', /Green Hag Bloodied/.test(await txt(disp)), await txt(disp));
+  await dm.evaluate(() => tdSetSetting('size', 150)); await wait(dm, 150);
+  t('hold: size changes still apply', await disp.evaluate(() => document.getElementById('tdRoot').style.getPropertyValue('--s')) === '1.500');
+  await dm.click('#tdDockHold'); await wait(dm, 150);
+  t('let go: everything catches up in one update', /Green Hag Healthy/.test(await txt(disp)), await txt(disp));
+  await dm.evaluate(() => tdSetSetting('size', 0));
+
+  // The display keys: + asks the tracker to change the remembered size.
+  await disp.bringToFront(); await disp.keyboard.press('+'); await wait(dm, 150);
+  const sz = await dm.evaluate(() => _tdS().size);
+  t('+ on the display sets the size in the tracker (remembered)', sz >= 75 && sz <= 250 && await dm.evaluate(() => JSON.parse(localStorage.getItem('enc_td')).size) === sz, sz);
+  await disp.keyboard.press('0'); await wait(dm, 150);
+  t('0 on the display goes back to auto-fit', await dm.evaluate(() => _tdS().size) === 0);
+
+  // Theme follows the main screen.
+  const themeBefore = await disp.evaluate(() => document.documentElement.getAttribute('data-theme'));
+  await dm.evaluate(() => toggleTheme()); await wait(dm, 150);
+  t('theme follows the main screen', await disp.evaluate(() => document.documentElement.getAttribute('data-theme')) !== themeBefore);
+  await dm.evaluate(() => toggleTheme());
+
+  // Timer mirror.
+  await dm.evaluate(() => { timerEnabled = true; timerDuration = 30; nextTurn(); }); await wait(dm, 1300);
+  t('turn timer mirrored', await disp.evaluate(() => !document.getElementById('tddTimer').hidden && /\d+s/.test(document.getElementById('tddTimerTxt').textContent)));
+  await dm.evaluate(() => pauseResumeTimer()); await wait(dm, 150);
+  t('paused shows as Paused', /Paused/.test(await disp.evaluate(() => document.getElementById('tddTimerTxt').textContent)));
+  await dm.evaluate(() => { pauseResumeTimer(); timerEnabled = false; stopTurnTimer(); }); await wait(dm, 150);
+  t('timer gone when switched off', await disp.evaluate(() => document.getElementById('tddTimer').hidden));
+
+  // Initiative call-out from the Roll Initiative list.
+  await dm.evaluate(() => { openInitDialog(); initChoose('monsters'); }); await wait(dm, 150);
+  d = await txt(disp);
+  t('call-out: "Roll for initiative!" waiting on both players', /Roll for initiative/.test(d) && /Lyra/.test(d) && /Brakka/.test(d), d);
+  await dm.fill('#initIn0', '15'); await wait(dm, 150);
+  d = await disp.evaluate(() => document.getElementById('tddCover').innerText.replace(/\s+/g, ' '));
+  t('call-out: a player drops off the list as their roll is typed', /Roll for initiative/.test(d) && !/Lyra/.test(d) && /Brakka/.test(d), d);
+  await dm.evaluate(() => closeInitDialog()); await wait(dm, 150);
+  t('call-out ends when the dialog closes', !/Roll for initiative/.test(await txt(disp)));
+
+  // Re-sync: reload the display, then reload the tracker.
+  const stageTxt = () => disp.evaluate(() => document.getElementById('tddStage').innerText.replace(/\s+/g, ' '));
+  const before = await stageTxt();
+  await disp.reload(); await wait(disp, 700);
+  t('display reload: back in sync at once', (await stageTxt()) === before && !/Waiting/.test(await txt(disp)), before + ' ≠ ' + await stageTxt());
+  await dm.reload(); await wait(dm, 1200);
+  t('tracker reload: the open display reconnects by itself', await dm.evaluate(() => _tdLive && _tdDisplays.size === 1) && /Lyra/.test(await txt(disp)));
+  await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Lyra'); c.currentHP = 7; render(); save(); });
+  await wait(dm, 200);
+  t('…and keeps it updated', /Lyra .*7 \/ 24/.test(await txt(disp)), await txt(disp));
+  t('per-creature choices were saved with the encounter', await dm.evaluate(() => JSON.parse(localStorage.getItem('enc_state')).cbs.find(c => c.name === 'Green Hag').td.nameShown === true));
+
+  // Record again: the tracker window was reloaded above.
+  await dm.evaluate(() => {
+    window.__sent = []; const orig = _tdPost; _tdPost = function (m) { window.__sent.push(JSON.parse(JSON.stringify(m))); return orig(m); };
+  });
+  // Pictures: a player's portrait travels once, on request, and only by key.
+  const PNG = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+  await dm.evaluate((png) => { const c = cbs.find(x => x.name === 'Lyra'); c.avatar = png; render(); save(); }, PNG);
+  await wait(dm, 300);
+  t('portrait reaches the display', await disp.evaluate((png) => {
+    const r = [...document.querySelectorAll('.tdd-row')].find(x => /Lyra/.test(x.textContent));
+    const im = r && r.querySelector('.tdd-img[data-img]'); return !!im && im.style.backgroundImage.includes(png.slice(0, 40)); }, PNG));
+  t('the summary names pictures by key only', await dm.evaluate(() => {
+    const st = __sent.filter(m => m.k === 'state'); const last = st.at(-1);
+    return !JSON.stringify(last).includes('data:image') && __sent.some(m => m.k === 'img' && /^data:image\/png/.test(m.uri)); }));
+  await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Lyra'); tdSetAlias(c.id, 'Masked stranger'); });
+  await wait(dm, 200);
+  t('a new alias hides the portrait as well', await disp.evaluate(() => {
+    const r = [...document.querySelectorAll('.tdd-row')].find(x => /Masked stranger/.test(x.textContent)); return !!r && !!r.querySelector('.tdd-img.ph') && !r.querySelector('[data-img]'); }));
+  await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Lyra'); tdSetAlias(c.id, ''); tdRevealPicture(c.id, true); delete c.avatar; render(); save(); });
+  await wait(dm, 150);
+
+  // Escaping: names, aliases, notes and the banner are text on the display.
+  await dm.evaluate(({ MK }) => {
+    const mk = eval(MK);
+    cbs.push(mk({ name: '<img src=x onerror="window.__pwn=1">', initiative: 3 }));
+    cbs.push(mk({ name: 'Imp', initiative: 2, conditions: [{ n: 'Other', label: '<b onmouseover=alert(1)>x</b>' }], td: { alias: '<svg onload="window.__pwn=2">', pub: '<script>window.__pwn=3</script>' } }));
+    sortInit(); render(); save(); tdSetBanner('<img src=y onerror="window.__pwn=4">');
+  }, { MK });
+  await wait(dm, 250);
+  t('markup in names, aliases, notes and the banner stays text', await disp.evaluate(() => window.__pwn === undefined &&
+    !document.querySelector('#tddStage img, #tddStage script, #tddStage b') && /<img src=x/.test(document.getElementById('tddList').textContent) &&
+    /<svg onload/.test(document.getElementById('tddList').textContent)));
+  await dm.evaluate(() => { cbs = cbs.filter(c => c.name !== 'Imp' && !/^<img/.test(c.name)); tdSetBanner(''); render(); save(); });
+
+  // Never sent: inspect everything that crossed to the display.
+  const sent = await dm.evaluate(() => __sent);
+  const allSent = sent.length;
+  await wait(dm, 50);
+  const firstBatch = await (async () => {
+    // Re-run the whole scene from scratch and capture every message from the start.
+    const c2 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const dm2 = await openPair(c2);
+    await setup(dm2, SCENE);
+    const disp2 = await openDisplay(c2, dm2);
+    // Step through two full rounds and every health option, one publish at a time.
+    for (let i = 0; i < 18; i++) {
+      await dm2.evaluate((i) => { nextTurn(); const g = cbs.find(x => x.name === 'Goblin ' + (1 + i % 3)); if (g && g.currentHP > 1) { g.currentHP -= 1; render(); save(); } }, i);
+      await wait(dm2, 40);
+    }
+    for (const [k, v] of [['foes', 'damage'], ['foes', 'hidden'], ['party', 'bar'], ['party', 'hidden'], ['hiddenAs', 'unknown'], ['conc', true], ['init', true]]) {
+      await dm2.evaluate(([k, v]) => tdSetSetting(k, v), [k, v]); await wait(dm2, 40);
+    }
+    await dm2.evaluate(() => { openInitDialog(); initChoose('manual'); }); await wait(dm2, 60);
+    const msgs = await dm2.evaluate(() => __sent);
+    await c2.close();
+    return msgs;
+  })();
+  // The fresh scene never reveals anything, so every forbidden name applies; the
+  // messages from the main run come after the hag was revealed by name.
+  const bad = scan(firstBatch).concat(scan(sent, ['SECRET', 'Ogre', 'Harn Jarl']));
+  t('never sent: no AC, notes, raw HP, stat links, hidden or aliased real names (' + (firstBatch.length + allSent) + ' messages)', bad.length === 0, bad.slice(0, 6).join(' | '));
+  const statusLeaks = firstBatch.filter(m => m.k === 'state' && m.s.rows).flatMap(m => m.s.rows)
+    .filter(r => r.kind === 'foe' && r.hp && /\d/.test(r.hp.t || '') && !/damage/.test(r.hp.t || ''));
+  t('never sent: monster HP numbers while monster health is not "exact"', statusLeaks.length === 0, JSON.stringify(statusLeaks[0]));
+  t('no page errors in either window', errs.length === 0, errs.join(' | '));
+  await ctx.close();
+
+  // ── The backup route alone (no BroadcastChannel) ───────────────────────
+  console.log('Direct window link only');
+  {
+    const c3 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    await c3.addInitScript(() => { delete window.BroadcastChannel; });
+    const e3 = []; c3.on('weberror', e => e3.push(e.error().message));
+    const dm3 = await openPair(c3);
+    await setup(dm3, SCENE);
+    const disp3 = await openDisplay(c3, dm3);
+    t('syncs over the direct link', /Lyra/.test(await txt(disp3)) && /Old woman/.test(await txt(disp3)));
+    await dm3.evaluate(() => { const c = cbs.find(x => x.name === 'Lyra'); c.currentHP = 4; render(); save(); });
+    await wait(dm3, 200);
+    t('live updates over the direct link', /Lyra 4 \/ 24/.test(await txt(disp3)));
+    await disp3.reload(); await wait(disp3, 700);
+    t('display reload re-syncs over the direct link', /Lyra 4 \/ 24/.test(await txt(disp3)));
+    t('no page errors', e3.length === 0, e3.join(' | '));
+    await c3.close();
+  }
+
+  // ── Auto-fit: everyone fits, readable, at several screen sizes ─────────
+  console.log('Auto-fit');
+  {
+    const c4 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const dm4 = await openPair(c4);
+    await setup(dm4, [{ name: 'Seed', type: 'player' }]);
+    const disp4 = await openDisplay(c4, dm4);
+    const sizes = [[1920, 1080], [1366, 768], [1024, 768], [1280, 720]];
+    const counts = [4, 10, 16, 24];
+    const problems = [];
+    for (const [w, h] of sizes) {
+      await disp4.setViewportSize({ width: w, height: h });
+      for (const n of counts) {
+        await dm4.evaluate(({ MK, n }) => {
+          const mk = eval(MK);
+          cbs = []; for (let i = 0; i < n; i++) cbs.push(mk({ name: (i % 3 ? 'Skeleton ' : 'Hobgoblin Captain ') + (i + 1), initiative: 30 - i, conditions: i % 4 ? [] : [{ n: 'Poisoned' }] }));
+          cbs.forEach(c => ensureCbDefaults(c)); render(); save();
+        }, { MK, n });
+        await wait(dm4, 180);
+        const r = await disp4.evaluate(() => {
+          const l = document.getElementById('tddList'), b = l.getBoundingClientRect();
+          const rows = [...l.querySelectorAll('.tdd-row')];
+          const over = rows.filter(x => x.getBoundingClientRect().bottom > b.bottom + 0.5 || x.getBoundingClientRect().right > b.right + 0.5).length;
+          return { rows: rows.length, over, font: parseFloat(getComputedStyle(l).fontSize), two: l.classList.contains('two'), scroll: l.classList.contains('scroll') };
+        });
+        // Readable: at least 1.6% of the screen height (about 17px on 1080p).
+        if (r.rows !== n || r.over || r.scroll || r.font < h * 0.016) problems.push(`${w}x${h} n=${n}: ${JSON.stringify(r)}`);
+      }
+    }
+    t('every row fits without scrolling, text at least 1.6vh (4 sizes × 4 crowds)', problems.length === 0, problems.join(' | '));
+    await disp4.setViewportSize({ width: 1920, height: 1080 });
+    await dm4.evaluate(({ MK }) => { const mk = eval(MK); cbs = []; for (let i = 0; i < 20; i++) cbs.push(mk({ name: 'Rat ' + (i + 1), initiative: 30 - i })); render(); save(); }, { MK });
+    await wait(dm4, 180);
+    t('a crowd moves to two columns rather than tiny text', await disp4.evaluate(() => document.getElementById('tddList').classList.contains('two')));
+    await dm4.evaluate(() => tdSetSetting('size', 250)); await wait(dm4, 180);
+    t('a large fixed size that overflows scrolls, keeping the current row in view', await disp4.evaluate(() => document.getElementById('tddList').classList.contains('scroll')));
+    await c4.close();
+  }
+
+  // ── A phone gets a note before the window opens ───────────────────────
+  {
+    const c5 = await browser.newContext({ viewport: { width: 390, height: 800 }, isMobile: true, hasTouch: true });
+    const dm5 = await c5.newPage();
+    await dm5.goto(url); await wait(dm5, 400);
+    await dm5.evaluate(() => tdOpenWindow()); await wait(dm5, 150);
+    t('phone: a note explains the second screen before opening', await dm5.evaluate(() => document.getElementById('mtzModalBg').classList.contains('on') && /second screen/.test(document.getElementById('mtzModalMsg').textContent)));
+    await c5.close();
+  }
+
+  await browser.close();
+  console.log(`Display: ${pass} passed, ${fail} failed (${path.basename(target)} as ${build})`);
+  if (fail) process.exit(1);
+  console.log('✓ table display clean');
+})().catch(e => { console.error(e); process.exit(1); });

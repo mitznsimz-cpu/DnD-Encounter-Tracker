@@ -8,7 +8,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.120 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.121 - DEV</title>
+<script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
   <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAGXElEQVR4nO3dz3HUTBCG8TH13SkuXKgiEC5E4KOzcAKOgATIgiMR+OJ0XE4AvgtTluWVVn9merrffn5XMFrNPDTySotvvn75/LcAIj6MfgFASwQNKQQNKQQNKQQNKQQNKQQNKQQNKQQNKQQNKQQNKQQNKQQNKQQNKQQNKQRt5P6WpbZwwwP+fV0K+efvPwNeSQ6MjY6WpjLTuh8mdAd7gmVat0XQDZ2ZvITdBv/2NXIt5u/fPp76emzDhD7pSMiPTy+rX8O0Po6gDzo7kUsh7B4IeqcWIU8RdVsEvUPrmKcIuw2C3qBnyHOEfQ5Br7AMeYqojyPoBaNiniLs/Qh6xkPIc4S9HUH/4zHkKaLehqCL/5inCHtd6qAjhTxH2JelDDpyyFNE/V6qoFVCniPsV2mCVo15irATBJ0h5KnsUcsGnS3kuaxhSwadPeapbGFLBU3Iy7KELRE0IW+TIerwQRPzfsphhw2akM9TDDtc0ITcllrUYYIm5L5Uwg4RtIeY7x6eF3/t149PYY5xTfSwXQc9OuS1wJbsDc/iGHtFjtpl0KNDLuVYaNXW4CyOcUbEsN0FPTrmM5HNLUVncYyWIoXtJujRIZfSNrRqHpzFMXqIEvV/o1+Ah5BxXd2HpbDrPo4Oe+iE9hRzj8lZ1QlqcQwrXif2kKA9hVxK39AsEbXxJYe3kHGOx8sQk6AJWZunsLv/t/HeY1a53Chl/Ll4+CkF3Sa095DRx+hpbf62HSHncC3sXkx/Ug0x52O952ZBE3NelnvPzxKDlPRBW9+M6EnpXI5KHzS0EDSkDH/arrWlmwtr/xz/+vFJ/uGkI+sSUbeHk+Y3Vnp+p7s3FIsH75eOZfk8dKt1aWH+fnSvGyvhLzmOBDL6FrGFrOsSdkK3WvyeE3TER7B6rctZVhM6ZNCtJ8mlzYv4IVmLdTmKS47Bjm7mnq+zOEY24SZ0r+u8o+8SbPnarc4cY9S6bMUlxwW9v2mJOvkirAuXHMABBA0pYYK2eI804vuwrMtbYYIGtiBoSCFoSCFoSCFoSCFoSAkTtMVdvIh3ClmXt8IEDWwh9xGskY7egIg0Ab0LFXTPz/4diarVa5n/OXtfi7d1GSlU0KX02TyLB/L3OBL4yHXxJFzQI4x+lqEeP2Jg1kJ+U9hyY9f+rLuH5+ExT117PVbr4lnYCX32/7q4FrJnaxO757pEEHJCTx3ZgLVPY3uPeWrt9bZcl0jCTuip6UYc3eBIIc/dPTyvTuv6ey5RiHhKIuipkW+/jbQUdaUW7pLwlxxnKcRcKZ3LUamDVgxA8Zz2SBu08sYrn9s1KYPOsOEZzvGSdEFn2uhM51qlCjrjBmc75zRBZ9vYqUznniZo5JAi6EwTakmWNUgRNPKQDzrLZNoiw1rIB41cCBpSCBpSpIPOcM24l/qaSAeNfAgaUggaUggaUggaUggaUggaUqSDzvLR/T3U10Q6aORD0JBC0JAiH7T6NeMeGdZCPmjkkiLoDJPpmixrYBb049OL1aHgjOXem07okVFnmVCXjDx36z03v+R4fHoZFnbGqEed86h9vvn65fPfnge4v13/O/P928eeh79I/VMb1YiYr0X88/efrsfvPqGvncCIv8UZJnXGmEsxmNBT3qa16qS2jtlDyJVp0JWnsNWitozZU8jVkKArL2GrRJ095lIGB10KUbdiFbPXkKvhQVcewo4atUXM3kOu3ARdEfZ2TOX33AVdio+oS/EbNiEvcxl0RdhvEfJ1roOusofNuxfbhQi6FD9RT/UKPOtdvhbCBF15DLs6Grjnp+GihFyFC7ryHHYUajGXEjjoirD3Uwy5Ch90KUS9lXLIlUTQFWEvyxBzKWJBV4T9KkvIlWTQpRB1tpAr2aCrbGFnDbmSD7rKEHb2mEtJFHQpulET8qtUQVcqYRPyeymDriKHTcyXpQ66ihQ2Ia8j6H+8R03I2xD0jMewiXk7gl7gIWxC3o+gV4yKmpCPI+gNLMMm5nMIeoeeYRNyGwS9U+uoCbktgj6oRdjE3B5Bn3QkbELuh6Ab2RI2IfdH0A1di3oNMbdB0B3sCZuQ2yLojtbCJuQ+Uvwk2VGWoiXmfpjQRu5vPxCyAYKGFC45IIWgIYWgIYWgIYWgIYWgIYWgIYWgIYWgIYWgIYWgIYWgIYWgIYWgIYWgIeV/ZkOfilT9Y1oAAAAASUVORK5CYII=">
@@ -1912,6 +1913,177 @@ textarea:focus-visible, .init-b:focus-visible, .ds-pip:focus-visible,
     scroll-behavior: auto !important;
   }
 }
+
+/* ── Table display, DM side (v1.121, dev preview) ─────────────────────────
+   Everything marked .td-only exists in both builds but only shows where the
+   feature is switched on (html.td-on, the dev URL for now). */
+html:not(.td-on) .td-only{display:none!important}
+.td-badge{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent-fill);border-radius:4px;padding:1px 4px;margin-left:auto}
+.td-chip{display:inline-flex;align-items:center;gap:3px;font-size:11px;line-height:1.2;padding:2px 8px;border-radius:999px;border:1px solid var(--border2);background:var(--bg4);color:var(--text2);cursor:pointer;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle;margin-left:4px;font-family:var(--font-body)}
+.td-chip:hover,.td-chip:focus-visible{border-color:var(--accent);color:var(--accent-bright)}
+.td-chip.off{border-style:dashed;color:var(--text3)}
+.td-chip.alias{color:var(--purple2);border-color:var(--purple)}
+.td-dock{display:inline-flex;align-items:stretch;border:1px solid var(--border2);border-radius:8px;overflow:hidden}
+.td-dock[hidden],.td-dock-btn[hidden]{display:none!important}
+.td-dock-btn{background:var(--bg3);border:none;border-right:1px solid var(--border2);color:var(--text2);padding:6px 10px;font-size:13px;cursor:pointer;white-space:nowrap}
+.td-dock-btn:last-child{border-right:none}
+.td-dock-btn:hover,.td-dock-btn:focus-visible{color:var(--accent-bright)}
+.td-dock-btn[aria-pressed="true"]{color:var(--amber2);background:var(--bg4)}
+.td-dock.live #tdDockState{color:var(--green2)}
+.td-modal{width:min(780px,96vw)}
+.td-modal [hidden]{display:none!important}
+.td-status{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--text2);background:var(--bg3);border:1px solid var(--border2);border-radius:8px;padding:8px 12px}
+.td-dot{width:10px;height:10px;border-radius:50%;background:var(--text3);flex-shrink:0}
+.td-dot.on{background:var(--green2);box-shadow:0 0 0 3px rgba(106,184,106,.25)}
+.td-dot.warn{background:var(--amber2)}
+.td-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.td-tog{background:var(--bg3);border:1px solid var(--border2);border-radius:8px;color:var(--text2);padding:7px 14px;font-size:14px;cursor:pointer}
+.td-tog:hover,.td-tog:focus-visible{border-color:var(--accent);color:var(--accent-bright)}
+.td-tog[aria-pressed="true"]{border-color:var(--amber);color:var(--amber2);background:var(--bg4)}
+.td-h{font-family:var(--font-display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:20px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+.td-field{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
+.td-lbl{min-width:150px;font-size:14px;color:var(--text2)}
+.td-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border2);border-radius:8px;overflow:hidden}
+.td-seg button{background:var(--bg3);border:none;border-right:1px solid var(--border2);color:var(--text2);padding:6px 12px;font-size:13px;cursor:pointer}
+.td-seg button:last-child{border-right:none}
+.td-seg button:hover,.td-seg button:focus-visible{color:var(--accent-bright)}
+.td-seg button[aria-pressed="true"]{background:var(--accent-fill);color:var(--on-accent);font-weight:600}
+.td-check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--text2);margin:4px 0;cursor:pointer}
+.td-hint{font-size:12px;color:var(--text3);margin:6px 0}
+.td-cr{border:1px solid var(--border);border-radius:8px;background:var(--bg3);padding:8px 10px;margin:6px 0;transition:outline-color .3s}
+.td-cr.off{border-style:dashed}
+.td-cr.off .td-cr-name{color:var(--text3)}
+.td-cr.flash{outline:2px solid var(--accent)}
+.td-cr-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.td-cr-name{font-weight:600;color:var(--text);font-size:15px}
+.td-cr-sees{margin-left:auto;font-size:12px;color:var(--text3)}
+.td-cr-sees b{color:var(--accent-bright);font-weight:600}
+.td-vis{font-size:12px;line-height:1.3;padding:2px 10px;border-radius:999px;border:1px solid var(--green2);background:var(--bg4);color:var(--green2);cursor:pointer}
+.td-vis[aria-pressed="false"]{border-color:var(--border2);border-style:dashed;color:var(--text3)}
+.td-cr-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px;margin-top:8px}
+.td-cr-grid label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--text3);letter-spacing:.03em;min-width:0}
+.td-cr-grid .td-wide{grid-column:1/-1}
+.td-cr-line{display:flex;gap:6px;align-items:center;min-width:0}
+.td-cr-line .td-in,.td-cr-line .td-sel{flex:1;min-width:0}
+.td-in,.td-sel{font-size:14px;padding:5px 8px;background:var(--bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);min-width:0}
+.td-mini{font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid var(--accent-fill);background:var(--bg4);color:var(--accent-bright);cursor:pointer;white-space:nowrap}
+.td-mini.rev{border-color:var(--green2);color:var(--green2)}
+.td-size{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.td-size input[type=range]{width:220px}
+.td-size input[type=range].auto{opacity:.5}
+.td-banner-row{display:flex;gap:8px;flex-wrap:wrap}
+.td-banner-row .td-in{flex:1;min-width:200px}
+.td-foot-note{font-size:12px;color:var(--text3);margin-right:auto;align-self:center}
+@media (max-width:600px){ .td-cr-grid{grid-template-columns:1fr} .td-lbl{min-width:0;width:100%} }
+.td-pop{position:fixed;z-index:460;display:none;width:250px;max-width:calc(100vw - 20px);background:var(--bg2);border:1px solid var(--border2);border-radius:10px;box-shadow:0 10px 30px var(--shadow);padding:10px 12px;font-size:13px}
+.td-pop.on{display:block}
+.td-pop h4{font-family:var(--font-display);font-size:14px;color:var(--accent-bright);margin:0 0 4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td-pop-sees{font-size:12px;color:var(--text3);margin:0 0 8px}
+.td-pop-sees b{color:var(--accent-bright)}
+.td-pop-btn{display:block;width:100%;text-align:left;margin:4px 0;padding:7px 10px;border-radius:7px;border:1px solid var(--border2);background:var(--bg3);color:var(--text);font-size:13px;cursor:pointer}
+.td-pop-btn:hover,.td-pop-btn:focus-visible{border-color:var(--accent);color:var(--accent-bright)}
+.td-pop-more{color:var(--text2);border-style:dashed}
+.qnotes-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-bright);background:var(--bg4)}
+
+/* ── TABLE DISPLAY WINDOW (v1.121, dev preview) ───────────────────────────
+   The second window shows nothing of the tracker: only #tdRoot. Sizes are in
+   vh so the display fills any screen; --s is the text scale that auto-fit or
+   the DM's size setting chooses, --hs the matching scale for the header. */
+html.td-display-mode,html.td-display-mode body{height:100%;margin:0;padding:0;overflow:hidden;background:var(--bg)}
+html.td-display-mode body > :not(#tdRoot){display:none!important}
+#tdRoot{--s:1;--hs:1;position:fixed;inset:0;display:flex;flex-direction:column;background:var(--bg);color:var(--text);font-family:var(--font-body);overflow:hidden}
+#tdRoot [hidden]{display:none!important}
+#tdRoot.tdd-idle,#tdRoot.tdd-idle *{cursor:none}
+.tdd-stage{flex:1;display:flex;flex-direction:column;min-height:0;padding:2.4vh 3vw 2vh}
+.tdd-banner{font-family:var(--font-display);font-size:calc(2.8vh*var(--hs));color:var(--on-accent);background:var(--accent);border-radius:1vh;padding:1vh 2vw;margin-bottom:1.8vh;text-align:center;letter-spacing:.02em;line-height:1.25}
+.tdd-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:3vw;padding-bottom:1.4vh;border-bottom:2px solid var(--border2)}
+.tdd-round{font-family:var(--font-display);font-size:calc(2.6vh*var(--hs));color:var(--text2);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.tdd-lbl{display:block;font-size:calc(1.6vh*var(--hs));letter-spacing:.14em;text-transform:uppercase;color:var(--text3);min-height:1em}
+.tdd-now{min-width:0}
+.tdd-now-name{display:block;font-family:var(--font-display);font-weight:700;font-size:calc(5.4vh*var(--hs));color:var(--accent-bright);line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdd-next{text-align:right;max-width:32vw;min-width:0}
+.tdd-next-name{display:block;font-family:var(--font-display);font-size:calc(3.2vh*var(--hs));color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdd-timer{display:flex;align-items:center;gap:1.4vw;margin-top:1.4vh}
+.tdd-timer-track{flex:1;height:calc(1.3vh*var(--hs));background:var(--bg4);border-radius:99px;overflow:hidden}
+.tdd-timer-bar{height:100%;width:100%;background:var(--hp-high);transition:width 1s linear}
+.tdd-timer.mid .tdd-timer-bar{background:var(--hp-mid)}
+.tdd-timer.low .tdd-timer-bar{background:var(--hp-low)}
+.tdd-timer-txt{font-family:var(--font-display);font-size:calc(2.6vh*var(--hs));min-width:7em;text-align:right;color:var(--text)}
+.tdd-timer.done .tdd-timer-txt{color:var(--red2);font-weight:700}
+.tdd-timer.flash .tdd-timer-txt{animation:tdd-flash 1s steps(2,start) infinite}
+@keyframes tdd-flash{50%{opacity:.3}}
+.tdd-list{flex:1;min-height:0;overflow:hidden;display:flex;flex-direction:column;gap:calc(.9vh*var(--s));padding-top:1.8vh;width:100%;max-width:44em;margin:0 auto;font-size:calc(2.7vh*var(--s));align-content:start}
+.tdd-list.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-auto-flow:column;column-gap:2.5vw;row-gap:calc(.9vh*var(--s));max-width:none}
+.tdd-list.scroll{overflow-y:auto}
+.tdd-empty{color:var(--text3);text-align:center;padding:4vh 0}
+.tdd-row{display:flex;align-items:center;gap:.65em;padding:.4em .8em .4em .4em;border:1px solid var(--border);border-radius:.45em;background:var(--bg2);min-width:0}
+.tdd-row.cur{border-color:var(--accent);background:var(--bg3);box-shadow:inset 0 0 0 2px var(--accent)}
+.tdd-mark{width:.7em;color:var(--accent-bright);font-size:.85em;flex-shrink:0;visibility:hidden}
+.tdd-row.cur .tdd-mark{visibility:visible}
+.tdd-img{width:2em;height:2em;flex-shrink:0;border-radius:.35em;background:var(--bg4) center/cover no-repeat;border:1px solid var(--border2);display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;color:var(--accent-bright);overflow:hidden}
+.tdd-img.ini{font-size:.8em;width:2.5em;height:2.5em}
+.tdd-img.ph{color:var(--text3);background-color:var(--bg3)}
+.tdd-img.ph svg{width:82%;height:82%}
+.tdd-init{font-family:var(--font-display);font-weight:700;min-width:1.5em;text-align:center;color:var(--text2)}
+.tdd-main{flex:1;min-width:0}
+.tdd-name{font-family:var(--font-display);font-weight:600;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdd-row.k-party .tdd-name{color:var(--blue2)}
+.tdd-row.k-other .tdd-name{color:var(--teal2)}
+.tdd-row.k-unknown .tdd-name{color:var(--text3);letter-spacing:.2em}
+.tdd-row.dead{opacity:.55}
+.tdd-row.dead .tdd-name{text-decoration:line-through}
+.tdd-sub{display:flex;flex-wrap:wrap;align-items:center;gap:.3em .4em;margin-top:.2em;font-size:.62em}
+.tdd-cond{border-radius:99px;padding:.08em .65em;background:var(--bg4);color:var(--text2);border:1px solid var(--border2)}
+.tdd-conc{color:var(--accent-bright);border-color:var(--accent-fill)}
+.tdd-ds{display:inline-flex;gap:.6em;font-size:1.1em;letter-spacing:.08em}
+.tdd-ds-s{color:var(--green2)}
+.tdd-ds-f{color:var(--red2)}
+.tdd-pub{font-style:italic;color:var(--text2)}
+.tdd-hp{flex-shrink:0;display:flex;align-items:center;gap:.45em;font-family:var(--font-display);font-size:.8em;white-space:nowrap}
+.tdd-hp-t{color:var(--text)}
+.tdd-hp.st-healthy .tdd-hp-t{color:var(--green2)}
+.tdd-hp.st-bloodied .tdd-hp-t{color:var(--amber2)}
+.tdd-hp.st-down .tdd-hp-t,.tdd-hp.st-dead .tdd-hp-t,.tdd-hp.st-defeated .tdd-hp-t{color:var(--red2)}
+.tdd-bar{display:inline-block;width:6em;height:.55em;background:var(--bg4);border-radius:99px;overflow:hidden;border:1px solid var(--border2)}
+.tdd-bar-fill{display:block;height:100%;background:var(--hp-high)}
+.tdd-bar-fill.st-bloodied{background:var(--hp-mid)}
+.tdd-tmp{color:var(--blue2);font-size:.85em}
+.tdd-pips{display:inline-flex;gap:.25em;flex-wrap:wrap;max-width:8em}
+.tdd-pip{width:.6em;height:.6em;border-radius:50%;background:var(--hp-high);box-sizing:border-box}
+.tdd-pip.b{background:var(--hp-mid)}
+.tdd-pip.d{background:transparent;border:2px solid var(--text3)}
+.tdd-grp .tdd-hp-t{color:var(--text2)}
+.tdd-cover{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3vh;text-align:center;background:var(--bg);padding:6vh 6vw}
+.tdd-logo{width:16vh;height:16vh}
+.tdd-cover-title{font-family:var(--font-display);font-size:7vh;font-weight:700;color:var(--accent-bright);letter-spacing:.04em;line-height:1.1}
+.tdd-cover-sub{font-size:3vh;color:var(--text2);max-width:70vw}
+.tdd-cover.curtain .tdd-cover-title{animation:tdd-breathe 4s ease-in-out infinite}
+@keyframes tdd-breathe{50%{opacity:.55}}
+.tdd-wait{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6vh 1.4vw;max-width:84vw}
+.tdd-wait span{font-family:var(--font-display);font-size:4.4vh;padding:.25em .9em;border:2px solid var(--accent);border-radius:99px;color:var(--text)}
+.tdd-splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;background:rgba(0,0,0,.74);pointer-events:none;z-index:5}
+html[data-theme="light"] .tdd-splash{background:rgba(255,250,240,.88)}
+.tdd-splash .tdd-img{width:26vh;height:26vh;font-size:10vh;border:3px solid var(--accent);border-radius:2vh}
+.tdd-splash .tdd-img.ini{width:26vh;height:26vh}
+.tdd-splash-name{font-family:var(--font-display);font-weight:700;font-size:9vh;color:var(--accent-bright);text-align:center;line-height:1.1;padding:0 4vw}
+.tdd-splash-sub{font-size:3vh;color:var(--text2);letter-spacing:.16em;text-transform:uppercase}
+.tdd-splash.anim{animation:tdd-pop 2.2s ease both}
+@keyframes tdd-pop{0%{opacity:0;transform:scale(.88)}12%{opacity:1;transform:scale(1)}82%{opacity:1}100%{opacity:0}}
+.tdd-hint,.tdd-conn{position:fixed;bottom:1.4vh;font-size:1.7vh;border-radius:99px;padding:.45em 1.1em;background:var(--bg2);border:1px solid var(--border2);z-index:6}
+.tdd-hint{right:1.5vw;color:var(--text3);transition:opacity .8s}
+.tdd-hint.gone{opacity:0}
+.tdd-conn{left:1.5vw;color:var(--amber2)}
+@media (prefers-reduced-motion: reduce){
+  .tdd-splash.anim,.tdd-timer.flash .tdd-timer-txt,.tdd-cover.curtain .tdd-cover-title{animation:none}
+  .tdd-timer-bar{transition:none}
+}
+/* High contrast: plain black and white, yellow for "now", heavier borders.
+   Statuses are words as well as colours, so nothing relies on colour alone. */
+html.td-display-mode[data-td-contrast] #tdRoot{--bg:#000;--bg2:#000;--bg3:#111;--bg4:#222;--text:#fff;--text2:#fff;--text3:#e6e6e6;--border:#fff;--border2:#fff;--accent:#ffd400;--accent-bright:#ffd400;--accent-fill:#ffd400;--on-accent:#000;--blue2:#fff;--teal2:#fff}
+html.td-display-mode[data-td-contrast] .tdd-row{border-width:2px}
+html.td-display-mode[data-td-contrast] .tdd-row.cur{box-shadow:inset 0 0 0 4px var(--accent)}
+html.td-display-mode[data-td-contrast] .tdd-cond{background:#000!important;color:#fff!important;border:1px solid #fff}
+html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
 </style>
 </head>
 <body>
@@ -2001,7 +2173,7 @@ textarea:focus-visible, .init-b:focus-visible, .ds-pip:focus-visible,
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.120</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.121</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2051,6 +2223,7 @@ textarea:focus-visible, .init-b:focus-visible, .ds-pip:focus-visible,
         <button class="more-menu-item" data-action="mSaveEnc">💾 Quick Save</button>
         <button class="more-menu-item" data-action="mLoadEnc">📂 Quick Load</button>
         <button class="more-menu-item" data-action="mSessionSummary">📝 Session Summary</button>
+        <button class="more-menu-item td-only" data-action="mTableDisplay" title="A second window for a screen the players can see">📺 Table Display… <span class="td-badge">preview</span></button>
         <div class="more-menu-sep"></div>
         <button class="more-menu-item" data-action="mInitMode" id="mInitModeItem">🎲 Initiative rolls: Grouped</button>
         <button class="more-menu-item" data-action="mSbMode" id="mSbModeItem">📖 Stat block: Auto</button>
@@ -2083,6 +2256,12 @@ textarea:focus-visible, .init-b:focus-visible, .ds-pip:focus-visible,
     </div>
 
     <div class="toolbar-right" style="margin-left:auto;display:flex;gap:8px;align-items:center">
+      <div class="td-dock td-only" id="tdDock" role="group" aria-label="Table display" hidden>
+        <button class="td-dock-btn" data-action="tdPanel" title="Table display settings">📺 <span id="tdDockState">Live</span></button>
+        <button class="td-dock-btn" id="tdDockHold" data-action="tdHold" aria-pressed="false">⏸</button>
+        <button class="td-dock-btn" id="tdDockCurtain" data-action="tdCurtain" aria-pressed="false">🎭</button>
+        <button class="td-dock-btn" id="tdDockBanner" data-action="tdBannerClear" hidden>📣 ✕</button>
+      </div>
       <div class="jump-wrap">
         <button class="jump-btn" id="jumpBtn" data-action="toggleJumpList" aria-expanded="false" aria-haspopup="true" title="Jump to a combatant" aria-label="Jump to a combatant">☰</button>
         <div class="jump-list" id="jumpList" role="dialog" aria-label="Jump to a combatant">
@@ -2388,7 +2567,7 @@ textarea:focus-visible, .init-b:focus-visible, .ds-pip:focus-visible,
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.120</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.121</p>
   </div>
   <div class="help-body">
 
@@ -2540,6 +2719,7 @@ textarea:focus-visible, .init-b:focus-visible, .ds-pip:focus-visible,
     <div class="qnotes-bar" id="qnotesBar">
       <span class="qnotes-title">📝 Quick notes</span>
       <button class="qnotes-filter" id="qnotesFilter" data-action="qnFilter" aria-pressed="false" title="Show only your notes, or every log event">Notes only</button>
+      <button class="qnotes-btn td-only" id="qnotesTable" data-action="qnTable" aria-pressed="false" title="Also show the next note on the table display, as a banner" aria-label="Also show the next note on the table display">📺</button>
       <button class="qnotes-btn" data-action="qnOpenLog" title="Open the full log" aria-label="Open the full log">📜</button>
       <button class="qnotes-btn" data-action="qnToggle" title="Collapse" aria-label="Collapse quick notes">—</button>
     </div>
@@ -2832,6 +3012,424 @@ if (STORAGE_NS) {
   _S.removeItem = function(k){ return _r.call(this, _P + k); };
 }
 
+// ════════════════════════════════════════════════════════════════
+// TABLE DISPLAY WINDOW (v1.121, dev preview)
+// ════════════════════════════════════════════════════════════════
+// A second, player-facing window for a screen the table can see. The DM opens
+// it from More ▸ Table Display. It is this same file opened with
+// #table-display, so it survives a reload and works from a downloaded copy.
+//
+// Only the DM's window holds the encounter. It sends the display a player-safe
+// summary (tdBuildSummary, in the DM-side section further down), and the
+// display draws that and nothing else.
+//
+// The display must never run the tracker itself: it would load the encounter
+// and could later save a stale copy over the DM's. So in that window the
+// script stops at the end of this section, before any tracker state exists.
+// Everything the display uses is defined up here: these constants, its own
+// functions, and the two escapers (function declarations are hoisted). Nothing
+// in this section may touch a const or let declared later in the script.
+const TD_HASH       = '#table-display';
+const TD_IS_DISPLAY = location.hash === TD_HASH;
+// Entry point on the dev URL only, until the feature is promoted to live.
+const TD_ENABLED    = !!STORAGE_NS;
+const TD_CHANNEL    = 'mtz-table-display-' + (STORAGE_NS || 'live');
+const TD_APP        = 'mtz-td';
+const TD_ACCENTS    = ['red', 'blue', 'green', 'purple', 'silver'];
+const TD_STATES     = ['healthy', 'bloodied', 'down', 'dead', 'defeated'];
+// Images travel as data URIs only: a photo or portrait the tracker itself
+// produced. Anything else is ignored, so a style attribute can never be broken.
+const TD_IMG_RE     = /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/=]+$/;
+const TD_COLOUR_RE  = /^#[0-9a-fA-F]{3,8}$/;
+// Built-in placeholder pictures: drawn here, so they need no storage.
+const TD_SILHOUETTES = {
+  hooded:  { label: 'Hooded figure', svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M50 6C33 6 22 22 21 40c-1 11 2 20 7 27L16 96h68L72 67c5-7 8-16 7-27C78 22 67 6 50 6z"/><ellipse cx="50" cy="46" rx="13" ry="17" fill="#000" opacity=".55"/><circle cx="44.5" cy="46" r="2.4" fill="#e8c96a"/><circle cx="55.5" cy="46" r="2.4" fill="#e8c96a"/></svg>' },
+  horned:  { label: 'Horned beast',  svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M18 10c6 14 14 22 22 25 3-1 6-2 10-2s7 1 10 2c8-3 16-11 22-25 2 16-3 30-12 38 1 4 2 8 2 12 0 18-10 32-22 32S28 78 28 60c0-4 1-8 2-12C21 40 16 26 18 10z"/><path d="M37 56l10 4-10 3z" fill="#000" opacity=".6"/><path d="M63 56l-10 4 10 3z" fill="#000" opacity=".6"/></svg>' },
+  claws:   { label: 'Claw marks',    svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><g fill="currentColor"><path d="M30 10l10 2-12 78-8-4z"/><path d="M52 8l10 2-12 82-8-2z"/><path d="M74 10l10 4-14 74-8-2z"/></g></svg>' },
+  unknown: { label: 'Question mark', svg: '<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="43" fill="none" stroke="currentColor" stroke-width="6"/><text x="50" y="69" text-anchor="middle" font-size="54" font-family="Cinzel,Georgia,serif" font-weight="700" fill="currentColor">?</text></svg>' }
+};
+const TD_LOGO_SVG = '<svg class="tdd-logo" viewBox="0 0 32 32" aria-hidden="true"><polygon points="16,3 28,10 28,22 16,29 4,22 4,10" fill="#C9A227" stroke="#8a6818" stroke-width="0.8" stroke-linejoin="round"/><g fill="#1E1B16"><ellipse cx="16" cy="19.6" rx="6.1" ry="4.7"/><circle cx="9.8" cy="13.8" r="2.25"/><circle cx="13.8" cy="10.3" r="2.25"/><circle cx="18.2" cy="10.3" r="2.25"/><circle cx="22.2" cy="13.8" r="2.25"/></g></svg>';
+
+function _tdRandomId() {
+  try { return crypto.getRandomValues(new Uint32Array(2)).join('-'); }
+  catch (e) { return String(Date.now()) + '-' + Math.floor(Math.random() * 1e9); }
+}
+// The direct window link (postMessage) is a backup route to BroadcastChannel.
+// A downloaded copy runs from file://, which has no usable origin: there the
+// only workable target is '*' (the messages are player-safe by construction),
+// and the sender is checked by window rather than by origin.
+function _tdTargetOrigin() {
+  return location.protocol === 'file:' ? '*' : location.origin;
+}
+function _tdOriginOk(e) {
+  return location.protocol === 'file:' ? (e.origin === 'null' || e.origin === 'file://') : e.origin === location.origin;
+}
+
+// ── The display window ───────────────────────────────────────────────────
+let _tdd = null;
+function _tddEl(id) { return document.getElementById(id); }
+
+function tdDisplayBoot() {
+  document.title = 'Table Display — MitzNSimz Encounter Tracker';
+  const root = document.createElement('div');
+  root.id = 'tdRoot';
+  root.innerHTML =
+    '<div class="tdd-stage" id="tddStage">' +
+      '<div class="tdd-banner" id="tddBanner" hidden></div>' +
+      '<div class="tdd-head">' +
+        '<div class="tdd-round" id="tddRound"></div>' +
+        '<div class="tdd-now"><span class="tdd-lbl" id="tddNowLbl">Now</span><span class="tdd-now-name" id="tddNow"></span></div>' +
+        '<div class="tdd-next"><span class="tdd-lbl">Up next</span><span class="tdd-next-name" id="tddNext"></span></div>' +
+      '</div>' +
+      '<div class="tdd-timer" id="tddTimer" hidden><div class="tdd-timer-track"><div class="tdd-timer-bar" id="tddTimerBar"></div></div><span class="tdd-timer-txt" id="tddTimerTxt"></span></div>' +
+      '<div class="tdd-list" id="tddList"></div>' +
+    '</div>' +
+    '<div class="tdd-cover" id="tddCover" hidden></div>' +
+    '<div class="tdd-splash" id="tddSplash" hidden></div>' +
+    '<div class="tdd-conn" id="tddConn" hidden></div>' +
+    '<div class="tdd-hint" id="tddHint">Press <b>F</b> for full screen · <b>+</b> / <b>−</b> to resize · <b>0</b> to auto-fit</div>';
+  document.body.appendChild(root);
+  _tdd = { did: _tdRandomId(), sid: null, seq: 0, claim: 0, s: null, imgs: new Map(), asked: new Set(),
+           annId: null, timer: null, got: false, helloTimer: null, splashTimer: null, cursorTimer: null,
+           autoScale: 1, chan: null };
+  if ('BroadcastChannel' in window) {
+    try { _tdd.chan = new BroadcastChannel(TD_CHANNEL); _tdd.chan.onmessage = e => _tddOnMessage(e.data); }
+    catch (e) { _tdd.chan = null; }
+  }
+  window.addEventListener('message', e => {
+    if (!window.opener || e.source !== window.opener || !_tdOriginOk(e)) return;
+    _tddOnMessage(e.data);
+  });
+  document.addEventListener('keydown', _tddKey);
+  document.addEventListener('dblclick', _tddFullscreen);
+  document.addEventListener('mousemove', _tddWake);
+  window.addEventListener('resize', () => requestAnimationFrame(_tddFit));
+  // Web fonts arriving late change the text width: fit again when they land.
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => requestAnimationFrame(_tddFit));
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') _tddHello(); });
+  window.addEventListener('pagehide', () => _tddPost({ k: 'bye' }));
+  _tddWake();
+  setTimeout(() => { const h = _tddEl('tddHint'); if (h) h.classList.add('gone'); }, 8000);
+  _tddHello();
+  // No tracker yet: say so, and keep asking until one answers.
+  _tdd.helloTimer = setInterval(() => { if (!_tdd.got) { _tddWaiting(); _tddHello(); } }, 1500);
+}
+
+function _tddPost(m) {
+  const msg = Object.assign({ app: TD_APP, did: _tdd.did }, m);
+  if (_tdd.chan) { try { _tdd.chan.postMessage(msg); } catch (e) {} }
+  if (window.opener && !window.opener.closed) { try { window.opener.postMessage(msg, _tdTargetOrigin()); } catch (e) {} }
+}
+function _tddHello() { _tdd.asked.clear(); _tddPost({ k: 'hello' }); }
+
+function _tddOnMessage(m) {
+  if (!m || typeof m !== 'object' || m.app !== TD_APP) return;
+  if (m.k === 'state') {
+    if (typeof m.sid !== 'string' || typeof m.seq !== 'number' || !m.s || typeof m.s !== 'object') return;
+    const claim = +m.claim || 0;
+    if (m.sid === _tdd.sid) { if (m.seq <= _tdd.seq) return; }      // the same update, by the second route
+    else if (claim < _tdd.claim) return;                             // an older tracker window
+    if (m.sid !== _tdd.sid) { _tdd.imgs.clear(); _tdd.asked.clear(); }
+    _tdd.sid = m.sid; _tdd.seq = m.seq; _tdd.claim = claim;
+    _tddApply(m.s);
+  } else if (m.k === 'timer') {
+    if (m.sid !== _tdd.sid || !_tdd.s) return;
+    _tdd.timer = (m.t && typeof m.t === 'object') ? m.t : null;
+    _tddTimer();
+  } else if (m.k === 'img') {
+    if (typeof m.key === 'string' && typeof m.uri === 'string' && TD_IMG_RE.test(m.uri)) {
+      _tdd.imgs.set(m.key, m.uri);
+      _tddImages();
+    }
+  } else if (m.k === 'dm-hello') {
+    _tddHello();
+  } else if (m.k === 'dm-bye') {
+    if (m.sid === _tdd.sid) _tddConn('Waiting for the tracker…');
+  }
+}
+
+function _tddApply(s) {
+  const first = !_tdd.got;
+  _tdd.got = true;
+  _tddConn('');
+  _tddLook(s);
+  _tdd.s = s;
+  _tdd.timer = (s.timer && typeof s.timer === 'object') ? s.timer : null;
+  _tddRender();
+  _tddTimer();
+  // Announce a new turn, but not on connecting (or reconnecting) mid-fight.
+  const ann = (s.curtain || s.call || !s.now) ? null : String(s.now.id || '');
+  if (!first && ann && ann !== _tdd.annId) _tddAnnounce(s);
+  _tdd.annId = ann;
+}
+
+function _tddLook(s) {
+  const h = document.documentElement;
+  h.setAttribute('data-theme', s.theme === 'light' ? 'light' : 'dark');
+  if (TD_ACCENTS.includes(s.accent)) h.setAttribute('data-accent', s.accent); else h.removeAttribute('data-accent');
+  if (s.legible) h.setAttribute('data-font', 'legible'); else h.removeAttribute('data-font');
+  const look = (s.look && typeof s.look === 'object') ? s.look : {};
+  if (look.contrast) h.setAttribute('data-td-contrast', '1'); else h.removeAttribute('data-td-contrast');
+}
+
+function _tddWaiting() {
+  const cover = _tddEl('tddCover');
+  if (!cover || _tdd.got) return;
+  cover.className = 'tdd-cover';
+  cover.innerHTML = TD_LOGO_SVG +
+    '<div class="tdd-cover-title">Waiting for the tracker…</div>' +
+    '<div class="tdd-cover-sub">Open the Encounter Tracker in this browser, then choose <b>More ▸ Table Display</b>.</div>';
+  cover.hidden = false;
+  _tddEl('tddStage').hidden = true;
+}
+
+function _tddConn(text) {
+  const el = _tddEl('tddConn');
+  if (!el) return;
+  el.textContent = text;
+  el.hidden = !text;
+}
+
+function _tddImgHTML(o, cls) {
+  const c = 'tdd-img' + (cls ? ' ' + cls : '');
+  if (o && typeof o.ph === 'string' && Object.prototype.hasOwnProperty.call(TD_SILHOUETTES, o.ph)) {
+    return '<span class="' + c + ' ph" aria-hidden="true">' + TD_SILHOUETTES[o.ph].svg + '</span>';
+  }
+  if (o && typeof o.img === 'string') return '<span class="' + c + '" data-img="' + escapeHtml(o.img) + '" aria-hidden="true"></span>';
+  return '<span class="' + c + ' ini" aria-hidden="true">' + escText((o && o.ini) || '?') + '</span>';
+}
+
+function _tddHpHTML(h) {
+  if (!h || typeof h !== 'object') return '';
+  const st = TD_STATES.includes(h.s) ? h.s : '';
+  let out = '';
+  if (typeof h.p === 'number') {
+    const p = Math.max(0, Math.min(100, Math.round(h.p)));
+    out += '<span class="tdd-bar" role="img" aria-label="' + p + '% health"><span class="tdd-bar-fill st-' + st + '" style="width:' + p + '%"></span></span>';
+  }
+  if (h.t) out += '<span class="tdd-hp-t">' + escText(h.t) + '</span>';
+  if (h.tmp > 0) out += '<span class="tdd-tmp">+' + (h.tmp | 0) + ' temp</span>';
+  return out ? '<div class="tdd-hp st-' + st + '">' + out + '</div>' : '';
+}
+
+function _tddRowHTML(r, look) {
+  if (!r || typeof r !== 'object') return '';
+  const kind = ['party', 'foe', 'other', 'unknown'].includes(r.kind) ? r.kind : 'other';
+  const cls = 'tdd-row k-' + kind + (r.cur ? ' cur' : '') + (r.dead ? ' dead' : '');
+  let sub = '';
+  if (Array.isArray(r.conds)) {
+    sub += r.conds.map(x => {
+      if (!x || typeof x.n !== 'string') return '';
+      const st = (TD_COLOUR_RE.test(x.c || '') ? 'color:' + x.c + ';' : '') + (TD_COLOUR_RE.test(x.bg || '') ? 'background:' + x.bg + ';' : '');
+      return '<span class="tdd-cond"' + (st ? ' style="' + st + '"' : '') + '>' + escText(x.n) + '</span>';
+    }).join('');
+  }
+  if (r.conc) sub += '<span class="tdd-cond tdd-conc">◉ Concentrating</span>';
+  if (r.ds && typeof r.ds === 'object') {
+    const s = Math.max(0, Math.min(3, r.ds.s | 0)), f = Math.max(0, Math.min(3, r.ds.f | 0));
+    sub += '<span class="tdd-ds" aria-label="Death saves: ' + s + ' successes, ' + f + ' failures">' +
+           '<span class="tdd-ds-s">' + '♥'.repeat(s) + '♡'.repeat(3 - s) + '</span>' +
+           '<span class="tdd-ds-f">' + '✖'.repeat(f) + '○'.repeat(3 - f) + '</span></span>';
+  }
+  if (typeof r.pub === 'string' && r.pub) sub += '<span class="tdd-pub">' + escText(r.pub) + '</span>';
+  let hp = '';
+  if (r.group && typeof r.group === 'object') {
+    const pips = Array.isArray(r.group.pips) ? r.group.pips.slice(0, 30) : [];
+    hp = '<div class="tdd-hp tdd-grp"><span class="tdd-pips" aria-hidden="true">' +
+         pips.map(p => '<span class="tdd-pip ' + (p === 'b' ? 'b' : p === 'd' ? 'd' : 's') + '"></span>').join('') +
+         '</span><span class="tdd-hp-t">' + (r.group.up | 0) + ' of ' + (r.group.n | 0) + ' standing</span></div>';
+  } else {
+    hp = _tddHpHTML(r.hp);
+  }
+  return '<div class="' + cls + '">' +
+    '<span class="tdd-mark" aria-hidden="true">▶</span>' +
+    _tddImgHTML(r) +
+    (look.init && Number.isFinite(r.init) ? '<span class="tdd-init">' + (r.init | 0) + '</span>' : '') +
+    '<div class="tdd-main"><div class="tdd-name">' + escText(r.name || '') + '</div>' +
+    (sub ? '<div class="tdd-sub">' + sub + '</div>' : '') + '</div>' + hp + '</div>';
+}
+
+function _tddRender() {
+  const s = _tdd.s;
+  if (!s) return;
+  clearInterval(_tdd.helloTimer); _tdd.helloTimer = null;
+  const cover = _tddEl('tddCover'), stage = _tddEl('tddStage');
+  if (s.curtain) {
+    cover.className = 'tdd-cover curtain';
+    cover.innerHTML = TD_LOGO_SVG + '<div class="tdd-cover-title">Prepare for battle…</div>' +
+                      '<div class="tdd-cover-sub">MitzNSimz Encounter Tracker</div>';
+    cover.hidden = false; stage.hidden = true; _tddEl('tddSplash').hidden = true;
+    return;
+  }
+  if (s.call && typeof s.call === 'object') {
+    const w = Array.isArray(s.call.waiting) ? s.call.waiting.filter(x => typeof x === 'string') : [];
+    cover.className = 'tdd-cover call';
+    cover.innerHTML = '<div class="tdd-cover-title">Roll for initiative!</div>' +
+      (w.length ? '<div class="tdd-cover-sub">Waiting on</div><div class="tdd-wait">' + w.map(n => '<span>' + escText(n) + '</span>').join('') + '</div>'
+                : '<div class="tdd-cover-sub">' + ((s.call.total | 0) ? 'All rolls are in.' : 'Rolling…') + '</div>');
+    cover.hidden = false; stage.hidden = true;
+    return;
+  }
+  cover.hidden = true; stage.hidden = false;
+  const look = (s.look && typeof s.look === 'object') ? s.look : {};
+  const banner = _tddEl('tddBanner');
+  banner.textContent = typeof s.banner === 'string' ? s.banner : '';
+  banner.hidden = !banner.textContent;
+  _tddEl('tddRound').textContent = s.now ? 'Round ' + (s.round | 0) : '';
+  _tddEl('tddNowLbl').textContent = s.now ? 'Now' : '';
+  _tddEl('tddNow').textContent = s.now && s.now.name ? s.now.name : 'Get ready…';
+  _tddEl('tddNext').textContent = s.next && s.next.name ? s.next.name : '—';
+  const rows = Array.isArray(s.rows) ? s.rows : [];
+  const list = _tddEl('tddList');
+  list.innerHTML = rows.length ? rows.map(r => _tddRowHTML(r, look)).join('')
+                               : '<div class="tdd-empty">No one on the table yet.</div>';
+  list.style.gridTemplateRows = 'repeat(' + (Math.ceil(rows.length / 2) || 1) + ', auto)';   // two columns read down, then across
+  _tddImages();
+  _tddFit();
+}
+
+// Text size: auto-fit finds the largest size at which the whole order fits,
+// and moves to two columns when one would be too small to read. A size set
+// by the DM (75–250%) is used as it is, with two columns if it overflows.
+function _tddFit() {
+  const s = _tdd && _tdd.s;
+  const list = _tddEl('tddList'), root = _tddEl('tdRoot');
+  if (!s || !list || !root || list.closest('[hidden]')) return;
+  const look = (s.look && typeof s.look === 'object') ? s.look : {};
+  const n = list.children.length;
+  const set = (k, cols) => {
+    root.style.setProperty('--s', k.toFixed(3));
+    root.style.setProperty('--hs', Math.max(0.85, Math.min(1.4, k)).toFixed(3));
+    list.classList.toggle('two', cols === 2);
+  };
+  // Measured from the rows themselves (scrollHeight never drops below the box),
+  // with a few pixels spare so the last row's border is never clipped.
+  const fits = () => {
+    const top = list.getBoundingClientRect().top;
+    let bottom = top;
+    for (const r of list.children) bottom = Math.max(bottom, r.getBoundingClientRect().bottom);
+    return bottom - top <= list.clientHeight - 4 && list.scrollWidth <= list.clientWidth + 1;
+  };
+  list.classList.remove('scroll');
+  const size = +look.size;
+  if (size >= 75 && size <= 250) {
+    const k = size / 100;
+    set(k, 1);
+    if (!fits() && n > 3) set(k, 2);
+    if (!fits()) list.classList.add('scroll');
+  } else {
+    const best = (cols) => {
+      let lo = 0.5, hi = 1.5;
+      set(hi, cols); if (fits()) return hi;
+      set(lo, cols); if (!fits()) return lo;
+      for (let i = 0; i < 9; i++) { const mid = (lo + hi) / 2; set(mid, cols); if (fits()) lo = mid; else hi = mid; }
+      return lo;
+    };
+    let k = best(1), cols = 1;
+    if (k < 0.9 && n > 3) { const k2 = best(2); if (k2 > k + 0.05) { k = k2; cols = 2; } }
+    set(k, cols);
+    _tdd.autoScale = k;
+    if (!fits()) list.classList.add('scroll');
+  }
+  const cur = list.querySelector('.tdd-row.cur');
+  if (cur && list.classList.contains('scroll')) cur.scrollIntoView({ block: 'nearest' });
+}
+
+function _tddImages() {
+  const need = [];
+  document.querySelectorAll('#tdRoot [data-img]').forEach(el => {
+    const k = el.getAttribute('data-img');
+    const u = _tdd.imgs.get(k);
+    if (u) { if (el.dataset.loaded !== k) { el.style.backgroundImage = 'url("' + u + '")'; el.dataset.loaded = k; } }
+    else if (!_tdd.asked.has(k)) { _tdd.asked.add(k); need.push(k); }
+  });
+  if (need.length) _tddPost({ k: 'img?', keys: need.slice(0, 50) });
+}
+
+function _tddTimer() {
+  const box = _tddEl('tddTimer');
+  if (!box) return;
+  const t = _tdd.timer, s = _tdd.s;
+  if (!t || !s || s.curtain || s.call) { box.hidden = true; return; }
+  const len = Math.max(1, t.len | 0), left = Math.max(0, Math.min(len, t.left | 0));
+  const f = left / len;
+  box.hidden = false;
+  _tddEl('tddTimerBar').style.width = (f * 100).toFixed(1) + '%';
+  box.classList.toggle('mid', f <= 0.5 && left > 10);
+  box.classList.toggle('low', left <= 10);
+  box.classList.toggle('flash', left > 0 && left <= 5 && !t.paused);
+  box.classList.toggle('done', left === 0);
+  _tddEl('tddTimerTxt').textContent = left === 0 ? 'Time!' : (t.paused ? 'Paused · ' : '') + left + 's';
+}
+
+function _tddAnnounce(s) {
+  const look = (s.look && typeof s.look === 'object') ? s.look : {};
+  if (look.announce === 'off' || !s.now) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sp = _tddEl('tddSplash');
+  sp.innerHTML = _tddImgHTML(s.now, 'big') +
+    '<div class="tdd-splash-name">' + escText(s.now.name || '') + '’s turn</div>' +
+    '<div class="tdd-splash-sub">Round ' + (s.round | 0) + '</div>';
+  sp.className = 'tdd-splash ' + (look.announce === 'simple' || reduce ? 'simple' : 'anim');
+  sp.hidden = false;
+  void sp.offsetWidth;            // restart the animation for back-to-back turns
+  _tddImages();
+  clearTimeout(_tdd.splashTimer);
+  _tdd.splashTimer = setTimeout(() => { sp.hidden = true; }, 2200);
+}
+
+function _tddKey(e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'f' || e.key === 'F') { e.preventDefault(); _tddFullscreen(); return; }
+  const look = (_tdd.s && _tdd.s.look) || {};
+  const now = (+look.size >= 75) ? +look.size : Math.round(_tdd.autoScale * 20) * 5;
+  let v = null;
+  if (e.key === '+' || e.key === '=') v = Math.min(250, now + 10);
+  else if (e.key === '-' || e.key === '_') v = Math.max(75, now - 10);
+  else if (e.key === '0') v = 0;
+  if (v === null) return;
+  e.preventDefault();
+  // The size is the DM's setting, remembered with the others: ask the tracker
+  // to change it, and show it here straight away.
+  _tddPost({ k: 'size', v });
+  if (_tdd.s) { _tdd.s.look = Object.assign({}, look, { size: v }); _tddFit(); }
+  const h = _tddEl('tddHint');
+  if (h) {
+    h.textContent = v ? 'Text size ' + v + '%' : 'Text size: auto-fit';
+    h.classList.remove('gone');
+    clearTimeout(_tdd.hintTimer);
+    _tdd.hintTimer = setTimeout(() => h.classList.add('gone'), 1800);
+  }
+}
+
+function _tddFullscreen() {
+  try {
+    if (document.fullscreenElement) document.exitFullscreen();
+    else if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  } catch (e) {}
+}
+
+// The pointer hides itself when idle: this is a screen to look at.
+function _tddWake() {
+  const root = _tddEl('tdRoot');
+  if (!root) return;
+  root.classList.remove('tdd-idle');
+  clearTimeout(_tdd.cursorTimer);
+  _tdd.cursorTimer = setTimeout(() => root.classList.add('tdd-idle'), 2500);
+}
+
+// The display window stops here (see the top of this section). The thrown
+// marker is caught below and marked handled, so nothing is reported.
+if (TD_IS_DISPLAY) {
+  document.documentElement.classList.add('td-display-mode');
+  const tdStop = { tableDisplayWindow: true };
+  window.addEventListener('error', e => { if (e.error === tdStop) e.preventDefault(); });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tdDisplayBoot);
+  else tdDisplayBoot();
+  throw tdStop;
+}
+if (TD_ENABLED) document.documentElement.classList.add('td-on');
+
 // ── STATE ─────────────────────────────────────────────────────
 let cbs = [], round = 1, active = -1, uid = 0, selectedIds = new Set(), collapsedGroups = new Set();
 let sbDisplayMode = 'auto';   // auto | side | below | popup (v1.84)
@@ -2873,6 +3471,15 @@ let timerDuration    = 60;          // seconds per turn
 let timerInterval    = null;
 let timerRemaining   = 0;
 let timerPaused      = false;
+// Table display, DM side (v1.121). Declared here, with the rest of the state,
+// because render() and updateHeader() read it during boot.
+let tdSettings = null;                         // loaded on first use (_tdS)
+let _tdLive = false, _tdYielded = false;       // this window drives a display
+let _tdChan = null, _tdWin = null, _tdSid = '', _tdSeq = 0, _tdClaim = 0;
+let _tdHold = false, _tdCurtain = false, _tdBanner = '', _tdQnTable = false, _tdPopFor = null;
+let _tdLastJson = '', _tdHeldState = null, _tdPending = false, _tdShownCurId = null;
+let _tdDisplays = new Set(), _tdMiniTried = new Set();
+let _tdImgKeys = new Map(), _tdImgByKey = new Map(), _tdImgN = 0;
 let xpRuleset        = '2014';      // '2014' | '2024'
 let _saveFailed      = false;       // true once a save failure has been surfaced to the user
 let _rechargeNeedsRoll = new Set(); // combatant IDs whose expended recharges need rolling
@@ -4803,6 +5410,7 @@ function closeInitDialog() {
   const m = document.getElementById('initModal');
   if (m) m.classList.remove('on');
   _initRows = [];
+  tdSchedule();
 }
 
 function _initShowView(v) {
@@ -4810,6 +5418,7 @@ function _initShowView(v) {
   document.getElementById('initEntry').hidden     = v !== 'entry';
   document.getElementById('initFootChoose').hidden = v !== 'choose';
   document.getElementById('initFootEntry').hidden  = v !== 'entry';
+  tdSchedule();
 }
 
 function initBack() {
@@ -4891,6 +5500,7 @@ function initRowInput(el) {
   r.value = Number.isFinite(v) ? v : null;
   el.closest('.init-row').classList.toggle('filled', r.value != null);
   _initCount();
+  tdSchedule();
 }
 
 function initRowKey(el, e) {
@@ -6691,6 +7301,14 @@ const _enter = (fn) => (el, e) => { if (e.key === 'Enter') { e.preventDefault();
 const FIELD_ACTIONS = {
   // Quick notes box (v1.120)
   qnKey:             (el, e) => qnKey(el, e),
+  // Table display panel (v1.121)
+  tdCheck:           (el) => tdSetSetting(el.dataset.set, el.checked),
+  tdAlias:           (el) => tdSetAlias(+el.dataset.id, el.value),
+  tdPic:             (el) => tdSetPicture(+el.dataset.id, el.value),
+  tdHp:              (el) => tdEdit(+el.dataset.id, { hp: el.value }),
+  tdPub:             (el) => tdEdit(+el.dataset.id, { pub: String(el.value || '').trim().slice(0, 140) }),
+  tdSizeInput:       (el) => tdSetSetting('size', +el.value),
+  tdBannerKey:       _enter((el) => tdSetBanner(el.value)),
   // Roll Initiative entry list (v1.120)
   initRowInput:      (el) => initRowInput(el),
   initRowKey:        (el, e) => initRowKey(el, e),
@@ -7057,6 +7675,12 @@ const TOOLBAR_ACTIONS = {
   mSaveEnc:        () => { saveEnc(); closeMoreMenu(); },
   mLoadEnc:        () => { loadEnc(); closeMoreMenu(); },
   mSessionSummary: () => { exportSessionSummary(); closeMoreMenu(); },
+  mTableDisplay:   () => { closeMoreMenu(); tdOpenPanel(); },
+  // Table display controls in the toolbar, while a display is open (v1.121)
+  tdPanel:         () => tdOpenPanel(),
+  tdHold:          () => tdToggleHold(),
+  tdCurtain:       () => tdToggleCurtain(),
+  tdBannerClear:   () => tdSetBanner(''),
   mAbout:          () => { closeMoreMenu(); openAbout(); },
   mInitMode:       () => { toggleInitRollMode(); closeMoreMenu(); },
   mSbMode:         () => { closeMoreMenu(); openSbModeChooser(); },
@@ -7125,6 +7749,24 @@ const QN_ACTIONS = {
   qnAdd:     () => qnAdd(),
   qnFilter:  () => qnFilterToggle(),
   qnOpenLog: () => openLogPanel(),
+  qnTable:   () => qnTableToggle(),
+};
+
+// Table display panel and the card chip's pop-up (v1.121)
+const TD_ACTIONS = {
+  tdClose:       () => tdClosePanel(),
+  tdOpenWindow:  () => tdOpenWindow(),
+  tdCurtain:     () => tdToggleCurtain(),
+  tdHold:        () => tdToggleHold(),
+  tdSet:         (el) => tdSetSetting(el.dataset.set, el.dataset.val),
+  tdSizeAuto:    () => tdSetSetting('size', 0),
+  tdBannerShow:  () => { const i = document.getElementById('tdBannerIn'); if (i) tdSetBanner(i.value); },
+  tdBannerClear: () => tdSetBanner(''),
+  tdVis:         (el) => tdToggleOff(+el.dataset.id),
+  tdName:        (el) => { const c = cbs.find(x => x.id === +el.dataset.id); if (c) tdRevealName(c.id, !(c.td && c.td.nameShown)); },
+  tdPicShow:     (el) => tdRevealPicture(+el.dataset.id, true),
+  tdPicHide:     (el) => tdRevealPicture(+el.dataset.id, false),
+  tdMore:        (el) => { const id = +el.dataset.id; tdClosePop(); tdOpenPanel(id); },
 };
 
 const INIT_ACTIONS = {
@@ -7169,6 +7811,19 @@ document.addEventListener('DOMContentLoaded', () => {
   wireDispatcher(document.getElementById('initModal'),    INIT_ACTIONS);
   wireDispatcher(document.getElementById('qnotes'),       QN_ACTIONS);
   initQuickNotes();
+  // Table display (v1.121): the panel, the chip pop-up, and the sync itself.
+  wireDispatcher(document.getElementById('tdModal'), TD_ACTIONS);
+  wireDispatcher(document.getElementById('tdPop'),   TD_ACTIONS);
+  document.getElementById('tdModal').addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); tdClosePanel(); }
+  });
+  document.addEventListener('click', e => {
+    const pop = document.getElementById('tdPop');
+    if (!pop || !pop.classList.contains('on')) return;
+    if (e.target.closest('#tdPop') || e.target.closest('.td-chip')) return;
+    tdClosePop();
+  });
+  if (TD_ENABLED) tdInit();
   // Escape closes the Roll Initiative dialog; arrow keys move between choices.
   document.getElementById('initModal').addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeInitDialog(); return; }
@@ -7331,6 +7986,7 @@ const CARD_ACTIONS = {
   reinforceCb:      (el)    => reinforceCb(+el.dataset.id),
   removeCb:         (el)    => removeCb(+el.dataset.id),
   toggleCondRule:   (el, e) => toggleCondRule(+el.dataset.id, el.dataset.cond, e),
+  tdPop:            (el)    => tdOpenPop(+el.dataset.id, el),
   setCondRuleEd:    (el, e) => setCondRuleEd(+el.dataset.id, el.dataset.cond, el.dataset.ed, e),
 };
 
@@ -7885,7 +8541,7 @@ function buildCardHTML(c, ctx) {
 ${cardControlsHTML(c)}
       <div class="cb-main">
         <div class="cb-top">
-          ${avatarHTML}<span class="cb-name" data-action="editName" data-id="${c.id}" role="button" tabindex="0" title="Click to rename">${escapeHtml(c.name)}</span>${transformBadge}${c.absent?'<span class="absent-badge">absent</span>':''}
+          ${avatarHTML}<span class="cb-name" data-action="editName" data-id="${c.id}" role="button" tabindex="0" title="Click to rename">${escapeHtml(c.name)}</span>${transformBadge}${c.absent?'<span class="absent-badge">absent</span>':''}${cardTdChipHTML(c)}
           ${conc}
           <span class="type-b ${c.type}">${isLair?"⛰ Lair":c.type==="monster"?"💀 Monster":c.type==="player"?"🛡️ Player":c.type==="other"?"🌍 Other":"💬 Ally"}</span>
           ${isLair?'':`<span class="ac-b" data-action="editAC" data-id="${c.id}" role="button" tabindex="0" title="Click to edit AC">AC <strong>${c.ac}</strong></span>`}
@@ -8032,7 +8688,7 @@ function render() {
 
   if (!cbs.length) {
     la.innerHTML = ''; la.appendChild(es); es.style.display = '';
-    bnr.classList.remove('on'); updateHeader(); renderCbSBPanel(); return;
+    bnr.classList.remove('on'); updateHeader(); renderCbSBPanel(); tdSchedule(); return;
   }
   es.style.display = 'none';
 
@@ -8126,11 +8782,13 @@ function render() {
   }
 
   setTimeout(updateGroupHeaders, 0);  // must run after DOM insertion
+  tdSchedule();                       // table display (v1.121): no-op unless a display is open
 }
 
 
 function updateHeader() {
   const s=document.getElementById('hstats');
+  _tdSyncDock();                          // table display controls (v1.121)
   if(!cbs.length){ s.innerHTML=''; return; }
   const others=cbs.filter(c=>c.type==='other').length;
   const alive=cbs.filter(c=>!c.dead&&c.type!=='other').length;
@@ -8177,6 +8835,7 @@ function save() {
       try { mtzAlert('Save Failed', "This encounter could not be saved to the browser's storage. It may be full, or storage may be disabled (for example in private browsing). Your current state is still on screen — to avoid losing it, use the More menu and Export to a file."); } catch(_) {}
     }
   }
+  tdSchedule();
 }
 
 function loadState() {
@@ -8216,6 +8875,664 @@ function loadEnc() {
   inp.click();
 }
 
+// ════════════════════════════════════════════════════════════════
+// TABLE DISPLAY — DM side (v1.121, dev preview)
+// ════════════════════════════════════════════════════════════════
+// Builds the player-safe summary and sends it to the display window on every
+// change. The summary is assembled field by field from an allow-list: nothing
+// is copied from a combatant wholesale, so AC, notes, stat blocks, unchosen HP
+// and hidden creatures never reach the display, whatever fields a combatant
+// gains later. tests/run-display.js inspects every message to prove it.
+//
+// Two routes carry each message: BroadcastChannel (every window of this site
+// in this browser) and a direct link to the window this one opened (the
+// fallback for downloaded copies in browsers that keep file:// pages apart).
+// The display ignores the second copy of anything it has already seen.
+//
+// Per-creature choices live on the combatant as c.td, created only when the DM
+// changes something, so untouched encounters and older saves carry nothing new
+// and older versions simply ignore the field.
+const TD_DEFAULTS = { party: 'exact', foes: 'status', ds: true, conc: false, hiddenAs: 'off',
+                      init: false, size: 0, font: 'follow', contrast: false, announce: 'animated' };
+const TD_CHOICES  = { party: ['exact', 'bar', 'hidden'], foes: ['hidden', 'status', 'damage', 'exact'],
+                      hiddenAs: ['off', 'unknown'], font: ['follow', 'legible', 'standard'],
+                      announce: ['animated', 'simple', 'off'] };
+const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast'];
+const TD_HP_NAMES = { exact: 'Exact', bar: 'Bar', hidden: 'Hidden', status: 'Status', damage: 'Damage taken' };
+
+function _tdS() {
+  if (tdSettings) return tdSettings;
+  let raw = null;
+  try { raw = JSON.parse(localStorage.getItem('enc_td') || 'null'); } catch (e) {}
+  tdSettings = _tdClean(raw);
+  return tdSettings;
+}
+function _tdClean(raw) {
+  const s = Object.assign({}, TD_DEFAULTS);
+  if (raw && typeof raw === 'object') {
+    Object.keys(TD_CHOICES).forEach(k => { if (TD_CHOICES[k].includes(raw[k])) s[k] = raw[k]; });
+    TD_FLAGS.forEach(k => { if (typeof raw[k] === 'boolean') s[k] = raw[k]; });
+    const z = Math.round(+raw.size / 5) * 5;
+    if (z === 0 || (z >= 75 && z <= 250)) s.size = z;
+  }
+  return s;
+}
+function tdSetSetting(k, v) {
+  tdSettings = _tdClean(Object.assign({}, _tdS(), { [k]: v }));
+  try { localStorage.setItem('enc_td', JSON.stringify(tdSettings)); } catch (e) {}
+  _tdRenderPanel();
+  tdSchedule();
+}
+
+// ── Sync ──────────────────────────────────────────────────────────────────
+function tdInit() {
+  if (!TD_ENABLED || _tdSid) return;
+  _tdSid = _tdRandomId();
+  try { _tdCurtain = localStorage.getItem('enc_td_curtain') === '1'; } catch (e) {}
+  if ('BroadcastChannel' in window) {
+    try { _tdChan = new BroadcastChannel(TD_CHANNEL); _tdChan.onmessage = e => _tdOnMessage(e.data, null); }
+    catch (e) { _tdChan = null; }
+  }
+  window.addEventListener('message', e => {
+    if (!_tdOriginOk(e) || !e.source || e.source === window) return;
+    _tdOnMessage(e.data, e.source);
+  });
+  window.addEventListener('pagehide', () => _tdPost({ k: 'dm-bye' }));
+  // A display left open from before (this window was reloaded) answers this
+  // and is driven again straight away.
+  _tdPost({ k: 'dm-hello' });
+}
+
+function _tdPost(m) {
+  const msg = Object.assign({ app: TD_APP, sid: _tdSid, claim: _tdClaim }, m);
+  if (_tdChan) { try { _tdChan.postMessage(msg); } catch (e) {} }
+  if (_tdWin && !_tdWin.closed) { try { _tdWin.postMessage(msg, _tdTargetOrigin()); } catch (e) {} }
+}
+
+function _tdOnMessage(m, src) {
+  if (!m || typeof m !== 'object' || m.app !== TD_APP) return;
+  if (m.k === 'hello') {
+    if (src) _tdWin = src;
+    if (typeof m.did === 'string') _tdDisplays.add(m.did);
+    if (_tdLive) { _tdLastJson = ''; tdPublish(); }
+    else if (!_tdYielded) _tdGoLive();
+    updateHeader(); _tdRenderPanel();
+  } else if (m.k === 'bye') {
+    _tdDisplays.delete(m.did);
+    updateHeader(); _tdRenderPanel();
+  } else if (m.k === 'img?') {
+    if (!_tdLive || !Array.isArray(m.keys)) return;
+    m.keys.slice(0, 50).forEach(k => { const u = _tdImgByKey.get(k); if (u) _tdPost({ k: 'img', key: k, uri: u }); });
+  } else if (m.k === 'size') {
+    if (!_tdLive) return;
+    const v = +m.v;
+    if (v === 0 || (v >= 75 && v <= 250)) tdSetSetting('size', v);
+  } else if (m.k === 'state' && m.sid !== _tdSid && _tdLive) {
+    // Another tracker window is driving the display. The one that took it most
+    // recently wins; the other goes quiet until the DM opens the display again.
+    if ((+m.claim || 0) > _tdClaim) { _tdLive = false; _tdYielded = true; updateHeader(); render(); _tdRenderPanel(); }
+    else { _tdLastJson = ''; tdPublish(); }
+  }
+}
+
+function _tdGoLive() {
+  _tdLive = true; _tdYielded = false; _tdClaim = Date.now(); _tdLastJson = '';
+  render();            // cards gain their 📺 chip
+  tdPublish();
+}
+
+// Every render and save asks for a publish; they are coalesced into one, and
+// an unchanged summary is not sent again.
+function tdSchedule() {
+  if (!_tdLive || _tdPending) return;
+  _tdPending = true;
+  setTimeout(() => { _tdPending = false; tdPublish(); }, 0);
+}
+
+function tdPublish() {
+  if (!_tdLive) return;
+  const look = _tdPresentation();
+  let s;
+  if (_tdCurtain) s = Object.assign({ v: 1, curtain: true }, look);
+  else if (_tdHold && _tdHeldState) s = Object.assign({}, _tdHeldState, look);
+  else { s = Object.assign(tdBuildSummary(), look); _tdHeldState = s; }
+  const json = JSON.stringify(s);
+  if (json === _tdLastJson) return;
+  _tdLastJson = json;
+  _tdPost({ k: 'state', seq: ++_tdSeq, s });
+}
+
+// How the display looks: follows the main screen's theme and accent; size and
+// readability are the display's own settings. Applied even while held.
+function _tdPresentation() {
+  const S = _tdS(), h = document.documentElement;
+  return {
+    theme: h.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
+    accent: h.getAttribute('data-accent') || 'gold',
+    legible: S.font === 'legible' || (S.font === 'follow' && h.getAttribute('data-font') === 'legible'),
+    look: { size: S.size, contrast: S.contrast, announce: S.announce, init: S.init }
+  };
+}
+
+// The turn timer sends a small update every second rather than the summary.
+function tdTimerTick() {
+  if (!_tdLive || _tdHold || _tdCurtain) return;
+  const a = active >= 0 ? cbs[active] : null;
+  const shown = timerEnabled && a && !_tdOff(a) && a.id === _tdShownCurId;
+  _tdPost({ k: 'timer', t: shown ? _tdTimerState() : null });
+}
+function _tdTimerState() {
+  return { len: timerDuration | 0, left: Math.max(0, timerRemaining | 0), paused: !!timerPaused };
+}
+
+// ── The player-safe summary ──────────────────────────────────────────────
+function _tdOff(c) { return !!(c && c.td && c.td.off); }
+function _tdIsLair(c) { return !!(c && c.statSlug && /^lair-/.test(c.statSlug)); }
+function _tdKind(c) { return (c.type === 'player' || c.type === 'npc') ? 'party' : c.type === 'monster' ? 'foe' : 'other'; }
+// The name players see in place of the real one, or '' when the real name shows.
+function _tdAliasOf(c) {
+  const td = c.td || {};
+  if (td.nameShown) return '';
+  const a = typeof td.alias === 'string' ? td.alias.trim().slice(0, 40) : '';
+  if (a) return a;
+  return _tdIsLair(c) ? 'Lair actions' : '';      // a lair card's name gives its monster away
+}
+function _tdInitials(name) {
+  const n = String(name || '').trim();
+  const num = n.match(/^(.+?)\s+(\d+)$/);            // "Goblin 12" → G12
+  if (num) return (num[1][0] || '?').toUpperCase() + num[2].slice(0, 2);
+  return n.split(/\s+/).map(w => w[0] || '').join('').slice(0, 2).toUpperCase() || '?';
+}
+
+// Display names. Real names show as they are, except in a numbered set
+// (Goblin 1, Goblin 2…) with a member hidden or under an alias: the visible
+// ones are numbered afresh, so the gap doesn't give the hidden one away.
+// Two or more creatures under one alias are numbered too.
+function _tdNames(vis) {
+  const names = new Map();
+  const baseOf = n => String(n || '').replace(/\s+\d+$/, '');
+  const numOf = n => +((String(n || '').match(/(\d+)$/) || [0, 0])[1]);
+  const sets = new Map();
+  cbs.forEach(c => {
+    if (!/\s\d+$/.test(c.name || '')) return;
+    const b = baseOf(c.name);
+    if (!sets.has(b)) sets.set(b, []);
+    sets.get(b).push(c);
+  });
+  const real = vis.filter(c => !_tdAliasOf(c));
+  real.forEach(c => names.set(c.id, c.name));
+  sets.forEach((list, b) => {
+    if (list.length < 2 || !list.some(c => _tdOff(c) || _tdAliasOf(c))) return;
+    const members = real.filter(c => /\s\d+$/.test(c.name) && baseOf(c.name) === b)
+                        .sort((x, y) => numOf(x.name) - numOf(y.name));
+    members.forEach((c, k) => names.set(c.id, members.length > 1 ? b + ' ' + (k + 1) : b));
+  });
+  const byAlias = new Map();
+  vis.forEach(c => {
+    const a = _tdAliasOf(c);
+    if (!a) return;
+    if (!byAlias.has(a)) byAlias.set(a, []);
+    byAlias.get(a).push(c);
+  });
+  byAlias.forEach((list, a) => list.forEach((c, k) => names.set(c.id, list.length > 1 ? a + ' ' + (k + 1) : a)));
+  return names;
+}
+
+// Who the display shows as acting. The turn marker never lands on a hidden
+// creature: during its turn the display stays on the last one it showed.
+function _tdCurrentId(visIds) {
+  const a = (active >= 0 && cbs[active]) ? cbs[active] : null;
+  if (!a) { _tdShownCurId = null; return null; }
+  if (visIds.has(a.id)) { _tdShownCurId = a.id; return a.id; }
+  return (_tdShownCurId != null && visIds.has(_tdShownCurId)) ? _tdShownCurId : null;
+}
+function _tdNextAfter(visIds, curId) {
+  const n = cbs.length;
+  for (let k = 1; k <= n; k++) {
+    const c = cbs[((active >= 0 ? active : -1) + k + n) % n];
+    if (!c || c.dead || c.absent || !visIds.has(c.id)) continue;
+    if (c.id === curId && active >= 0) continue;
+    return c;
+  }
+  return null;
+}
+
+function _tdImgKey(uri) {
+  let k = _tdImgKeys.get(uri);
+  if (!k) { k = 'i' + (++_tdImgN); _tdImgKeys.set(uri, k); _tdImgByKey.set(k, uri); }
+  return k;
+}
+// The picture for a row: a placeholder until revealed, else the player's
+// portrait or the monster's mini photo. Photos load from storage once, then
+// the summary is sent again with them.
+function _tdPicture(c) {
+  const td = c.td || {};
+  if (td.imgHidden) return { ph: Object.prototype.hasOwnProperty.call(TD_SILHOUETTES, td.ph) ? td.ph : 'hooded' };
+  if (_tdIsLair(c)) return {};
+  let uri = null;
+  if (typeof c.avatar === 'string' && c.avatar) uri = c.avatar;
+  else if (c.statSlug && hasMiniPhoto(c.statSlug)) {
+    uri = _miniMem.get(c.statSlug) || null;
+    if (!uri && !_tdMiniTried.has(c.statSlug)) {
+      _tdMiniTried.add(c.statSlug);
+      getMiniPhoto(c.statSlug).then(u => { if (u) tdSchedule(); });
+    }
+  }
+  return (uri && TD_IMG_RE.test(uri)) ? { img: _tdImgKey(uri) } : {};
+}
+
+function _tdHealth(c, kind, S) {
+  const max = Math.max(0, +c.maxHP || 0), cur = Math.max(0, +c.currentHP || 0);
+  const ov = c.td && c.td.hp;
+  const st = (max > 0 && cur / max <= 0.5) ? 'bloodied' : 'healthy';
+  if (kind === 'party') {
+    const mode = TD_CHOICES.party.includes(ov) ? ov : S.party;
+    if (c.dead) return { s: 'dead', t: 'Dead' };
+    if (max > 0 && cur <= 0) return { s: 'down', t: c.stable ? 'Stable' : 'Down' };
+    if (mode === 'hidden') return null;
+    if (mode === 'bar') return { s: st, p: max > 0 ? Math.round(cur / max * 20) * 5 : 0, t: st === 'bloodied' ? 'Bloodied' : '' };
+    const h = { s: st, t: cur + ' / ' + max };
+    if (c.tempHP > 0) h.tmp = c.tempHP | 0;
+    return h;
+  }
+  const mode = TD_CHOICES.foes.includes(ov) ? ov : S.foes;
+  if (c.dead || (max > 0 && cur <= 0)) return { s: 'defeated', t: 'Defeated' };
+  if (mode === 'hidden') return null;
+  if (mode === 'status') return { s: st, t: st === 'bloodied' ? 'Bloodied' : 'Healthy' };
+  if (mode === 'damage') { const d = max - cur; return { s: st, t: d > 0 ? d + ' damage' : 'Unhurt' }; }
+  const h = { s: st, t: cur + ' / ' + max };
+  if (c.tempHP > 0) h.tmp = c.tempHP | 0;
+  return h;
+}
+
+function _tdConds(c) {
+  const defs = getConditions();
+  return (c.conditions || []).map(x => {
+    const n = typeof x === 'string' ? x : (x && x.n);
+    if (!n) return null;
+    let label = n === 'Other' ? ((x && typeof x.label === 'string' && x.label.trim()) || 'Other') : n;
+    if (n === 'Exhausted' && x && x.dur) label += ' ' + (x.dur | 0);
+    const d = defs.find(y => y.n === n);
+    return { n: String(label).slice(0, 40), c: d ? d.c : '', bg: d ? d.bg : '' };
+  }).filter(Boolean).slice(0, 12);
+}
+
+function _tdRow(c, name, S, curId) {
+  const kind = _tdKind(c);
+  const r = { id: 'c' + c.id, kind, name, ini: _tdInitials(name) };
+  if (S.init && Number.isFinite(+c.initiative)) r.init = +c.initiative;
+  if (c.id === curId) r.cur = true;
+  const pic = _tdPicture(c);
+  if (pic.ph) r.ph = pic.ph; else if (pic.img) r.img = pic.img;
+  if (kind !== 'other') {
+    const hp = _tdHealth(c, kind, S);
+    if (hp) r.hp = hp;
+    if (hp && (hp.s === 'defeated' || hp.s === 'dead')) r.dead = true;
+  } else if (c.dead) r.dead = true;
+  const conds = _tdConds(c);
+  if (conds.length) r.conds = conds;
+  if (S.conc && c.concentrating) r.conc = true;
+  if (kind === 'party' && S.ds && c.deathSavesEnabled && (c.currentHP <= 0 || c.dead) && !c.stable && c.deathSaves) {
+    r.ds = { s: c.deathSaves.success | 0, f: c.dead ? 3 : (c.deathSaves.failure | 0) };
+  }
+  const pub = c.td && typeof c.td.pub === 'string' ? c.td.pub.trim().slice(0, 140) : '';
+  if (pub) r.pub = pub;
+  return r;
+}
+
+// Identical creatures acting together (Grouped initiative) share one row with
+// a survivor count. Players never group, and nor do lair cards and timers.
+function _tdGroupKey(c) {
+  if (initRollMode !== 'group' || c.type === 'player' || c.type === 'other') return null;
+  return c.name.replace(/\s+\d+$/, '') + '||' + c.initiative + '||' + (_tdAliasOf(c) || '');
+}
+function _tdGroupRow(members, S, curId) {
+  const first = members[0], kind = _tdKind(first);
+  const name = _tdAliasOf(first) || first.name.replace(/\s+\d+$/, '');
+  const pips = members.map(c => {
+    const hp = _tdHealth(c, kind, S);
+    if (hp && (hp.s === 'defeated' || hp.s === 'dead' || hp.s === 'down')) return 'd';
+    return hp && hp.s === 'bloodied' ? 'b' : 's';
+  });
+  const r = { id: 'g' + first.id, kind, name, ini: _tdInitials(name),
+              group: { n: members.length, up: pips.filter(p => p !== 'd').length, pips } };
+  if (S.init && Number.isFinite(+first.initiative)) r.init = +first.initiative;
+  if (members.some(c => c.id === curId)) r.cur = true;
+  if (!r.group.up) r.dead = true;
+  const pic = _tdPicture(first);
+  if (pic.ph) r.ph = pic.ph; else if (pic.img) r.img = pic.img;
+  return r;
+}
+
+function _tdFace(c, name) {
+  const f = { id: 'c' + c.id, name, ini: _tdInitials(name) };
+  const pic = _tdPicture(c);
+  if (pic.ph) f.ph = pic.ph; else if (pic.img) f.img = pic.img;
+  return f;
+}
+
+// "Roll for initiative": while the DM is typing rolls into the Roll Initiative
+// list, the display shows which players haven't called theirs out yet.
+function _tdCallout() {
+  const m = document.getElementById('initModal'), entry = document.getElementById('initEntry');
+  if (!m || !entry || !m.classList.contains('on') || entry.hidden) return null;
+  const players = _initRows.filter(r => r.kind === 'player');
+  const waiting = players.filter(r => r.value == null).map(r => {
+    const c = cbs.find(x => x.id === r.ids[0]);
+    return c && !_tdOff(c) ? (_tdAliasOf(c) || c.name) : null;
+  }).filter(Boolean);
+  return { waiting: waiting.slice(0, 20), total: players.length };
+}
+
+function tdBuildSummary() {
+  const S = _tdS();
+  const call = _tdCallout();
+  if (call) return { v: 1, call };
+  const shown = [];
+  cbs.forEach((c, i) => {
+    if (c.absent) return;
+    if (hideDead && c.dead && i !== active) return;      // follows the main screen's Hide defeated
+    if (_tdOff(c)) { if (S.hiddenAs === 'unknown' && !c.dead) shown.push({ c, unknown: true }); return; }
+    shown.push({ c, unknown: false });
+  });
+  const vis = shown.filter(x => !x.unknown).map(x => x.c);
+  const visIds = new Set(vis.map(c => c.id));
+  const names = _tdNames(vis);
+  const curId = _tdCurrentId(visIds);
+  const out = { v: 1, round, rows: [], now: null, next: null, banner: _tdBanner || '', timer: null };
+  for (let i = 0; i < shown.length; ) {
+    const x = shown[i];
+    if (x.unknown) { out.rows.push({ id: 'u' + i, kind: 'unknown', name: '???', ph: 'unknown' }); i++; continue; }
+    const gk = _tdGroupKey(x.c);
+    let j = i + 1;
+    if (gk) while (j < shown.length && !shown[j].unknown && _tdGroupKey(shown[j].c) === gk) j++;
+    if (gk && j - i >= 2) { out.rows.push(_tdGroupRow(shown.slice(i, j).map(y => y.c), S, curId)); i = j; continue; }
+    out.rows.push(_tdRow(x.c, names.get(x.c.id), S, curId));
+    i++;
+  }
+  if (curId != null) {
+    const c = cbs.find(x => x.id === curId);
+    if (c) out.now = _tdFace(c, names.get(c.id));
+  }
+  const nx = _tdNextAfter(visIds, curId);
+  if (nx) out.next = _tdFace(nx, names.get(nx.id));
+  const a = active >= 0 ? cbs[active] : null;
+  if (timerEnabled && a && a.id === curId) out.timer = _tdTimerState();
+  return out;
+}
+
+// ── DM controls ──────────────────────────────────────────────────────────
+function tdOpenWindow() {
+  tdInit();
+  const go = () => {
+    const url = location.href.split('#')[0] + TD_HASH;
+    const w = window.open(url, 'mtzTableDisplay' + (STORAGE_NS || ''), 'popup=yes,width=1280,height=760');
+    if (!w) {
+      mtzAlert('Pop-up blocked', 'Your browser blocked the display window. Allow pop-ups for this site, then choose Open display window again.');
+      return;
+    }
+    _tdWin = w;
+    try { w.focus(); } catch (e) {}
+    _tdGoLive();
+    _tdRenderPanel();
+  };
+  if (window.matchMedia && window.matchMedia('(max-width: 599px)').matches) {
+    mtzConfirm('Table display on a phone?',
+      'The table display opens a second window for a screen the players can see, on the same device as the tracker. ' +
+      'A phone can’t show both at once, so it works best from a laptop or desktop with a second screen.',
+      go, { confirmText: 'Open anyway' });
+  } else go();
+}
+
+function tdToggleCurtain() {
+  _tdCurtain = !_tdCurtain;
+  try { localStorage.setItem('enc_td_curtain', _tdCurtain ? '1' : '0'); } catch (e) {}
+  updateHeader(); _tdRenderPanel();
+  tdPublish();
+}
+// Hold freezes the display on what it shows now; letting go sends everything
+// that changed in the meantime as one update.
+function tdToggleHold() {
+  _tdHold = !_tdHold;
+  updateHeader(); _tdRenderPanel();
+  tdPublish();
+}
+function tdSetBanner(text) {
+  _tdBanner = String(text || '').trim().slice(0, 140);
+  updateHeader(); _tdRenderPanel();
+  tdSchedule();
+}
+
+// Per-creature choices. Empty values are dropped, so a creature put back to
+// the defaults carries no c.td at all.
+function tdEdit(id, patch) {
+  const c = cbs.find(x => x.id === id);
+  if (!c) return null;
+  const td = Object.assign({}, c.td || {}, patch);
+  Object.keys(td).forEach(k => { if (td[k] === '' || td[k] === false || td[k] == null) delete td[k]; });
+  if (Object.keys(td).length) c.td = td; else delete c.td;
+  render(); save(); _tdRenderPanel(); _tdRenderPop();
+  return c;
+}
+function tdSetAlias(id, alias) {
+  const c = cbs.find(x => x.id === id);
+  if (!c) return;
+  const a = String(alias || '').trim().slice(0, 40);
+  const had = !!(c.td && c.td.alias);
+  const patch = { alias: a, nameShown: false };
+  // A new alias hides the picture too, so the photo doesn't give the name away.
+  if (a && !had && (c.avatar || (c.statSlug && hasMiniPhoto(c.statSlug)))) patch.imgHidden = true;
+  tdEdit(id, patch);
+}
+function tdRevealName(id, on) {
+  const c = tdEdit(id, { nameShown: !!on });
+  if (c && on) logEvent('note', '📺 Revealed to the table: ' + c.name);
+}
+function tdRevealPicture(id, on) {
+  const c = tdEdit(id, { imgHidden: !on });
+  if (c && on) logEvent('note', '📺 Picture revealed to the table: ' + c.name);
+}
+function tdSetPicture(id, val) {
+  if (val && Object.prototype.hasOwnProperty.call(TD_SILHOUETTES, val)) tdEdit(id, { imgHidden: true, ph: val });
+  else tdEdit(id, { imgHidden: false });
+}
+function tdToggleOff(id) {
+  const c = cbs.find(x => x.id === id);
+  if (c) tdEdit(id, { off: !_tdOff(c) });
+}
+
+// What the DM's own screen shows about the display: a chip on each card while
+// a display is open, and a small dock in the toolbar.
+function cardTdChipHTML(c) {
+  if (!TD_ENABLED || !_tdLive) return '';
+  const off = _tdOff(c), alias = off ? '' : _tdAliasOf(c);
+  const pic = !off && c.td && c.td.imgHidden;
+  const sees = off ? 'hidden from the table' : alias ? 'shown as “' + alias + '”' : 'shown by name';
+  return `<button type="button" class="td-chip${off ? ' off' : alias ? ' alias' : ''}" data-action="tdPop" data-id="${c.id}" title="Table display: ${escapeHtml(sees)}${pic ? ', picture hidden' : ''}" aria-label="Table display: ${escapeHtml(sees)}">📺${off ? ' Hidden' : alias ? ' ' + escapeHtml(alias) : ''}${pic ? ' <span aria-hidden="true">◌</span>' : ''}</button>`;
+}
+// The toolbar dock: shown while this window drives a display.
+function _tdSyncDock() {
+  const d = document.getElementById('tdDock');
+  if (!d) return;
+  d.hidden = !(TD_ENABLED && _tdLive);
+  if (d.hidden) return;
+  const n = _tdDisplays.size;
+  d.classList.toggle('live', n > 0);
+  document.getElementById('tdDockState').textContent = n ? 'Live' : 'Closed';
+  const set = (id, on, label, title) => {
+    const b = document.getElementById(id);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = label; b.title = title;
+  };
+  set('tdDockHold', _tdHold, _tdHold ? '⏸ Held' : '⏸',
+      _tdHold ? 'Held: the table display is frozen. Click to send the changes.' : 'Hold: freeze the table display while you fix something');
+  set('tdDockCurtain', _tdCurtain, _tdCurtain ? '🎭 Curtain up' : '🎭',
+      _tdCurtain ? 'The table display shows the curtain. Click to show the fight.' : 'Curtain: cover the table display with a Prepare for battle screen');
+  const bb = document.getElementById('tdDockBanner');
+  bb.hidden = !_tdBanner;
+  bb.title = _tdBanner ? 'Clear the banner on the table display: ' + _tdBanner : '';
+}
+
+// ── The Table Display panel ──────────────────────────────────────────────
+function tdOpenPanel(focusId) {
+  tdInit();
+  const m = document.getElementById('tdModal');
+  if (!m) return;
+  m.classList.add('on');
+  _tdRenderPanel();
+  if (focusId != null) {
+    const row = m.querySelector('.td-cr[data-id="' + (+focusId) + '"]');
+    if (row) { row.scrollIntoView({ block: 'center' }); row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1200);
+               const f = row.querySelector('input,select,button'); if (f) f.focus(); }
+  } else {
+    const b = m.querySelector('[data-action="tdOpenWindow"]');
+    if (b) setTimeout(() => b.focus(), 0);
+  }
+}
+function tdClosePanel() {
+  const m = document.getElementById('tdModal');
+  if (m) m.classList.remove('on');
+}
+
+function _tdSegHTML(key, opts) {
+  const S = _tdS();
+  return '<div class="td-seg" role="group">' + opts.map(([v, label]) =>
+    `<button type="button" data-action="tdSet" data-set="${key}" data-val="${v}" aria-pressed="${S[key] === v}">${label}</button>`).join('') + '</div>';
+}
+function _tdCheckHTML(key, label) {
+  return `<label class="td-check"><input type="checkbox" data-on-change="tdCheck" data-set="${key}"${_tdS()[key] ? ' checked' : ''}> ${label}</label>`;
+}
+
+function _tdCreatureHTML(c, names) {
+  const S = _tdS(), td = c.td || {}, kind = _tdKind(c), off = _tdOff(c);
+  const sees = off ? (S.hiddenAs === 'unknown' ? '???' : 'not shown') : (names.get(c.id) || c.name);
+  const hasPic = !!(c.avatar || (c.statSlug && hasMiniPhoto(c.statSlug)));
+  const hpOpts = kind === 'party' ? TD_CHOICES.party : TD_CHOICES.foes;
+  const defHp = kind === 'party' ? S.party : S.foes;
+  const alias = typeof td.alias === 'string' ? td.alias : '';
+  return `<div class="td-cr${off ? ' off' : ''}" data-id="${c.id}">
+    <div class="td-cr-top">
+      <button type="button" class="td-vis" data-action="tdVis" data-id="${c.id}" aria-pressed="${!off}" title="${off ? 'Hidden from the table: click to show' : 'On the table display: click to hide'}">${off ? '🚫 Hidden' : '📺 Shown'}</button>
+      <span class="td-cr-name">${escapeHtml(c.name)}</span>
+      <span class="td-cr-sees">Players see: <b>${escapeHtml(sees)}</b></span>
+    </div>
+    <div class="td-cr-grid">
+      <label>Name for the players
+        <span class="td-cr-line"><input class="td-in" type="text" maxlength="40" placeholder="${_tdIsLair(c) ? 'Lair actions' : 'Their real name'}" value="${escapeHtml(alias)}" data-on-change="tdAlias" data-id="${c.id}" aria-label="Name players see for ${escapeHtml(c.name)}">
+        ${alias || _tdIsLair(c) ? `<button type="button" class="td-mini${td.nameShown ? ' rev' : ''}" data-action="tdName" data-id="${c.id}" aria-pressed="${!!td.nameShown}">${td.nameShown ? 'Name revealed' : 'Reveal name'}</button>` : ''}</span></label>
+      <label>Picture
+        <span class="td-cr-line"><select class="td-sel" data-on-change="tdPic" data-id="${c.id}" aria-label="Picture players see for ${escapeHtml(c.name)}">
+          <option value=""${td.imgHidden ? '' : ' selected'}>${hasPic ? 'Their own picture' : 'No picture (initials)'}</option>
+          ${Object.keys(TD_SILHOUETTES).map(k => `<option value="${k}"${td.imgHidden && (td.ph || 'hooded') === k ? ' selected' : ''}>${TD_SILHOUETTES[k].label}</option>`).join('')}
+        </select>
+        ${td.imgHidden && hasPic ? `<button type="button" class="td-mini" data-action="tdPicShow" data-id="${c.id}">Reveal picture</button>` : ''}</span></label>
+      ${kind === 'other' ? '' : `<label>Health
+        <select class="td-sel" data-on-change="tdHp" data-id="${c.id}" aria-label="Health players see for ${escapeHtml(c.name)}">
+          <option value="">Default (${TD_HP_NAMES[defHp]})</option>
+          ${hpOpts.map(o => `<option value="${o}"${td.hp === o ? ' selected' : ''}>${TD_HP_NAMES[o]}</option>`).join('')}
+        </select></label>`}
+      <label class="${kind === 'other' ? 'td-wide' : ''}">Note for the table
+        <input class="td-in" type="text" maxlength="140" placeholder="Shown under the name, e.g. Blessed" value="${escapeHtml(td.pub || '')}" data-on-change="tdPub" data-id="${c.id}" aria-label="Note for the table about ${escapeHtml(c.name)}"></label>
+    </div>
+  </div>`;
+}
+
+function _tdRenderPanel() {
+  const m = document.getElementById('tdModal');
+  if (!m || !m.classList.contains('on')) return;
+  // Keep focus on the field being used: the panel is rebuilt after each change.
+  const ae = document.activeElement;
+  const keep = ae && m.contains(ae) ? { id: ae.dataset.id, act: ae.dataset.action || ae.dataset.onChange || ae.dataset.onInput, set: ae.dataset.set, val: ae.dataset.val } : null;
+  const S = _tdS(), n = _tdDisplays.size;
+  document.getElementById('tdStatus').innerHTML = !_tdLive
+    ? '<span class="td-dot"></span> Not open yet. Open the display window, drag it onto the players’ screen and press <b>F</b> there for full screen.'
+    : n ? '<span class="td-dot on"></span> Display connected' + (n > 1 ? ' (' + n + ' windows)' : '') + '.' + (_tdHold ? ' <b>Held</b>: changes wait until you let go.' : '') + (_tdCurtain ? ' <b>Curtain up</b>.' : '')
+        : '<span class="td-dot warn"></span> The display window is closed. Open it again to carry on.';
+  const tog = (id, on, onTxt, offTxt) => { const b = document.getElementById(id); if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? onTxt : offTxt; } };
+  tog('tdCurtainBtn', _tdCurtain, '🎭 Curtain up', '🎭 Curtain');
+  tog('tdHoldBtn', _tdHold, '⏸ Held', '⏸ Hold');
+  document.getElementById('tdOpenBtn').textContent = _tdLive && n ? 'Bring display to front' : 'Open display window';
+  document.getElementById('tdSees').innerHTML =
+    '<div class="td-field"><span class="td-lbl">Party health</span>' + _tdSegHTML('party', [['exact', 'Exact'], ['bar', 'Bar'], ['hidden', 'Hidden']]) + '</div>' +
+    '<div class="td-field"><span class="td-lbl">Monster health</span>' + _tdSegHTML('foes', [['hidden', 'Hidden'], ['status', 'Status'], ['damage', 'Damage taken'], ['exact', 'Exact']]) + '</div>' +
+    '<p class="td-hint">Status shows Healthy, Bloodied or Defeated. Damage taken shows “12 damage”. Defeated always shows.</p>' +
+    '<div class="td-field"><span class="td-lbl">Hidden creatures</span>' + _tdSegHTML('hiddenAs', [['off', 'Left off'], ['unknown', 'Shown as ???']]) + '</div>' +
+    _tdCheckHTML('ds', 'Party death saves') + _tdCheckHTML('conc', 'Concentration') + _tdCheckHTML('init', 'Initiative numbers');
+  const vis = cbs.filter(c => !c.absent && !_tdOff(c));
+  const names = _tdNames(vis);
+  document.getElementById('tdCreatures').innerHTML = cbs.length
+    ? cbs.filter(c => !c.absent).map(c => _tdCreatureHTML(c, names)).join('')
+    : '<p class="td-hint">Add combatants and they’ll appear here.</p>';
+  const bi = document.getElementById('tdBannerIn');
+  if (bi && document.activeElement !== bi) bi.value = _tdBanner;
+  document.getElementById('tdBannerClearBtn').hidden = !_tdBanner;
+  const size = document.getElementById('tdSize');
+  size.value = S.size || 100;
+  size.classList.toggle('auto', !S.size);
+  document.getElementById('tdSizeVal').textContent = S.size ? S.size + '%' : 'Auto-fit';
+  document.getElementById('tdSizeAuto').setAttribute('aria-pressed', S.size ? 'false' : 'true');
+  document.getElementById('tdLook').innerHTML =
+    '<div class="td-field"><span class="td-lbl">Font</span>' + _tdSegHTML('font', [['follow', 'Same as this screen'], ['legible', 'Legible'], ['standard', 'Standard']]) + '</div>' +
+    '<div class="td-field"><span class="td-lbl">Turn announcement</span>' + _tdSegHTML('announce', [['animated', 'Animated'], ['simple', 'Simple'], ['off', 'Off']]) + '</div>' +
+    _tdCheckHTML('contrast', 'High contrast (black and white, stronger borders)');
+  if (keep) {
+    let sel = '[data-action="' + keep.act + '"],[data-on-change="' + keep.act + '"],[data-on-input="' + keep.act + '"]';
+    let el = [...m.querySelectorAll(sel)].find(x => x.dataset.id === keep.id && x.dataset.set === keep.set && x.dataset.val === keep.val);
+    if (el) el.focus();
+  }
+}
+
+// The small pop-up from a card's 📺 chip: the quick reveals, mid-fight.
+function tdOpenPop(id, btn) {
+  const pop = document.getElementById('tdPop');
+  if (!pop) return;
+  if (pop.classList.contains('on') && _tdPopFor === id) { tdClosePop(); return; }
+  _tdPopFor = id;
+  _tdRenderPop();
+  pop.classList.add('on');
+  anchorPopupToButton(pop, btn, { gap: 4 });
+  const f = pop.querySelector('button');
+  if (f) setTimeout(() => f.focus(), 0);
+}
+function tdClosePop() {
+  const pop = document.getElementById('tdPop');
+  if (pop) pop.classList.remove('on');
+  _tdPopFor = null;
+}
+function _tdRenderPop() {
+  const pop = document.getElementById('tdPop');
+  if (!pop || _tdPopFor == null) return;
+  const c = cbs.find(x => x.id === _tdPopFor);
+  if (!c) { tdClosePop(); return; }
+  const td = c.td || {}, off = _tdOff(c), alias = _tdAliasOf(c);
+  const vis = cbs.filter(x => !x.absent && !_tdOff(x));
+  const sees = off ? (_tdS().hiddenAs === 'unknown' ? '???' : 'not shown') : (_tdNames(vis).get(c.id) || c.name);
+  const hasPic = !!(c.avatar || (c.statSlug && hasMiniPhoto(c.statSlug)));
+  let b = '';
+  if (off) b += `<button type="button" class="td-pop-btn" data-action="tdVis" data-id="${c.id}">📺 Show on the table</button>`;
+  else {
+    if (alias || td.nameShown) b += `<button type="button" class="td-pop-btn" data-action="tdName" data-id="${c.id}">${td.nameShown ? 'Hide the name again' : 'Reveal the name'}</button>`;
+    if (td.imgHidden && hasPic) b += `<button type="button" class="td-pop-btn" data-action="tdPicShow" data-id="${c.id}">Reveal the picture</button>`;
+    else if (hasPic) b += `<button type="button" class="td-pop-btn" data-action="tdPicHide" data-id="${c.id}">Hide the picture</button>`;
+    b += `<button type="button" class="td-pop-btn" data-action="tdVis" data-id="${c.id}">🚫 Hide from the table</button>`;
+  }
+  b += `<button type="button" class="td-pop-btn td-pop-more" data-action="tdMore" data-id="${c.id}">More settings…</button>`;
+  pop.innerHTML = `<h4>📺 ${escapeHtml(c.name)}</h4><p class="td-pop-sees">Players see: <b>${escapeHtml(sees)}</b></p>${b}`;
+}
+
+// Quick notes: 📺 sends the next note to the table as a banner as well.
+function qnTableToggle() {
+  _tdQnTable = !_tdQnTable;
+  _qnSyncTableBtn();
+  const i = document.getElementById('qnotesIn');
+  if (i) i.focus();
+}
+function _qnSyncTableBtn() {
+  const b = document.getElementById('qnotesTable');
+  if (b) b.setAttribute('aria-pressed', _tdQnTable ? 'true' : 'false');
+  const i = document.getElementById('qnotesIn');
+  if (i) i.placeholder = _tdQnTable ? 'Note for the table banner… (Enter)' : 'Add a note… (Enter)';
+}
+
 // ── KEYBOARD ──────────────────────────────────────────────────
 document.addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
@@ -8248,6 +9565,7 @@ document.addEventListener('keydown',e=>{
     closeMoreMenu(); return;
   }
   if(e.key==='Escape' && document.getElementById('dmgTypePop').classList.contains('on')) { closeDmgTypePop(); return; }
+  if(e.key==='Escape' && document.getElementById('tdPop').classList.contains('on')) { tdClosePop(); return; }
   if(e.key==='Escape' && document.getElementById('hpModePop').classList.contains('on')) {
     document.getElementById('hpModePop').classList.remove('on'); _bulkHPMode = false; hpModeTarget = null; return;
   }
@@ -8269,6 +9587,7 @@ document.addEventListener('keydown',e=>{
     document.getElementById('moreMenu').classList.contains('on') ||
     document.getElementById('hpModePop').classList.contains('on') ||
     document.getElementById('dmgTypePop').classList.contains('on') ||
+    document.getElementById('tdPop').classList.contains('on') ||
     document.getElementById('logPanel').classList.contains('on') ||
     document.getElementById('helpPanel').classList.contains('on') ||
     document.getElementById('guidePanel').classList.contains('on') ||
@@ -8440,6 +9759,7 @@ function toggleLegibleFont() {
   const btn = document.getElementById('fontToggleBtn');
   if (btn) btn.textContent = legible ? '🅰 Legible Font: On' : '🅰 Legible Font: Off';
   try { localStorage.setItem('enc_font', legible ? 'legible' : 'default'); } catch(e){}
+  tdSchedule();
 }
 
 function loadFont() {
@@ -11787,10 +13107,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.120] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.121] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.120)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.120] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.121)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.121] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -12480,7 +13800,11 @@ function undo() {
   }
 
   // ── Restore state ──────────────────────────────────────────────
+  // Table display choices (aliases, reveals) are not part of the undo history:
+  // undoing a hit must not take back a reveal made since (v1.121).
+  const _tdKeep = new Map(cbs.map(c => [c.id, c.td]));
   cbs    = prev.cbs;
+  cbs.forEach(c => { if (!_tdKeep.has(c.id)) return; const t = _tdKeep.get(c.id); if (t) c.td = t; else delete c.td; });
   active = prev.active != null ? prev.active : -1;
   round  = prev.round  != null ? prev.round  : 1;
   // Apply only schema defaults — NOT DB re-detection which would overwrite restored values
@@ -13058,7 +14382,12 @@ function qnFocus() {
 }
 function qnAdd() {
   const inp = document.getElementById('qnotesIn');
-  if (inp && addDmNote(inp.value)) { inp.value = ''; inp.focus(); }
+  if (!inp) return;
+  const text = inp.value;
+  if (addDmNote(text)) {
+    if (_tdQnTable) { tdSetBanner(text); _tdQnTable = false; _qnSyncTableBtn(); }
+    inp.value = ''; inp.focus();
+  }
 }
 function qnKey(el, e) {
   if (e.key === 'Enter') { e.preventDefault(); qnAdd(); }
@@ -13352,6 +14681,7 @@ function toggleTimerSetting() {
       const btn = document.getElementById('timerToggleBtn');
       if (btn) btn.textContent = '⏱ Turn Timer: ' + timerDuration + 's';
       try { localStorage.setItem('enc_timer', timerDuration); } catch(e) {}
+      tdSchedule();
     }, {defaultValue:'60', inputType:'number', placeholder:'seconds'});
   } else {
     timerEnabled = false;
@@ -13397,6 +14727,7 @@ function pauseResumeTimer() {
   timerPaused = !timerPaused;
   const pauseBtn = document.getElementById('timerPauseBtn');
   if (pauseBtn) pauseBtn.textContent = timerPaused ? '▶' : '⏸';
+  tdTimerTick();
 }
 
 function stopTurnTimer() {
@@ -13406,9 +14737,11 @@ function stopTurnTimer() {
   if (bar) { bar.style.width='100%'; bar.className='card-timer-bar green'; }
   const countdown = document.getElementById('timerCountdown');
   if (countdown) countdown.textContent = '';
+  tdTimerTick();
 }
 
 function updateTimerBar() {
+  tdTimerTick();                        // table display mirror (v1.121)
   const bar = document.getElementById('timerBar');
   const countdown = document.getElementById('timerCountdown');
   if (!bar) return;
@@ -14786,6 +16119,56 @@ function closeGuidePanel() {
 </div>
 
 <!-- ── STYLED MODAL SYSTEM ───────────────────────────────────── -->
+<!-- ── TABLE DISPLAY PANEL (v1.121, dev preview) ─────────────────── -->
+<div class="modal-bg td-only" id="tdModal" role="dialog" aria-modal="true" aria-labelledby="tdModalTitle">
+  <div class="modal td-modal">
+    <div class="modal-hdr">
+      <h2 id="tdModalTitle">📺 Table Display</h2>
+      <button class="btn-ghost" data-action="tdClose" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p class="td-hint" style="margin-top:0">A second window for a screen the players can see: the turn order, whose turn it is and what you choose to show. It runs on this computer only; nothing leaves it.</p>
+      <div class="td-status" id="tdStatus" role="status"></div>
+      <div class="td-actions">
+        <button class="btn-primary" id="tdOpenBtn" data-action="tdOpenWindow">Open display window</button>
+        <button class="td-tog" id="tdCurtainBtn" data-action="tdCurtain" aria-pressed="false" title="Cover the display with a Prepare for battle screen while you set up">🎭 Curtain</button>
+        <button class="td-tog" id="tdHoldBtn" data-action="tdHold" aria-pressed="false" title="Freeze the display while you fix something; letting go sends it all at once">⏸ Hold</button>
+      </div>
+
+      <h3 class="td-h">What players see</h3>
+      <div id="tdSees"></div>
+
+      <h3 class="td-h">Creatures</h3>
+      <p class="td-hint">Give a monster another name and a placeholder picture until the players find out what it is. The name and the picture reveal separately. Saved with the encounter.</p>
+      <div id="tdCreatures"></div>
+
+      <h3 class="td-h">Banner for the table</h3>
+      <div class="td-banner-row">
+        <input class="td-in" type="text" id="tdBannerIn" maxlength="140" placeholder="e.g. The bridge is collapsing!" aria-label="Banner text for the table display" data-on-key="tdBannerKey">
+        <button class="btn-ghost" data-action="tdBannerShow">Show</button>
+        <button class="btn-ghost" id="tdBannerClearBtn" data-action="tdBannerClear" hidden>Clear</button>
+      </div>
+      <p class="td-hint">Or press 📺 in Quick notes (L) to send a note to the table as you write it.</p>
+
+      <h3 class="td-h">Size and readability</h3>
+      <div class="td-field"><span class="td-lbl">Text size</span>
+        <div class="td-size">
+          <button type="button" class="td-tog" id="tdSizeAuto" data-action="tdSizeAuto" aria-pressed="true" title="Fit the whole turn order on the screen">Auto-fit</button>
+          <input type="range" id="tdSize" min="75" max="250" step="5" value="100" aria-label="Text size on the table display" data-on-input="tdSizeInput">
+          <span id="tdSizeVal">Auto-fit</span>
+        </div>
+      </div>
+      <p class="td-hint">Auto-fit makes the text as large as it can while the whole order fits, and uses two columns for a crowd. On the display itself, + and − change the size and 0 goes back to auto-fit.</p>
+      <div id="tdLook"></div>
+    </div>
+    <div class="modal-footer">
+      <span class="td-foot-note">These settings are remembered for next time.</span>
+      <button class="btn-primary" data-action="tdClose">Done</button>
+    </div>
+  </div>
+</div>
+<div class="td-pop td-only" id="tdPop" role="dialog" aria-label="Table display for this creature"></div>
+
 <!-- ── ROLL INITIATIVE DIALOG (v1.120) ─────────────────────────── -->
 <div class="modal-bg" id="initModal" role="dialog" aria-modal="true" aria-labelledby="initModalTitle">
   <div class="modal init-modal">
@@ -14839,7 +16222,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.120</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.121</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -14861,6 +16244,7 @@ function closeGuidePanel() {
       <a href="#g-encounter">Encounter Tools</a>
       <a href="#g-timer">Turn Timer</a>
       <a href="#g-summary">Session Summary</a>
+      <a href="#g-display" class="td-only">Table Display (preview)</a>
       <a href="#g-appearance">Appearance &amp; Accessibility</a>
       <a href="#g-keys">Keyboard Shortcuts</a>
       <a href="#g-faq">Frequently Asked Questions</a>
@@ -15201,6 +16585,46 @@ function closeGuidePanel() {
     <p><b>Quick notes <span style="color:var(--gold)">(v1.120)</span>:</b> the <b>📝 Notes</b> pill in the bottom-left corner (or the <b>L</b> key) opens a small floating notes box. Type and press Enter: the note goes into the combat log, stamped with whose turn it is. It doesn't block anything: Next Turn and the other shortcuts keep working whenever you're not typing in it. Drag it by its title bar (double-click the bar to send it home), switch between <b>Notes only</b> and <b>Everything</b>, or close it with Esc. It remembers whether it was open and where you put it.</p>
     <p><b>One log for the whole session <span style="color:var(--gold)">(v1.120)</span>:</b> starting a <b>New Encounter</b> or loading one (Quick Load or the Encounters library) no longer clears the log. A gold divider marks where each fight begins, so a game night reads as one log. When the newest entry is from a previous day, the tracker asks whether to start a <b>fresh log</b>, with an option to export the old one first. <b>🗑 Clear</b> in the Log panel starts fresh at any time.</p>
     <p><b>How the combat log is stored <span style="color:var(--gold)">(v1.45)</span>:</b> the log is saved in your browser together with the encounter, so an accidental page refresh (or closing and reopening the tab) no longer wipes it — your log picks up right where it was. It runs for the whole session and is only cleared when you choose to (see above). It keeps the most recent 2,000 entries (roughly 95 full rounds of a ten-combatant battle — far more than any real session), silently dropping only the oldest beyond that. <b>Recommendation:</b> the in-browser log is working state, not an archive — for a permanent record of a session, export a <b>Session Summary</b>; that file lives on your device and survives anything the browser does. Both exports carry timing <span style="color:var(--gold)">(v1.53)</span>: the Session Summary stamps each entry [HH:MM], and the Log panel offers a family of exports: <b>⬇ .txt</b> (raw line-per-event with full [HH:MM:SS] timestamps), <b>⬇ .md</b> (Markdown with a heading per round — pastes straight into Obsidian or any notes app), <b>⬇ .json</b> (raw entries for scripts and tools), and <b>🤖 AI Recap</b>, which copies the log plus a ready-made prompt to your clipboard — paste it into your AI assistant of choice and get a narrative write-up of the battle.</p>
+
+    <div class="td-only" id="g-display-wrap">
+    <h2 id="g-display">Table Display <span style="color:var(--gold);font-size:14px">(preview)</span></h2>
+    <p>A second window for a screen the players can see: whose turn it is, who&rsquo;s up next, the turn order, and as much about each creature as you choose to show. It runs on this computer, in this browser; nothing leaves it.</p>
+    <h3>Setting it up</h3>
+    <ol>
+      <li>Choose <b>More ▸ Table Display…</b> and press <b>Open display window</b>.</li>
+      <li>Drag the new window onto the players&rsquo; screen (a monitor or TV set to <i>extend</i> the desktop, not mirror it) and press <b>F</b> there for full screen.</li>
+      <li>Run the fight here as usual. Every change shows on the display straight away: damage, healing, conditions, reveals, new combatants and turns.</li>
+    </ol>
+    <p>For online or hybrid games, share the display window in your call, or capture it in OBS.</p>
+    <h3>What players see</h3>
+    <ul>
+      <li><b>Party health:</b> exact, a bar, or hidden. Down and Dead always show, with death saves if you like.</li>
+      <li><b>Monster health:</b> hidden, status (Healthy, Bloodied, Defeated), damage taken (&ldquo;12 damage&rdquo;) or exact. Defeated always shows.</li>
+      <li><b>Never shown:</b> AC, stat blocks, your notes on cards, the log, XP and difficulty.</li>
+      <li><b>Hidden creatures</b> are left off the display, or shown as &ldquo;???&rdquo;. The turn marker never lands on one: during its turn the display stays on the last creature it showed, and its numbered companions are counted without it.</li>
+      <li><b>Lair cards</b> show as &ldquo;Lair actions&rdquo;, so they don&rsquo;t give their monster away.</li>
+      <li><b>Identical monsters</b> sharing a roll (Grouped initiative) share one row: &ldquo;3 of 5 standing&rdquo;.</li>
+    </ul>
+    <h3>Names, pictures and reveals</h3>
+    <p>In the panel&rsquo;s Creatures list, give any creature a name for the players (&ldquo;Old woman&rdquo;) and a placeholder picture: Hooded figure, Horned beast, Claw marks or a question mark. A new name hides the creature&rsquo;s own picture too. The name and the picture reveal separately. During the fight, click the 📺 chip on a card for quick reveals; each reveal is noted in the log. These choices are saved with the encounter, and Undo leaves them alone.</p>
+    <h3>Curtain, Hold and the banner</h3>
+    <ul>
+      <li><b>🎭 Curtain:</b> covers the display with a &ldquo;Prepare for battle…&rdquo; screen while you set up.</li>
+      <li><b>⏸ Hold:</b> freezes the display while you fix a mistake; letting go sends every change at once.</li>
+      <li><b>📣 Banner:</b> a message across the top of the display. Type it in the panel, or press 📺 in Quick notes (L) before writing a note. Clear it with 📣 ✕.</li>
+    </ul>
+    <p>While a display is open, these controls sit in the toolbar beside ☰, and each card has its 📺 chip.</p>
+    <h3>Turns, timer and initiative</h3>
+    <p>Each new turn is announced with the creature&rsquo;s name and picture: animated, simple or off, and your computer&rsquo;s reduce-motion setting is respected. The Turn Timer shows as a countdown. While you type rolls into Roll Initiative, the display calls &ldquo;Roll for initiative!&rdquo; and lists the players who haven&rsquo;t called out their number yet.</p>
+    <h3>Size and readability</h3>
+    <p>The display has its own text size, separate from this screen, because it&rsquo;s read from across the table. Auto-fit makes the text as large as it can while the whole order fits, and moves to two columns for a crowd; or choose 75&ndash;250%. On the display, <b>+</b> and <b>&minus;</b> change the size and <b>0</b> goes back to auto-fit. The display follows this screen&rsquo;s theme and accent; the font and high contrast can be set separately. The settings are remembered.</p>
+    <h3>Good to know</h3>
+    <ul>
+      <li>Both windows must be in the same browser on the same computer, and not in a private window.</li>
+      <li>Reloading either window reconnects by itself.</li>
+      <li>A phone can&rsquo;t show the display beside the tracker; it works best from a laptop or desktop with a second screen. On an iPad, Split View or Stage Manager can show both.</li>
+    </ul>
+    <!-- /td-only --></div>
 
     <h2 id="g-appearance">Appearance &amp; Accessibility</h2>
     <p>Open the <b>More</b> menu to tailor how the tracker looks. These settings are remembered between sessions and are stored only on your device.</p>
