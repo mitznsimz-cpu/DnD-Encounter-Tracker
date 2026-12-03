@@ -1,7 +1,8 @@
 # MitzNSimz Encounter Tracker — Tests
 
-Regression suite for the single-file tracker (`index.html`). **Eleven runners**, run before every
-release against both the dev and prod builds. Most of what they check exists because a bug got
+Regression suite for the single-file tracker (`index.html`). **Twelve runners**, run before every
+release against both the dev and prod builds. They follow the dev build: while a feature is on the
+dev URL only, the live `index.html` passes the suite as it stood at its own release commit. Most of what they check exists because a bug got
 through once — each guard below is a scar with a lesson.
 
 ## What's here
@@ -9,7 +10,7 @@ through once — each guard below is a scar with a lesson.
 | File | Needs | What it checks |
 |---|---|---|
 | `run-parser.js` | Node only | `parseStatBlock()` against **15 real-world fixtures** in `fixtures/` per `expectations.json` — D&D Beyond pipe format, markdown-link pastes, boundary-keyword traps ("plus any six languages", "understands Giant but can't speak"), Gear lines, fractional CRs, legendary sections, official book-style formatting with lair/regional effects, and homebrew section delimiters (`!`, `?`, no punctuation). |
-| `run-invariants.js` | Node only | **~225 static guards**: version strings, `STORAGE_NS` and the " - DEV" tab title per build (dev has both, prod neither), guarded `localStorage` writes, combat-log cap, card-helper decomposition, generator rules, undo snapshots, **no orphaned dispatcher actions**, **no inline `on*=` handlers** and a closed `FIELD_ACTIONS` map, skip-unchanged card rendering, the compact WebP logo, the single damage core, the mini-shop link (Monster DB only, plain untracked link, no `utm_` anywhere), text escaping for the log, descriptions and loaded encounters, and no `console.log`/TODO. |
+| `run-invariants.js` | Node only | **~240 static guards**: version strings, `STORAGE_NS` and the " - DEV" tab title per build (dev has both, prod neither), guarded `localStorage` writes, combat-log cap, card-helper decomposition, generator rules, undo snapshots, **no orphaned dispatcher actions**, **no inline `on*=` handlers** and a closed `FIELD_ACTIONS` map, skip-unchanged card rendering, the compact WebP logo, the single damage core, the mini-shop link (Monster DB only, plain untracked link, no `utm_` anywhere), text escaping for the log, descriptions and loaded encounters, and no `console.log`/TODO. |
 | `run-cardhtml.js` | Playwright | **44 golden SHA-256 hashes** of `buildCardHTML` output across 20+ synthetic combatant states (types, dead/dying/bloodied, conditions, concentration, recharge, legendary, both lair-pip cases, spellcasting, X/Day, absent, an armed damage type, edge values) in active/inactive/grouped variants. Refactors must be **byte-identical**. |
 | `run-cardfit.js` | Playwright | Every child of a combatant card stays inside it across 12 panel- and viewport-driven widths plus a phone — measured with the worst-case damage row (type button armed with its longest label). |
 | `run-generator.js` | Playwright | Random-encounter difficulty: every difficulty × shape × ruleset must land in the requested XP band, plus a party-scaling assertion. One statistical miss per cell tolerated; a systematic maths error fails outright. |
@@ -17,13 +18,14 @@ through once — each guard below is a scar with a lesson.
 | `run-viewport.js` | Playwright | Layout sweep at 5 viewports with a loaded encounter: zero page errors, logos hydrated, no scroll-leak, More menu fits, list reachable; **every More-menu item can be scrolled to and tapped** and the menu's scroll doesn't chain to the page; **with the bulk bar open the last combatant still scrolls clear of it**; the custom-monster dialog is on screen and centred. |
 | `run-escape.js` | Playwright | Shared files are data, never markup (v1.119): seeds hostile markup into every text field of an encounter, the combat log, a saved party, a library entry, a custom monster and a custom spell, then opens each view that shows them (cards and card stat blocks, Monster DB results and stat block, group preview, spell pop-up, sheet and lists, log, jump list, XP panel, generator, concentration check). Also loads a **doctored encounter** whose numbers arrive as text, through the library and from browser storage at start-up. Fails if any payload runs or injects an element, or if a typed note's markup isn't shown as plain text. |
 | `run-initiative.js` | Playwright | The Roll Initiative dialog (v1.120): the three choices (roll everyone stays the default and one keypress), the reset warning only when a fight is under way, the entry list's fixed order (players first, absent players left out, one row per monster group or per creature), nothing re-sorting while rolls are typed, blanks asked about (roll them, or leave them at the bottom), one undo step and one log line, the remembered choice. Also: player characters never share a roll, and identical monsters added with a typed initiative all get exactly that number. |
+| `run-display.js` | Playwright | The table display (v1.121, dev preview), in two real windows. The display window never runs the tracker (no state, nothing written, the tracker's screen never shows, and the stop is silent). **Never sent:** every message to the display is inspected by key and by value, through two full rounds and every health option, and fails on AC, notes, raw HP, stat links, hidden creatures or real names under an alias, or on monster HP numbers unless health is set to exact. Also: live updates with no turn change, the hidden-turn rule, renumbering around a hidden creature, the ??? preset, reveals (logged, and kept through Undo), every health option and the per-creature override, death saves, concentration, notes and the banner, Curtain, Hold, the display's own +/−/0 keys, theme following, the timer mirror, the initiative call-out, re-sync after either window reloads, pictures sent by key on request, markup staying text, the direct-window route without BroadcastChannel, auto-fit at four screen sizes with 4 to 24 combatants, and the phone note. On the live build: the entry points are hidden. |
 | `run-log.js` | Playwright | The session-long log and quick notes (v1.120): New Encounter, the library and Quick Load add dividers instead of wiping the log; a previous day's log asks Fresh / Keep going / Export then fresh (and Escape still leaves the divider); Clear survives a reload. Quick notes: L opens and focuses the box, notes are stamped with whose turn it is and shown as text, the Notes only / Everything filter, Esc closes, N still works with the notes open, hidden while the full log is open, drag position and open state survive a reload, and on a phone the box spans the width above the bulk-actions bar. |
 | `run-damage.js` | Playwright | The damage core shared by every DMG/HEAL button (v1.115): defence-line parsing (incl. 2024 combined immunities and comma-joined custom tags), immunity/resistance/vulnerability maths, conditional defences flagged but never auto-applied, untyped log text unchanged, concentration DC from damage actually taken, bulk paths matching the card (undo, death-save bosses, Heal All), the card's type button, one-hit picks and input clearing; and **concentration checks** — multi-part hits fold into one save, AoE checks queue instead of overwriting, turn advance starts a new check, the 2024 DC cap of 30, and the remembered 2014/2024 ruleset. |
 
 ## Running
 
 ```bash
-# Playwright (Chromium) is needed for nine of the eleven runners:
+# Playwright (Chromium) is needed for ten of the twelve runners:
 npm install -g playwright && playwright install chromium
 export NODE_PATH=$(npm root -g)
 
@@ -39,6 +41,7 @@ node tests/run-damage.js      index.html
 node tests/run-escape.js      index.html
 node tests/run-initiative.js  index.html
 node tests/run-log.js         index.html
+node tests/run-display.js     index.html
 ```
 
 Each runner exits non-zero on failure, so they chain with `&&` in a script or CI step.

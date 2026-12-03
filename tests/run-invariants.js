@@ -486,7 +486,7 @@ t('type button only where a type can matter', /function cardDmgTypeBtnHTML\(c\) 
 t('damage-type picks reset on turn advance', /_dmgPick = \{\}; resetBulkDmgType\(\); closeDmgTypePop\(\);/.test(html));
 t('damage-type picks are never saved', !/function save\(\)[\s\S]{0,1500}_dmgPick/.test(html) && /let _dmgPick = \{\};/.test(html));
 t('picker closes on Escape and blocks shortcuts', /e\.key==='Escape' && document\.getElementById\('dmgTypePop'\)\.classList\.contains\('on'\)\) \{ closeDmgTypePop\(\); return; \}/.test(html) &&
-  /document\.getElementById\('dmgTypePop'\)\.classList\.contains\('on'\) \|\|\n\s+document\.getElementById\('logPanel'\)/.test(html));
+  /document\.getElementById\('dmgTypePop'\)\.classList\.contains\('on'\) \|\|\n\s+(?:document\.getElementById\('tdPop'\)\.classList\.contains\('on'\) \|\|\n\s+)?document\.getElementById\('logPanel'\)/.test(html));
 t('bulk damage type select offers all 13 types + untyped', (() => {
   const m = html.match(/<select class="bulk-input bulk-type" id="bulkDmgType"[^>]*>([\s\S]*?)<\/select>/);
   return !!m && (m[1].match(/<option /g) || []).length === 14 && /<option value="">Untyped<\/option>/.test(m[1]);
@@ -573,6 +573,30 @@ t('L leaves Ctrl/Cmd+L to the browser', /\(e\.key==='l'\|\|e\.key==='L'\) && !e\
 t('quick notes shown as text', /'<span class="qn-t">' \+ escText\(/.test(html));
 t('DM notes are saved straight away', /function addDmNote\(text\) \{[\s\S]{0,300}\{ dm: true \}\);\n  save\(\);/.test(html));
 t('guide no longer claims Roll Init leaves players alone', !/players keep their own rolls/.test(html));
+
+// ── v1.121: table display (dev preview). run-display.js proves the behaviour
+// in two real windows; these catch the structural regressions at a glance.
+t('table display entry gated on the dev namespace until promoted',
+  /const TD_ENABLED    = !!STORAGE_NS;/.test(html) && /html:not\(\.td-on\) \.td-only\{display:none!important\}/.test(html) &&
+  /class="more-menu-item td-only" data-action="mTableDisplay"/.test(html) && /if \(TD_ENABLED\) document\.documentElement\.classList\.add\('td-on'\);/.test(html));
+t('display window stops the tracker before any state exists',
+  (() => { const g = html.indexOf('if (TD_IS_DISPLAY) {'), st = html.indexOf('let cbs = [], round = 1'); return g > 0 && st > g && /throw tdStop;\n\}/.test(html) && /if \(e\.error === tdStop\) e\.preventDefault\(\);/.test(html); })());
+t('the tracker is hidden in the display window before it paints',
+  /<script>[^<]*if\(location\.hash==='#table-display'\)document\.documentElement\.classList\.add\('td-display-mode'\);<\/script>/.test(html) &&
+  /html\.td-display-mode body > :not\(#tdRoot\)\{display:none!important\}/.test(html));
+t('display state is declared up front (render reads it during boot)',
+  html.indexOf('let _tdLive = false') > 0 && html.indexOf('let _tdLive = false') < html.indexOf('function render()'));
+t('cards gain the 📺 chip only while a display is open',
+  /\$\{cardTdChipHTML\(c\)\}/.test(html) && /function cardTdChipHTML\(c\) \{\n  if \(!TD_ENABLED \|\| !_tdLive\) return '';/.test(html));
+t('every render and save offers the display an update (a no-op when closed)',
+  /function tdSchedule\(\) \{\n  if \(!_tdLive \|\| _tdPending\) return;/.test(html) && /  tdSchedule\(\);\n\}\n\nfunction loadState/.test(html));
+t('the summary is built from an allow-list, never a copied combatant',
+  (() => { const m = html.match(/function _tdRow\(c, name, S, curId\) \{([\s\S]*?)\n\}/); return !!m && /const r = \{ id: 'c' \+ c\.id, kind, name, ini: _tdInitials\(name\) \};/.test(m[1]) && !/\.\.\.c\b|Object\.assign\(\{\}, c\)|JSON\.parse\(JSON\.stringify\(c/.test(m[1]); })());
+t('display messages: images only as data URIs, colours only as hex', /const TD_IMG_RE     = \/\^data:image\\\/\(\?:png\|jpeg\|webp\|gif\);base64,/.test(html) && /const TD_COLOUR_RE  = \/\^#\[0-9a-fA-F\]\{3,8\}\$\/;/.test(html));
+t('display shows names and notes as text', /<div class="tdd-name">' \+ escText\(r\.name \|\| ''\)/.test(html) && /'<span class="tdd-pub">' \+ escText\(r\.pub\)/.test(html) && /banner\.textContent = /.test(html));
+t('per-creature choices drop to nothing when back at the defaults', /if \(Object\.keys\(td\)\.length\) c\.td = td; else delete c\.td;/.test(html));
+t('undo leaves table-display choices alone', /const _tdKeep = new Map\(cbs\.map\(c => \[c\.id, c\.td\]\)\);/.test(html));
+t('the direct window link checks its sender', /e\.source !== window\.opener \|\| !_tdOriginOk\(e\)/.test(html) && /function _tdTargetOrigin\(\) \{\n  return location\.protocol === 'file:' \? '\*' : location\.origin;/.test(html));
 
 // ── v1.119: shared files are data, never markup. Log entries, descriptions and
 // loaded encounters once reached the page as raw HTML (run-escape.js proves the

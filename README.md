@@ -70,7 +70,7 @@ Stat blocks in the Monster DB end with one optional link that searches the MitzN
 
 ## Tests
 
-Eleven Node runners guard every release, run against both the dev and the live build. They use
+Twelve Node runners guard every release, run against both the dev and the live build. They use
 [Playwright](https://playwright.dev/) (Chromium) and run against the built file directly — there's
 nothing to compile:
 
@@ -90,6 +90,7 @@ node tests/run-damage.js      index.html   # damage, healing, damage types and c
 node tests/run-escape.js      index.html   # shared files and pasted text show as text, never as code
 node tests/run-initiative.js  index.html   # Roll Initiative dialog, entry list, player rolls
 node tests/run-log.js         index.html   # session-long log and quick notes
+node tests/run-display.js     index.html   # table display (dev preview): sync, privacy, fit
 ```
 
 `run-cardhtml.js --record` deliberately re‑records the golden hashes when card markup is meant to
