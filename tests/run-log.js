@@ -124,6 +124,26 @@ const url = 'file://' + path.resolve(target);
   t('open state and position survive a reload', await ev(() => qnIsOpen()) && Math.abs(back.x - moved.x) < 3 && Math.abs(back.y - moved.y) < 3, JSON.stringify([moved, back]));
   await page.dblclick('#qnotesBar .qnotes-title'); await page.waitForTimeout(50);
   t('double-clicking the title bar sends it home', await ev(() => { const r = document.getElementById('qnotes').getBoundingClientRect(); return r.left < 30 && innerHeight - r.bottom < 40; }));
+  // v1.121: never partly off screen. Drag the box mostly off the left edge,
+  // collapse it, and the pill must still be wholly on screen.
+  const inView = () => ev(() => { const r = document.getElementById('qnotes').getBoundingClientRect(); return r.left >= 0 && r.top >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && r.width > 0; });
+  const bar2 = await page.locator('#qnotesBar .qnotes-title').boundingBox();
+  await page.mouse.move(bar2.x + 10, bar2.y + 6); await page.mouse.down();
+  await page.mouse.move(bar2.x - 600, bar2.y - 200, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(50);
+  t('a box dragged off the edge snaps back fully on screen', await inView());
+  await page.click('#qnotesPanel [data-action="qnToggle"]'); await page.waitForTimeout(80);
+  t('collapsed after a drag: the pill is wholly on screen', !(await ev(() => qnIsOpen())) && await inView() && await page.locator('#qnotesPill').isVisible());
+  // The collapsed pill drags too; a plain click still opens the box.
+  const pb = await page.locator('#qnotesPill').boundingBox();
+  await page.mouse.move(pb.x + 20, pb.y + 10); await page.mouse.down();
+  await page.mouse.move(pb.x + 420, pb.y + 260, { steps: 8 }); await page.mouse.up(); await page.waitForTimeout(80);
+  const pb2 = await page.locator('#qnotesPill').boundingBox();
+  t('the collapsed pill can be dragged (and stays collapsed)', pb2.x > pb.x + 300 && pb2.y > pb.y + 150 && !(await ev(() => qnIsOpen())), JSON.stringify([pb, pb2]));
+  t('…and its new spot is remembered', await ev(() => { const p = JSON.parse(localStorage.getItem('enc_qnotes_pos')); const r = document.getElementById('qnotes').getBoundingClientRect(); return Math.abs(p.left - r.left) < 2 && Math.abs(p.top - r.top) < 2; }));
+  await page.click('#qnotesPill'); await page.waitForTimeout(80);
+  t('a plain click on the pill still opens the box, fully on screen', await ev(() => qnIsOpen()) && await inView());
+  await page.click('#qnotesPanel [data-action="qnHome"]'); await page.waitForTimeout(50);
+  t('⌂ sends it back to the corner and forgets the spot', await ev(() => { const r = document.getElementById('qnotes').getBoundingClientRect(); return r.left < 30 && innerHeight - r.bottom < 40 && !localStorage.getItem('enc_qnotes_pos') && document.getElementById('qnotes').dataset.dragged === undefined; }));
   await ev(() => qnSetOpen(false));
 
   // ── 6. Phone: full width, above the bulk-actions bar

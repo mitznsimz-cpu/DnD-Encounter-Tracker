@@ -598,6 +598,14 @@ t('per-creature choices drop to nothing when back at the defaults', /if \(Object
 t('undo leaves table-display choices alone', /const _tdKeep = new Map\(cbs\.map\(c => \[c\.id, c\.td\]\)\);/.test(html));
 t('the direct window link checks its sender', /e\.source !== window\.opener \|\| !_tdOriginOk\(e\)/.test(html) && /function _tdTargetOrigin\(\) \{\n  return location\.protocol === 'file:' \? '\*' : location\.origin;/.test(html));
 
+t('quick notes stay wholly on screen; the collapsed pill drags; ⌂ sends it home (v1.121)',
+  /function _qnKeepOnScreen\(store\)/.test(html) && /_qnPillDrag\(q, document\.getElementById\('qnotesPill'\)\);/.test(html) &&
+  /afterMove: \(\) => _qnKeepOnScreen\(false\)/.test(html) && /data-action="qnHome"/.test(html));
+t('table display: lifting the curtain does not replay the turn announcement',
+  /if \(!first && _tdd\.annId !== null && ann !== _tdd\.annId\) _tddAnnounce\(s\);/.test(html));
+t('table display panel: controls are updated in place, not rebuilt under the pointer',
+  /function _tdPatchCreature\(row, c, names, S\)/.test(html) && /if \(box\.dataset\.key !== key\)/.test(html));
+
 // ── v1.119: shared files are data, never markup. Log entries, descriptions and
 // loaded encounters once reached the page as raw HTML (run-escape.js proves the
 // behaviour; these stop the obvious regressions at a glance).

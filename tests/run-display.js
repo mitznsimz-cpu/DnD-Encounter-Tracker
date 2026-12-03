@@ -193,6 +193,25 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
   await wait(dm, 150);
   t('undo keeps display choices (the reveal stays)', /Green Hag/.test(await txt(disp)) && await dm.evaluate(() => cbs.find(x => x.name === 'Green Hag').td.nameShown === true));
 
+  // The panel's name choice, with real clicks: both names side by side, and a
+  // click straight after editing the name is not lost (it used to be).
+  await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Green Hag'); tdRevealName(c.id, false); tdOpenPanel(c.id); });
+  await wait(dm, 150);
+  const hagId = await dm.evaluate(() => cbs.find(x => x.name === 'Green Hag').id);
+  const pick = (v) => dm.locator(`.td-cr[data-id="${hagId}"] [data-action="tdNameSet"][data-val="${v}"]`);
+  t('panel shows both names; the alias is the one players see', (await pick('alias').textContent()) === 'Old woman' && (await pick('real').textContent()) === 'Green Hag' &&
+    (await pick('alias').getAttribute('aria-pressed')) === 'true');
+  const aliasIn = dm.locator(`.td-cr[data-id="${hagId}"] input[data-on-change="tdAlias"]`);
+  await aliasIn.click(); await aliasIn.fill('Crone');
+  await pick('real').click(); await wait(dm, 200);
+  t('edit the name, then click the real name at once: both land', /Green Hag/.test(await txt(disp)) && await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Green Hag'); return c.td.alias === 'Crone' && c.td.nameShown === true; }) &&
+    (await pick('real').getAttribute('aria-pressed')) === 'true', await txt(disp));
+  await pick('alias').click(); await wait(dm, 150);
+  t('clicking the alias hides the name again', /Crone/.test(await txt(disp)) && !/Green Hag/.test(await txt(disp)));
+  await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Green Hag'); tdSetAlias(c.id, 'Old woman'); tdRevealName(c.id, true); tdClosePanel(); });
+  await wait(dm, 150);
+  t('rewording an alias keeps a reveal', await dm.evaluate(() => cbs.find(x => x.name === 'Green Hag').td.nameShown === true));
+
   // Show a hidden creature; hidden-creature numbering.
   await dm.evaluate(() => { const g = cbs.find(x => x.name === 'Goblin 2'); tdEdit(g.id, { off: true }); initRollMode = 'individual'; render(); });
   await wait(dm, 150);
@@ -255,6 +274,8 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
   t('curtain message carries no rows at all', await dm.evaluate(() => { const m = __sent.filter(x => x.k === 'state').at(-1); return m.s.curtain === true && !m.s.rows && !m.s.now; }));
   await dm.click('#tdDockCurtain'); await wait(dm, 150);
   t('curtain lifted: the fight shows again', !/Prepare for battle/.test(await txt(disp)) && /Lyra/.test(await txt(disp)));
+  t('…with no turn announcement (nothing in the fight changed)', await disp.evaluate(() => document.getElementById('tddSplash').hidden));
+  t('…and the tracker\'s turn and round untouched', await dm.evaluate(() => round === 2 && /Lair/.test(cbs[active].name)));
   await dm.click('#tdDockHold'); await wait(dm, 100);
   await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Green Hag'); c.currentHP = 82; render(); save(); });
   await wait(dm, 150);
@@ -328,6 +349,25 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     const r = [...document.querySelectorAll('.tdd-row')].find(x => /Masked stranger/.test(x.textContent)); return !!r && !!r.querySelector('.tdd-img.ph') && !r.querySelector('[data-img]'); }));
   await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Lyra'); tdSetAlias(c.id, ''); tdRevealPicture(c.id, true); delete c.avatar; render(); save(); });
   await wait(dm, 150);
+
+  // A mini photo is a choice in the Picture list, and can show while the name is hidden.
+  await dm.evaluate(async (png) => {
+    await setMiniPhoto('test-mini-wolf', png);
+    const mk = (o) => Object.assign({ id: ++uid, type: 'monster', initiative: 4, ac: 13, maxHP: 11, currentHP: 11, tempHP: 0, conditions: [], concentrating: false,
+      note: '', dead: false, absent: false, deathSaves: { success: 0, failure: 0 }, deathSavesEnabled: false, statSlug: 'test-mini-wolf', showSB: false }, o);
+    const w = mk({ name: 'Dire Wolf' }); ensureCbDefaults(w); cbs.push(w); sortInit(); render(); save();
+    tdSetAlias(w.id, 'Something in the trees'); tdOpenPanel(w.id);
+  }, PNG);
+  await wait(dm, 300);
+  const wolfId = await dm.evaluate(() => cbs.find(x => x.name === 'Dire Wolf').id);
+  const wolfPic = dm.locator(`.td-cr[data-id="${wolfId}"] select[data-on-change="tdPic"]`);
+  t('Picture list offers "Mini photo" when the monster has one', (await wolfPic.locator('option').first().textContent()) === 'Mini photo' && (await wolfPic.inputValue()) === 'hooded');
+  await wolfPic.selectOption(''); await wait(dm, 300);
+  t('choosing it shows the mini photo while the name stays hidden', await disp.evaluate((png) => {
+    const r = [...document.querySelectorAll('.tdd-row')].find(x => /Something in the trees/.test(x.textContent));
+    const im = r && r.querySelector('.tdd-img[data-img]'); return !!im && im.style.backgroundImage.includes(png.slice(0, 40)); }, PNG) && !/Dire Wolf/.test(await txt(disp)));
+  t('…and the picture reveal is logged', await dm.evaluate(() => /Picture revealed to the table: Dire Wolf/.test(combatLog.at(-1).text)));
+  await dm.evaluate(() => { tdClosePanel(); cbs = cbs.filter(c => c.name !== 'Dire Wolf'); render(); save(); });
 
   // Escaping: names, aliases, notes and the banner are text on the display.
   await dm.evaluate(({ MK }) => {

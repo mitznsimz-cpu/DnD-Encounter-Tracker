@@ -1357,6 +1357,9 @@ html[data-theme="light"] .msearch-item .m-meta { color: var(--text2); }
 .qnotes.qn-hide{display:none}
 .qnotes-pill{display:inline-flex;align-items:center;gap:6px;background:var(--bg2);border:1px solid var(--border2);color:var(--text2);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;box-shadow:0 4px 14px var(--shadow)}
 .qnotes-pill:hover,.qnotes-pill:focus-visible{border-color:var(--gold);color:var(--gold)}
+.qnotes-pill{touch-action:none}
+.qnotes-pill.dragging{cursor:grabbing;border-color:var(--gold)}
+@media (max-width:599px){ .qnotes-home{display:none} }
 .qnotes-count{font-size:11px;color:var(--gold2)}
 .qnotes[data-open="1"] .qnotes-pill{display:none}
 .qnotes-panel{display:none;width:320px;max-width:calc(100vw - 32px);background:var(--bg2);border:1px solid var(--border2);border-radius:10px;box-shadow:0 10px 30px var(--shadow);flex-direction:column}
@@ -1968,6 +1971,8 @@ html:not(.td-on) .td-only{display:none!important}
 .td-in,.td-sel{font-size:14px;padding:5px 8px;background:var(--bg);border:1px solid var(--border2);border-radius:6px;color:var(--text);min-width:0}
 .td-mini{font-size:12px;padding:5px 9px;border-radius:6px;border:1px solid var(--accent-fill);background:var(--bg4);color:var(--accent-bright);cursor:pointer;white-space:nowrap}
 .td-mini.rev{border-color:var(--green2);color:var(--green2)}
+.td-namepick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11px;color:var(--text3);letter-spacing:.03em}
+.td-namepick .td-seg button{max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .td-size{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .td-size input[type=range]{width:220px}
 .td-size input[type=range].auto{opacity:.5}
@@ -2721,6 +2726,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
       <button class="qnotes-filter" id="qnotesFilter" data-action="qnFilter" aria-pressed="false" title="Show only your notes, or every log event">Notes only</button>
       <button class="qnotes-btn td-only" id="qnotesTable" data-action="qnTable" aria-pressed="false" title="Also show the next note on the table display, as a banner" aria-label="Also show the next note on the table display">📺</button>
       <button class="qnotes-btn" data-action="qnOpenLog" title="Open the full log" aria-label="Open the full log">📜</button>
+      <button class="qnotes-btn qnotes-home" data-action="qnHome" title="Back to the corner" aria-label="Move quick notes back to the corner">⌂</button>
       <button class="qnotes-btn" data-action="qnToggle" title="Collapse" aria-label="Collapse quick notes">—</button>
     </div>
     <div class="qnotes-list" id="qnotesList"></div>
@@ -3157,10 +3163,16 @@ function _tddApply(s) {
   _tdd.timer = (s.timer && typeof s.timer === 'object') ? s.timer : null;
   _tddRender();
   _tddTimer();
-  // Announce a new turn, but not on connecting (or reconnecting) mid-fight.
-  const ann = (s.curtain || s.call || !s.now) ? null : String(s.now.id || '');
-  if (!first && ann && ann !== _tdd.annId) _tddAnnounce(s);
-  _tdd.annId = ann;
+  // Announce a new turn, but not on connecting (or reconnecting) mid-fight,
+  // and not when the curtain or the initiative call-out lifts: the turn that
+  // was showing before them hasn't changed, so it isn't announced again.
+  if (s.now && !s.curtain && !s.call) {
+    const ann = String(s.now.id || '');
+    if (!first && _tdd.annId !== null && ann !== _tdd.annId) _tddAnnounce(s);
+    _tdd.annId = ann;
+  } else if (!s.curtain && !s.call) {
+    _tdd.annId = '';                 // no turn under way (e.g. initiative just reset)
+  }
 }
 
 function _tddLook(s) {
@@ -6106,6 +6118,7 @@ function makeDraggable(el, handle, opts) {
     if (!on) return;
     on = false;
     handle.classList.remove('dragging');
+    if (o.afterMove) o.afterMove();     // e.g. quick notes snap fully on screen
     if (o.storeKey) {
       const r = el.getBoundingClientRect();
       try { localStorage.setItem(o.storeKey, JSON.stringify({ left: Math.round(r.left), top: Math.round(r.top) })); } catch(e) {}
@@ -6121,6 +6134,7 @@ function makeDraggable(el, handle, opts) {
     if (window.innerWidth < DRAG_MIN_VW) { resetPopPos(el, null); return; }
     const r = el.getBoundingClientRect();
     _applyPopPos(el, { left: r.left, top: r.top });
+    if (o.afterMove) o.afterMove();
   });
 }
 
@@ -7750,6 +7764,7 @@ const QN_ACTIONS = {
   qnFilter:  () => qnFilterToggle(),
   qnOpenLog: () => openLogPanel(),
   qnTable:   () => qnTableToggle(),
+  qnHome:    () => qnResetPos(),
 };
 
 // Table display panel and the card chip's pop-up (v1.121)
@@ -7764,6 +7779,7 @@ const TD_ACTIONS = {
   tdBannerClear: () => tdSetBanner(''),
   tdVis:         (el) => tdToggleOff(+el.dataset.id),
   tdName:        (el) => { const c = cbs.find(x => x.id === +el.dataset.id); if (c) tdRevealName(c.id, !(c.td && c.td.nameShown)); },
+  tdNameSet:     (el) => tdRevealName(+el.dataset.id, el.dataset.val === 'real'),
   tdPicShow:     (el) => tdRevealPicture(+el.dataset.id, true),
   tdPicHide:     (el) => tdRevealPicture(+el.dataset.id, false),
   tdMore:        (el) => { const id = +el.dataset.id; tdClosePop(); tdOpenPanel(id); },
@@ -9320,22 +9336,38 @@ function tdSetAlias(id, alias) {
   if (!c) return;
   const a = String(alias || '').trim().slice(0, 40);
   const had = !!(c.td && c.td.alias);
-  const patch = { alias: a, nameShown: false };
-  // A new alias hides the picture too, so the photo doesn't give the name away.
-  if (a && !had && (c.avatar || (c.statSlug && hasMiniPhoto(c.statSlug)))) patch.imgHidden = true;
+  const patch = { alias: a };
+  // A new alias hides the name, and the picture too, so the photo doesn't give
+  // the name away. Rewording an alias leaves a reveal as it is.
+  if (a && !had) {
+    patch.nameShown = false;
+    if (_tdHasPicture(c)) patch.imgHidden = true;
+  }
+  if (!a) patch.nameShown = false;
   tdEdit(id, patch);
 }
+// Reveals change only what needs changing, and each real reveal is logged once.
 function tdRevealName(id, on) {
+  const c0 = cbs.find(x => x.id === id);
+  if (!c0 || !!(c0.td && c0.td.nameShown) === !!on) return;
   const c = tdEdit(id, { nameShown: !!on });
   if (c && on) logEvent('note', '📺 Revealed to the table: ' + c.name);
 }
 function tdRevealPicture(id, on) {
+  const c0 = cbs.find(x => x.id === id);
+  if (!c0 || !(c0.td && c0.td.imgHidden) === !!on) return;
   const c = tdEdit(id, { imgHidden: !on });
-  if (c && on) logEvent('note', '📺 Picture revealed to the table: ' + c.name);
+  if (c && on && _tdHasPicture(c)) logEvent('note', '📺 Picture revealed to the table: ' + c.name);
 }
+// The Picture choice: '' = the creature's own (portrait or mini photo, else
+// initials), or one of the built-in placeholders.
 function tdSetPicture(id, val) {
   if (val && Object.prototype.hasOwnProperty.call(TD_SILHOUETTES, val)) tdEdit(id, { imgHidden: true, ph: val });
-  else tdEdit(id, { imgHidden: false });
+  else tdRevealPicture(id, true);
+}
+function _tdHasPicture(c) { return !!(c && (c.avatar || (c.statSlug && hasMiniPhoto(c.statSlug)))); }
+function _tdOwnPictureLabel(c) {
+  return c.avatar ? 'Their portrait' : (c.statSlug && hasMiniPhoto(c.statSlug)) ? 'Mini photo' : 'Initials (no picture)';
 }
 function tdToggleOff(id) {
   const c = cbs.find(x => x.id === id);
@@ -9403,38 +9435,65 @@ function _tdCheckHTML(key, label) {
   return `<label class="td-check"><input type="checkbox" data-on-change="tdCheck" data-set="${key}"${_tdS()[key] ? ' checked' : ''}> ${label}</label>`;
 }
 
-function _tdCreatureHTML(c, names) {
-  const S = _tdS(), td = c.td || {}, kind = _tdKind(c), off = _tdOff(c);
-  const sees = off ? (S.hiddenAs === 'unknown' ? '???' : 'not shown') : (names.get(c.id) || c.name);
-  const hasPic = !!(c.avatar || (c.statSlug && hasMiniPhoto(c.statSlug)));
-  const hpOpts = kind === 'party' ? TD_CHOICES.party : TD_CHOICES.foes;
-  const defHp = kind === 'party' ? S.party : S.foes;
-  const alias = typeof td.alias === 'string' ? td.alias : '';
-  return `<div class="td-cr${off ? ' off' : ''}" data-id="${c.id}">
+// One creature in the panel. Built once per creature; _tdPatchCreature keeps it
+// current in place, so no control is ever replaced while it's being used (a
+// click straight after editing a name used to land on a rebuilt row and vanish).
+function _tdCreatureHTML(c) {
+  const kind = _tdKind(c), id = c.id, nm = escapeHtml(c.name);
+  return `<div class="td-cr" data-id="${id}">
     <div class="td-cr-top">
-      <button type="button" class="td-vis" data-action="tdVis" data-id="${c.id}" aria-pressed="${!off}" title="${off ? 'Hidden from the table: click to show' : 'On the table display: click to hide'}">${off ? '🚫 Hidden' : '📺 Shown'}</button>
-      <span class="td-cr-name">${escapeHtml(c.name)}</span>
-      <span class="td-cr-sees">Players see: <b>${escapeHtml(sees)}</b></span>
+      <button type="button" class="td-vis" data-action="tdVis" data-id="${id}"></button>
+      <span class="td-cr-name">${nm}</span>
+      <span class="td-cr-sees">Players see: <b></b></span>
     </div>
     <div class="td-cr-grid">
       <label>Name for the players
-        <span class="td-cr-line"><input class="td-in" type="text" maxlength="40" placeholder="${_tdIsLair(c) ? 'Lair actions' : 'Their real name'}" value="${escapeHtml(alias)}" data-on-change="tdAlias" data-id="${c.id}" aria-label="Name players see for ${escapeHtml(c.name)}">
-        ${alias || _tdIsLair(c) ? `<button type="button" class="td-mini${td.nameShown ? ' rev' : ''}" data-action="tdName" data-id="${c.id}" aria-pressed="${!!td.nameShown}">${td.nameShown ? 'Name revealed' : 'Reveal name'}</button>` : ''}</span></label>
+        <input class="td-in" type="text" maxlength="40" placeholder="${_tdIsLair(c) ? 'Lair actions' : 'Their real name'}" data-on-change="tdAlias" data-id="${id}" aria-label="Name players see for ${nm}"></label>
       <label>Picture
-        <span class="td-cr-line"><select class="td-sel" data-on-change="tdPic" data-id="${c.id}" aria-label="Picture players see for ${escapeHtml(c.name)}">
-          <option value=""${td.imgHidden ? '' : ' selected'}>${hasPic ? 'Their own picture' : 'No picture (initials)'}</option>
-          ${Object.keys(TD_SILHOUETTES).map(k => `<option value="${k}"${td.imgHidden && (td.ph || 'hooded') === k ? ' selected' : ''}>${TD_SILHOUETTES[k].label}</option>`).join('')}
-        </select>
-        ${td.imgHidden && hasPic ? `<button type="button" class="td-mini" data-action="tdPicShow" data-id="${c.id}">Reveal picture</button>` : ''}</span></label>
+        <select class="td-sel" data-on-change="tdPic" data-id="${id}" aria-label="Picture players see for ${nm}">
+          <option value="">${escapeHtml(_tdOwnPictureLabel(c))}</option>
+          ${Object.keys(TD_SILHOUETTES).map(k => `<option value="${k}">${TD_SILHOUETTES[k].label}</option>`).join('')}
+        </select></label>
+      <div class="td-namepick td-wide" hidden><span>Name on the display</span>
+        <span class="td-seg" role="group" aria-label="Name on the display for ${nm}"><button type="button" data-action="tdNameSet" data-id="${id}" data-val="alias"></button><button type="button" data-action="tdNameSet" data-id="${id}" data-val="real"></button></span></div>
       ${kind === 'other' ? '' : `<label>Health
-        <select class="td-sel" data-on-change="tdHp" data-id="${c.id}" aria-label="Health players see for ${escapeHtml(c.name)}">
-          <option value="">Default (${TD_HP_NAMES[defHp]})</option>
-          ${hpOpts.map(o => `<option value="${o}"${td.hp === o ? ' selected' : ''}>${TD_HP_NAMES[o]}</option>`).join('')}
+        <select class="td-sel" data-on-change="tdHp" data-id="${id}" aria-label="Health players see for ${nm}">
+          <option value="">Default</option>
+          ${(kind === 'party' ? TD_CHOICES.party : TD_CHOICES.foes).map(o => `<option value="${o}">${TD_HP_NAMES[o]}</option>`).join('')}
         </select></label>`}
       <label class="${kind === 'other' ? 'td-wide' : ''}">Note for the table
-        <input class="td-in" type="text" maxlength="140" placeholder="Shown under the name, e.g. Blessed" value="${escapeHtml(td.pub || '')}" data-on-change="tdPub" data-id="${c.id}" aria-label="Note for the table about ${escapeHtml(c.name)}"></label>
+        <input class="td-in" type="text" maxlength="140" placeholder="Shown under the name, e.g. Blessed" data-on-change="tdPub" data-id="${id}" aria-label="Note for the table about ${nm}"></label>
     </div>
   </div>`;
+}
+function _tdPatchCreature(row, c, names, S) {
+  const td = c.td || {}, off = _tdOff(c), kind = _tdKind(c);
+  const typing = (el) => !!el && document.activeElement === el;
+  row.classList.toggle('off', off);
+  const vis = row.querySelector('.td-vis');
+  vis.setAttribute('aria-pressed', off ? 'false' : 'true');
+  vis.textContent = off ? '🚫 Hidden' : '📺 Shown';
+  vis.title = off ? 'Hidden from the table: click to show' : 'On the table display: click to hide';
+  row.querySelector('.td-cr-sees b').textContent = off ? (S.hiddenAs === 'unknown' ? '???' : 'not shown') : (names.get(c.id) || c.name);
+  const ai = row.querySelector('[data-on-change="tdAlias"]');
+  if (!typing(ai)) ai.value = typeof td.alias === 'string' ? td.alias : '';
+  // Both names side by side; the highlighted one is what the players see.
+  const alias = (typeof td.alias === 'string' && td.alias.trim()) || (_tdIsLair(c) ? 'Lair actions' : '');
+  const pick = row.querySelector('.td-namepick');
+  pick.hidden = !alias;
+  if (alias) {
+    const [a, r] = pick.querySelectorAll('button');
+    a.textContent = alias; r.textContent = c.name;
+    a.setAttribute('aria-pressed', td.nameShown ? 'false' : 'true');
+    r.setAttribute('aria-pressed', td.nameShown ? 'true' : 'false');
+    a.title = 'Players see “' + alias + '”';
+    r.title = 'Reveal: players see “' + c.name + '”';
+  }
+  row.querySelector('[data-on-change="tdPic"]').value = td.imgHidden ? (Object.prototype.hasOwnProperty.call(TD_SILHOUETTES, td.ph) ? td.ph : 'hooded') : '';
+  const hp = row.querySelector('[data-on-change="tdHp"]');
+  if (hp) { hp.options[0].textContent = 'Default (' + TD_HP_NAMES[kind === 'party' ? S.party : S.foes] + ')'; hp.value = td.hp || ''; }
+  const pub = row.querySelector('[data-on-change="tdPub"]');
+  if (!typing(pub)) pub.value = td.pub || '';
 }
 
 function _tdRenderPanel() {
@@ -9460,11 +9519,15 @@ function _tdRenderPanel() {
     '<p class="td-hint">One row shows \u201c3 of 5 standing\u201d for monsters that share a roll (Grouped initiative). A row each shows every one by name and number, with its own health.</p>' +
     '<div class="td-field"><span class="td-lbl">Hidden creatures</span>' + _tdSegHTML('hiddenAs', [['off', 'Left off'], ['unknown', 'Shown as ???']]) + '</div>' +
     _tdCheckHTML('ds', 'Party death saves') + _tdCheckHTML('conc', 'Concentration') + _tdCheckHTML('init', 'Initiative numbers');
-  const vis = cbs.filter(c => !c.absent && !_tdOff(c));
-  const names = _tdNames(vis);
-  document.getElementById('tdCreatures').innerHTML = cbs.length
-    ? cbs.filter(c => !c.absent).map(c => _tdCreatureHTML(c, names)).join('')
-    : '<p class="td-hint">Add combatants and they’ll appear here.</p>';
+  const names = _tdNames(cbs.filter(c => !c.absent && !_tdOff(c)));
+  const list = cbs.filter(c => !c.absent);
+  const box = document.getElementById('tdCreatures');
+  const key = list.map(c => [c.id, c.type, c.name, _tdOwnPictureLabel(c), _tdIsLair(c)].join('\u0001')).join('\u0002');
+  if (box.dataset.key !== key) {
+    box.innerHTML = list.length ? list.map(_tdCreatureHTML).join('') : '<p class="td-hint">Add combatants and they’ll appear here.</p>';
+    box.dataset.key = key;
+  }
+  list.forEach(c => { const row = box.querySelector('.td-cr[data-id="' + c.id + '"]'); if (row) _tdPatchCreature(row, c, names, S); });
   const bi = document.getElementById('tdBannerIn');
   if (bi && document.activeElement !== bi) bi.value = _tdBanner;
   document.getElementById('tdBannerClearBtn').hidden = !_tdBanner;
@@ -9513,9 +9576,12 @@ function _tdRenderPop() {
   let b = '';
   if (off) b += `<button type="button" class="td-pop-btn" data-action="tdVis" data-id="${c.id}">📺 Show on the table</button>`;
   else {
-    if (alias || td.nameShown) b += `<button type="button" class="td-pop-btn" data-action="tdName" data-id="${c.id}">${td.nameShown ? 'Hide the name again' : 'Reveal the name'}</button>`;
-    if (td.imgHidden && hasPic) b += `<button type="button" class="td-pop-btn" data-action="tdPicShow" data-id="${c.id}">Reveal the picture</button>`;
-    else if (hasPic) b += `<button type="button" class="td-pop-btn" data-action="tdPicHide" data-id="${c.id}">Hide the picture</button>`;
+    if (alias || td.nameShown) b += `<button type="button" class="td-pop-btn" data-action="tdName" data-id="${c.id}">${td.nameShown
+      ? 'Show \u201c' + escapeHtml((typeof td.alias === 'string' && td.alias.trim()) || 'Lair actions') + '\u201d again'
+      : 'Reveal the name: ' + escapeHtml(c.name)}</button>`;
+    const own = c.avatar ? 'portrait' : 'mini photo';
+    if (td.imgHidden && hasPic) b += `<button type="button" class="td-pop-btn" data-action="tdPicShow" data-id="${c.id}">Show the ${own}</button>`;
+    else if (hasPic) b += `<button type="button" class="td-pop-btn" data-action="tdPicHide" data-id="${c.id}">Hide the ${own}</button>`;
     b += `<button type="button" class="td-pop-btn" data-action="tdVis" data-id="${c.id}">🚫 Hide from the table</button>`;
   }
   b += `<button type="button" class="td-pop-btn td-pop-more" data-action="tdMore" data-id="${c.id}">More settings…</button>`;
@@ -14374,10 +14440,67 @@ function qnSetOpen(open, focus) {
   if (pill) pill.setAttribute('aria-expanded', open ? 'true' : 'false');
   try { localStorage.setItem('enc_qnotes_open', open ? '1' : '0'); } catch(e) {}
   _qnRefresh();
+  _qnKeepOnScreen(true);
   if (open && focus) setTimeout(() => { const i = document.getElementById('qnotesIn'); if (i) i.focus(); }, 0);
   if (!open && hadFocus && pill) pill.focus();
 }
 function qnToggle() { qnSetOpen(!qnIsOpen(), true); }
+// The notes box is never left partly off screen (v1.121). The shared drag code
+// lets a pop-up hang off an edge with only a strip showing; collapsing then left
+// the small pill entirely off screen, and L reopened the box as a sliver. Moved
+// boxes are pulled fully into view after a drag, on resize, and whenever the box
+// opens or collapses; the corrected spot is remembered.
+function qnResetPos() {
+  resetPopPos(_qnEl(), 'enc_qnotes_pos');
+  const i = document.getElementById('qnotesIn');
+  if (i && qnIsOpen()) i.focus();
+}
+// The collapsed pill moves too (v1.121): press and drag it. A press without a
+// drag still opens the box, so the click that ends a drag is swallowed.
+function _qnPillDrag(q, pill) {
+  if (!q || !pill) return;
+  let sx = 0, sy = 0, sl = 0, st = 0, down = false, moved = false;
+  pill.addEventListener('pointerdown', e => {
+    if (window.innerWidth < DRAG_MIN_VW || e.button !== 0) return;
+    const r = q.getBoundingClientRect();
+    sx = e.clientX; sy = e.clientY; sl = r.left; st = r.top; down = true; moved = false;
+    // Captured at once, so a quick drag that leaves the pill is still followed.
+    try { pill.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+  pill.addEventListener('pointermove', e => {
+    if (!down) return;
+    if (!moved && Math.hypot(e.clientX - sx, e.clientY - sy) < 5) return;
+    if (!moved) { moved = true; pill.classList.add('dragging'); }
+    _applyPopPos(q, { left: sl + (e.clientX - sx), top: st + (e.clientY - sy) });
+  });
+  pill.addEventListener('pointerup', () => {
+    if (!down) return;
+    down = false;
+    if (!moved) return;
+    pill.classList.remove('dragging');
+    _qnKeepOnScreen(false);
+    const r = q.getBoundingClientRect();
+    try { localStorage.setItem('enc_qnotes_pos', JSON.stringify({ left: Math.round(r.left), top: Math.round(r.top) })); } catch (e) {}
+    pill.dataset.swallow = '1';
+    setTimeout(() => { delete pill.dataset.swallow; }, 0);
+  });
+  pill.addEventListener('pointercancel', () => { down = false; moved = false; pill.classList.remove('dragging'); });
+  pill.addEventListener('click', e => {
+    if (pill.dataset.swallow !== '1') return;
+    e.stopPropagation(); e.preventDefault(); delete pill.dataset.swallow;
+  });
+}
+function _qnKeepOnScreen(store) {
+  const q = _qnEl();
+  if (!q || q.dataset.dragged !== '1') return;
+  const r = q.getBoundingClientRect(), M = 8;
+  const left = Math.min(Math.max(r.left, M), Math.max(M, window.innerWidth - r.width - M));
+  const top  = Math.min(Math.max(r.top, M), Math.max(M, window.innerHeight - r.height - M));
+  if (Math.abs(left - r.left) < 0.5 && Math.abs(top - r.top) < 0.5) return;
+  q.style.left = Math.round(left) + 'px';
+  q.style.top  = Math.round(top) + 'px';
+  if (store) { try { localStorage.setItem('enc_qnotes_pos', JSON.stringify({ left: Math.round(left), top: Math.round(top) })); } catch(e) {} }
+}
 function qnFocus() {
   if (!qnIsOpen()) { qnSetOpen(true, true); return; }
   const i = document.getElementById('qnotesIn');
@@ -14433,7 +14556,8 @@ function initQuickNotes() {
   q.dataset.open = open ? '1' : '0';
   const pill = document.getElementById('qnotesPill');
   if (pill) pill.setAttribute('aria-expanded', open ? 'true' : 'false');
-  makeDraggable(q, document.getElementById('qnotesBar'), { storeKey: 'enc_qnotes_pos' });
+  makeDraggable(q, document.getElementById('qnotesBar'), { storeKey: 'enc_qnotes_pos', afterMove: () => _qnKeepOnScreen(false) });
+  _qnPillDrag(q, document.getElementById('qnotesPill'));
   if (window.innerWidth >= DRAG_MIN_VW) {
     try {
       const pos = JSON.parse(localStorage.getItem('enc_qnotes_pos') || 'null');
@@ -14441,6 +14565,7 @@ function initQuickNotes() {
     } catch(e) {}
   }
   _qnRefresh();
+  _qnKeepOnScreen(true);
 }
 
 function openLogPanel() {
@@ -16585,7 +16710,7 @@ function closeGuidePanel() {
     <h2 id="g-summary">Session Summary <span style="color:var(--gold);font-size:14px">(v1.40)</span></h2>
     <p>Turn your combat log into a plain-text recap you can keep or share. It lists the current combatants and their HP, how many rounds were fought, and the full combat log grouped by round with timestamps.</p>
     <p><b>Any time:</b> ⋯ More → <b>📝 Session Summary</b> downloads the recap as a <code>.txt</code> file.</p>
-    <p><b>Quick notes <span style="color:var(--gold)">(v1.120)</span>:</b> the <b>📝 Notes</b> pill in the bottom-left corner (or the <b>L</b> key) opens a small floating notes box. Type and press Enter: the note goes into the combat log, stamped with whose turn it is. It doesn't block anything: Next Turn and the other shortcuts keep working whenever you're not typing in it. Drag it by its title bar (double-click the bar to send it home), switch between <b>Notes only</b> and <b>Everything</b>, or close it with Esc. It remembers whether it was open and where you put it.</p>
+    <p><b>Quick notes <span style="color:var(--gold)">(v1.120)</span>:</b> the <b>📝 Notes</b> pill in the bottom-left corner (or the <b>L</b> key) opens a small floating notes box. Type and press Enter: the note goes into the combat log, stamped with whose turn it is. It doesn't block anything: Next Turn and the other shortcuts keep working whenever you're not typing in it. Drag it by its title bar, or drag the 📝 Notes pill when it's collapsed; it always stays fully on screen, and <b>⌂</b> (or double-clicking the bar) sends it back to the corner <span style="color:var(--gold)">(v1.121)</span>. Switch between <b>Notes only</b> and <b>Everything</b>, or close it with Esc. It remembers whether it was open and where you put it.</p>
     <p><b>One log for the whole session <span style="color:var(--gold)">(v1.120)</span>:</b> starting a <b>New Encounter</b> or loading one (Quick Load or the Encounters library) no longer clears the log. A gold divider marks where each fight begins, so a game night reads as one log. When the newest entry is from a previous day, the tracker asks whether to start a <b>fresh log</b>, with an option to export the old one first. <b>🗑 Clear</b> in the Log panel starts fresh at any time.</p>
     <p><b>How the combat log is stored <span style="color:var(--gold)">(v1.45)</span>:</b> the log is saved in your browser together with the encounter, so an accidental page refresh (or closing and reopening the tab) no longer wipes it — your log picks up right where it was. It runs for the whole session and is only cleared when you choose to (see above). It keeps the most recent 2,000 entries (roughly 95 full rounds of a ten-combatant battle — far more than any real session), silently dropping only the oldest beyond that. <b>Recommendation:</b> the in-browser log is working state, not an archive — for a permanent record of a session, export a <b>Session Summary</b>; that file lives on your device and survives anything the browser does. Both exports carry timing <span style="color:var(--gold)">(v1.53)</span>: the Session Summary stamps each entry [HH:MM], and the Log panel offers a family of exports: <b>⬇ .txt</b> (raw line-per-event with full [HH:MM:SS] timestamps), <b>⬇ .md</b> (Markdown with a heading per round — pastes straight into Obsidian or any notes app), <b>⬇ .json</b> (raw entries for scripts and tools), and <b>🤖 AI Recap</b>, which copies the log plus a ready-made prompt to your clipboard — paste it into your AI assistant of choice and get a narrative write-up of the battle.</p>
 
@@ -16609,7 +16734,7 @@ function closeGuidePanel() {
       <li><b>Identical monsters</b> sharing a roll (Grouped initiative) share one row, &ldquo;3 of 5 standing&rdquo;, or get a row each with their own name, number and health: your choice in the panel.</li>
     </ul>
     <h3>Names, pictures and reveals</h3>
-    <p>In the panel&rsquo;s Creatures list, give any creature a name for the players (&ldquo;Old woman&rdquo;) and a placeholder picture: Hooded figure, Horned beast, Claw marks or a question mark. A new name hides the creature&rsquo;s own picture too. The name and the picture reveal separately. During the fight, click the 📺 chip on a card for quick reveals; each reveal is noted in the log. These choices are saved with the encounter, and Undo leaves them alone.</p>
+    <p>In the panel&rsquo;s Creatures list, give any creature a name for the players (&ldquo;Old woman&rdquo;) and a placeholder picture: Hooded figure, Horned beast, Claw marks or a question mark. A new name hides the creature&rsquo;s own picture too. The name and the picture reveal separately: the panel shows both names side by side, the highlighted one being what the players see, and the Picture list offers the creature&rsquo;s own mini photo or portrait as well as the placeholders, so a mini photo can show while the name stays hidden. During the fight, click the 📺 chip on a card for quick reveals; each reveal is noted in the log. These choices are saved with the encounter, and Undo leaves them alone.</p>
     <h3>Curtain, Hold and the banner</h3>
     <ul>
       <li><b>🎭 Curtain:</b> covers the display with a &ldquo;Prepare for battle…&rdquo; screen while you set up.</li>
