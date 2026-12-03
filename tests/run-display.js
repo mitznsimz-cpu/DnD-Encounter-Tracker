@@ -198,7 +198,16 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
   await wait(dm, 150);
   d = await txt(disp);
   t('numbered set with one hidden: the rest renumbered 1, 2 (no gap)', /Goblin 1/.test(d) && /Goblin 2/.test(d) && !/Goblin 3/.test(d), d);
-  await dm.evaluate(() => { tdEdit(cbs.find(x => x.name === 'Goblin 2').id, { off: false }); initRollMode = 'group'; render(); });
+  await dm.evaluate(() => { initRollMode = 'group'; render(); });
+  // Identical monsters: one row with a count, or a row each.
+  await dm.evaluate(() => { tdEdit(cbs.find(x => x.name === 'Goblin 2').id, { off: false }); const g = cbs.find(x => x.name === 'Goblin 3'); g.currentHP = 2; render(); save(); tdSetSetting('groups', 'separate'); });
+  await wait(dm, 150);
+  d = await txt(disp);
+  t('"A row each": every goblin by name, with its own health', /Goblin 1 Healthy/.test(d) && /Goblin 2 Healthy/.test(d) && /Goblin 3 Bloodied/.test(d) && !/standing/.test(d), d);
+  t('…and the setting is remembered', await dm.evaluate(() => JSON.parse(localStorage.getItem('enc_td')).groups === 'separate'));
+  await dm.evaluate(() => { tdSetSetting('groups', 'grouped'); const g = cbs.find(x => x.name === 'Goblin 3'); g.currentHP = 7; render(); save(); });
+  await wait(dm, 150);
+  t('back to one row with a count', /3 of 3 standing/.test(await txt(disp)), await txt(disp));
   await dm.evaluate(() => tdSetSetting('hiddenAs', 'unknown')); await wait(dm, 150);
   t('"???" preset: the hidden creature appears as ??? only', /\?\?\?/.test(await txt(disp)) && !/Ogre/.test(await txt(disp)));
   await dm.evaluate(() => tdSetSetting('hiddenAs', 'off'));
@@ -348,7 +357,7 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
       await dm2.evaluate((i) => { nextTurn(); const g = cbs.find(x => x.name === 'Goblin ' + (1 + i % 3)); if (g && g.currentHP > 1) { g.currentHP -= 1; render(); save(); } }, i);
       await wait(dm2, 40);
     }
-    for (const [k, v] of [['foes', 'damage'], ['foes', 'hidden'], ['party', 'bar'], ['party', 'hidden'], ['hiddenAs', 'unknown'], ['conc', true], ['init', true]]) {
+    for (const [k, v] of [['groups', 'separate'], ['foes', 'status'], ['foes', 'damage'], ['foes', 'hidden'], ['party', 'bar'], ['party', 'hidden'], ['hiddenAs', 'unknown'], ['conc', true], ['init', true]]) {
       await dm2.evaluate(([k, v]) => tdSetSetting(k, v), [k, v]); await wait(dm2, 40);
     }
     await dm2.evaluate(() => { openInitDialog(); initChoose('manual'); }); await wait(dm2, 60);

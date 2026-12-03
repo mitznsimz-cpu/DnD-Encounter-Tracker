@@ -8892,11 +8892,11 @@ function loadEnc() {
 // Per-creature choices live on the combatant as c.td, created only when the DM
 // changes something, so untouched encounters and older saves carry nothing new
 // and older versions simply ignore the field.
-const TD_DEFAULTS = { party: 'exact', foes: 'status', ds: true, conc: false, hiddenAs: 'off',
+const TD_DEFAULTS = { party: 'exact', foes: 'status', ds: true, conc: false, hiddenAs: 'off', groups: 'grouped',
                       init: false, size: 0, font: 'follow', contrast: false, announce: 'animated' };
 const TD_CHOICES  = { party: ['exact', 'bar', 'hidden'], foes: ['hidden', 'status', 'damage', 'exact'],
-                      hiddenAs: ['off', 'unknown'], font: ['follow', 'legible', 'standard'],
-                      announce: ['animated', 'simple', 'off'] };
+                      hiddenAs: ['off', 'unknown'], groups: ['grouped', 'separate'],
+                      font: ['follow', 'legible', 'standard'], announce: ['animated', 'simple', 'off'] };
 const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast'];
 const TD_HP_NAMES = { exact: 'Exact', bar: 'Bar', hidden: 'Hidden', status: 'Status', damage: 'Damage taken' };
 
@@ -9181,9 +9181,10 @@ function _tdRow(c, name, S, curId) {
 }
 
 // Identical creatures acting together (Grouped initiative) share one row with
-// a survivor count. Players never group, and nor do lair cards and timers.
-function _tdGroupKey(c) {
-  if (initRollMode !== 'group' || c.type === 'player' || c.type === 'other') return null;
+// a survivor count, unless the DM wants a row each (some tables call targets by
+// their number). Players never group, and nor do lair cards and timers.
+function _tdGroupKey(c, S) {
+  if (S.groups === 'separate' || initRollMode !== 'group' || c.type === 'player' || c.type === 'other') return null;
   return c.name.replace(/\s+\d+$/, '') + '||' + c.initiative + '||' + (_tdAliasOf(c) || '');
 }
 function _tdGroupRow(members, S, curId) {
@@ -9243,9 +9244,9 @@ function tdBuildSummary() {
   for (let i = 0; i < shown.length; ) {
     const x = shown[i];
     if (x.unknown) { out.rows.push({ id: 'u' + i, kind: 'unknown', name: '???', ph: 'unknown' }); i++; continue; }
-    const gk = _tdGroupKey(x.c);
+    const gk = _tdGroupKey(x.c, S);
     let j = i + 1;
-    if (gk) while (j < shown.length && !shown[j].unknown && _tdGroupKey(shown[j].c) === gk) j++;
+    if (gk) while (j < shown.length && !shown[j].unknown && _tdGroupKey(shown[j].c, S) === gk) j++;
     if (gk && j - i >= 2) { out.rows.push(_tdGroupRow(shown.slice(i, j).map(y => y.c), S, curId)); i = j; continue; }
     out.rows.push(_tdRow(x.c, names.get(x.c.id), S, curId));
     i++;
@@ -9455,6 +9456,8 @@ function _tdRenderPanel() {
     '<div class="td-field"><span class="td-lbl">Party health</span>' + _tdSegHTML('party', [['exact', 'Exact'], ['bar', 'Bar'], ['hidden', 'Hidden']]) + '</div>' +
     '<div class="td-field"><span class="td-lbl">Monster health</span>' + _tdSegHTML('foes', [['hidden', 'Hidden'], ['status', 'Status'], ['damage', 'Damage taken'], ['exact', 'Exact']]) + '</div>' +
     '<p class="td-hint">Status shows Healthy, Bloodied or Defeated. Damage taken shows “12 damage”. Defeated always shows.</p>' +
+    '<div class="td-field"><span class="td-lbl">Identical monsters</span>' + _tdSegHTML('groups', [['grouped', 'One row with a count'], ['separate', 'A row each']]) + '</div>' +
+    '<p class="td-hint">One row shows \u201c3 of 5 standing\u201d for monsters that share a roll (Grouped initiative). A row each shows every one by name and number, with its own health.</p>' +
     '<div class="td-field"><span class="td-lbl">Hidden creatures</span>' + _tdSegHTML('hiddenAs', [['off', 'Left off'], ['unknown', 'Shown as ???']]) + '</div>' +
     _tdCheckHTML('ds', 'Party death saves') + _tdCheckHTML('conc', 'Concentration') + _tdCheckHTML('init', 'Initiative numbers');
   const vis = cbs.filter(c => !c.absent && !_tdOff(c));
@@ -16603,7 +16606,7 @@ function closeGuidePanel() {
       <li><b>Never shown:</b> AC, stat blocks, your notes on cards, the log, XP and difficulty.</li>
       <li><b>Hidden creatures</b> are left off the display, or shown as &ldquo;???&rdquo;. The turn marker never lands on one: during its turn the display stays on the last creature it showed, and its numbered companions are counted without it.</li>
       <li><b>Lair cards</b> show as &ldquo;Lair actions&rdquo;, so they don&rsquo;t give their monster away.</li>
-      <li><b>Identical monsters</b> sharing a roll (Grouped initiative) share one row: &ldquo;3 of 5 standing&rdquo;.</li>
+      <li><b>Identical monsters</b> sharing a roll (Grouped initiative) share one row, &ldquo;3 of 5 standing&rdquo;, or get a row each with their own name, number and health: your choice in the panel.</li>
     </ul>
     <h3>Names, pictures and reveals</h3>
     <p>In the panel&rsquo;s Creatures list, give any creature a name for the players (&ldquo;Old woman&rdquo;) and a placeholder picture: Hooded figure, Horned beast, Claw marks or a question mark. A new name hides the creature&rsquo;s own picture too. The name and the picture reveal separately. During the fight, click the 📺 chip on a card for quick reveals; each reveal is noted in the log. These choices are saved with the encounter, and Undo leaves them alone.</p>
