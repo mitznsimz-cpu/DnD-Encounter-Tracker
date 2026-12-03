@@ -1,0 +1,156 @@
+// Initiative regression test (added v1.120).
+// Roll Initiative opens one dialog with three ways to start a fight: roll
+// everyone (the old roll, still the default), roll monsters and type in the
+// players, or type in everyone. The entry list must hold still while the table
+// calls out rolls, handle blanks deliberately, and land as one undo step. Also
+// pins two fixes that shipped with it: player characters never share a roll,
+// and identical monsters added with a typed initiative all get exactly that
+// number (they used to be spread ±1).
+// Usage: node tests/run-initiative.js <file.html>
+const { chromium } = require('playwright');
+const path = require('path');
+const target = process.argv[2] || 'tracker.html';
+
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const errs = []; page.on('pageerror', e => errs.push(e.message));
+  await page.goto('file://' + path.resolve(target), { waitUntil: 'domcontentloaded' });
+  await page.waitForTimeout(450);
+  await page.evaluate(() => { try { dismissWelcome(); } catch (e) {} });
+
+  const res = [];
+  const t = (name, ok, extra) => res.push([name, !!ok, extra || '']);
+  const ev = (fn, arg) => page.evaluate(fn, arg);
+  const open = () => ev(() => document.getElementById('initModal').classList.contains('on'));
+
+  // A fight with two players, an absent player, three identical goblins, an
+  // ogre, an allied guard and a lair card pinned to 20.
+  const build = () => ev(() => {
+    const mk = (id, name, type, init, extra) => Object.assign({ id, name, type, initiative: init, ac: 12, maxHP: 10, currentHP: 10,
+      tempHP: 0, conditions: [], deathSaves: { success: 0, failure: 0 }, statSlug: null }, extra || {});
+    cbs = [mk(1, 'Lyra', 'player', 0), mk(2, 'Brakka', 'player', 0), mk(3, 'Cora', 'player', 5, { absent: true }),
+           mk(4, 'Goblin 1', 'monster', 0), mk(5, 'Goblin 2', 'monster', 0), mk(6, 'Goblin 3', 'monster', 0),
+           mk(7, 'Ogre', 'monster', 0), mk(8, 'Guard', 'npc', 0), mk(9, 'Lair', 'other', 20)];
+    cbs.forEach(c => ensureCbDefaults(c));
+    uid = 9; round = 1; active = -1; actionHistory = []; updateUndoBtn(); combatLog = [];
+    setInitRollMode('group');
+    try { localStorage.removeItem('enc_init_choice'); } catch (e) {}
+    render();
+  });
+  const inits = () => ev(() => Object.fromEntries(cbs.map(c => [c.name, c.initiative])));
+
+  // ── 1. No combatants: a nudge, no dialog
+  await ev(() => { cbs = []; render(); rollAll(); });
+  t('no combatants: no dialog', !(await open()));
+
+  // ── 2. Fresh fight: dialog, no warning, "Roll everyone" focused
+  await build();
+  await page.click('[data-action="rollAll"]'); await page.waitForTimeout(80);
+  t('Roll Initiative opens the dialog', await open());
+  t('fresh fight: no reset warning', await ev(() => document.getElementById('initWarn').hidden));
+  t('"Roll everyone" is focused by default', await ev(() => document.activeElement.dataset.choice === 'all'));
+  await page.keyboard.press('ArrowDown');
+  t('arrow keys move between choices', await ev(() => document.activeElement.dataset.choice === 'monsters'));
+  await page.keyboard.press('Escape'); await page.waitForTimeout(50);
+  t('Escape closes the dialog and changes nothing', !(await open()) && JSON.stringify(await inits()) === JSON.stringify({ Lyra: 0, Brakka: 0, Cora: 5, 'Goblin 1': 0, 'Goblin 2': 0, 'Goblin 3': 0, Ogre: 0, Guard: 0, Lair: 20 }));
+
+  // ── 3. Roll everyone = the old roll, now one undo step
+  await ev(() => rollAll()); await page.waitForTimeout(50);
+  await page.keyboard.press('Enter'); await page.waitForTimeout(80);
+  let I = await inits();
+  t('Roll everyone: every combatant rolled 1+, lair kept at 20',
+    ['Lyra', 'Brakka', 'Goblin 1', 'Ogre', 'Guard'].every(n => I[n] >= 1) && I.Lair === 20, JSON.stringify(I));
+  t('Roll everyone: identical goblins share one roll', I['Goblin 1'] === I['Goblin 2'] && I['Goblin 2'] === I['Goblin 3']);
+  t('Roll everyone: round 1, no active turn', await ev(() => round === 1 && active === -1));
+  t('Roll everyone: one undo step', await ev(() => actionHistory.length === 1));
+  await ev(() => undo());
+  t('Undo puts the old initiatives back', (await inits()).Lyra === 0);
+
+  // ── 4. In progress: the dialog carries the reset warning
+  await ev(() => { cbs.forEach((c, i) => { if (c.type !== 'other') c.initiative = 20 - i; }); sortInit(true); nextTurn(); rollAll(); });
+  await page.waitForTimeout(50);
+  t('in progress: the dialog warns about the reset', await ev(() => !document.getElementById('initWarn').hidden));
+  await ev(() => closeInitDialog());
+
+  // ── 5. Roll monsters, I'll enter players (grouped)
+  await build();
+  await ev(() => { rollAll(); initChoose('monsters'); }); await page.waitForTimeout(80);
+  const rows = await ev(() => [...document.querySelectorAll('#initRows .init-row')].map(r => ({
+    name: r.querySelector('.init-name').childNodes[0].textContent, tag: (r.querySelector('.init-tag') || {}).textContent || '',
+    val: r.querySelector('input').value })));
+  t('rows: players first (absent player left out), then one row per monster group',
+    rows.map(r => r.name + r.tag).join(',') === 'Lyra,Brakka,Goblin×3,Ogre,Guard', JSON.stringify(rows));
+  t('players blank, monsters pre-rolled', rows.slice(0, 2).every(r => r.val === '') && rows.slice(2).every(r => /^-?\d+$/.test(r.val)));
+  t('count shows what is entered', await ev(() => document.getElementById('initCount').textContent === '3 of 5 entered'));
+  t('first blank box is focused', await ev(() => document.activeElement && document.activeElement.id === 'initIn0'));
+  const orderBefore = await ev(() => cbs.map(c => c.id).join());
+  await page.keyboard.type('17'); await page.keyboard.press('Enter');
+  t('Enter moves to the next box', await ev(() => document.activeElement.id === 'initIn1'));
+  await page.fill('#initIn3', '99');
+  t('nothing re-sorts while typing', (await ev(() => cbs.map(c => c.id).join())) === orderBefore && (await inits()).Lyra === 0);
+  // Brakka left blank → asked; leave at the bottom
+  const histBefore = await ev(() => actionHistory.length);
+  await page.click('#initApplyBtn'); await page.waitForTimeout(80);
+  const ask = await ev(() => document.getElementById('mtzModalBg').classList.contains('on') ? document.getElementById('mtzModalMsg').textContent : '');
+  t('blank roll: asked, naming who is blank', /No roll yet for Brakka\./.test(ask), ask);
+  await ev(() => mtzModalThird()); await page.waitForTimeout(80);
+  I = await inits();
+  t('leave at the bottom: Brakka 0, Lyra 17, the edited Ogre 99', I.Brakka === 0 && I.Lyra === 17 && I.Ogre === 99, JSON.stringify(I));
+  t('goblin group: all three share the row value', I['Goblin 1'] === I['Goblin 2'] && I['Goblin 2'] === I['Goblin 3'] && I['Goblin 1'] === +rows[2].val);
+  t('absent player and lair untouched', I.Cora === 5 && I.Lair === 20);
+  t('sorted once at the end, round 1, no active turn', await ev(() => cbs[0].name === 'Ogre' && cbs[1].name === 'Lair' && cbs.at(-1).name === 'Brakka' && round === 1 && active === -1));
+  t('one undo step and one log line', (await ev(() => actionHistory.length)) === histBefore + 1 &&
+    await ev(() => /^🎲 Initiative set — Lyra 17 · Brakka 0 · Goblin ×3 \d+ · Ogre 99 · Guard \d+ — round reset to 1$/.test(combatLog.at(-1).text)));
+  t('dialog closed afterwards', !(await open()));
+
+  // ── 6. Blank + "Roll for them"
+  await build();
+  await ev(() => { rollAll(); initChoose('monsters'); }); await page.waitForTimeout(50);
+  await page.fill('#initIn0', '12');
+  await page.click('#initApplyBtn'); await page.waitForTimeout(50);
+  await ev(() => mtzModalClose(true)); await page.waitForTimeout(50);
+  I = await inits();
+  t('roll for them: the blank player gets a d20', I.Lyra === 12 && I.Brakka >= 1 && I.Brakka <= 20, JSON.stringify(I));
+
+  // ── 7. Enter everyone myself, individual mode
+  await build();
+  await ev(() => { setInitRollMode('individual'); rollAll(); initChoose('manual'); }); await page.waitForTimeout(80);
+  const n = await ev(() => document.querySelectorAll('#initRows .init-row').length);
+  t('individual mode: one row per creature, all blank', n === 7 && await ev(() => [...document.querySelectorAll('#initRows input')].every(i => i.value === '')));
+  const vals = [15, 3, 11, 10, 9, 18, 7];
+  for (let i = 0; i < vals.length; i++) await page.fill('#initIn' + i, String(vals[i]));
+  await page.click('#initApplyBtn'); await page.waitForTimeout(80);
+  t('all entered: no blank prompt, order follows the typed rolls',
+    !(await ev(() => document.getElementById('mtzModalBg').classList.contains('on'))) &&
+    (await ev(() => cbs.map(c => c.name).join())) === 'Lair,Ogre,Lyra,Goblin 1,Goblin 2,Goblin 3,Guard,Cora,Brakka');
+  await ev(() => { rollAll(); });
+  t('the last choice is remembered', await ev(() => document.activeElement.dataset.choice === 'manual'));
+  await ev(() => { closeInitDialog(); setInitRollMode('group'); });
+
+  // ── 8. Player characters never share a roll in Grouped mode
+  const shared = await ev(() => {
+    const a = { id: 1, name: 'Hero 1', type: 'player', initiative: 0 }, b = { id: 2, name: 'Hero 2', type: 'player', initiative: 0 };
+    let differ = 0;
+    for (let i = 0; i < 40; i++) { rollInitFor([a, b], 'group'); if (a.initiative !== b.initiative) differ++; }
+    return differ;
+  });
+  t('grouped mode: "Hero 1" and "Hero 2" roll separately', shared > 0, 'differed ' + shared + '/40');
+
+  // ── 9. Add form: a typed initiative is used exactly for every copy
+  const added = await ev(() => {
+    cbs = []; uid = 0; render();
+    document.getElementById('fName').value = 'Skeleton'; document.getElementById('fInit').value = '14';
+    document.getElementById('fCount').value = '4'; addCb();
+    return cbs.map(c => c.initiative);
+  });
+  t('Add form ×4 at initiative 14: all exactly 14', added.length === 4 && added.every(v => v === 14), JSON.stringify(added));
+
+  let pass = 0, fail = 0;
+  res.forEach(([name, ok, extra]) => { if (ok) pass++; else { fail++; console.log('  ✗', name, extra); } });
+  if (errs.length) { fail++; console.log('  ✗ page errors:', errs.slice(0, 2).join(' | ')); } else pass++;
+  await browser.close();
+  console.log(`Initiative: ${pass} passed, ${fail} failed (target: ${path.basename(target)})`);
+  if (!fail) console.log('✓ initiative dialog clean');
+  process.exit(fail ? 1 : 0);
+})();
