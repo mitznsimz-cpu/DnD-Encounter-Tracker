@@ -2317,7 +2317,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
         <span class="bulk-cluster-label">Selected</span>
         <span class="bulk-label" id="bulkLabel">0</span>
         <button class="bulk-btn" data-action="selectSameType" title="Select all combatants of the same type">Same Type</button>
-        <button class="bulk-btn red" data-action="clearSelection" title="Deselect all combatants">✕ Clear All</button>
+        <button class="bulk-btn" data-action="clearSelection" title="Deselect everyone (nobody is removed)">✕ Clear Selection</button>
       </div>
 
       <div class="bulk-sep"></div>
@@ -16857,7 +16857,7 @@ function closeGuidePanel() {
     <p>These appear only on creatures whose stat block has the relevant feature, so a plain combatant stays uncluttered. Legendary Resistance isn't a pill — it's already tracked by its own Per Day counter. Recharge stays its own separate tracker.</p>
 
     <h2 id="g-bulk">Group Management &amp; Bulk Actions</h2>
-    <p>Tick 2+ checkboxes to show the bulk action bar. <b>DMG All</b> (full damage), <b>Heal All</b>, <b>½ DMG</b> (half damage, rounded down, for successful saves). Each is a single undo step.</p>
+    <p>Tick 2+ checkboxes to show the bulk action bar. <b>Same Type</b> adds every combatant of the same kind to the selection, and <b>✕ Clear Selection</b> unticks everyone; nobody is removed. <b>DMG All</b> (full damage), <b>Heal All</b>, <b>½ DMG</b> (half damage, rounded down, for successful saves). Each is a single undo step.</p>
     <p><b>Removing several at once</b> <span style="color:var(--gold)">(v1.121)</span>: <b>🗑 Remove</b>, at the end of the bar, takes every selected combatant out of the encounter after one question, as one undo step and one line in the log. Handy for clearing out a defeated group or a wave that ran away. Tick a group&rsquo;s header checkbox to select all of it at once. Whoever is acting keeps the turn; if they&rsquo;re among those removed, the turn passes to the next one still in the fight. The ✕ on a single card can be undone too.</p>
     <p><b>Fireball example:</b> 8 goblins hit for 28. 6 fail the save, 2 succeed. Select the <b>6 who failed</b> → type 28 → DMG All. Then select only the <b>2 who saved</b> → ½ DMG (they take 14). Done in seconds. <i>(Don't include the savers in the first step — that would give them full damage plus the half.)</i></p>
     <p><b>Damage type for the group</b> <span style="color:var(--gold)">(v1.115)</span> — optional, next to the amount box. Leave it on <b>Untyped</b> and nothing changes. Choose a type and each selected creature applies <i>its own</i> stat block: in one Fireball the fire elemental takes nothing, the resistant devil takes half and the goblins take it in full. The choice stays set for both DMG All and ½ DMG (so the failed-then-saved routine needs choosing once) and resets when the turn advances. Conditional defences ("from nonmagical attacks", "damage from spells") are <b>never</b> applied automatically here — the log notes them so you can adjust by hand if they apply.</p>
@@ -17142,6 +17142,9 @@ function closeGuidePanel() {
 
     <h3>How do I apply AoE damage to multiple targets?</h3>
     <p>Tick checkboxes → bulk bar appears → enter damage → <b>DMG All</b> (full) or <b>½ DMG</b> (half, for saves). Fireball example: select the targets who <b>failed</b> the save, DMG All; then select only those who <b>saved</b>, ½ DMG. Optionally set the damage type first and each creature's resistances and immunities apply (see <i>Group Management &amp; Bulk Actions</i>).</p>
+
+    <h3>How do I remove several combatants at once?</h3>
+    <p>Tick them (a group&rsquo;s header checkbox selects the whole group), then press <b>🗑 Remove</b> at the end of the bulk bar and confirm. They all go in one step, with one line in the log, and one Undo brings them all back. To just untick them, use <b>✕ Clear Selection</b> instead.</p>
 
     <h3>How do I set HP for a monster?</h3>
     <p>Click <b>HP ▾</b> on any card to open the HP mode popup: <b>Average HP</b>, <b>Maximum HP</b>, <b>Roll Dice</b>, or <b>Set Value</b> (enter any number). The Monster DB also offers these modes before adding. In the bulk action bar, Set Max HP opens the same popup — dice modes available when at least one selected combatant has a stat block.</p>

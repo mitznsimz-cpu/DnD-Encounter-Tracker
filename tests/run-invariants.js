@@ -618,6 +618,9 @@ t('bulk Remove: one question, one undo step; the card ✕ is undoable and keeps 
   /function removeCb\(id\) \{\n  const c = cbs\.find\(x => x\.id === id\);\n  if \(!c\) return;\n  pushHistory\(\);\n  _removeCombatants/.test(html) &&
   /if \(actC\) active = !ids\.has\(actC\.id\) \? cbs\.indexOf\(actC\)/.test(html));
 
+t('bulk bar: "Clear Selection" deselects, and only Remove is red (v1.121)',
+  /<button class="bulk-btn" data-action="clearSelection"[^>]*>✕ Clear Selection<\/button>/.test(html) && /<button class="bulk-btn red" data-action="bulkRemove"/.test(html));
+
 // ── v1.119: shared files are data, never markup. Log entries, descriptions and
 // loaded encounters once reached the page as raw HTML (run-escape.js proves the
 // behaviour; these stop the obvious regressions at a glance).
