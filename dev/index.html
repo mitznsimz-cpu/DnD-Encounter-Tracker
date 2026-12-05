@@ -1977,6 +1977,14 @@ html:not(.td-on) .td-only{display:none!important}
 .td-size input[type=range]{width:220px}
 .td-size input[type=range].auto{opacity:.5}
 .td-banner-row{display:flex;gap:8px;flex-wrap:wrap}
+.td-curtain{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.td-curtain-ctl{flex:1;min-width:220px}
+.td-curtain-thumb{width:192px;height:108px;flex-shrink:0;border-radius:8px;border:1px solid var(--border2);background:#000 center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--accent-bright);font-family:var(--font-display);font-size:11px;overflow:hidden}
+.td-curtain-thumb.whole{background-size:contain}
+.td-curtain-thumb .tdd-logo{width:38px;height:38px}
+.td-ct-words{padding:0 8px;text-align:center;text-shadow:0 1px 4px #000;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td-curtain-thumb.custom{justify-content:flex-end;padding-bottom:8px}
+.td-grow{flex:1;min-width:160px}
 .td-banner-row .td-in{flex:1;min-width:200px}
 .td-foot-note{font-size:12px;color:var(--text3);margin-right:auto;align-self:center}
 @media (max-width:600px){ .td-cr-grid{grid-template-columns:1fr} .td-lbl{min-width:0;width:100%} }
@@ -2065,6 +2073,12 @@ html.td-display-mode body > :not(#tdRoot){display:none!important}
 .tdd-cover-title{font-family:var(--font-display);font-size:7vh;font-weight:700;color:var(--accent-bright);letter-spacing:.04em;line-height:1.1}
 .tdd-cover-sub{font-size:3vh;color:var(--text2);max-width:70vw}
 .tdd-cover.curtain .tdd-cover-title{animation:tdd-breathe 4s ease-in-out infinite}
+.tdd-cover.has-img{justify-content:flex-end;padding-bottom:9vh;background:#000}
+.tdd-curtain-img{position:absolute;inset:0;background:#000 center/cover no-repeat}
+.tdd-cover.fit-whole .tdd-curtain-img{background-size:contain}
+.tdd-curtain-shade{position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0))}
+.tdd-cover.has-img .tdd-cover-title,.tdd-cover.has-img .tdd-cover-sub{position:relative;z-index:1;text-shadow:0 2px 14px #000,0 0 4px #000}
+.tdd-cover.has-img .tdd-cover-sub{color:#eee}
 @keyframes tdd-breathe{50%{opacity:.55}}
 .tdd-wait{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6vh 1.4vw;max-width:84vw}
 .tdd-wait span{font-family:var(--font-display);font-size:4.4vh;padding:.25em .9em;border:2px solid var(--accent);border-radius:99px;color:var(--text)}
@@ -3272,10 +3286,18 @@ function _tddRender() {
   clearInterval(_tdd.helloTimer); _tdd.helloTimer = null;
   const cover = _tddEl('tddCover'), stage = _tddEl('tddStage');
   if (s.curtain) {
-    cover.className = 'tdd-cover curtain';
-    cover.innerHTML = TD_LOGO_SVG + '<div class="tdd-cover-title">Prepare for battle…</div>' +
-                      '<div class="tdd-cover-sub">MitzNSimz Encounter Tracker</div>';
+    // The DM's own picture, if there is one: filling the screen or shown whole,
+    // with the words over a soft shade (or none at all).
+    const lk = (s.look && typeof s.look === 'object') ? s.look : {};
+    const pic = typeof s.cimg === 'string' && s.cimg;
+    const words = !pic || lk.cwords !== false;
+    cover.className = 'tdd-cover curtain' + (pic ? ' has-img' : '') + (pic && lk.cfit === 'contain' ? ' fit-whole' : '');
+    const title = typeof s.ctitle === 'string' && s.ctitle ? s.ctitle : 'Prepare for battle\u2026';
+    const sub = typeof s.csub === 'string' ? s.csub : 'MitzNSimz Encounter Tracker';
+    cover.innerHTML = (pic ? '<div class="tdd-curtain-img" data-img="' + escapeHtml(pic) + '"></div>' + (words ? '<div class="tdd-curtain-shade"></div>' : '') : TD_LOGO_SVG) +
+      (words ? '<div class="tdd-cover-title">' + escText(title) + '</div>' + (sub ? '<div class="tdd-cover-sub">' + escText(sub) + '</div>' : '') : '');
     cover.hidden = false; stage.hidden = true; _tddEl('tddSplash').hidden = true;
+    _tddImages();
     return;
   }
   if (s.call && typeof s.call === 'object') {
@@ -3541,6 +3563,7 @@ let _tdHold = false, _tdCurtain = false, _tdBanner = '', _tdQnTable = false, _td
 let _tdLastJson = '', _tdHeldState = null, _tdPending = false, _tdShownCurId = null;
 let _tdDisplays = new Set(), _tdMiniTried = new Set();
 let _tdImgKeys = new Map(), _tdImgByKey = new Map(), _tdImgN = 0;
+let _tdCurtainImg = null;                       // the DM's curtain picture (data URI), if any
 let xpRuleset        = '2014';      // '2014' | '2024'
 let _saveFailed      = false;       // true once a save failure has been surfaced to the user
 let _rechargeNeedsRoll = new Set(); // combatant IDs whose expended recharges need rolling
@@ -7371,6 +7394,8 @@ const FIELD_ACTIONS = {
   tdHp:              (el) => tdEdit(+el.dataset.id, { hp: el.value }),
   tdPub:             (el) => tdEdit(+el.dataset.id, { pub: String(el.value || '').trim().slice(0, 140) }),
   tdSizeInput:       (el) => tdSetSetting('size', +el.value),
+  tdCurtainFile:     (el) => tdCurtainChosen(el),
+  tdCurtainText:     (el) => tdSetSetting(el.dataset.set, el.value),
   tdBannerKey:       _enter((el) => tdSetBanner(el.value)),
   // Roll Initiative entry list (v1.120)
   initRowInput:      (el) => initRowInput(el),
@@ -7825,6 +7850,8 @@ const TD_ACTIONS = {
   tdSet:         (el) => tdSetSetting(el.dataset.set, el.dataset.val),
   tdSizeAuto:    () => tdSetSetting('size', 0),
   tdBannerShow:  () => { const i = document.getElementById('tdBannerIn'); if (i) tdSetBanner(i.value); },
+  tdCurtainPick: () => tdPickCurtain(),
+  tdCurtainClear:() => tdClearCurtain(),
   tdBannerClear: () => tdSetBanner(''),
   tdVis:         (el) => tdToggleOff(+el.dataset.id),
   tdName:        (el) => { const c = cbs.find(x => x.id === +el.dataset.id); if (c) tdRevealName(c.id, !(c.td && c.td.nameShown)); },
@@ -8958,11 +8985,15 @@ function loadEnc() {
 // changes something, so untouched encounters and older saves carry nothing new
 // and older versions simply ignore the field.
 const TD_DEFAULTS = { party: 'exact', foes: 'status', ds: true, conc: false, hiddenAs: 'off', groups: 'grouped',
-                      init: false, size: 0, font: 'follow', contrast: false, announce: 'animated' };
+                      init: false, size: 0, font: 'follow', contrast: false, announce: 'animated',
+                      curtainWords: true, curtainFit: 'cover', curtainTitle: '', curtainSub: '' };
 const TD_CHOICES  = { party: ['exact', 'bar', 'hidden'], foes: ['hidden', 'status', 'damage', 'exact'],
                       hiddenAs: ['off', 'unknown'], groups: ['grouped', 'separate'],
-                      font: ['follow', 'legible', 'standard'], announce: ['animated', 'simple', 'off'] };
-const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast'];
+                      font: ['follow', 'legible', 'standard'], announce: ['animated', 'simple', 'off'],
+                      curtainFit: ['cover', 'contain'] };
+const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast', 'curtainWords'];
+const TD_TEXTS    = { curtainTitle: 60, curtainSub: 80 };     // the DM's own curtain words, with their length caps
+const TD_CURTAIN_WORDS = ['Prepare for battle\u2026', 'MitzNSimz Encounter Tracker'];
 const TD_HP_NAMES = { exact: 'Exact', bar: 'Bar', hidden: 'Hidden', status: 'Status', damage: 'Damage taken' };
 
 function _tdS() {
@@ -8977,6 +9008,7 @@ function _tdClean(raw) {
   if (raw && typeof raw === 'object') {
     Object.keys(TD_CHOICES).forEach(k => { if (TD_CHOICES[k].includes(raw[k])) s[k] = raw[k]; });
     TD_FLAGS.forEach(k => { if (typeof raw[k] === 'boolean') s[k] = raw[k]; });
+    Object.keys(TD_TEXTS).forEach(k => { if (typeof raw[k] === 'string') s[k] = raw[k].replace(/\s+/g, ' ').trim().slice(0, TD_TEXTS[k]); });
     const z = Math.round(+raw.size / 5) * 5;
     if (z === 0 || (z >= 75 && z <= 250)) s.size = z;
   }
@@ -9003,6 +9035,7 @@ function tdInit() {
     _tdOnMessage(e.data, e.source);
   });
   window.addEventListener('pagehide', () => _tdPost({ k: 'dm-bye' }));
+  _tdLoadCurtainImg();
   // A display left open from before (this window was reloaded) answers this
   // and is driven again straight away.
   _tdPost({ k: 'dm-hello' });
@@ -9058,7 +9091,12 @@ function tdPublish() {
   if (!_tdLive) return;
   const look = _tdPresentation();
   let s;
-  if (_tdCurtain) s = Object.assign({ v: 1, curtain: true }, look);
+  if (_tdCurtain) {
+    s = Object.assign({ v: 1, curtain: true }, look);
+    if (_tdCurtainImg) s.cimg = _tdImgKey(_tdCurtainImg);
+    const w = _tdCurtainWords();
+    s.ctitle = w[0]; s.csub = w[1];
+  }
   else if (_tdHold && _tdHeldState) s = Object.assign({}, _tdHeldState, look);
   else { s = Object.assign(tdBuildSummary(), look); _tdHeldState = s; }
   const json = JSON.stringify(s);
@@ -9075,7 +9113,8 @@ function _tdPresentation() {
     theme: h.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
     accent: h.getAttribute('data-accent') || 'gold',
     legible: S.font === 'legible' || (S.font === 'follow' && h.getAttribute('data-font') === 'legible'),
-    look: { size: S.size, contrast: S.contrast, announce: S.announce, init: S.init }
+    look: { size: S.size, contrast: S.contrast, announce: S.announce, init: S.init,
+            cwords: S.curtainWords, cfit: S.curtainFit }
   };
 }
 
@@ -9467,6 +9506,81 @@ function _tdSyncDock() {
   bb.title = _tdBanner ? 'Clear the banner on the table display: ' + _tdBanner : '';
 }
 
+// ── Curtain picture ──────────────────────────────────────────────────────
+// The DM's own picture for the curtain: campaign art, a title card, a photo of
+// the table. Same safety model as mini photos and portraits: the file is never
+// kept as it came. It's redrawn on a canvas and only that output is stored (no
+// SVG, no metadata, no hidden payload). It lives in the photo store under its
+// own key, outside the mini-photo library and its limits: one per browser,
+// remembered, and sent to the display by key like any other picture.
+const TD_CURTAIN_KEY = 'td:curtain';
+async function makeCurtainImage(file) {
+  const OK = ['image/png', 'image/jpeg', 'image/webp'];   // no SVG by design
+  if (!file || !OK.includes(file.type)) throw new Error('Unsupported image type (use PNG, JPEG or WebP)');
+  if (file.size > 12 * 1024 * 1024) throw new Error('Image too large (max 12MB)');
+  let bmp;
+  try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch (e) {
+    try { bmp = await createImageBitmap(file); }
+    catch (e2) { throw new Error('Could not read that image'); }
+  }
+  // Fits within 1920 × 1200 (never enlarged), keeping its shape: it fills a screen.
+  const k = Math.min(1, 1920 / bmp.width, 1200 / bmp.height);
+  const w = Math.max(1, Math.round(bmp.width * k)), h = Math.max(1, Math.round(bmp.height * k));
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+  if (bmp.close) bmp.close();
+  const CAP = 700 * 1024;
+  let mime = 'image/webp';
+  let out = c.toDataURL(mime, 0.85);
+  if (!out.startsWith('data:image/webp')) mime = 'image/jpeg';
+  let q = 0.85;
+  out = c.toDataURL(mime, q);
+  while (out.length * 0.75 > CAP && q > 0.4) { q -= 0.1; out = c.toDataURL(mime, q); }
+  return out;
+}
+// The curtain's words: the DM's own, or the standard pair when both are empty.
+// Once the DM writes their own, the standard second line no longer appears
+// unless they type one.
+function _tdCurtainWords() {
+  const S = _tdS();
+  if (!S.curtainTitle && !S.curtainSub) return TD_CURTAIN_WORDS.slice();
+  return [S.curtainTitle || TD_CURTAIN_WORDS[0], S.curtainSub];
+}
+async function _tdLoadCurtainImg() {
+  try {
+    const v = await _photoTx('readonly', st => st.get(TD_CURTAIN_KEY));
+    _tdCurtainImg = (typeof v === 'string' && TD_IMG_RE.test(v)) ? v : null;
+  } catch (e) { _tdCurtainImg = null; }
+  _tdRenderPanel();
+  if (_tdCurtain) { _tdLastJson = ''; tdSchedule(); }
+}
+function tdPickCurtain() {
+  const i = document.getElementById('tdCurtainFile');
+  if (i) { i.value = ''; i.click(); }
+}
+async function tdCurtainChosen(el) {
+  const file = el.files && el.files[0];
+  if (!file) return;
+  try {
+    const uri = await makeCurtainImage(file);
+    await _photoTx('readwrite', st => st.put(uri, TD_CURTAIN_KEY));
+    _tdCurtainImg = uri;
+    _tdRenderPanel(); tdSchedule();
+    mtzToast('Curtain picture saved');
+  } catch (err) {
+    mtzAlert('Could Not Use That Picture', (err && err.message) ? err.message : 'Unknown error reading that image.');
+  }
+  el.value = '';
+}
+async function tdClearCurtain() {
+  try { await _photoTx('readwrite', st => st.delete(TD_CURTAIN_KEY)); } catch (e) {}
+  _tdCurtainImg = null;
+  _tdRenderPanel(); tdSchedule();
+  mtzToast('Back to the standard curtain');
+}
+
 // ── The Table Display panel ──────────────────────────────────────────────
 function tdOpenPanel(focusId) {
   tdInit();
@@ -9590,6 +9704,26 @@ function _tdRenderPanel() {
     box.dataset.key = key;
   }
   list.forEach(c => { const row = box.querySelector('.td-cr[data-id="' + c.id + '"]'); if (row) _tdPatchCreature(row, c, names, S); });
+  const th = document.getElementById('tdCurtainThumb');
+  if (th._src !== _tdCurtainImg || !th.querySelector('.td-ct-words')) {
+    th._src = _tdCurtainImg;
+    th.style.backgroundImage = _tdCurtainImg ? 'url("' + _tdCurtainImg + '")' : '';
+    th.innerHTML = (_tdCurtainImg ? '' : TD_LOGO_SVG) + '<span class="td-ct-words"></span>';
+  }
+  const cw = _tdCurtainWords();
+  th.querySelector('.td-ct-words').textContent = (_tdCurtainImg && !S.curtainWords) ? '' : cw[0];
+  [['tdCurtainTitle', 'curtainTitle'], ['tdCurtainSub', 'curtainSub']].forEach(([id, k]) => {
+    const el = document.getElementById(id);
+    if (el && document.activeElement !== el) el.value = S[k];
+  });
+  th.classList.toggle('custom', !!_tdCurtainImg);
+  th.classList.toggle('whole', S.curtainFit === 'contain');
+  document.getElementById('tdCurtainPickBtn').textContent = _tdCurtainImg ? 'Change picture\u2026' : 'Choose a picture\u2026';
+  document.getElementById('tdCurtainClearBtn').hidden = !_tdCurtainImg;
+  document.getElementById('tdCurtainOpts').innerHTML = _tdCurtainImg
+    ? '<div class="td-field"><span class="td-lbl">Picture</span>' + _tdSegHTML('curtainFit', [['cover', 'Fill the screen'], ['contain', 'Show it whole']]) + '</div>' +
+      _tdCheckHTML('curtainWords', 'Show the words over the picture')
+    : '';
   const bi = document.getElementById('tdBannerIn');
   if (bi && document.activeElement !== bi) bi.value = _tdBanner;
   document.getElementById('tdBannerClearBtn').hidden = !_tdBanner;
@@ -16340,6 +16474,22 @@ function closeGuidePanel() {
       </div>
       <p class="td-hint">Or press 📺 in Quick notes (L) to send a note to the table as you write it.</p>
 
+      <h3 class="td-h">Curtain</h3>
+      <div class="td-curtain">
+        <div class="td-curtain-thumb" id="tdCurtainThumb" aria-hidden="true"></div>
+        <div class="td-curtain-ctl">
+          <div class="td-banner-row">
+            <button class="btn-ghost" id="tdCurtainPickBtn" data-action="tdCurtainPick">Choose a picture…</button>
+            <button class="btn-ghost" id="tdCurtainClearBtn" data-action="tdCurtainClear" hidden>Use the standard curtain</button>
+          </div>
+          <div class="td-field"><span class="td-lbl">Words</span><input class="td-in td-grow" type="text" id="tdCurtainTitle" maxlength="60" placeholder="Prepare for battle…" data-on-change="tdCurtainText" data-set="curtainTitle" aria-label="Words on the curtain"></div>
+          <div class="td-field"><span class="td-lbl">Second line</span><input class="td-in td-grow" type="text" id="tdCurtainSub" maxlength="80" placeholder="MitzNSimz Encounter Tracker" data-on-change="tdCurtainText" data-set="curtainSub" aria-label="Second line on the curtain"></div>
+          <div id="tdCurtainOpts"></div>
+        </div>
+      </div>
+      <input type="file" id="tdCurtainFile" accept="image/png,image/jpeg,image/webp" hidden data-on-change="tdCurtainFile" aria-label="Choose a curtain picture">
+      <p class="td-hint">Your own words, such as the campaign&rsquo;s name and tonight&rsquo;s session; leave both empty for the standard ones. The picture can be campaign art, a title card or a photo of your table: PNG, JPEG or WebP. Like mini photos, it&rsquo;s resized and kept in this browser; nothing is uploaded.</p>
+
       <h3 class="td-h">Size and readability</h3>
       <div class="td-field"><span class="td-lbl">Text size</span>
         <div class="td-size">
@@ -16844,6 +16994,7 @@ function closeGuidePanel() {
     <ul>
       <li><b>Live updates:</b> damage, healing, conditions, new combatants, reveals and turns all show as you make them.</li>
       <li><b>🎭 Curtain</b> covers the display with a &ldquo;Prepare for battle…&rdquo; screen. Lift it and the display shows the fight exactly as it stands; nothing in the fight changes. The curtain stays up across a reload, to be safe.</li>
+      <li><b>Your own curtain:</b> under <b>Curtain</b> in the panel, write your own words, such as the campaign&rsquo;s name and a second line for tonight&rsquo;s session (leave both empty for the standard ones). You can also choose a picture: campaign art, a title card or a photo of your table (PNG, JPEG or WebP). Then choose whether it fills the screen or shows whole, and whether the words appear over it. Like mini photos, the picture is resized and kept in this browser, and nothing is uploaded. <b>Use the standard curtain</b> removes the picture.</li>
       <li><b>⏸ Hold</b> freezes the display while you fix a mistake or add creatures. Let go and every change arrives at once. Size and readability changes still apply while held.</li>
       <li><b>📣 Banner:</b> a message across the top of the display, such as &ldquo;The bridge is collapsing!&rdquo;. Type it under <b>Banner for the table</b> in the panel, or press the 📺 table button in Quick notes (L) before writing a note: the note goes in the log and on the display. Clear it with the toolbar&rsquo;s <b>📣 Clear</b> button or <b>Clear</b> in the panel; a new banner replaces the old one.</li>
       <li><b>Roll for initiative:</b> while you type rolls into the Roll Initiative list (&ldquo;Roll monsters, I&rsquo;ll enter players&rdquo; or &ldquo;Enter everyone myself&rdquo;), the display calls &ldquo;Roll for initiative!&rdquo; and lists the players still to call out their number. Each name drops off as you type it in.</li>

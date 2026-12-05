@@ -291,6 +291,41 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
   t('curtain lifted: the fight shows again', !/Prepare for battle/.test(await txt(disp)) && /Lyra/.test(await txt(disp)));
   t('…with no turn announcement (nothing in the fight changed)', await disp.evaluate(() => document.getElementById('tddSplash').hidden));
   t('…and the tracker\'s turn and round untouched', await dm.evaluate(() => round === 2 && /Lair/.test(cbs[active].name)));
+
+  // The DM's own curtain: words and a picture (v1.121).
+  const CURTAIN_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+  await dm.evaluate(() => tdOpenPanel()); await wait(dm, 100);
+  await dm.fill('#tdCurtainTitle', 'Curse of Strahd'); await dm.locator('#tdCurtainTitle').press('Tab');
+  await dm.fill('#tdCurtainSub', '<b>Session 12</b>'); await dm.locator('#tdCurtainSub').press('Tab');
+  await dm.setInputFiles('#tdCurtainFile', { name: 'art.png', mimeType: 'image/png', buffer: CURTAIN_PNG });
+  await wait(dm, 500);
+  t('curtain picture redrawn on a canvas and kept, outside the mini-photo library', await dm.evaluate(async () =>
+    /^data:image\/(webp|jpeg);base64,/.test(_tdCurtainImg || '') && (await _photoTx('readonly', st => st.get('td:curtain'))) === _tdCurtainImg &&
+    !('td:curtain' in miniIndex) && document.getElementById('tdCurtainThumb').classList.contains('custom')));
+  t('curtain words remembered with the other settings', await dm.evaluate(() => { const v = JSON.parse(localStorage.getItem('enc_td')); return v.curtainTitle === 'Curse of Strahd' && v.curtainSub === '<b>Session 12</b>'; }));
+  await dm.evaluate(() => { tdClosePanel(); tdToggleCurtain(); }); await wait(dm, 450);
+  const cov = () => disp.evaluate(() => { const c = document.getElementById('tddCover'); const im = c.querySelector('.tdd-curtain-img');
+    return { pic: c.classList.contains('has-img') && !!im && /url\("data:image\//.test(im.style.backgroundImage), whole: c.classList.contains('fit-whole'),
+             text: c.innerText.replace(/\s+/g, ' '), b: !!c.querySelector('b'), logo: !!c.querySelector('.tdd-logo') }; });
+  let cv = await cov();
+  t('the curtain shows your picture with your words over it (as text)', cv.pic && /Curse of Strahd/.test(cv.text) && /<b>Session 12<\/b>/.test(cv.text) && !cv.b, JSON.stringify(cv));
+  await dm.evaluate(() => tdSetSetting('curtainFit', 'contain')); await wait(dm, 150);
+  t('"Show it whole" fits the picture inside the screen', (await cov()).whole);
+  await dm.evaluate(() => tdSetSetting('curtainWords', false)); await wait(dm, 150);
+  cv = await cov();
+  t('the words can be left off the picture', cv.pic && !/Curse/.test(cv.text));
+  await dm.evaluate(() => { tdSetSetting('curtainWords', true); tdSetSetting('curtainFit', 'cover'); tdSetSetting('curtainSub', ''); }); await wait(dm, 150);
+  cv = await cov();
+  t('your own words with no second line: the standard line doesn\'t creep back', /Curse of Strahd/.test(cv.text) && !/Encounter Tracker/.test(cv.text), cv.text);
+  await dm.setInputFiles('#tdCurtainFile', { name: 'evil.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>') });
+  await wait(dm, 250);
+  t('an SVG is refused, and the picture you had is kept', await dm.evaluate(() => document.getElementById('mtzModalBg').classList.contains('on') &&
+    /Unsupported image type/.test(document.getElementById('mtzModalMsg').textContent) && !!_tdCurtainImg));
+  await dm.evaluate(() => mtzModalClose(false, true));
+  await dm.evaluate(async () => { tdSetSetting('curtainTitle', ''); await tdClearCurtain(); }); await wait(dm, 250);
+  cv = await cov();
+  t('back to the standard curtain: logo and the standard words', !cv.pic && cv.logo && /Prepare for battle/.test(cv.text) && /MitzNSimz Encounter Tracker/.test(cv.text), JSON.stringify(cv));
+  await dm.evaluate(() => tdToggleCurtain()); await wait(dm, 150);
   await dm.click('#tdDockHold'); await wait(dm, 100);
   await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Green Hag'); c.currentHP = 82; render(); save(); });
   await wait(dm, 150);

@@ -609,6 +609,10 @@ t('table display panel: controls are updated in place, not rebuilt under the poi
 t('table display: a big fight keeps its scroll (rows reused, no smooth scrolling)',
   /function _tddRows\(list, rows, look\)/.test(html) && /_tddFit\(keepTop\);/.test(html) && /#tdRoot,#tdRoot \*\{scroll-behavior:auto!important\}/.test(html) && !/list\.innerHTML = rows\.length \? rows\.map/.test(html));
 
+t('curtain picture: redrawn on a canvas like mini photos, never SVG; the words reach the display as text',
+  /async function makeCurtainImage\(file\) \{\n  const OK = \['image\/png', 'image\/jpeg', 'image\/webp'\];/.test(html) &&
+  /'<div class="tdd-cover-title">' \+ escText\(title\)/.test(html) && /'<div class="tdd-cover-sub">' \+ escText\(sub\)/.test(html));
+
 // ── v1.119: shared files are data, never markup. Log entries, descriptions and
 // loaded encounters once reached the page as raw HTML (run-escape.js proves the
 // behaviour; these stop the obvious regressions at a glance).
