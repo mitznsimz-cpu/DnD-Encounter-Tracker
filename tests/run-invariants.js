@@ -621,6 +621,9 @@ t('bulk Remove: one question, one undo step; the card ✕ is undoable and keeps 
 t('bulk bar: "Clear Selection" deselects, and only Remove is red (v1.122)',
   /<button class="bulk-btn" data-action="clearSelection"[^>]*>✕ Clear Selection<\/button>/.test(html) && /<button class="bulk-btn red" data-action="bulkRemove"/.test(html));
 
+t('bulk bar sits below the notes box, menus and dialogs (v1.123)',
+  /\.bulk-bar\{[^}]*z-index:440;/.test(html) && /\.bulk-bar\.on\{display:flex !important;z-index:440\}/.test(html) && /\.qnotes\{[^}]*z-index:450;/.test(html) && /\.modal-bg\{[^}]*z-index:500/.test(html));
+
 // ── v1.119: shared files are data, never markup. Log entries, descriptions and
 // loaded encounters once reached the page as raw HTML (run-escape.js proves the
 // behaviour; these stop the obvious regressions at a glance).
