@@ -613,6 +613,11 @@ t('curtain picture: redrawn on a canvas like mini photos, never SVG; the words r
   /async function makeCurtainImage\(file\) \{\n  const OK = \['image\/png', 'image\/jpeg', 'image\/webp'\];/.test(html) &&
   /'<div class="tdd-cover-title">' \+ escText\(title\)/.test(html) && /'<div class="tdd-cover-sub">' \+ escText\(sub\)/.test(html));
 
+t('bulk Remove: one question, one undo step; the card ✕ is undoable and keeps the turn (v1.121)',
+  /data-action="bulkRemove"/.test(html) && /bulkRemove:      \(\)      => bulkRemove\(\),/.test(html) &&
+  /function removeCb\(id\) \{\n  const c = cbs\.find\(x => x\.id === id\);\n  if \(!c\) return;\n  pushHistory\(\);\n  _removeCombatants/.test(html) &&
+  /if \(actC\) active = !ids\.has\(actC\.id\) \? cbs\.indexOf\(actC\)/.test(html));
+
 // ── v1.119: shared files are data, never markup. Log entries, descriptions and
 // loaded encounters once reached the page as raw HTML (run-escape.js proves the
 // behaviour; these stop the obvious regressions at a glance).

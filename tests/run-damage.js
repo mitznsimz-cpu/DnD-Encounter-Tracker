@@ -1,4 +1,4 @@
-// Damage regression test (added v1.115).
+// Damage regression test (added v1.115); bulk Remove and the card ✕ added v1.121.
 // Every damage and healing button — card DMG/HEAL/Enter, bulk DMG All, ½ DMG,
 // Heal All — now runs through one core (_dealDamage / _healCb), with optional
 // damage types layered on top. This pins the behaviour that matters at the
@@ -169,6 +169,35 @@ const target = process.argv[2] || 'tracker.html';
     t('2024: DC capped at 30', pop().dc === 30, pop().dc);
     t('ruleset is remembered', localStorage.getItem('enc_xpRuleset') === '2024');
     setXPRuleset('2014');
+
+    // ── Bulk Remove, and the card's ✕ (v1.121) ─────────────────────
+    const ids = () => cbs.map(c => c.id).join(',');
+    const modal = () => document.getElementById('mtzModalBg').classList.contains('on');
+    reset(); active = 2;                                  // the Mage is acting
+    [1, 4].forEach(i => selectedIds.add(i)); updateBulkBar();
+    t('bulk bar has a Remove button', !!document.querySelector('#bulkBar [data-action="bulkRemove"]'));
+    bulkRemove();
+    t('Remove asks first, naming who goes', modal() && document.getElementById('mtzModalHdr').textContent === 'Remove 2 combatants?' &&
+      /Fire Elemental and Goblin/.test(document.getElementById('mtzModalMsg').textContent), document.getElementById('mtzModalMsg').textContent);
+    mtzModalClose(false, true);
+    t('cancel leaves everyone in', !modal() && ids() === '1,2,3,4,5,6' && selectedIds.size === 2);
+    bulkRemove(); mtzModalClose(true);
+    t('Remove takes the whole selection out', ids() === '2,3,5,6', ids());
+    t('…the acting creature keeps the turn', cbs[active].id === 3, cbs[active] && cbs[active].name);
+    t('…one log line names them all', combatLog.filter(e => /Removed from encounter: Fire Elemental, Goblin/.test(e.text)).length === 1);
+    t('…the selection empties and the bar closes', selectedIds.size === 0 && !document.getElementById('bulkBar').classList.contains('on'));
+    undo();
+    t('one Undo brings them all back, turn unchanged', ids() === '1,2,3,4,5,6' && cbs[active].id === 3, ids());
+    reset(); active = 2; [3, 4].forEach(i => selectedIds.add(i)); bulkRemove(); mtzModalClose(true);
+    t('removing the acting creature passes the turn to the next one still here', cbs[active].id === 5, cbs[active] && cbs[active].name);
+    reset(); active = 3;                                  // the Goblin is acting
+    removeCb(1);
+    t('card ✕ above the acting creature no longer moves the turn', cbs[active].id === 4, cbs[active] && cbs[active].name);
+    undo();
+    t('card ✕ can be undone', ids() === '1,2,3,4,5,6' && cbs[active].id === 4);
+    reset(); [5, 6].forEach(i => selectedIds.add(i)); C(5).name = '<img src=x onerror="window.__pwn=1">'; bulkRemove();
+    t('names in the question are text', !document.querySelector('#mtzModalMsg img') && window.__pwn === undefined);
+    mtzModalClose(false, true);
     return res;
   });
 

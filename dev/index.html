@@ -2359,6 +2359,14 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
         <button class="bulk-btn" data-action="bulkSetInit">Set</button>
       </div>
 
+      <div class="bulk-sep"></div>
+
+      <!-- Encounter cluster (v1.121) -->
+      <div class="bulk-cluster">
+        <span class="bulk-cluster-label">Encounter</span>
+        <button class="bulk-btn red" data-action="bulkRemove" title="Remove the selected combatants from the encounter (Undo brings them back)">🗑 Remove</button>
+      </div>
+
     </div>
   </div>
   <div class="list-row" id="listRow">
@@ -4922,14 +4930,49 @@ function addCb() {
   render(); save();
 }
 
+// Take combatants out of the encounter (v1.121). The acting creature keeps its
+// turn if it stays; if it goes, the turn passes to the next one still here.
+// Before this, removing anyone listed above the acting creature moved the turn
+// on by one, because the turn is held as a position in the list.
+function _removeCombatants(ids) {
+  const gone = cbs.filter(c => ids.has(c.id));
+  if (!gone.length) return gone;
+  const actC = active >= 0 ? cbs[active] : null;
+  const nextC = actC && ids.has(actC.id) ? cbs.slice(cbs.indexOf(actC) + 1).find(c => !ids.has(c.id)) || null : null;
+  cbs = cbs.filter(c => !ids.has(c.id));
+  gone.forEach(c => selectedIds.delete(c.id));
+  if (actC) active = !ids.has(actC.id) ? cbs.indexOf(actC) : nextC ? cbs.indexOf(nextC) : cbs.length - 1;
+  if (!cbs.length) active = -1;
+  return gone;
+}
+
+// The card's ✕. One undo step (it had none before v1.121).
 function removeCb(id) {
-  const i = cbs.findIndex(c=>c.id===id);
-  if (i < 0) return;
-  const name = cbs[i].name;
-  logEvent('note', '➖ ' + name + ' removed from encounter');
-  cbs.splice(i,1);
-  if (active>=cbs.length) active=cbs.length-1;
-  render(); save();
+  const c = cbs.find(x => x.id === id);
+  if (!c) return;
+  pushHistory();
+  _removeCombatants(new Set([id]));
+  logEvent('note', '➖ ' + c.name + ' removed from encounter');
+  render(); save(); updateBulkBar();
+}
+
+// The bulk bar's Remove (v1.121): the whole selection in one go, after one
+// question, as one undo step and one log line.
+function bulkRemove() {
+  const sel = cbs.filter(c => selectedIds.has(c.id));
+  if (!sel.length) return;
+  const names = sel.map(c => c.name);
+  const list = names.length <= 6 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]
+                                  : names.slice(0, 5).join(', ') + ' and ' + (names.length - 5) + ' more';
+  mtzConfirm('Remove ' + sel.length + ' combatants?',
+    'This takes ' + list + ' out of the encounter. Undo brings them back.',
+    () => {
+      pushHistory();
+      const gone = _removeCombatants(new Set(sel.map(c => c.id)));
+      logEvent('note', '➖ Removed from encounter: ' + gone.map(c => c.name).join(', '));
+      render(); save(); updateBulkBar();
+      mtzToast(gone.length + ' removed. Undo brings them back.');
+    }, { confirmText: 'Remove', danger: true });
 }
 
 function recordDmgTaken(c, amt) {
@@ -7202,6 +7245,7 @@ const BULK_ACTIONS = {
   bulkMaxHP:       (el, e) => bulkMaxHP(e),
   bulkRerollInit:  ()      => bulkRerollInit(),
   bulkSetInit:     ()      => bulkSetInit(),
+  bulkRemove:      ()      => bulkRemove(),
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -16814,6 +16858,7 @@ function closeGuidePanel() {
 
     <h2 id="g-bulk">Group Management &amp; Bulk Actions</h2>
     <p>Tick 2+ checkboxes to show the bulk action bar. <b>DMG All</b> (full damage), <b>Heal All</b>, <b>½ DMG</b> (half damage, rounded down, for successful saves). Each is a single undo step.</p>
+    <p><b>Removing several at once</b> <span style="color:var(--gold)">(v1.121)</span>: <b>🗑 Remove</b>, at the end of the bar, takes every selected combatant out of the encounter after one question, as one undo step and one line in the log. Handy for clearing out a defeated group or a wave that ran away. Tick a group&rsquo;s header checkbox to select all of it at once. Whoever is acting keeps the turn; if they&rsquo;re among those removed, the turn passes to the next one still in the fight. The ✕ on a single card can be undone too.</p>
     <p><b>Fireball example:</b> 8 goblins hit for 28. 6 fail the save, 2 succeed. Select the <b>6 who failed</b> → type 28 → DMG All. Then select only the <b>2 who saved</b> → ½ DMG (they take 14). Done in seconds. <i>(Don't include the savers in the first step — that would give them full damage plus the half.)</i></p>
     <p><b>Damage type for the group</b> <span style="color:var(--gold)">(v1.115)</span> — optional, next to the amount box. Leave it on <b>Untyped</b> and nothing changes. Choose a type and each selected creature applies <i>its own</i> stat block: in one Fireball the fire elemental takes nothing, the resistant devil takes half and the goblins take it in full. The choice stays set for both DMG All and ½ DMG (so the failed-then-saved routine needs choosing once) and resets when the turn advances. Conditional defences ("from nonmagical attacks", "damage from spells") are <b>never</b> applied automatically here — the log notes them so you can adjust by hand if they apply.</p>
     <div class="tip">💡 Use +1 button on any monster card to add a reinforcement of the same type mid-combat.</div>
