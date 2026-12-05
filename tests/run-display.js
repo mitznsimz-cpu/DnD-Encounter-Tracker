@@ -393,12 +393,17 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
   t('the summary names pictures by key only', await dm.evaluate(() => {
     const st = __sent.filter(m => m.k === 'state'); const last = st.at(-1);
     return !JSON.stringify(last).includes('data:image') && __sent.some(m => m.k === 'img' && /^data:image\/png/.test(m.uri)); }));
+  t('Now shows the acting creature\'s portrait; Up next shows a disguised one\'s placeholder', (await nowName(disp)) === 'Lyra' && await disp.evaluate((png) => {
+    const nf = document.getElementById('tddNowFace'), xf = document.getElementById('tddNextFace'), im = nf.querySelector('[data-img]');
+    return !nf.hidden && !!im && im.style.backgroundImage.includes(png.slice(0, 40)) && !xf.hidden && !!xf.querySelector('.tdd-img.ph svg'); }, PNG));
   await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Lyra'); tdSetAlias(c.id, 'Masked stranger'); });
   await wait(dm, 200);
+  t('…and the placeholder too once the portrait is hidden', await disp.evaluate(() => !!document.querySelector('#tddNowFace .tdd-img.ph') && !document.querySelector('#tddNowFace [data-img]')));
   t('a new alias hides the portrait as well', await disp.evaluate(() => {
     const r = [...document.querySelectorAll('.tdd-row')].find(x => /Masked stranger/.test(x.textContent)); return !!r && !!r.querySelector('.tdd-img.ph') && !r.querySelector('[data-img]'); }));
   await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Lyra'); tdSetAlias(c.id, ''); tdRevealPicture(c.id, true); delete c.avatar; render(); save(); });
   await wait(dm, 150);
+  t('no picture, no face at the top (initials aren\'t repeated there)', await disp.evaluate(() => document.getElementById('tddNowFace').hidden));
 
   // A mini photo is a choice in the Picture list, and can show while the name is hidden.
   await dm.evaluate(async (png) => {

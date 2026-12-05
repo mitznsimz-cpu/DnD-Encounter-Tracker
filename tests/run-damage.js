@@ -1,4 +1,4 @@
-// Damage regression test (added v1.115); bulk Remove and the card ✕ added v1.121.
+// Damage regression test (added v1.115); bulk Remove and the card ✕ added v1.122.
 // Every damage and healing button — card DMG/HEAL/Enter, bulk DMG All, ½ DMG,
 // Heal All — now runs through one core (_dealDamage / _healCb), with optional
 // damage types layered on top. This pins the behaviour that matters at the
@@ -170,7 +170,7 @@ const target = process.argv[2] || 'tracker.html';
     t('ruleset is remembered', localStorage.getItem('enc_xpRuleset') === '2024');
     setXPRuleset('2014');
 
-    // ── Bulk Remove, and the card's ✕ (v1.121) ─────────────────────
+    // ── Bulk Remove, and the card's ✕ (v1.122) ─────────────────────
     const ids = () => cbs.map(c => c.id).join(',');
     const modal = () => document.getElementById('mtzModalBg').classList.contains('on');
     reset(); active = 2;                                  // the Mage is acting

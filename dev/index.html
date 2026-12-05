@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.121 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.122 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -2010,13 +2010,17 @@ html.td-display-mode body > :not(#tdRoot){display:none!important}
 #tdRoot.tdd-idle,#tdRoot.tdd-idle *{cursor:none}
 .tdd-stage{flex:1;display:flex;flex-direction:column;min-height:0;padding:2.4vh 3vw 2vh}
 .tdd-banner{font-family:var(--font-display);font-size:calc(2.8vh*var(--hs));color:var(--on-accent);background:var(--accent);border-radius:1vh;padding:1vh 2vw;margin-bottom:1.8vh;text-align:center;letter-spacing:.02em;line-height:1.25}
-.tdd-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:3vw;padding-bottom:1.4vh;border-bottom:2px solid var(--border2)}
+.tdd-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:3vw;padding-bottom:1.4vh;border-bottom:2px solid var(--border2)}
+.tdd-face{flex-shrink:0;display:inline-flex}
+.tdd-face .tdd-img{width:calc(9vh*var(--hs));height:calc(9vh*var(--hs));border-radius:1vh;border:2px solid var(--accent)}
+.tdd-face.sm .tdd-img{width:calc(6vh*var(--hs));height:calc(6vh*var(--hs));border:1px solid var(--border2)}
+.tdd-now-txt,.tdd-next-txt{min-width:0}
 .tdd-round{font-family:var(--font-display);font-size:calc(2.6vh*var(--hs));color:var(--text2);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .tdd-lbl{display:block;font-size:calc(1.6vh*var(--hs));letter-spacing:.14em;text-transform:uppercase;color:var(--text3);min-height:1em}
-.tdd-now{min-width:0}
+.tdd-now{min-width:0;display:flex;align-items:center;gap:1.4vw}
 .tdd-now-name{display:block;font-family:var(--font-display);font-weight:700;font-size:calc(5.4vh*var(--hs));color:var(--accent-bright);line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tdd-now-conds{display:flex;flex-wrap:wrap;gap:.35em .5em;margin-top:.5vh;font-size:calc(2.1vh*var(--hs))}
-.tdd-next{text-align:right;max-width:32vw;min-width:0}
+.tdd-next{text-align:right;max-width:36vw;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:1vw}
 .tdd-next-name{display:block;font-family:var(--font-display);font-size:calc(3.2vh*var(--hs));color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tdd-timer{display:flex;align-items:center;gap:1.4vw;margin-top:1.4vh}
 .tdd-timer-track{flex:1;height:calc(1.3vh*var(--hs));background:var(--bg4);border-radius:99px;overflow:hidden}
@@ -2194,7 +2198,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.121</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.122</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2361,7 +2365,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
 
       <div class="bulk-sep"></div>
 
-      <!-- Encounter cluster (v1.121) -->
+      <!-- Encounter cluster (v1.122) -->
       <div class="bulk-cluster">
         <span class="bulk-cluster-label">Encounter</span>
         <button class="bulk-btn red" data-action="bulkRemove" title="Remove the selected combatants from the encounter (Undo brings them back)">🗑 Remove</button>
@@ -2596,7 +2600,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.121</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.122</p>
   </div>
   <div class="help-body">
 
@@ -3108,8 +3112,8 @@ function tdDisplayBoot() {
       '<div class="tdd-banner" id="tddBanner" hidden></div>' +
       '<div class="tdd-head">' +
         '<div class="tdd-round" id="tddRound"></div>' +
-        '<div class="tdd-now"><span class="tdd-lbl" id="tddNowLbl">Now</span><span class="tdd-now-name" id="tddNow"></span><span class="tdd-now-conds" id="tddNowConds"></span></div>' +
-        '<div class="tdd-next"><span class="tdd-lbl">Up next</span><span class="tdd-next-name" id="tddNext"></span></div>' +
+        '<div class="tdd-now"><span class="tdd-face" id="tddNowFace" hidden></span><div class="tdd-now-txt"><span class="tdd-lbl" id="tddNowLbl">Now</span><span class="tdd-now-name" id="tddNow"></span><span class="tdd-now-conds" id="tddNowConds"></span></div></div>' +
+        '<div class="tdd-next"><span class="tdd-face sm" id="tddNextFace" hidden></span><div class="tdd-next-txt"><span class="tdd-lbl">Up next</span><span class="tdd-next-name" id="tddNext"></span></div></div>' +
       '</div>' +
       '<div class="tdd-timer" id="tddTimer" hidden><div class="tdd-timer-track"><div class="tdd-timer-bar" id="tddTimerBar"></div></div><span class="tdd-timer-txt" id="tddTimerTxt"></span></div>' +
       '<div class="tdd-list" id="tddList"></div>' +
@@ -3325,6 +3329,8 @@ function _tddRender() {
   _tddEl('tddRound').textContent = s.now ? 'Round ' + (s.round | 0) : '';
   _tddEl('tddNowLbl').textContent = s.now ? 'Now' : '';
   _tddEl('tddNow').textContent = s.now && s.now.name ? s.now.name : 'Get ready…';
+  _tddFace(_tddEl('tddNowFace'), s.now);
+  _tddFace(_tddEl('tddNextFace'), s.next);
   const nc = _tddEl('tddNowConds');
   nc.innerHTML = s.now ? _tddCondsHTML(s.now.conds) : '';
   nc.hidden = !nc.innerHTML;
@@ -3344,6 +3350,20 @@ function _tddRender() {
   _tddFit(keepTop);
   const cur = list.querySelector('.tdd-row.cur');
   _tddKeepCurInView(!!cur && cur.dataset.row !== prevCurId);
+}
+
+// Now and Up next carry the creature's picture when it has one: its portrait or
+// mini photo, or its placeholder while it's disguised (v1.122). Initials alone
+// aren't repeated up there. Rebuilt only when the picture changes.
+function _tddFace(el, f) {
+  if (!el) return;
+  const ph = f && typeof f.ph === 'string' && Object.prototype.hasOwnProperty.call(TD_SILHOUETTES, f.ph) ? f.ph : '';
+  const img = f && typeof f.img === 'string' ? f.img : '';
+  const key = img ? 'i:' + img : ph ? 'p:' + ph : '';
+  el.hidden = !key;
+  if (el._key === key) return;
+  el._key = key;
+  el.innerHTML = key ? _tddImgHTML(img ? { img } : { ph }) : '';
 }
 
 function _tddRows(list, rows, look) {
@@ -4930,7 +4950,7 @@ function addCb() {
   render(); save();
 }
 
-// Take combatants out of the encounter (v1.121). The acting creature keeps its
+// Take combatants out of the encounter (v1.122). The acting creature keeps its
 // turn if it stays; if it goes, the turn passes to the next one still here.
 // Before this, removing anyone listed above the acting creature moved the turn
 // on by one, because the turn is held as a position in the list.
@@ -4946,7 +4966,7 @@ function _removeCombatants(ids) {
   return gone;
 }
 
-// The card's ✕. One undo step (it had none before v1.121).
+// The card's ✕. One undo step (it had none before v1.122).
 function removeCb(id) {
   const c = cbs.find(x => x.id === id);
   if (!c) return;
@@ -4956,7 +4976,7 @@ function removeCb(id) {
   render(); save(); updateBulkBar();
 }
 
-// The bulk bar's Remove (v1.121): the whole selection in one go, after one
+// The bulk bar's Remove (v1.122): the whole selection in one go, after one
 // question, as one undo step and one log line.
 function bulkRemove() {
   const sel = cbs.filter(c => selectedIds.has(c.id));
@@ -13416,10 +13436,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.121] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.122] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.121)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.121] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.122)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.122] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -16606,7 +16626,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.121</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.122</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -16858,7 +16878,7 @@ function closeGuidePanel() {
 
     <h2 id="g-bulk">Group Management &amp; Bulk Actions</h2>
     <p>Tick 2+ checkboxes to show the bulk action bar. <b>Same Type</b> adds every combatant of the same kind to the selection, and <b>✕ Clear Selection</b> unticks everyone; nobody is removed. <b>DMG All</b> (full damage), <b>Heal All</b>, <b>½ DMG</b> (half damage, rounded down, for successful saves). Each is a single undo step.</p>
-    <p><b>Removing several at once</b> <span style="color:var(--gold)">(v1.121)</span>: <b>🗑 Remove</b>, at the end of the bar, takes every selected combatant out of the encounter after one question, as one undo step and one line in the log. Handy for clearing out a defeated group or a wave that ran away. Tick a group&rsquo;s header checkbox to select all of it at once. Whoever is acting keeps the turn; if they&rsquo;re among those removed, the turn passes to the next one still in the fight. The ✕ on a single card can be undone too.</p>
+    <p><b>Removing several at once</b> <span style="color:var(--gold)">(v1.122)</span>: <b>🗑 Remove</b>, at the end of the bar, takes every selected combatant out of the encounter after one question, as one undo step and one line in the log. Handy for clearing out a defeated group or a wave that ran away. Tick a group&rsquo;s header checkbox to select all of it at once. Whoever is acting keeps the turn; if they&rsquo;re among those removed, the turn passes to the next one still in the fight. The ✕ on a single card can be undone too.</p>
     <p><b>Fireball example:</b> 8 goblins hit for 28. 6 fail the save, 2 succeed. Select the <b>6 who failed</b> → type 28 → DMG All. Then select only the <b>2 who saved</b> → ½ DMG (they take 14). Done in seconds. <i>(Don't include the savers in the first step — that would give them full damage plus the half.)</i></p>
     <p><b>Damage type for the group</b> <span style="color:var(--gold)">(v1.115)</span> — optional, next to the amount box. Leave it on <b>Untyped</b> and nothing changes. Choose a type and each selected creature applies <i>its own</i> stat block: in one Fireball the fire elemental takes nothing, the resistant devil takes half and the goblins take it in full. The choice stays set for both DMG All and ½ DMG (so the failed-then-saved routine needs choosing once) and resets when the turn advances. Conditional defences ("from nonmagical attacks", "damage from spells") are <b>never</b> applied automatically here — the log notes them so you can adjust by hand if they apply.</p>
     <div class="tip">💡 Use +1 button on any monster card to add a reinforcement of the same type mid-combat.</div>
@@ -17010,7 +17030,7 @@ function closeGuidePanel() {
 
     <h3>What the players see</h3>
     <ul>
-      <li><b>Across the top:</b> the round, who&rsquo;s acting <b>now</b> (with its conditions underneath) and who&rsquo;s <b>up next</b>, with the turn timer&rsquo;s countdown underneath when More ▸ Turn Timer is on. A banner, if you send one, runs above them.</li>
+      <li><b>Across the top:</b> the round, who&rsquo;s acting <b>now</b> (with its conditions underneath) and who&rsquo;s <b>up next</b>, each with its picture when it has one, with the turn timer&rsquo;s countdown underneath when More ▸ Turn Timer is on. A banner, if you send one, runs above them.</li>
       <li><b>The turn order:</b> each creature with its picture, name, health and conditions. The acting creature is marked with an arrow and an outline; defeated creatures are struck through.</li>
       <li><b>A turn announcement</b> each time a new turn starts: the creature&rsquo;s picture and &ldquo;Brakka&rsquo;s turn&rdquo; for a couple of seconds.</li>
       <li>The display follows this screen&rsquo;s <b>theme and accent</b>, and its <b>Hide defeated</b> setting (H). Absent players are left off, as they are out of the turn order.</li>
