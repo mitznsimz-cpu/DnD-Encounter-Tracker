@@ -144,7 +144,25 @@ const url = 'file://' + path.resolve(target);
   t('a plain click on the pill still opens the box, fully on screen', await ev(() => qnIsOpen()) && await inView());
   await page.click('#qnotesPanel [data-action="qnHome"]'); await page.waitForTimeout(50);
   t('⌂ sends it back to the corner and forgets the spot', await ev(() => { const r = document.getElementById('qnotes').getBoundingClientRect(); return r.left < 30 && innerHeight - r.bottom < 40 && !localStorage.getItem('enc_qnotes_pos') && document.getElementById('qnotes').dataset.dragged === undefined; }));
-  await ev(() => qnSetOpen(false));
+  // v1.123: a notes box moved low on the screen floats above the bulk bar, and
+  // dialogs cover both (the bar used to sit at layer 9999, over everything).
+  const layers = await ev(async () => {
+    loadSampleEncounter(); qnSetOpen(true);
+    toggleSelect(cbs[0].id); toggleSelect(cbs[1].id);
+    await new Promise(r => setTimeout(r, 200));
+    const q = document.getElementById('qnotes'), bar = document.getElementById('bulkBar').getBoundingClientRect();
+    _applyPopPos(q, { left: 300, top: bar.top - 20 });          // overlapping the bar
+    const i = document.getElementById('qnotesIn').getBoundingClientRect();
+    const onTop = !!document.elementFromPoint(i.left + i.width / 2, i.top + i.height / 2).closest('#qnotes');
+    mtzAlert('Layer check', 'x');
+    const b2 = document.getElementById('bulkBar').getBoundingClientRect();
+    const dimmed = !!document.elementFromPoint(b2.left + 20, b2.bottom - 10).closest('#mtzModalBg');
+    mtzModalClose(true);
+    clearSelection(); resetPopPos(q, 'enc_qnotes_pos'); qnSetOpen(false);
+    return { onTop, dimmed, barOn: bar.height > 0 };
+  });
+  t('the notes box floats above the bulk-actions bar', layers.barOn && layers.onTop, JSON.stringify(layers));
+  t('a dialog covers the bulk-actions bar too', layers.dimmed, JSON.stringify(layers));
 
   // ── 6. Phone: full width, above the bulk-actions bar
   const ph = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });

@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.122 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.123 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -257,9 +257,14 @@ html[data-theme="light"] .btn-next:hover{background:var(--gold2);color:var(--bg)
 .cb.selected{border-color:var(--gold);background:var(--bg3)}
 .cb-check{display:flex;align-items:flex-start;padding-top:13px}
 .cb-check input[type=checkbox]{width:14px;height:14px;cursor:pointer;accent-color:var(--gold)}
-/* BULK ACTION BAR */
-.bulk-bar{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg3);border-top:2px solid var(--gold);padding:16px 20px;gap:10px;flex-wrap:wrap;align-items:center;z-index:9999;box-shadow:0 -4px 16px var(--shadow);min-height:64px}
-.bulk-bar.on{display:flex !important;z-index:9999}
+/* BULK ACTION BAR
+   Layer 440 (v1.123; it was 9999): above the cards and the side panels (≤402),
+   below the quick-notes box (450), menus and every dialog (500+). At 9999 it
+   covered a notes box moved low on the screen, and sat undimmed on top of
+   dialogs, its own Remove question included. Toasts and the pop-ups it opens
+   (damage type, concentration check) stay above it. */
+.bulk-bar{display:none;position:fixed;bottom:0;left:0;right:0;background:var(--bg3);border-top:2px solid var(--gold);padding:16px 20px;gap:10px;flex-wrap:wrap;align-items:center;z-index:440;box-shadow:0 -4px 16px var(--shadow);min-height:64px}
+.bulk-bar.on{display:flex !important;z-index:440}
 .bulk-label{font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:12px;color:var(--gold);letter-spacing:.04em;margin-right:4px}
 .bulk-input{width:64px;height:34px;background:var(--bg4);border:1px solid var(--border2);border-radius:4px;color:var(--text);font-size:14px;text-align:center;font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;padding:0 4px}
 .bulk-btn{font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:12px;cursor:pointer;border-radius:5px;padding:7px 14px;border:1px solid var(--border2);background:transparent;color:var(--text2);letter-spacing:.03em;transition:all .15s;white-space:nowrap}
@@ -2198,7 +2203,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.122</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.123</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2600,7 +2605,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.122</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.123</p>
   </div>
   <div class="help-body">
 
@@ -13436,10 +13441,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.122] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.123] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.122)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.122] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.123)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.123] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -16626,7 +16631,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.122</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.123</p>
   </div>
   <div class="guide-body" id="guideBody">
 
