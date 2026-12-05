@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.121</title>
+<title>MitzNSimz D&D Encounter Tracker v1.122</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -1977,6 +1977,14 @@ html:not(.td-on) .td-only{display:none!important}
 .td-size input[type=range]{width:220px}
 .td-size input[type=range].auto{opacity:.5}
 .td-banner-row{display:flex;gap:8px;flex-wrap:wrap}
+.td-curtain{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.td-curtain-ctl{flex:1;min-width:220px}
+.td-curtain-thumb{width:192px;height:108px;flex-shrink:0;border-radius:8px;border:1px solid var(--border2);background:#000 center/cover no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--accent-bright);font-family:var(--font-display);font-size:11px;overflow:hidden}
+.td-curtain-thumb.whole{background-size:contain}
+.td-curtain-thumb .tdd-logo{width:38px;height:38px}
+.td-ct-words{padding:0 8px;text-align:center;text-shadow:0 1px 4px #000;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.td-curtain-thumb.custom{justify-content:flex-end;padding-bottom:8px}
+.td-grow{flex:1;min-width:160px}
 .td-banner-row .td-in{flex:1;min-width:200px}
 .td-foot-note{font-size:12px;color:var(--text3);margin-right:auto;align-self:center}
 @media (max-width:600px){ .td-cr-grid{grid-template-columns:1fr} .td-lbl{min-width:0;width:100%} }
@@ -2002,13 +2010,17 @@ html.td-display-mode body > :not(#tdRoot){display:none!important}
 #tdRoot.tdd-idle,#tdRoot.tdd-idle *{cursor:none}
 .tdd-stage{flex:1;display:flex;flex-direction:column;min-height:0;padding:2.4vh 3vw 2vh}
 .tdd-banner{font-family:var(--font-display);font-size:calc(2.8vh*var(--hs));color:var(--on-accent);background:var(--accent);border-radius:1vh;padding:1vh 2vw;margin-bottom:1.8vh;text-align:center;letter-spacing:.02em;line-height:1.25}
-.tdd-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:end;gap:3vw;padding-bottom:1.4vh;border-bottom:2px solid var(--border2)}
+.tdd-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:3vw;padding-bottom:1.4vh;border-bottom:2px solid var(--border2)}
+.tdd-face{flex-shrink:0;display:inline-flex}
+.tdd-face .tdd-img{width:calc(9vh*var(--hs));height:calc(9vh*var(--hs));border-radius:1vh;border:2px solid var(--accent)}
+.tdd-face.sm .tdd-img{width:calc(6vh*var(--hs));height:calc(6vh*var(--hs));border:1px solid var(--border2)}
+.tdd-now-txt,.tdd-next-txt{min-width:0}
 .tdd-round{font-family:var(--font-display);font-size:calc(2.6vh*var(--hs));color:var(--text2);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
 .tdd-lbl{display:block;font-size:calc(1.6vh*var(--hs));letter-spacing:.14em;text-transform:uppercase;color:var(--text3);min-height:1em}
-.tdd-now{min-width:0}
+.tdd-now{min-width:0;display:flex;align-items:center;gap:1.4vw}
 .tdd-now-name{display:block;font-family:var(--font-display);font-weight:700;font-size:calc(5.4vh*var(--hs));color:var(--accent-bright);line-height:1.1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tdd-now-conds{display:flex;flex-wrap:wrap;gap:.35em .5em;margin-top:.5vh;font-size:calc(2.1vh*var(--hs))}
-.tdd-next{text-align:right;max-width:32vw;min-width:0}
+.tdd-next{text-align:right;max-width:36vw;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:1vw}
 .tdd-next-name{display:block;font-family:var(--font-display);font-size:calc(3.2vh*var(--hs));color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tdd-timer{display:flex;align-items:center;gap:1.4vw;margin-top:1.4vh}
 .tdd-timer-track{flex:1;height:calc(1.3vh*var(--hs));background:var(--bg4);border-radius:99px;overflow:hidden}
@@ -2065,6 +2077,12 @@ html.td-display-mode body > :not(#tdRoot){display:none!important}
 .tdd-cover-title{font-family:var(--font-display);font-size:7vh;font-weight:700;color:var(--accent-bright);letter-spacing:.04em;line-height:1.1}
 .tdd-cover-sub{font-size:3vh;color:var(--text2);max-width:70vw}
 .tdd-cover.curtain .tdd-cover-title{animation:tdd-breathe 4s ease-in-out infinite}
+.tdd-cover.has-img{justify-content:flex-end;padding-bottom:9vh;background:#000}
+.tdd-curtain-img{position:absolute;inset:0;background:#000 center/cover no-repeat}
+.tdd-cover.fit-whole .tdd-curtain-img{background-size:contain}
+.tdd-curtain-shade{position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0))}
+.tdd-cover.has-img .tdd-cover-title,.tdd-cover.has-img .tdd-cover-sub{position:relative;z-index:1;text-shadow:0 2px 14px #000,0 0 4px #000}
+.tdd-cover.has-img .tdd-cover-sub{color:#eee}
 @keyframes tdd-breathe{50%{opacity:.55}}
 .tdd-wait{display:flex;flex-wrap:wrap;justify-content:center;gap:1.6vh 1.4vw;max-width:84vw}
 .tdd-wait span{font-family:var(--font-display);font-size:4.4vh;padding:.25em .9em;border:2px solid var(--accent);border-radius:99px;color:var(--text)}
@@ -2180,7 +2198,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.121</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.122</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2303,7 +2321,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
         <span class="bulk-cluster-label">Selected</span>
         <span class="bulk-label" id="bulkLabel">0</span>
         <button class="bulk-btn" data-action="selectSameType" title="Select all combatants of the same type">Same Type</button>
-        <button class="bulk-btn red" data-action="clearSelection" title="Deselect all combatants">✕ Clear All</button>
+        <button class="bulk-btn" data-action="clearSelection" title="Deselect everyone (nobody is removed)">✕ Clear Selection</button>
       </div>
 
       <div class="bulk-sep"></div>
@@ -2343,6 +2361,14 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
         <button class="bulk-btn" data-action="bulkRerollInit" title="Reroll initiative for the selected combatants using the current mode">Reroll</button>
         <button class="bulk-btn" data-action="bulkRerollSplit" title="Reroll the selected combatants so each gets its own initiative — use this to break up a tied group">Reroll Split</button>
         <button class="bulk-btn" data-action="bulkSetInit">Set</button>
+      </div>
+
+      <div class="bulk-sep"></div>
+
+      <!-- Encounter cluster (v1.122) -->
+      <div class="bulk-cluster">
+        <span class="bulk-cluster-label">Encounter</span>
+        <button class="bulk-btn red" data-action="bulkRemove" title="Remove the selected combatants from the encounter (Undo brings them back)">🗑 Remove</button>
       </div>
 
     </div>
@@ -2574,7 +2600,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.121</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.122</p>
   </div>
   <div class="help-body">
 
@@ -3086,8 +3112,8 @@ function tdDisplayBoot() {
       '<div class="tdd-banner" id="tddBanner" hidden></div>' +
       '<div class="tdd-head">' +
         '<div class="tdd-round" id="tddRound"></div>' +
-        '<div class="tdd-now"><span class="tdd-lbl" id="tddNowLbl">Now</span><span class="tdd-now-name" id="tddNow"></span><span class="tdd-now-conds" id="tddNowConds"></span></div>' +
-        '<div class="tdd-next"><span class="tdd-lbl">Up next</span><span class="tdd-next-name" id="tddNext"></span></div>' +
+        '<div class="tdd-now"><span class="tdd-face" id="tddNowFace" hidden></span><div class="tdd-now-txt"><span class="tdd-lbl" id="tddNowLbl">Now</span><span class="tdd-now-name" id="tddNow"></span><span class="tdd-now-conds" id="tddNowConds"></span></div></div>' +
+        '<div class="tdd-next"><span class="tdd-face sm" id="tddNextFace" hidden></span><div class="tdd-next-txt"><span class="tdd-lbl">Up next</span><span class="tdd-next-name" id="tddNext"></span></div></div>' +
       '</div>' +
       '<div class="tdd-timer" id="tddTimer" hidden><div class="tdd-timer-track"><div class="tdd-timer-bar" id="tddTimerBar"></div></div><span class="tdd-timer-txt" id="tddTimerTxt"></span></div>' +
       '<div class="tdd-list" id="tddList"></div>' +
@@ -3272,10 +3298,18 @@ function _tddRender() {
   clearInterval(_tdd.helloTimer); _tdd.helloTimer = null;
   const cover = _tddEl('tddCover'), stage = _tddEl('tddStage');
   if (s.curtain) {
-    cover.className = 'tdd-cover curtain';
-    cover.innerHTML = TD_LOGO_SVG + '<div class="tdd-cover-title">Prepare for battle…</div>' +
-                      '<div class="tdd-cover-sub">MitzNSimz Encounter Tracker</div>';
+    // The DM's own picture, if there is one: filling the screen or shown whole,
+    // with the words over a soft shade (or none at all).
+    const lk = (s.look && typeof s.look === 'object') ? s.look : {};
+    const pic = typeof s.cimg === 'string' && s.cimg;
+    const words = !pic || lk.cwords !== false;
+    cover.className = 'tdd-cover curtain' + (pic ? ' has-img' : '') + (pic && lk.cfit === 'contain' ? ' fit-whole' : '');
+    const title = typeof s.ctitle === 'string' && s.ctitle ? s.ctitle : 'Prepare for battle\u2026';
+    const sub = typeof s.csub === 'string' ? s.csub : 'MitzNSimz Encounter Tracker';
+    cover.innerHTML = (pic ? '<div class="tdd-curtain-img" data-img="' + escapeHtml(pic) + '"></div>' + (words ? '<div class="tdd-curtain-shade"></div>' : '') : TD_LOGO_SVG) +
+      (words ? '<div class="tdd-cover-title">' + escText(title) + '</div>' + (sub ? '<div class="tdd-cover-sub">' + escText(sub) + '</div>' : '') : '');
     cover.hidden = false; stage.hidden = true; _tddEl('tddSplash').hidden = true;
+    _tddImages();
     return;
   }
   if (s.call && typeof s.call === 'object') {
@@ -3295,6 +3329,8 @@ function _tddRender() {
   _tddEl('tddRound').textContent = s.now ? 'Round ' + (s.round | 0) : '';
   _tddEl('tddNowLbl').textContent = s.now ? 'Now' : '';
   _tddEl('tddNow').textContent = s.now && s.now.name ? s.now.name : 'Get ready…';
+  _tddFace(_tddEl('tddNowFace'), s.now);
+  _tddFace(_tddEl('tddNextFace'), s.next);
   const nc = _tddEl('tddNowConds');
   nc.innerHTML = s.now ? _tddCondsHTML(s.now.conds) : '';
   nc.hidden = !nc.innerHTML;
@@ -3314,6 +3350,20 @@ function _tddRender() {
   _tddFit(keepTop);
   const cur = list.querySelector('.tdd-row.cur');
   _tddKeepCurInView(!!cur && cur.dataset.row !== prevCurId);
+}
+
+// Now and Up next carry the creature's picture when it has one: its portrait or
+// mini photo, or its placeholder while it's disguised (v1.122). Initials alone
+// aren't repeated up there. Rebuilt only when the picture changes.
+function _tddFace(el, f) {
+  if (!el) return;
+  const ph = f && typeof f.ph === 'string' && Object.prototype.hasOwnProperty.call(TD_SILHOUETTES, f.ph) ? f.ph : '';
+  const img = f && typeof f.img === 'string' ? f.img : '';
+  const key = img ? 'i:' + img : ph ? 'p:' + ph : '';
+  el.hidden = !key;
+  if (el._key === key) return;
+  el._key = key;
+  el.innerHTML = key ? _tddImgHTML(img ? { img } : { ph }) : '';
 }
 
 function _tddRows(list, rows, look) {
@@ -3541,6 +3591,7 @@ let _tdHold = false, _tdCurtain = false, _tdBanner = '', _tdQnTable = false, _td
 let _tdLastJson = '', _tdHeldState = null, _tdPending = false, _tdShownCurId = null;
 let _tdDisplays = new Set(), _tdMiniTried = new Set();
 let _tdImgKeys = new Map(), _tdImgByKey = new Map(), _tdImgN = 0;
+let _tdCurtainImg = null;                       // the DM's curtain picture (data URI), if any
 let xpRuleset        = '2014';      // '2014' | '2024'
 let _saveFailed      = false;       // true once a save failure has been surfaced to the user
 let _rechargeNeedsRoll = new Set(); // combatant IDs whose expended recharges need rolling
@@ -4899,14 +4950,49 @@ function addCb() {
   render(); save();
 }
 
+// Take combatants out of the encounter (v1.122). The acting creature keeps its
+// turn if it stays; if it goes, the turn passes to the next one still here.
+// Before this, removing anyone listed above the acting creature moved the turn
+// on by one, because the turn is held as a position in the list.
+function _removeCombatants(ids) {
+  const gone = cbs.filter(c => ids.has(c.id));
+  if (!gone.length) return gone;
+  const actC = active >= 0 ? cbs[active] : null;
+  const nextC = actC && ids.has(actC.id) ? cbs.slice(cbs.indexOf(actC) + 1).find(c => !ids.has(c.id)) || null : null;
+  cbs = cbs.filter(c => !ids.has(c.id));
+  gone.forEach(c => selectedIds.delete(c.id));
+  if (actC) active = !ids.has(actC.id) ? cbs.indexOf(actC) : nextC ? cbs.indexOf(nextC) : cbs.length - 1;
+  if (!cbs.length) active = -1;
+  return gone;
+}
+
+// The card's ✕. One undo step (it had none before v1.122).
 function removeCb(id) {
-  const i = cbs.findIndex(c=>c.id===id);
-  if (i < 0) return;
-  const name = cbs[i].name;
-  logEvent('note', '➖ ' + name + ' removed from encounter');
-  cbs.splice(i,1);
-  if (active>=cbs.length) active=cbs.length-1;
-  render(); save();
+  const c = cbs.find(x => x.id === id);
+  if (!c) return;
+  pushHistory();
+  _removeCombatants(new Set([id]));
+  logEvent('note', '➖ ' + c.name + ' removed from encounter');
+  render(); save(); updateBulkBar();
+}
+
+// The bulk bar's Remove (v1.122): the whole selection in one go, after one
+// question, as one undo step and one log line.
+function bulkRemove() {
+  const sel = cbs.filter(c => selectedIds.has(c.id));
+  if (!sel.length) return;
+  const names = sel.map(c => c.name);
+  const list = names.length <= 6 ? names.slice(0, -1).join(', ') + ' and ' + names[names.length - 1]
+                                  : names.slice(0, 5).join(', ') + ' and ' + (names.length - 5) + ' more';
+  mtzConfirm('Remove ' + sel.length + ' combatants?',
+    'This takes ' + list + ' out of the encounter. Undo brings them back.',
+    () => {
+      pushHistory();
+      const gone = _removeCombatants(new Set(sel.map(c => c.id)));
+      logEvent('note', '➖ Removed from encounter: ' + gone.map(c => c.name).join(', '));
+      render(); save(); updateBulkBar();
+      mtzToast(gone.length + ' removed. Undo brings them back.');
+    }, { confirmText: 'Remove', danger: true });
 }
 
 function recordDmgTaken(c, amt) {
@@ -7179,6 +7265,7 @@ const BULK_ACTIONS = {
   bulkMaxHP:       (el, e) => bulkMaxHP(e),
   bulkRerollInit:  ()      => bulkRerollInit(),
   bulkSetInit:     ()      => bulkSetInit(),
+  bulkRemove:      ()      => bulkRemove(),
 };
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -7371,6 +7458,8 @@ const FIELD_ACTIONS = {
   tdHp:              (el) => tdEdit(+el.dataset.id, { hp: el.value }),
   tdPub:             (el) => tdEdit(+el.dataset.id, { pub: String(el.value || '').trim().slice(0, 140) }),
   tdSizeInput:       (el) => tdSetSetting('size', +el.value),
+  tdCurtainFile:     (el) => tdCurtainChosen(el),
+  tdCurtainText:     (el) => tdSetSetting(el.dataset.set, el.value),
   tdBannerKey:       _enter((el) => tdSetBanner(el.value)),
   // Roll Initiative entry list (v1.120)
   initRowInput:      (el) => initRowInput(el),
@@ -7825,6 +7914,8 @@ const TD_ACTIONS = {
   tdSet:         (el) => tdSetSetting(el.dataset.set, el.dataset.val),
   tdSizeAuto:    () => tdSetSetting('size', 0),
   tdBannerShow:  () => { const i = document.getElementById('tdBannerIn'); if (i) tdSetBanner(i.value); },
+  tdCurtainPick: () => tdPickCurtain(),
+  tdCurtainClear:() => tdClearCurtain(),
   tdBannerClear: () => tdSetBanner(''),
   tdVis:         (el) => tdToggleOff(+el.dataset.id),
   tdName:        (el) => { const c = cbs.find(x => x.id === +el.dataset.id); if (c) tdRevealName(c.id, !(c.td && c.td.nameShown)); },
@@ -8958,11 +9049,15 @@ function loadEnc() {
 // changes something, so untouched encounters and older saves carry nothing new
 // and older versions simply ignore the field.
 const TD_DEFAULTS = { party: 'exact', foes: 'status', ds: true, conc: false, hiddenAs: 'off', groups: 'grouped',
-                      init: false, size: 0, font: 'follow', contrast: false, announce: 'animated' };
+                      init: false, size: 0, font: 'follow', contrast: false, announce: 'animated',
+                      curtainWords: true, curtainFit: 'cover', curtainTitle: '', curtainSub: '' };
 const TD_CHOICES  = { party: ['exact', 'bar', 'hidden'], foes: ['hidden', 'status', 'damage', 'exact'],
                       hiddenAs: ['off', 'unknown'], groups: ['grouped', 'separate'],
-                      font: ['follow', 'legible', 'standard'], announce: ['animated', 'simple', 'off'] };
-const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast'];
+                      font: ['follow', 'legible', 'standard'], announce: ['animated', 'simple', 'off'],
+                      curtainFit: ['cover', 'contain'] };
+const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast', 'curtainWords'];
+const TD_TEXTS    = { curtainTitle: 60, curtainSub: 80 };     // the DM's own curtain words, with their length caps
+const TD_CURTAIN_WORDS = ['Prepare for battle\u2026', 'MitzNSimz Encounter Tracker'];
 const TD_HP_NAMES = { exact: 'Exact', bar: 'Bar', hidden: 'Hidden', status: 'Status', damage: 'Damage taken' };
 
 function _tdS() {
@@ -8977,6 +9072,7 @@ function _tdClean(raw) {
   if (raw && typeof raw === 'object') {
     Object.keys(TD_CHOICES).forEach(k => { if (TD_CHOICES[k].includes(raw[k])) s[k] = raw[k]; });
     TD_FLAGS.forEach(k => { if (typeof raw[k] === 'boolean') s[k] = raw[k]; });
+    Object.keys(TD_TEXTS).forEach(k => { if (typeof raw[k] === 'string') s[k] = raw[k].replace(/\s+/g, ' ').trim().slice(0, TD_TEXTS[k]); });
     const z = Math.round(+raw.size / 5) * 5;
     if (z === 0 || (z >= 75 && z <= 250)) s.size = z;
   }
@@ -9003,6 +9099,7 @@ function tdInit() {
     _tdOnMessage(e.data, e.source);
   });
   window.addEventListener('pagehide', () => _tdPost({ k: 'dm-bye' }));
+  _tdLoadCurtainImg();
   // A display left open from before (this window was reloaded) answers this
   // and is driven again straight away.
   _tdPost({ k: 'dm-hello' });
@@ -9058,7 +9155,12 @@ function tdPublish() {
   if (!_tdLive) return;
   const look = _tdPresentation();
   let s;
-  if (_tdCurtain) s = Object.assign({ v: 1, curtain: true }, look);
+  if (_tdCurtain) {
+    s = Object.assign({ v: 1, curtain: true }, look);
+    if (_tdCurtainImg) s.cimg = _tdImgKey(_tdCurtainImg);
+    const w = _tdCurtainWords();
+    s.ctitle = w[0]; s.csub = w[1];
+  }
   else if (_tdHold && _tdHeldState) s = Object.assign({}, _tdHeldState, look);
   else { s = Object.assign(tdBuildSummary(), look); _tdHeldState = s; }
   const json = JSON.stringify(s);
@@ -9075,7 +9177,8 @@ function _tdPresentation() {
     theme: h.getAttribute('data-theme') === 'light' ? 'light' : 'dark',
     accent: h.getAttribute('data-accent') || 'gold',
     legible: S.font === 'legible' || (S.font === 'follow' && h.getAttribute('data-font') === 'legible'),
-    look: { size: S.size, contrast: S.contrast, announce: S.announce, init: S.init }
+    look: { size: S.size, contrast: S.contrast, announce: S.announce, init: S.init,
+            cwords: S.curtainWords, cfit: S.curtainFit }
   };
 }
 
@@ -9467,6 +9570,81 @@ function _tdSyncDock() {
   bb.title = _tdBanner ? 'Clear the banner on the table display: ' + _tdBanner : '';
 }
 
+// ── Curtain picture ──────────────────────────────────────────────────────
+// The DM's own picture for the curtain: campaign art, a title card, a photo of
+// the table. Same safety model as mini photos and portraits: the file is never
+// kept as it came. It's redrawn on a canvas and only that output is stored (no
+// SVG, no metadata, no hidden payload). It lives in the photo store under its
+// own key, outside the mini-photo library and its limits: one per browser,
+// remembered, and sent to the display by key like any other picture.
+const TD_CURTAIN_KEY = 'td:curtain';
+async function makeCurtainImage(file) {
+  const OK = ['image/png', 'image/jpeg', 'image/webp'];   // no SVG by design
+  if (!file || !OK.includes(file.type)) throw new Error('Unsupported image type (use PNG, JPEG or WebP)');
+  if (file.size > 12 * 1024 * 1024) throw new Error('Image too large (max 12MB)');
+  let bmp;
+  try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch (e) {
+    try { bmp = await createImageBitmap(file); }
+    catch (e2) { throw new Error('Could not read that image'); }
+  }
+  // Fits within 1920 × 1200 (never enlarged), keeping its shape: it fills a screen.
+  const k = Math.min(1, 1920 / bmp.width, 1200 / bmp.height);
+  const w = Math.max(1, Math.round(bmp.width * k)), h = Math.max(1, Math.round(bmp.height * k));
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+  if (bmp.close) bmp.close();
+  const CAP = 700 * 1024;
+  let mime = 'image/webp';
+  let out = c.toDataURL(mime, 0.85);
+  if (!out.startsWith('data:image/webp')) mime = 'image/jpeg';
+  let q = 0.85;
+  out = c.toDataURL(mime, q);
+  while (out.length * 0.75 > CAP && q > 0.4) { q -= 0.1; out = c.toDataURL(mime, q); }
+  return out;
+}
+// The curtain's words: the DM's own, or the standard pair when both are empty.
+// Once the DM writes their own, the standard second line no longer appears
+// unless they type one.
+function _tdCurtainWords() {
+  const S = _tdS();
+  if (!S.curtainTitle && !S.curtainSub) return TD_CURTAIN_WORDS.slice();
+  return [S.curtainTitle || TD_CURTAIN_WORDS[0], S.curtainSub];
+}
+async function _tdLoadCurtainImg() {
+  try {
+    const v = await _photoTx('readonly', st => st.get(TD_CURTAIN_KEY));
+    _tdCurtainImg = (typeof v === 'string' && TD_IMG_RE.test(v)) ? v : null;
+  } catch (e) { _tdCurtainImg = null; }
+  _tdRenderPanel();
+  if (_tdCurtain) { _tdLastJson = ''; tdSchedule(); }
+}
+function tdPickCurtain() {
+  const i = document.getElementById('tdCurtainFile');
+  if (i) { i.value = ''; i.click(); }
+}
+async function tdCurtainChosen(el) {
+  const file = el.files && el.files[0];
+  if (!file) return;
+  try {
+    const uri = await makeCurtainImage(file);
+    await _photoTx('readwrite', st => st.put(uri, TD_CURTAIN_KEY));
+    _tdCurtainImg = uri;
+    _tdRenderPanel(); tdSchedule();
+    mtzToast('Curtain picture saved');
+  } catch (err) {
+    mtzAlert('Could Not Use That Picture', (err && err.message) ? err.message : 'Unknown error reading that image.');
+  }
+  el.value = '';
+}
+async function tdClearCurtain() {
+  try { await _photoTx('readwrite', st => st.delete(TD_CURTAIN_KEY)); } catch (e) {}
+  _tdCurtainImg = null;
+  _tdRenderPanel(); tdSchedule();
+  mtzToast('Back to the standard curtain');
+}
+
 // ── The Table Display panel ──────────────────────────────────────────────
 function tdOpenPanel(focusId) {
   tdInit();
@@ -9590,6 +9768,26 @@ function _tdRenderPanel() {
     box.dataset.key = key;
   }
   list.forEach(c => { const row = box.querySelector('.td-cr[data-id="' + c.id + '"]'); if (row) _tdPatchCreature(row, c, names, S); });
+  const th = document.getElementById('tdCurtainThumb');
+  if (th._src !== _tdCurtainImg || !th.querySelector('.td-ct-words')) {
+    th._src = _tdCurtainImg;
+    th.style.backgroundImage = _tdCurtainImg ? 'url("' + _tdCurtainImg + '")' : '';
+    th.innerHTML = (_tdCurtainImg ? '' : TD_LOGO_SVG) + '<span class="td-ct-words"></span>';
+  }
+  const cw = _tdCurtainWords();
+  th.querySelector('.td-ct-words').textContent = (_tdCurtainImg && !S.curtainWords) ? '' : cw[0];
+  [['tdCurtainTitle', 'curtainTitle'], ['tdCurtainSub', 'curtainSub']].forEach(([id, k]) => {
+    const el = document.getElementById(id);
+    if (el && document.activeElement !== el) el.value = S[k];
+  });
+  th.classList.toggle('custom', !!_tdCurtainImg);
+  th.classList.toggle('whole', S.curtainFit === 'contain');
+  document.getElementById('tdCurtainPickBtn').textContent = _tdCurtainImg ? 'Change picture\u2026' : 'Choose a picture\u2026';
+  document.getElementById('tdCurtainClearBtn').hidden = !_tdCurtainImg;
+  document.getElementById('tdCurtainOpts').innerHTML = _tdCurtainImg
+    ? '<div class="td-field"><span class="td-lbl">Picture</span>' + _tdSegHTML('curtainFit', [['cover', 'Fill the screen'], ['contain', 'Show it whole']]) + '</div>' +
+      _tdCheckHTML('curtainWords', 'Show the words over the picture')
+    : '';
   const bi = document.getElementById('tdBannerIn');
   if (bi && document.activeElement !== bi) bi.value = _tdBanner;
   document.getElementById('tdBannerClearBtn').hidden = !_tdBanner;
@@ -13238,10 +13436,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.121] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.122] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.121)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.121] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.122)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.122] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -16340,6 +16538,22 @@ function closeGuidePanel() {
       </div>
       <p class="td-hint">Or press 📺 in Quick notes (L) to send a note to the table as you write it.</p>
 
+      <h3 class="td-h">Curtain</h3>
+      <div class="td-curtain">
+        <div class="td-curtain-thumb" id="tdCurtainThumb" aria-hidden="true"></div>
+        <div class="td-curtain-ctl">
+          <div class="td-banner-row">
+            <button class="btn-ghost" id="tdCurtainPickBtn" data-action="tdCurtainPick">Choose a picture…</button>
+            <button class="btn-ghost" id="tdCurtainClearBtn" data-action="tdCurtainClear" hidden>Use the standard curtain</button>
+          </div>
+          <div class="td-field"><span class="td-lbl">Words</span><input class="td-in td-grow" type="text" id="tdCurtainTitle" maxlength="60" placeholder="Prepare for battle…" data-on-change="tdCurtainText" data-set="curtainTitle" aria-label="Words on the curtain"></div>
+          <div class="td-field"><span class="td-lbl">Second line</span><input class="td-in td-grow" type="text" id="tdCurtainSub" maxlength="80" placeholder="MitzNSimz Encounter Tracker" data-on-change="tdCurtainText" data-set="curtainSub" aria-label="Second line on the curtain"></div>
+          <div id="tdCurtainOpts"></div>
+        </div>
+      </div>
+      <input type="file" id="tdCurtainFile" accept="image/png,image/jpeg,image/webp" hidden data-on-change="tdCurtainFile" aria-label="Choose a curtain picture">
+      <p class="td-hint">Your own words, such as the campaign&rsquo;s name and tonight&rsquo;s session; leave both empty for the standard ones. The picture can be campaign art, a title card or a photo of your table: PNG, JPEG or WebP. Like mini photos, it&rsquo;s resized and kept in this browser; nothing is uploaded.</p>
+
       <h3 class="td-h">Size and readability</h3>
       <div class="td-field"><span class="td-lbl">Text size</span>
         <div class="td-size">
@@ -16412,7 +16626,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.121</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.122</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -16663,7 +16877,8 @@ function closeGuidePanel() {
     <p>These appear only on creatures whose stat block has the relevant feature, so a plain combatant stays uncluttered. Legendary Resistance isn't a pill — it's already tracked by its own Per Day counter. Recharge stays its own separate tracker.</p>
 
     <h2 id="g-bulk">Group Management &amp; Bulk Actions</h2>
-    <p>Tick 2+ checkboxes to show the bulk action bar. <b>DMG All</b> (full damage), <b>Heal All</b>, <b>½ DMG</b> (half damage, rounded down, for successful saves). Each is a single undo step.</p>
+    <p>Tick 2+ checkboxes to show the bulk action bar. <b>Same Type</b> adds every combatant of the same kind to the selection, and <b>✕ Clear Selection</b> unticks everyone; nobody is removed. <b>DMG All</b> (full damage), <b>Heal All</b>, <b>½ DMG</b> (half damage, rounded down, for successful saves). Each is a single undo step.</p>
+    <p><b>Removing several at once</b> <span style="color:var(--gold)">(v1.122)</span>: <b>🗑 Remove</b>, at the end of the bar, takes every selected combatant out of the encounter after one question, as one undo step and one line in the log. Handy for clearing out a defeated group or a wave that ran away. Tick a group&rsquo;s header checkbox to select all of it at once. Whoever is acting keeps the turn; if they&rsquo;re among those removed, the turn passes to the next one still in the fight. The ✕ on a single card can be undone too.</p>
     <p><b>Fireball example:</b> 8 goblins hit for 28. 6 fail the save, 2 succeed. Select the <b>6 who failed</b> → type 28 → DMG All. Then select only the <b>2 who saved</b> → ½ DMG (they take 14). Done in seconds. <i>(Don't include the savers in the first step — that would give them full damage plus the half.)</i></p>
     <p><b>Damage type for the group</b> <span style="color:var(--gold)">(v1.115)</span> — optional, next to the amount box. Leave it on <b>Untyped</b> and nothing changes. Choose a type and each selected creature applies <i>its own</i> stat block: in one Fireball the fire elemental takes nothing, the resistant devil takes half and the goblins take it in full. The choice stays set for both DMG All and ½ DMG (so the failed-then-saved routine needs choosing once) and resets when the turn advances. Conditional defences ("from nonmagical attacks", "damage from spells") are <b>never</b> applied automatically here — the log notes them so you can adjust by hand if they apply.</p>
     <div class="tip">💡 Use +1 button on any monster card to add a reinforcement of the same type mid-combat.</div>
@@ -16798,9 +17013,24 @@ function closeGuidePanel() {
     </ol>
     <div class="tip">Still setting up? Turn on the Curtain first, in the panel or the toolbar, and the players see a &ldquo;Prepare for battle…&rdquo; screen until you lift it.</div>
 
+    <h3>Your own curtain</h3>
+    <p>The curtain is what the players see while you set up or between fights. By default it shows the MitzNSimz logo and &ldquo;Prepare for battle…&rdquo;. You can make it your own, with your campaign&rsquo;s name and a picture, and it&rsquo;s remembered for next time.</p>
+    <ol>
+      <li>Open <b>More ▸ Table Display…</b> and scroll to <b>Curtain</b>. The preview beside it shows how the curtain will look.</li>
+      <li>Type your <b>Words</b>, such as &ldquo;Curse of Strahd&rdquo;, and a <b>Second line</b> if you like, such as &ldquo;Session 12 · The Amber Temple&rdquo;. Leave both empty for the standard words.</li>
+      <li>Press <b>Choose a picture…</b> and pick campaign art, a title card or a photo of your table: PNG, JPEG or WebP, up to 12 MB.</li>
+      <li>Choose <b>Fill the screen</b> (the picture is trimmed to the screen&rsquo;s shape; best for landscape pictures) or <b>Show it whole</b> (the full picture, with dark bars where the shapes differ). Tick or untick <b>Show the words over the picture</b>.</li>
+      <li>Press <b>🎭 Curtain</b>, in the panel or the toolbar, to raise it on the display, and again to lift it.</li>
+    </ol>
+    <ul>
+      <li><b>The picture stays on this computer.</b> Like mini photos, it&rsquo;s redrawn in the browser at screen size, never kept as the original file, and stored in this browser. Nothing is uploaded, and it doesn&rsquo;t count towards the mini-photo library.</li>
+      <li><b>Change picture…</b> replaces it, and <b>Use the standard curtain</b> removes it. Your words stay until you clear them.</li>
+      <li>The picture belongs to this browser: on another computer or browser, choose it again there.</li>
+    </ul>
+
     <h3>What the players see</h3>
     <ul>
-      <li><b>Across the top:</b> the round, who&rsquo;s acting <b>now</b> (with its conditions underneath) and who&rsquo;s <b>up next</b>, with the turn timer&rsquo;s countdown underneath when More ▸ Turn Timer is on. A banner, if you send one, runs above them.</li>
+      <li><b>Across the top:</b> the round, who&rsquo;s acting <b>now</b> (with its conditions underneath) and who&rsquo;s <b>up next</b>, each with its picture when it has one, with the turn timer&rsquo;s countdown underneath when More ▸ Turn Timer is on. A banner, if you send one, runs above them.</li>
       <li><b>The turn order:</b> each creature with its picture, name, health and conditions. The acting creature is marked with an arrow and an outline; defeated creatures are struck through.</li>
       <li><b>A turn announcement</b> each time a new turn starts: the creature&rsquo;s picture and &ldquo;Brakka&rsquo;s turn&rdquo; for a couple of seconds.</li>
       <li>The display follows this screen&rsquo;s <b>theme and accent</b>, and its <b>Hide defeated</b> setting (H). Absent players are left off, as they are out of the turn order.</li>
@@ -16843,7 +17073,7 @@ function closeGuidePanel() {
     <h3>During the fight</h3>
     <ul>
       <li><b>Live updates:</b> damage, healing, conditions, new combatants, reveals and turns all show as you make them.</li>
-      <li><b>🎭 Curtain</b> covers the display with a &ldquo;Prepare for battle…&rdquo; screen. Lift it and the display shows the fight exactly as it stands; nothing in the fight changes. The curtain stays up across a reload, to be safe.</li>
+      <li><b>🎭 Curtain</b> covers the display with the curtain: &ldquo;Prepare for battle…&rdquo;, or your own words and picture (see <i>Your own curtain</i>, above). Lift it and the display shows the fight exactly as it stands; nothing in the fight changes. The curtain stays up across a reload, to be safe.</li>
       <li><b>⏸ Hold</b> freezes the display while you fix a mistake or add creatures. Let go and every change arrives at once. Size and readability changes still apply while held.</li>
       <li><b>📣 Banner:</b> a message across the top of the display, such as &ldquo;The bridge is collapsing!&rdquo;. Type it under <b>Banner for the table</b> in the panel, or press the 📺 table button in Quick notes (L) before writing a note: the note goes in the log and on the display. Clear it with the toolbar&rsquo;s <b>📣 Clear</b> button or <b>Clear</b> in the panel; a new banner replaces the old one.</li>
       <li><b>Roll for initiative:</b> while you type rolls into the Roll Initiative list (&ldquo;Roll monsters, I&rsquo;ll enter players&rdquo; or &ldquo;Enter everyone myself&rdquo;), the display calls &ldquo;Roll for initiative!&rdquo; and lists the players still to call out their number. Each name drops off as you type it in.</li>
@@ -16932,6 +17162,9 @@ function closeGuidePanel() {
 
     <h3>How do I apply AoE damage to multiple targets?</h3>
     <p>Tick checkboxes → bulk bar appears → enter damage → <b>DMG All</b> (full) or <b>½ DMG</b> (half, for saves). Fireball example: select the targets who <b>failed</b> the save, DMG All; then select only those who <b>saved</b>, ½ DMG. Optionally set the damage type first and each creature's resistances and immunities apply (see <i>Group Management &amp; Bulk Actions</i>).</p>
+
+    <h3>How do I remove several combatants at once?</h3>
+    <p>Tick them (a group&rsquo;s header checkbox selects the whole group), then press <b>🗑 Remove</b> at the end of the bulk bar and confirm. They all go in one step, with one line in the log, and one Undo brings them all back. To just untick them, use <b>✕ Clear Selection</b> instead.</p>
 
     <h3>How do I set HP for a monster?</h3>
     <p>Click <b>HP ▾</b> on any card to open the HP mode popup: <b>Average HP</b>, <b>Maximum HP</b>, <b>Roll Dice</b>, or <b>Set Value</b> (enter any number). The Monster DB also offers these modes before adding. In the bulk action bar, Set Max HP opens the same popup — dice modes available when at least one selected combatant has a stat block.</p>
