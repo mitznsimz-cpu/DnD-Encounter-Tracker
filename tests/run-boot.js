@@ -80,7 +80,7 @@ const target = process.argv[2] || 'tracker.html';
     o.combat = !!document.querySelector('#listArea .sb-shop-link, #cbSBPanel .sb-shop-link') || buildInlineSB(monsterDB[0]).includes('sb-shop');
     return o;
   });
-  const S = 'https://mitznsimz.com/search?q=';
+  const S = 'https://mitznsimz.co.uk/search?q=';
   t('shop link: Monster DB searches by name', sh.db === S + 'Goblin&type=product', sh.db || (sh.missing ? 'shopLinkHTML missing' : 'none'));
   t('shop link: "(variant)" suffix dropped', sh.suffix === S + 'Bone%20Golem&type=product', sh.suffix);
   t('shop link: custom monster uses its term, else its type', sh.customTerm === S + 'giant%20rat&type=product' && sh.customType === S + 'humanoid&type=product');
