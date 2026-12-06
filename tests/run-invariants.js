@@ -641,6 +641,12 @@ t('an open stat block follows the turn unless pinned (📌 or the More menu swit
   /id="sbFollowBtn"/.test(html) && /data-action="mSbFollow"/.test(html));
 t('narrower cards let the action row wrap instead of overflowing (real Cinzel)', /\.list-area\.lw-narrow \.act-row\{flex-wrap:wrap;row-gap:5px\}/.test(html));
 
+// ── v1.125: a first visit gets the welcome screen, then the online notice.
+t('first visit: the welcome screen first, then the online notice (and only at start-up)',
+  /_firstRunNotices\(\);   \/\/ welcome screen first on a first visit/.test(html) && /const _FIRST_VISIT = \(\(\) => \{/.test(html) &&
+  /mo\.observe\(m, \{ attributes: true, attributeFilter: \['class'\] \}\);/.test(html) &&
+  (html.match(/showWelcomeIfNeeded\(\);/g) || []).length === 1);
+
 // ── v1.119: shared files are data, never markup. Log entries, descriptions and
 // loaded encounters once reached the page as raw HTML (run-escape.js proves the
 // behaviour; these stop the obvious regressions at a glance).

@@ -2,8 +2,10 @@
 // Every request a page makes is recorded, and anything that isn't the file
 // itself (or data built into it) counts as going online.
 //
-//  * First visit: the online-library notice appears and nothing at all is
-//    fetched: no fonts (they're built in), no Open5e, nothing.
+//  * First visit: the welcome screen comes first and the online-library
+//    notice follows it, however the welcome is closed (v1.125). Nothing at
+//    all is fetched: no fonts (they're built in), no Open5e, nothing.
+//  * Someone already using the tracker gets the notice without the welcome.
 //  * "Not now" is remembered: the tracker stays offline across reloads.
 //  * ↺ Refresh Monster DB always asks first, says where it goes, and fetches
 //    only once agreed; that agreement covers the one download.
@@ -32,6 +34,7 @@ async function freshContext(browser) {
   const errs = []; ctx.on('weberror', e => errs.push(e.error().message));
   return { ctx, outside, errs };
 }
+const welcomeOn = (p) => p.evaluate(() => document.getElementById('welcomeModal').classList.contains('on'));
 const noticeOn = (p) => p.evaluate(() => document.getElementById('onlineModal').classList.contains('on'));
 const consent = (p) => p.evaluate(() => { const v = onlineConsent(); return v ? v.ok : null; });
 
@@ -49,7 +52,10 @@ const consent = (p) => p.evaluate(() => { const v = onlineConsent(); return v ? 
   const page = await A.ctx.newPage();
   await page.goto(url, { waitUntil: 'domcontentloaded' });
   await wait(page, 1500);
-  t('the online-library notice is showing', await noticeOn(page));
+  t('the welcome screen comes first, without the notice', (await welcomeOn(page)) && !(await noticeOn(page)));
+  t('nothing has gone online behind the welcome', A.outside.length === 0, A.outside.join(' | '));
+  await page.click('#welcomeModal .welcome-btn-secondary[data-action="dismissWelcome"]'); await wait(page, 300);
+  t('Start Empty: the online-library notice follows', !(await welcomeOn(page)) && (await noticeOn(page)));
   t('it names Open5e and says what is sent', await page.evaluate(() => {
     const m = document.getElementById('onlineModal').textContent;
     return /Open5e/.test(m) && /open5e\.com/.test(m) && /IP address/.test(m) && /stays on this device/.test(m); }));
@@ -64,7 +70,7 @@ const consent = (p) => p.evaluate(() => { const v = onlineConsent(); return v ? 
   await page.keyboard.press('Escape'); await wait(page, 100);
   t('Esc closes it without deciding', !(await noticeOn(page)) && (await consent(page)) === null);
   await page.reload({ waitUntil: 'domcontentloaded' }); await wait(page, 600);
-  t('…so it\'s asked again on the next visit', await noticeOn(page));
+  t('…so it\'s asked again on the next visit, without the welcome', (await noticeOn(page)) && !(await welcomeOn(page)));
 
   // Not now.
   await page.click('#onlineDeclineBtn'); await wait(page, 300);
@@ -105,13 +111,20 @@ const consent = (p) => p.evaluate(() => { const v = onlineConsent(); return v ? 
   const p2 = await B.ctx.newPage();
   await p2.goto(url, { waitUntil: 'domcontentloaded' }); await wait(p2, 800);
   t('nothing online before the answer', B.outside.length === 0, B.outside.join(' | '));
+  await p2.click('#welcomeModal [data-action="loadSample"]'); await wait(p2, 400);
+  t('Load Sample Encounter: the sample loads and the notice follows', (await noticeOn(p2)) && !(await welcomeOn(p2)) &&
+    (await p2.evaluate(() => cbs.length)) === 7);
+  t('still nothing online', B.outside.length === 0, B.outside.join(' | '));
   await p2.click('#onlineAgreeBtn'); await wait(p2, 1500);
   t('"I understand and agree" is remembered', (await consent(p2)) === true && !(await noticeOn(p2)));
   t('…and the library downloads from Open5e, and only Open5e', B.outside.some(u => /api\.open5e\.com\/v2\/(creatures|spells)/.test(u)) &&
     B.outside.every(u => /^https:\/\/api\.open5e\.com\//.test(u)), B.outside.slice(0, 4).join(' | '));
   const n1 = B.outside.length;
   await p2.reload({ waitUntil: 'domcontentloaded' }); await wait(p2, 1500);
-  t('agreed: no notice on the next visit, and it may go online', !(await noticeOn(p2)) && B.outside.length > n1);
+  t('agreed: no notice or welcome on the next visit, and it may go online', !(await noticeOn(p2)) && !(await welcomeOn(p2)) && B.outside.length > n1);
+  await p2.evaluate(() => openAbout()); await wait(p2, 150);
+  await p2.click('#welcomeModal .welcome-btn-secondary[data-action="dismissWelcome"]'); await wait(p2, 250);
+  t('About (the same screen) closes without bringing the notice back', !(await welcomeOn(p2)) && !(await noticeOn(p2)));
   await p2.evaluate(() => openOnlineNotice('settings')); await wait(p2, 150);
   t('More ▸ Online library: "Right now: on", with "Turn it off"', /Right now: on/.test(await p2.evaluate(() => document.getElementById('onlineState').textContent)) &&
     (await p2.locator('#onlineDeclineBtn').textContent()) === 'Turn it off');
@@ -122,6 +135,37 @@ const consent = (p) => p.evaluate(() => { const v = onlineConsent(); return v ? 
   t('turned off: the next visit goes nowhere', B.outside.length === n2, B.outside.slice(n2).join(' | '));
   t('no page errors', B.errs.length === 0, B.errs.join(' | '));
   await B.ctx.close();
+
+  console.log('Other ways past the welcome');
+  for (const [how, act] of [
+    ['Esc',                 (p) => p.keyboard.press('Escape')],
+    ['the cross',           (p) => p.click('#welcomeModal .welcome-close')],
+    ['View Help',           (p) => p.click('#welcomeModal [data-action="welcomeToHelp"]')],
+  ]) {
+    const W = await freshContext(browser);
+    const pw = await W.ctx.newPage();
+    await pw.goto(url, { waitUntil: 'domcontentloaded' }); await wait(pw, 700);
+    const first = await welcomeOn(pw);
+    await act(pw); await wait(pw, 300);
+    t(`${how}: the notice follows the welcome`, first && !(await welcomeOn(pw)) && (await noticeOn(pw)) && W.outside.length === 0, W.outside.join(' | '));
+    if (how === 'Esc') {
+      await pw.reload({ waitUntil: 'domcontentloaded' }); await wait(pw, 600);
+      t('…and the welcome isn\'t shown again, only the unanswered notice', !(await welcomeOn(pw)) && (await noticeOn(pw)));
+    }
+    await W.ctx.close();
+  }
+  const R = await freshContext(browser);
+  const pr = await R.ctx.newPage();
+  await pr.addInitScript(() => {
+    if (sessionStorage.getItem('seeded')) return;
+    sessionStorage.setItem('seeded', '1');
+    const v = JSON.stringify({ cbs: [], round: 1, active: -1, uid: 0, combatLog: [] });
+    localStorage.setItem('dev_enc_state', v); localStorage.setItem('enc_state', v);
+  });
+  await pr.goto(url, { waitUntil: 'domcontentloaded' }); await wait(pr, 800);
+  t('someone already using it: the notice, without the welcome', !(await welcomeOn(pr)) && (await noticeOn(pr)) && R.outside.length === 0, R.outside.join(' | '));
+  t('no page errors', R.errs.length === 0, R.errs.join(' | '));
+  await R.ctx.close();
 
   console.log('Table display window');
   const C = await freshContext(browser);
