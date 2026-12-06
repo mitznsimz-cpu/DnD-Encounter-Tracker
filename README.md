@@ -43,7 +43,7 @@ This is a **tracker**, not a virtual tabletop. There’s deliberately no map or 
 
 ## Privacy & offline use
 
-Everything lives in your browser (via `localStorage` and `IndexedDB`). You need to be online **once**, for the initial database download (roughly 30–60 seconds); after that the tracker runs entirely offline at the table. You'll only need a connection again to refresh the database on demand, or to re‑fetch it on a new browser or device. Nothing you create is uploaded anywhere — there’s no account and no server. Player portraits and mini photos, for example, are shrunk to a small copy and stored only on your device; the original image is never kept or sent.
+Everything lives in your browser (via `localStorage` and `IndexedDB`). **Nothing goes online until you agree.** On your first visit a short notice explains the one outside service the tracker uses, [Open5e](https://open5e.com), for the free SRD monster and spell data, and asks first; say *Not now* and the tracker connects to nothing. Once you agree it downloads the library (roughly 30–60 seconds) and checks for updates when it opens; after that it runs entirely offline at the table. **↺ Refresh Monster DB** always asks before it downloads, and **More → Online library** changes your answer at any time. The fonts (Cinzel and Crimson Pro) are built into the file under the SIL Open Font License, so no font service is contacted either; see `LICENSE-FONTS.txt`. You'll only need a connection again to refresh the database on demand, or to re‑fetch it on a new browser or device. Nothing you create is uploaded anywhere — there’s no account and no server. Player portraits and mini photos, for example, are shrunk to a small copy and stored only on your device; the original image is never kept or sent.
 
 Files from other people are treated purely as data. Encounters, parties, custom monsters and spells you import — and stat blocks you paste from the web — are only ever shown as text: a name or description containing code displays as plain characters and can't run in your browser.
 
@@ -55,7 +55,8 @@ Stat blocks in the Monster DB end with one optional link that searches the MitzN
 
 - A single, self‑contained `index.html` — vanilla HTML, CSS and JavaScript with **no build step and no framework**.
 - State persisted locally in `localStorage` and `IndexedDB`.
-- Monster and spell data from the **[Open5e](https://open5e.com) v2 API**, cached on first load.
+- Monster and spell data from the **[Open5e](https://open5e.com) v2 API**, downloaded with the user's agreement and cached.
+- Fonts built in (Cinzel and Crimson Pro, SIL Open Font License 1.1; see `LICENSE-FONTS.txt`).
 - Designed to be hosted as a static page (it runs from GitHub Pages).
 
 ## Repository layout
@@ -70,7 +71,7 @@ Stat blocks in the Monster DB end with one optional link that searches the MitzN
 
 ## Tests
 
-Twelve Node runners guard every release, run against both the dev and the live build. They use
+Thirteen Node runners guard every release, run against both the dev and the live build. They use
 [Playwright](https://playwright.dev/) (Chromium) and run against the built file directly — there's
 nothing to compile:
 
@@ -91,6 +92,7 @@ node tests/run-escape.js      index.html   # shared files and pasted text show a
 node tests/run-initiative.js  index.html   # Roll Initiative dialog, entry list, player rolls
 node tests/run-log.js         index.html   # session-long log and quick notes
 node tests/run-display.js     index.html   # table display (dev preview): sync, privacy, fit
+node tests/run-privacy.js     index.html   # nothing goes online without agreement
 ```
 
 `run-cardhtml.js --record` deliberately re‑records the golden hashes when card markup is meant to

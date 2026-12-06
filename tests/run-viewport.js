@@ -33,7 +33,7 @@ const VIEWPORTS = [
   try { ({ chromium } = require('playwright')); }
   catch { console.error('Playwright not installed — see usage header.'); process.exit(2); }
 
-  const browser = await chromium.launch();
+  const browser = require('./_consent')(await chromium.launch());   // answered the online notice (v1.124)
   let fails = 0, warns = 0;
 
   for (const vp of VIEWPORTS) {

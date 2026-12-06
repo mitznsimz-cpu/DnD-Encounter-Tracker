@@ -13,7 +13,7 @@ const target = process.argv[2] || 'tracker.html';
 const url = 'file://' + path.resolve(target);
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = require('./_consent')(await chromium.launch());   // answered the online notice (v1.124)
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
   const page = await ctx.newPage();
   const errs = []; page.on('pageerror', e => errs.push(e.message));
@@ -151,7 +151,7 @@ const url = 'file://' + path.resolve(target);
     toggleSelect(cbs[0].id); toggleSelect(cbs[1].id);
     await new Promise(r => setTimeout(r, 200));
     const q = document.getElementById('qnotes'), bar = document.getElementById('bulkBar').getBoundingClientRect();
-    _applyPopPos(q, { left: 300, top: bar.top - 20 });          // overlapping the bar
+    _applyPopPos(q, { left: 300, top: innerHeight - q.getBoundingClientRect().height - 8 });   // its bottom over the bar, wholly on screen
     const i = document.getElementById('qnotesIn').getBoundingClientRect();
     const onTop = !!document.elementFromPoint(i.left + i.width / 2, i.top + i.height / 2).closest('#qnotes');
     mtzAlert('Layer check', 'x');

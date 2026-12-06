@@ -43,7 +43,7 @@ const MEASURE = `(() => {
 })()`;
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = require('./_consent')(await chromium.launch());   // answered the online notice (v1.124)
   const page = await browser.newPage({ viewport: { width: 1200, height: 800 } });
   const errs = []; page.on('pageerror', e => errs.push(e.message));
   await page.goto('file://' + path.resolve(target), { waitUntil: 'domcontentloaded' });

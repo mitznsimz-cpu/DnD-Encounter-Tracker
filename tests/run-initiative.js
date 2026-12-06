@@ -5,14 +5,14 @@
 // calls out rolls, handle blanks deliberately, and land as one undo step. Also
 // pins two fixes that shipped with it: player characters never share a roll,
 // and identical monsters added with a typed initiative all get exactly that
-// number (they used to be spread ±1).
+// number (they used to be spread ±1). v1.124: an open stat block follows the turn.
 // Usage: node tests/run-initiative.js <file.html>
 const { chromium } = require('playwright');
 const path = require('path');
 const target = process.argv[2] || 'tracker.html';
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = require('./_consent')(await chromium.launch());   // answered the online notice (v1.124)
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errs = []; page.on('pageerror', e => errs.push(e.message));
   await page.goto('file://' + path.resolve(target), { waitUntil: 'domcontentloaded' });
@@ -148,6 +148,50 @@ const target = process.argv[2] || 'tracker.html';
     return cbs.map(c => c.initiative);
   });
   t('Add form ×4 at initiative 14: all exactly 14', added.length === 4 && added.every(v => v === 14), JSON.stringify(added));
+
+  // ── v1.124: an open stat block follows the turn (unless pinned) ──────
+  const sb = await ev(() => {
+    const out = {};
+    const realFind = findMonster, realBuild = buildInlineSB;
+    // Two stat blocks to switch between (no network here, so a stand-in DB).
+    dbReady = true;
+    findMonster = (slug) => ({ slug, name: slug });
+    buildInlineSB = (m) => '<div class="sb-test">' + m.slug + '</div>';
+    try {
+      const mk = (id, name, type, init, slug) => Object.assign({ id, name, type, initiative: init, ac: 12, maxHP: 10, currentHP: 10,
+        tempHP: 0, conditions: [], deathSaves: { success: 0, failure: 0 }, statSlug: slug || null });
+      cbs = [mk(1, 'Hag', 'monster', 20, 'green-hag'), mk(2, 'Lyra', 'player', 15), mk(3, 'Knight', 'npc', 12, 'knight'), mk(4, 'Rat', 'monster', 5)];
+      cbs.forEach(c => ensureCbDefaults(c)); round = 1; active = -1;
+      if (!sbFollow) toggleSbFollow();
+      nextTurn();                                       // the hag
+      out.noneOpenStaysClosed = !cbs.some(c => c.showSB);
+      toggleSB(1);                                      // open the hag's
+      nextTurn();                                       // Lyra: a player
+      out.playerKeeps = cbs.find(c => c.showSB) && cbs.find(c => c.showSB).name === 'Hag';
+      nextTurn();                                       // the knight (NPC with a stat block)
+      out.npcSwitches = cbs.find(c => c.showSB) && cbs.find(c => c.showSB).name === 'Knight';
+      out.panelShowsIt = /knight/.test(document.getElementById('cbSBPanelBody').textContent);
+      nextTurn();                                       // the rat: no stat block
+      out.noBlockKeeps = cbs.find(c => c.showSB) && cbs.find(c => c.showSB).name === 'Knight';
+      document.getElementById('sbFollowBtn').click();   // 📌 pin it
+      out.pinPressed = document.getElementById('sbFollowBtn').getAttribute('aria-pressed') === 'true' && !sbFollow &&
+                       localStorage.getItem('enc_sb_follow') === '0' && /: Off$/.test(document.getElementById('mSbFollowItem').textContent);
+      nextTurn();                                       // round 2: the hag, but pinned
+      out.pinnedStays = cbs.find(c => c.showSB) && cbs.find(c => c.showSB).name === 'Knight';
+      document.querySelector('[data-action="mSbFollow"]').click();   // the More menu switch
+      out.menuOn = sbFollow && /: On$/.test(document.getElementById('mSbFollowItem').textContent);
+      nextTurn(); nextTurn(); nextTurn(); nextTurn();   // Lyra, Knight, Rat, then the hag again
+      out.followsAgain = cbs.find(c => c.showSB) && cbs.find(c => c.showSB).name === 'Hag';
+    } finally { findMonster = realFind; buildInlineSB = realBuild; dbReady = false; if (!sbFollow) toggleSbFollow(); }
+    return out;
+  });
+  t('stat block: none open, none opened by a turn', sb.noneOpenStaysClosed);
+  t('stat block: a player\'s turn leaves it as it is', sb.playerKeeps);
+  t('stat block: an NPC with a stat block takes over the viewer', sb.npcSwitches && sb.panelShowsIt, JSON.stringify(sb));
+  t('stat block: a creature without one leaves it as it is', sb.noBlockKeeps);
+  t('stat block: 📌 pins it (remembered; menu says Off)', sb.pinPressed);
+  t('stat block: pinned, it stays on its creature', sb.pinnedStays);
+  t('stat block: the More menu switch turns following back on', sb.menuOn && sb.followsAgain, JSON.stringify(sb));
 
   let pass = 0, fail = 0;
   res.forEach(([name, ok, extra]) => { if (ok) pass++; else { fail++; console.log('  ✗', name, extra); } });
