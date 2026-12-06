@@ -504,7 +504,7 @@ t('shop link hidden in Wild Shape picking, with a photo, or when switched off',
   /if \(!m \|\| !shopLinksOn\(\) \|\| _transformTargetId \|\| hasMiniPhoto\(m\.slug\)\) return '';/.test(html));
 t('shop link is a plain untracked link', (() => {
   const f = html.slice(html.indexOf('function shopLinkHTML('), html.indexOf('function toggleShopLinks('));
-  return /const SHOP_SEARCH_URL = 'https:\/\/mitznsimz\.com\/search';/.test(html) &&
+  return /const SHOP_SEARCH_URL = 'https:\/\/mitznsimz\.co\.uk\/search';/.test(html) &&
     /SHOP_SEARCH_URL \+ '\?q=' \+ encodeURIComponent\(q\) \+ '&type=product'/.test(f) &&
     /target="_blank" rel="noopener noreferrer"/.test(f) && !/utm_|fetch\(|sendBeacon|XMLHttpRequest/.test(f);
 })());
