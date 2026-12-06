@@ -9,7 +9,7 @@ const { chromium } = require('playwright');
 const path = require('path');
 const target = process.argv[2] || 'tracker.html';
 (async () => {
-  const browser = await chromium.launch();
+  const browser = require('./_consent')(await chromium.launch());   // answered the online notice (v1.124)
   const page = await browser.newPage({ viewport:{width:1400,height:900} });
   const errs=[]; page.on('pageerror',e=>errs.push(e.message));
   const url = 'file://' + path.resolve(target);

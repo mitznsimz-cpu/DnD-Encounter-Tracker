@@ -62,7 +62,7 @@ const seed = {
 };
 
 (async () => {
-  const browser = await chromium.launch();
+  const browser = require('./_consent')(await chromium.launch());   // answered the online notice (v1.124)
   const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
   await page.addInitScript(() => { window.__x = []; });
   const errs = []; page.on('pageerror', e => errs.push(e.message));
@@ -110,12 +110,23 @@ const seed = {
   // Boot path: a doctored encounter already sitting in browser storage (for
   // example one loaded before this fix) must also start up inert.
   const r0 = await page.evaluate(() => ({ fired: [...(window.__x || [])], injected: [...document.querySelectorAll('[data-xss]')].map(e => e.getAttribute('data-xss')) }));
-  await page.evaluate(d => localStorage.setItem('enc_state', JSON.stringify({ cbs: [d], round: 1, active: 0, uid: 1, combatLog: [] })), evil);
-  await page.reload({ waitUntil: 'domcontentloaded' });
-  await page.waitForTimeout(1200);
-  const boot = await page.evaluate(() => ({ cards: document.querySelectorAll('#listArea .cb').length, idOk: typeof cbs[0].id === 'number' }));
+  // A fresh page with the doctored encounter written before any script runs
+  // (v1.124). Writing it from the old page and reloading raced with that page's
+  // own last save, which could leave an empty encounter behind.
+  await page.close();
+  const page2 = await browser.newPage({ viewport: { width: 1400, height: 900 } });
+  page2.on('pageerror', e => errs.push(e.message));
+  await page2.addInitScript(d => {
+    window.__x = [];
+    const v = JSON.stringify({ cbs: [d], round: 1, active: 0, uid: 1, combatLog: [] });
+    localStorage.setItem('dev_enc_state', v); localStorage.setItem('enc_state', v);
+  }, evil);
+  await page2.goto('file://' + path.resolve(target), { waitUntil: 'domcontentloaded' });
+  await page2.waitForFunction(() => typeof cbs !== 'undefined' && document.querySelectorAll('#listArea .cb').length > 0, null, { timeout: 10000 }).catch(() => {});
+  await page2.waitForTimeout(400);
+  const boot = await page2.evaluate(() => ({ cards: document.querySelectorAll('#listArea .cb').length, idOk: !!cbs[0] && typeof cbs[0].id === 'number' }));
 
-  const r = await page.evaluate((prev) => ({
+  const r = await page2.evaluate((prev) => ({
     fired: [...new Set([...prev.fired, ...(window.__x || [])])],
     injected: [...new Set([...prev.injected, ...[...document.querySelectorAll('[data-xss]')].map(e => e.getAttribute('data-xss'))])],
   }), r0);

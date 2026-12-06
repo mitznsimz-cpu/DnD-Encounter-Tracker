@@ -624,6 +624,23 @@ t('bulk bar: "Clear Selection" deselects, and only Remove is red (v1.122)',
 t('bulk bar sits below the notes box, menus and dialogs (v1.123)',
   /\.bulk-bar\{[^}]*z-index:440;/.test(html) && /\.bulk-bar\.on\{display:flex !important;z-index:440\}/.test(html) && /\.qnotes\{[^}]*z-index:450;/.test(html) && /\.modal-bg\{[^}]*z-index:500/.test(html));
 
+// ── v1.124: nothing goes online without agreement; the fonts are built in.
+t('no font service: fonts are built in, with their licence notice',
+  !/fonts\.googleapis\.com|fonts\.gstatic\.com/.test(html) && /<style id="mtzFonts">/.test(html) &&
+  /@font-face\{font-family:'Cinzel';[^}]*src:url\(data:font\/woff2;base64,/.test(html) && /SIL Open Font License, Version 1\.1/.test(html));
+t('the only fetches in the file go to Open5e',
+  (html.match(/\bfetch\(/g) || []).length === 3 && !/XMLHttpRequest|sendBeacon|new WebSocket|<link [^>]*href="https?:/.test(html));
+t('the library downloads only with agreement (notice, or the question a Refresh asks)',
+  /if \(!allowFetch && !onlineAllowed\(\)\) \{/.test(html) && /async function checkDBFreshness\(\) \{\n  if \(!onlineAllowed\(\)\) return;/.test(html) &&
+  /function forceRefreshDB\(\) \{\n  mtzConfirm\('Download from Open5e\?'/.test(html) && /  loadDB\(true\)\n/.test(html));
+t('first visit asks; More ▸ Online library changes the answer',
+  /if \(!onlineConsent\(\)\) openOnlineNotice\('first'\);/.test(html) && /data-action="mOnline" id="mOnlineItem"/.test(html) &&
+  /id="onlineAgreeBtn" data-action="onlineAgree">I understand and agree</.test(html));
+t('an open stat block follows the turn unless pinned (📌 or the More menu switch)',
+  /_sbFollowTurn\(\);\s+\/\/ an open stat block moves to the new turn/.test(html) && /function _sbFollowTurn\(\) \{\n  if \(!sbFollow \|\| active < 0 \|\| !dbReady\) return;/.test(html) &&
+  /id="sbFollowBtn"/.test(html) && /data-action="mSbFollow"/.test(html));
+t('narrower cards let the action row wrap instead of overflowing (real Cinzel)', /\.list-area\.lw-narrow \.act-row\{flex-wrap:wrap;row-gap:5px\}/.test(html));
+
 // ── v1.119: shared files are data, never markup. Log entries, descriptions and
 // loaded encounters once reached the page as raw HTML (run-escape.js proves the
 // behaviour; these stop the obvious regressions at a glance).

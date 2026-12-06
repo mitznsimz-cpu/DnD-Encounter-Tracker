@@ -89,7 +89,7 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
 
 (async () => {
   const build = process.argv[3] || 'dev';
-  const browser = await chromium.launch();
+  const browser = require('./_consent')(await chromium.launch());   // answered the online notice (v1.124)
 
   // ── Live build: the entry points stay hidden ─────────────────────────
   {
@@ -125,14 +125,22 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     const seed = await ctx.newPage();
     await seed.goto(url); await wait(seed, 300);
     await seed.evaluate(({ MK }) => { const mk = eval(MK); cbs = [mk({ name: 'Stored Goblin' })]; save(); }, { MK });
-    const before = await seed.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k.replace(/^dev_/, ''))])));
+    await wait(seed, 300);
+    const disp = await ctx.newPage();                    // the tracker page stays open meanwhile
+    await disp.goto(url + '#table-display');
+    // Read storage raw (named access skips the tracker's key prefixing), and
+    // wait for the saved encounter to reach this window: the browser shares a
+    // just-written entry with a new window a moment later (v1.124).
+    const snap = () => disp.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage[k]])));
+    let before = await snap();
+    for (let i = 0; i < 30 && !/Stored Goblin/.test(before); i++) { await wait(disp, 100); before = await snap(); }
     await seed.close();
-    const disp = await ctx.newPage();
-    await disp.goto(url + '#table-display'); await wait(disp, 1800);
+    before = await snap();
+    await wait(disp, 1800);
     t('waiting screen when no tracker answers', /Waiting for the tracker/.test(await txt(disp)));
     t('the tracker script stopped: its state was never created', await disp.evaluate(() => { try { return typeof cbs === 'undefined' ? 'undef' : 'ran'; } catch (e) { return 'stopped'; } }) === 'stopped');
     t('the tracker\'s own screen is hidden', await disp.evaluate(() => getComputedStyle(document.getElementById('appHeader')).display === 'none' && !!document.getElementById('tdRoot')));
-    t('nothing written to storage', await disp.evaluate(() => JSON.stringify(Object.keys(localStorage).sort().map(k => [k, localStorage.getItem(k.replace(/^dev_/, ''))]))) === before);
+    t('nothing written to storage', /Stored Goblin/.test(before) && (await snap()) === before);
     t('the stop is silent: no page errors', errs.length === 0, errs.join(' | '));
     t('window title names the display', (await disp.title()).startsWith('Table Display'));
     await ctx.close();
@@ -370,9 +378,11 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
   // Re-sync: reload the display, then reload the tracker.
   const stageTxt = () => disp.evaluate(() => document.getElementById('tddStage').innerText.replace(/\s+/g, ' '));
   const before = await stageTxt();
-  await disp.reload(); await wait(disp, 700);
+  await disp.reload(); await disp.waitForFunction(() => typeof _tdd !== 'undefined' && _tdd && _tdd.got, null, { timeout: 8000 }).catch(() => {}); await wait(disp, 300);
   t('display reload: back in sync at once', (await stageTxt()) === before && !/Waiting/.test(await txt(disp)), before + ' ≠ ' + await stageTxt());
-  await dm.reload(); await wait(dm, 1200);
+  await dm.reload();
+  await dm.waitForFunction(() => typeof _tdLive !== 'undefined' && _tdLive && _tdDisplays.size === 1, null, { timeout: 8000 }).catch(() => {});
+  await wait(dm, 300);
   t('tracker reload: the open display reconnects by itself', await dm.evaluate(() => _tdLive && _tdDisplays.size === 1) && /Lyra/.test(await txt(disp)));
   await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Lyra'); c.currentHP = 7; render(); save(); });
   await wait(dm, 200);
@@ -483,7 +493,7 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     await dm3.evaluate(() => { const c = cbs.find(x => x.name === 'Lyra'); c.currentHP = 4; render(); save(); });
     await wait(dm3, 200);
     t('live updates over the direct link', /Lyra 4 \/ 24/.test(await txt(disp3)));
-    await disp3.reload(); await wait(disp3, 700);
+    await disp3.reload(); await disp3.waitForFunction(() => typeof _tdd !== 'undefined' && _tdd && _tdd.got, null, { timeout: 8000 }).catch(() => {}); await wait(disp3, 300);
     t('display reload re-syncs over the direct link', /Lyra 4 \/ 24/.test(await txt(disp3)));
     t('no page errors', e3.length === 0, e3.join(' | '));
     await c3.close();
