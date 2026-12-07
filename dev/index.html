@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.125 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.126 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -1336,6 +1336,11 @@ html[data-theme="light"] .msearch-item .m-meta { color: var(--text2); }
 .ss-defenses{border-color:var(--border2)}
 .ss-defenses.has-vuln{border-color:var(--amber2);color:var(--amber2)}
 .ss-tags{border-color:var(--border2)}
+.ss-tags.ba-now{border-color:var(--gold);background:rgba(122,90,16,.22);color:var(--gold2)}
+.ss-reaction.has-react{position:relative}
+.ss-reaction.has-react::after{content:'';position:absolute;top:2px;right:2px;width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 1px var(--bg2)}
+.infopop-body .ip-trait .ip-trait-name + .ip-trait-desc + .ip-trait-name{margin-top:7px}
+.infopop-body .ip-sb-btn{margin-top:10px;font-size:12px;padding:4px 12px}
 .ss-turnability.active{border-color:var(--gold);background:rgba(122,90,16,.28);color:var(--gold);animation:turnability-pulse 1.1s ease-in-out infinite}
 @keyframes turnability-pulse{0%,100%{opacity:1}50%{opacity:.6}}
 
@@ -2233,7 +2238,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.125</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.126</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2638,7 +2643,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.125</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.126</p>
   </div>
   <div class="help-body">
 
@@ -4140,6 +4145,15 @@ function populateEnvDropdown() {
   if ([...sel.options].some(o => o.value === current)) sel.value = current;
 }
 
+// A monster's saving throw bonus, or null (v1.126). Library monsters store it as
+// strength_save, custom monsters as str_save; the stat blocks only read the
+// second, so library monsters' saving throws never showed.
+function monsterSave(m, ability) {
+  if (!m) return null;
+  const v = m[ability + '_save'] != null ? m[ability + '_save'] : m[ability.slice(0, 3) + '_save'];
+  return v == null || v === '' || isNaN(+v) ? null : +v;
+}
+const fmtSigned = v => (+v >= 0 ? '+' : '') + (+v);
 function minifyMonster(m) {
   return {
     slug:m.slug, name:m.name, size:m.size, type:m.type, subtype:m.subtype,
@@ -4599,7 +4613,8 @@ function searchMonsters() {
 function renderMonsterSearchItem(m) {
   const customBadge = m._custom ? '<span class="custom-badge">Custom</span>' : '';
   const delBtn = m._custom
-    ? `<button class="btn-del-custom" data-action="deleteCustomMonster" data-slug="${escapeHtml(m.slug)}" title="Delete custom monster">🗑</button>`
+    ? `<button class="btn-del-custom" data-action="editCustomMonster" data-slug="${escapeHtml(m.slug)}" title="Edit ${escapeHtml(m.name)}" aria-label="Edit ${escapeHtml(m.name)}">✏</button>` +
+      `<button class="btn-del-custom" data-action="deleteCustomMonster" data-slug="${escapeHtml(m.slug)}" title="Delete custom monster">🗑</button>`
     : '';
 
   // Left-side action controls: Transform (transform mode) or Add + count.
@@ -4704,11 +4719,11 @@ function showStatBlock(slug) {
 
   const saves = [];
   ['strength','dexterity','constitution','intelligence','wisdom','charisma'].forEach(ab => {
-    const k = ab.slice(0,3)+'_save';
-    if (m[k] !== null && m[k] !== undefined) saves.push(`${ab.slice(0,3)[0].toUpperCase()+ab.slice(0,3).slice(1)} +${m[k]}`);
+    const v = monsterSave(m, ab);
+    if (v !== null) saves.push(`${ab.slice(0,3)[0].toUpperCase()+ab.slice(0,3).slice(1)} ${fmtSigned(v)}`);
   });
 
-  const skills = m.skills ? Object.entries(m.skills).map(([k,v])=>`${k.replace('_',' ')} +${v}`).join(', ') : '';
+  const skills = m.skills ? Object.entries(m.skills).filter(([k,v]) => v != null).map(([k,v])=>`${k.replace(/_/g,' ')} ${fmtSigned(v)}`).join(', ') : '';
 
   const prop = (lbl, val) => val ? `<div class="sb-section"><span class="lbl">${lbl}</span> <span>${escText(val)}</span></div>` : '';
 
@@ -4761,8 +4776,10 @@ function showStatBlock(slug) {
             data-action="addOrTransform" data-slug="${escapeHtml(m.slug)}"
             style="${_transformTargetId ? 'background:var(--teal,#1A6A6A);border-color:var(--teal-bright)' : ''}">
             ${_transformTargetId ? '⇄ Transform' : '+ Add to Encounter'}</button>
+          ${m._custom ? `<button class="btn-ghost" style="font-size:13px;padding:6px 14px"
+            data-action="editCustomMonster" data-slug="${escapeHtml(m.slug)}" title="Edit this monster. Changes are saved to it.">✏ Edit</button>` : ''}
           <button class="btn-ghost" style="font-size:13px;padding:6px 14px"
-            data-action="cloneMonsterToEditor" data-slug="${escapeHtml(m.slug)}" title="Open in Custom Monster editor pre-filled with this monster's stats">⎘ Clone &amp; Edit</button>
+            data-action="cloneMonsterToEditor" data-slug="${escapeHtml(m.slug)}" title="${m._custom ? 'Make a copy to change, and keep this one as it is' : 'Make your own copy of this monster to change. Library monsters can\'t be edited directly.'}">⎘ Clone &amp; Edit</button>
         </div>
       </div>
     </div>
@@ -6701,10 +6718,10 @@ function buildInlineSB(m) {
   const mod = v => { const m = Math.floor((v-10)/2); return (m>=0?'+':'')+m; };
   const speeds = m.speed ? Object.entries(m.speed).map(([k,v])=>`${k} ${v}ft`).join(', ') : '—';
   const saves = ['strength','dexterity','constitution','intelligence','wisdom','charisma']
-    .filter(ab => m[ab.slice(0,3)+'_save'] !== null && m[ab.slice(0,3)+'_save'] !== undefined)
-    .map(ab => `${ab.slice(0,3)[0].toUpperCase()+ab.slice(0,3).slice(1)} +${m[ab.slice(0,3)+'_save']}`)
+    .filter(ab => monsterSave(m, ab) !== null)
+    .map(ab => `${ab.slice(0,3)[0].toUpperCase()+ab.slice(0,3).slice(1)} ${fmtSigned(monsterSave(m, ab))}`)
     .join(', ');
-  const skills = m.skills ? Object.entries(m.skills).map(([k,v])=>`${k.replace(/_/g,' ')} +${v}`).join(', ') : '';
+  const skills = m.skills ? Object.entries(m.skills).filter(([k,v]) => v != null).map(([k,v])=>`${k.replace(/_/g,' ')} ${fmtSigned(v)}`).join(', ') : '';
 
   const prop = (lbl,val) => val ? `<div class="isb-prop"><span class="lbl">${lbl} </span>${escText(val)}</div>` : '';
 
@@ -7522,6 +7539,7 @@ const MONSTER_DB_ACTIONS = {
   editGroup:               (el)    => editGroup(el.dataset.gid),
   deleteGroup:             (el)    => deleteGroup(el.dataset.gid),
   cloneMonsterToEditor:    (el)    => cloneMonsterToEditor(el.dataset.slug),
+  editCustomMonster:       (el)    => editCustomMonster(el.dataset.slug),
   addOrTransform:          (el)    => addOrTransformFromStatBlock(el.dataset.slug),
   showSpellLink:           (el, e) => { e.stopPropagation(); showSpell(el.dataset.key, el.dataset.edition); },
 };
@@ -7722,9 +7740,18 @@ function showCombatantInfo(id, which) {
     if (!tags || !tags.length) return;
     let body = '';
     tags.forEach(t => {
+      if (t.items) {
+        // Bonus actions and reactions: one heading, each named with a short description (v1.126).
+        const head = t.kind === 'bonus' ? (t.items.length === 1 ? 'Bonus action' : 'Bonus actions')
+                                        : (t.items.length === 1 ? 'Reaction' : 'Reactions') + (c.reactionUsed ? ' · used this round' : '');
+        body += `<div class="ip-trait"><div class="ip-label">${escapeHtml(head)}</div>` +
+          t.items.map(i => `<div class="ip-trait-name">${escapeHtml(i.name)}</div>${i.desc ? `<div class="ip-trait-desc">${escapeHtml(i.desc)}</div>` : ''}`).join('') + `</div>`;
+        return;
+      }
       body += `<div class="ip-trait"><div class="ip-trait-name">${escapeHtml(t.label)}</div>${t.desc ? `<div class="ip-trait-desc">${escapeHtml(t.desc)}</div>` : ''}</div>`;
     });
     body += `<div class="ip-foot">Reminders — check the stat block for full details.</div>`;
+    if (c.statSlug) body += `<button class="btn-ghost ip-sb-btn" data-action="infoOpenSB" data-id="${c.id}">📖 Open stat block</button>`;
     showInfoPop(c.name + ' — Combat reminders', body);
   } else if (which === 'turn') {
     const ta = getTurnAbility(c);
@@ -7940,14 +7967,23 @@ function closeDmgTypePop() {
 
 // The four combat-reminder trait tags. Name-CONTAINS match (case-insensitive) to handle
 // usage suffixes like "Legendary Resistance (3/Day)". Multiattack comes from actions.
+// Cached per card object, outside the card itself (v1.126): the cache used to be
+// a property on the card, so it was saved with the encounter. A card drawn before
+// the library had loaded kept "no reminders" for good, and older cards would
+// never have picked up new kinds of reminder.
+const _combatTagsCache = new WeakMap();
+function invalidateCombatTags(c) { if (c) { _combatTagsCache.delete(c); delete c._combatTags; } }
 function getCombatTags(c) {
   if (!c) return null;
-  if (c._combatTags !== undefined) return c._combatTags;
+  if ('_combatTags' in c) delete c._combatTags;      // left on cards saved by v1.125 and earlier
+  if (_combatTagsCache.has(c)) return _combatTagsCache.get(c);
+  let found = false;
   let tags = [];
   try {
     if (c.statSlug && typeof findMonster === 'function') {
       const m = findMonster(c.statSlug);
       if (m) {
+        found = true;
         const sa = Array.isArray(m.special_abilities) ? m.special_abilities : [];
         const acts = Array.isArray(m.actions) ? m.actions : [];
         const findByName = (phrase) => {
@@ -7959,6 +7995,17 @@ function getCombatTags(c) {
         // Multiattack (from actions)
         const ma = acts.find(t => t && (t.name||'').toLowerCase().includes('multiattack'));
         if (ma) tags.push({ label:'Multiattack', desc: trim(ma.desc, 180) });
+        // Bonus actions and reactions (v1.126): the two things most often forgotten.
+        // Bonus actions come from the Bonus Actions section, from traits the parser
+        // or editor marked "(Bonus Action)", and from older-style traits that say
+        // "as a bonus action" (the goblin's Nimble Escape).
+        const BA_MARK = /^\(Bonus Action\)\s*/i;
+        const item = t => ({ name: t.name, desc: trim(String(t.desc || '').replace(BA_MARK, ''), 220) });
+        const ba = (Array.isArray(m.bonus_actions) ? m.bonus_actions : []).filter(t => t && t.name)
+          .concat(sa.filter(t => t && t.name && (BA_MARK.test(t.desc || '') || /\bas a bonus action\b/i.test(t.desc || ''))));
+        if (ba.length) tags.push({ kind:'bonus', label: ba.length === 1 ? 'Bonus action' : ba.length + ' bonus actions', items: ba.map(item) });
+        const re = (Array.isArray(m.reactions) ? m.reactions : []).filter(t => t && t.name);
+        if (re.length) tags.push({ kind:'reaction', label: re.length === 1 ? 'Reaction' : re.length + ' reactions', items: re.map(item) });
         // Magic Resistance
         const mr = findByName('magic resistance');
         if (mr) tags.push({ label:'Magic Resistance', desc: trim(mr.desc, 180) });
@@ -7968,8 +8015,9 @@ function getCombatTags(c) {
       }
     }
   } catch(e) { tags = []; }
-  c._combatTags = tags.length ? tags : null;
-  return c._combatTags;
+  const out = tags.length ? tags : null;
+  if (found || !c.statSlug) _combatTagsCache.set(c, out);   // not cached until the monster is found
+  return out;
 }
 function helpToGuide()     { closeHelpPanel(); openGuidePanel(); }
 function closeAllPanels()  { closeSBPanel(); closeSpellPanel(); closeHelpPanel(); closeLogPanel(); closeGuidePanel(); }
@@ -8137,7 +8185,9 @@ document.addEventListener('DOMContentLoaded', () => {
   wireDispatcher(document.getElementById('hpModePop'),    HPMODE_ACTIONS);
   wireDispatcher(document.getElementById('dmgTypePop'),   { pickDmgType: (el) => pickDmgType(+el.dataset.i) });
   wireDispatcher(document.getElementById('sppop'),        SPPOP_ACTIONS);
-  wireDispatcher(document.getElementById('infoPop'),      { closeInfoPop: () => closeInfoPop() });
+  wireDispatcher(document.getElementById('infoPop'),      { closeInfoPop: () => closeInfoPop(),
+    // From the combat reminders: open this creature's stat block (v1.126).
+    infoOpenSB: (el) => { closeInfoPop(); const c = cbs.find(x => x.id === +el.dataset.id); if (c && !c.showSB) toggleSB(c.id); } });
   wireDispatcher(document.getElementById('infoPopBack'),  { closeInfoPop: () => closeInfoPop() });
   wireDispatcher(document.getElementById('logPanel'),     LOGPANEL_ACTIONS);
   wireDispatcher(document.getElementById('helpPanel'),    HELPPANEL_ACTIONS);
@@ -8550,11 +8600,15 @@ function cardStatusRowHTML(c, ctags) {
             const hasSpecialFeatures = c.legendaryMax > 0 || Object.keys(c.rechargeState||{}).length > 0;
             // All creature types get a reaction pip; only 'other' (timer/clock entries) skips it
             const showReaction = c.type !== 'other';
+            // Reactions from the stat block (v1.126): the pip gets a gold dot and
+            // its tooltip names them.
+            const _reactTag = (getCombatTags(c) || []).find(t => t.kind === 'reaction');
+            const _reactNames = _reactTag ? ' (' + _reactTag.items.map(i => i.name).join(', ') + ')' : '';
             if (showReaction) {
-              iParts.push(`<span class="ss-reaction${c.reactionUsed?' used':''}"
+              iParts.push(`<span class="ss-reaction${c.reactionUsed?' used':''}${_reactTag?' has-react':''}"
                 role="button" tabindex="0"
                 data-action="toggleReaction" data-id="${c.id}"
-                title="${c.reactionUsed?'Reaction used — click to restore':'Reaction available — click to mark used'}">
+                title="${escapeHtml((c.reactionUsed?'Reaction used':'Reaction available') + _reactNames + (c.reactionUsed?' — click to restore':' — click to mark used'))}">
                 <svg class="ico-sm"><use href="#ico-reaction"/></svg></span>`);
             }
             Object.keys(c.rechargeState||{}).forEach(k => {
@@ -8593,9 +8647,11 @@ function cardStatusRowHTML(c, ctags) {
             const _tags = getCombatTags(c);
             if (_tags && _tags.length) {
               const labels = _tags.map(t => t.label.replace(/\s*\(.*\)$/, '')).join(' · ');
-              iParts.push(`<span class="ss-info ss-tags" role="button" tabindex="0"
+              // On its own turn, a creature with a bonus action gets its reminder lit (v1.126).
+              const _baNow = _tags.some(t => t.kind === 'bonus') && typeof active === 'number' && cbs[active] && cbs[active].id === c.id;
+              iParts.push(`<span class="ss-info ss-tags${_baNow ? ' ba-now' : ''}" role="button" tabindex="0"
                 data-action="showCombatantInfo" data-id="${c.id}" data-which="tags"
-                title="${escapeHtml(labels)} — tap for details" aria-label="Combat reminders: ${escapeHtml(labels)}">
+                title="${escapeHtml((_baNow ? 'Bonus action this turn. ' : '') + labels)} — tap for details" aria-label="Combat reminders: ${escapeHtml(labels)}${_baNow ? ', bonus action this turn' : ''}">
                 <span class="ss-info-ico" aria-hidden="true">⚔</span>${escapeHtml(labels)}</span>`);
             }
             // ── Start/End-of-turn ability reminder (advisory; separate from recharge) ──
@@ -11207,12 +11263,22 @@ function calcXP() {
 let cmEditSlug = null;
 let cmActionData = {traits:[],actions:[],reactions:[],legendary:[]};
 
-function cloneMonsterToEditor(slug) {
+function cloneMonsterToEditor(slug) { _openMonsterInEditor(slug, 'clone'); }
+// ✏ Edit (v1.126): your own custom monsters open in the editor as themselves
+// and save in place, under the same slug. Library (Open5e) monsters can only be
+// cloned: a library refresh would overwrite any change made to them.
+function editCustomMonster(slug) {
+  const m = monsterDB.find(x => x.slug === slug);
+  if (!m || !m._custom) return;
+  _openMonsterInEditor(slug, 'edit');
+}
+function _openMonsterInEditor(slug, mode) {
   const m = monsterDB.find(x => x.slug === slug);
   if (!m) return;
+  const editing = mode === 'edit';
 
   // Reset editor state
-  cmEditSlug = null; // treat as new monster, not an edit
+  cmEditSlug = editing ? m.slug : null;   // a clone is a new monster
   cmActionData = {traits:[], actions:[], reactions:[], legendary:[]};
   window._cmProfCache = {}; window._cmOvCache = {};
   clearCMForm();
@@ -11220,13 +11286,15 @@ function cloneMonsterToEditor(slug) {
   // Populate with DB monster data
   populateCMForm(m);
 
-  // Override name to signal it's a variant
-  const nameEl = document.getElementById('cmName');
-  if (nameEl) nameEl.value = m.name + ' (variant)';
-  // A variant of a database monster still looks like it: keep searching by the
-  // original's name rather than falling back to the creature type (v1.116).
-  const msEl = document.getElementById('cmMiniSearch');
-  if (msEl && !m._custom) msEl.value = shopSearchTerm(m);
+  if (!editing) {
+    // Override name to signal it's a variant
+    const nameEl = document.getElementById('cmName');
+    if (nameEl) nameEl.value = m.name + ' (variant)';
+    // A variant of a database monster still looks like it: keep searching by the
+    // original's name rather than falling back to the creature type (v1.116).
+    const msEl = document.getElementById('cmMiniSearch');
+    if (msEl && !m._custom) msEl.value = shopSearchTerm(m);
+  }
 
   // Pre-fill saves from monster data into override boxes
   // After buildScoresTables runs, set override values for any saves the monster has
@@ -11234,13 +11302,14 @@ function cloneMonsterToEditor(slug) {
     buildScoresTables();
 
     // Saving throws — map from monster data
+    // Library monsters say strength_save; custom ones str_save (v1.126: both).
     const saveMap = {
-      'cmSTRsv': m.strength_save,
-      'cmDEXsv': m.dexterity_save,
-      'cmCONsv': m.constitution_save,
-      'cmINTsv': m.intelligence_save,
-      'cmWISsv': m.wisdom_save,
-      'cmCHAsv': m.charisma_save,
+      'cmSTRsv': monsterSave(m, 'strength'),
+      'cmDEXsv': monsterSave(m, 'dexterity'),
+      'cmCONsv': monsterSave(m, 'constitution'),
+      'cmINTsv': monsterSave(m, 'intelligence'),
+      'cmWISsv': monsterSave(m, 'wisdom'),
+      'cmCHAsv': monsterSave(m, 'charisma'),
     };
     Object.entries(saveMap).forEach(([id, val]) => {
       if (val !== null && val !== undefined) {
@@ -11289,12 +11358,13 @@ function cloneMonsterToEditor(slug) {
   const firstTab = document.querySelector('.cm-tab');
   if (firstTab) cmTab('basics', firstTab);
 
-  document.getElementById('cmTitle').textContent = `⎘ Clone of ${m.name}`;
+  document.getElementById('cmTitle').textContent = editing ? `✏ Edit ${m.name}` : `⎘ Clone of ${m.name}`;
   document.getElementById('cmModal').classList.add('on');
   closeSBPanel();
 }
 
 function openCustomMonster(slug) {
+  if (slug) { editCustomMonster(slug); return; }
   cmEditSlug = slug||null;
   cmActionData = {traits:[],actions:[],reactions:[],legendary:[]};
   document.getElementById('cmTitle').textContent = slug ? '✏ Edit Monster' : '＋ Custom Monster';
@@ -11330,7 +11400,9 @@ function populateCMForm(m) {
   const s = (id,v) => { const el=document.getElementById(id); if(el&&v!=null) el.value=v; };
   s('cmName',m.name); s('cmSize',m.size); s('cmType',m.type); s('cmAlign',m.alignment);
   s('cmCR',m.challenge_rating); s('cmAC',m.armor_class); s('cmACDesc',m.armor_desc);
-  s('cmHP',m.hit_points); s('cmDice',m.hit_dice); s('cmSpeed',m.speed?.walk?m.speed.walk+' ft.':'');
+  s('cmHP',m.hit_points); s('cmDice',m.hit_dice);
+  s('cmSpeed', m.speed && m.speed.walk != null ? m.speed.walk + ' ft.' : '');
+  s('cmSpeed2', _cmOtherSpeedsText(m.speed));   // fly, swim… (v1.126: these were never restored)
   s('cmSenses',m.senses); s('cmLangs',m.languages); s('cmDesc',m.desc);
   { const ms = document.getElementById('cmMiniSearch'); if (ms) ms.value = m.mini_search || ''; }   // set always: an edit doesn't clear the form first
   setTagsFromString('res',  m.damage_resistances);
@@ -11340,10 +11412,27 @@ function populateCMForm(m) {
   s('cmLegendaryDesc',m.legendary_desc);
   const ids=['cmSTR','cmDEX','cmCON','cmINT','cmWIS','cmCHA'];
   ['strength','dexterity','constitution','intelligence','wisdom','charisma'].forEach((ab,i)=>s(ids[i],m[ab]||10));
-  cmActionData.traits    = (m.special_abilities||[]).map(a=>({name:a.name,desc:a.desc}));
+  // The editor has no Bonus Actions section, so a monster's bonus actions are
+  // kept as traits marked "(Bonus Action)", the same way the parser keeps them.
+  // Cloning used to drop them (v1.126).
+  cmActionData.traits    = (m.special_abilities||[]).map(a=>({name:a.name,desc:a.desc}))
+    .concat((m.bonus_actions||[]).map(a=>({name:a.name, desc: /^\(Bonus Action\)/i.test(a.desc||'') ? a.desc : '(Bonus Action) ' + (a.desc||'')})));
   cmActionData.actions   = (m.actions||[]).map(a=>({name:a.name,desc:a.desc}));
   cmActionData.reactions = (m.reactions||[]).map(a=>({name:a.name,desc:a.desc}));
   cmActionData.legendary = (m.legendary_actions||[]).map(a=>({name:a.name,desc:a.desc}));
+}
+// Speeds other than walking (v1.126): the "Other Speeds" box reads and writes
+// them as text ("fly 60 ft. (hover), swim 30 ft."); the monster keeps numbers
+// ({fly:60, swim:30}), as library monsters do. Before, the box was never saved.
+const CM_SPEED_KINDS = ['burrow', 'climb', 'fly', 'swim'];
+function _cmOtherSpeedsFromText(t) {
+  const o = {};
+  String(t || '').replace(/\b(burrow|climb|fly|swim)\w*\s*:?\s*(\d+)/gi, (all, k, v) => { o[k.toLowerCase()] = parseInt(v, 10); return all; });
+  return o;
+}
+function _cmOtherSpeedsText(sp) {
+  if (!sp || typeof sp !== 'object') return '';
+  return CM_SPEED_KINDS.filter(k => sp[k] > 0).map(k => k + ' ' + sp[k] + ' ft.').join(', ');
 }
 
 // ── TAG PICKER ────────────────────────────────────────────────────
@@ -11623,7 +11712,8 @@ function buildCustomMonsterObj() {
     armor_desc: document.getElementById('cmACDesc').value,
     hit_points: parseInt(document.getElementById('cmHP').value)||10,
     hit_dice: document.getElementById('cmDice').value,
-    speed:{walk:parseInt(document.getElementById('cmSpeed').value)||30},
+    speed: (() => { const w = parseInt(document.getElementById('cmSpeed').value, 10);
+                    return { walk: Number.isFinite(w) ? w : 30, ..._cmOtherSpeedsFromText(document.getElementById('cmSpeed2').value) }; })(),
     strength:parseInt(document.getElementById('cmSTR').value)||10,
     dexterity:parseInt(document.getElementById('cmDEX').value)||10,
     constitution:parseInt(document.getElementById('cmCON').value)||10,
@@ -11659,6 +11749,7 @@ function saveCustomMonsters(arr) {
 
 function saveCustomMonster() {
   const m = buildCustomMonsterObj(); if(!m) return;
+  const old = cmEditSlug ? monsterDB.find(x => x.slug === m.slug) : null;
   const customs = getCustomMonsters();
   const i = customs.findIndex(x=>x.slug===m.slug);
   if(i>=0) customs[i]=m; else customs.push(m);
@@ -11667,10 +11758,46 @@ function saveCustomMonster() {
   if(di>=0) monsterDB[di]=m; else monsterDB.push(m);
   closeModal('cmModal');
   searchMonsters();
+  if (old) _afterMonsterEdit(old, m);
+}
+// After an edit is saved (v1.126): stat blocks and card reminders are rebuilt
+// from the new version. Cards already in the encounter keep their own AC and
+// HP until the DM says otherwise, since a fight may be under way.
+function _afterMonsterEdit(old, m) {
+  delete _sbHTMLCache[m.slug];
+  const cards = cbs.filter(c => c.statSlug === m.slug);
+  cards.forEach(invalidateCombatTags);
+  refreshOpenStatBlock(m.slug);
+  render();
+  const acChanged = (old.armor_class || 10) !== (m.armor_class || 10);
+  const hpCards = cards.filter(c => c.maxHP === (old.hit_points || 10) && (old.hit_points || 10) !== (m.hit_points || 10));
+  if (!cards.length || (!acChanged && !hpCards.length)) { mtzToast(`Saved ${m.name}`); return; }
+  const bits = [];
+  if (acChanged) bits.push(`AC ${old.armor_class || 10} → ${m.armor_class || 10}`);
+  if (hpCards.length) bits.push(`max HP ${old.hit_points || 10} → ${m.hit_points || 10}`);
+  const n = cards.length;
+  mtzConfirm('Update the cards in this encounter?',
+    `${n} card${n === 1 ? '' : 's'} in this encounter use${n === 1 ? 's' : ''} ${m.name}. Update ${n === 1 ? 'it' : 'them'} too (${bits.join(', ')})? ` +
+    `Damage already taken is kept. Cards whose HP was rolled or set by hand keep their max HP.`,
+    () => {
+      pushHistory();
+      cards.forEach(c => {
+        if (acChanged) c.ac = m.armor_class || 10;
+        if (hpCards.includes(c)) {
+          const taken = c.maxHP - c.currentHP;
+          c.maxHP = m.hit_points || 10;
+          c.currentHP = Math.max(0, Math.min(c.maxHP, c.maxHP - taken));
+        }
+      });
+      render(); save();
+      mtzToast(`Updated ${n} card${n === 1 ? '' : 's'}`);
+    },
+    { confirmText: 'Update cards', cancelText: 'Leave them' });
 }
 
 function saveAndAddCustomMonster() {
   const m = buildCustomMonsterObj(); if(!m) return;
+  if (cmEditSlug) { delete _sbHTMLCache[m.slug]; cbs.forEach(c => { if (c.statSlug === m.slug) invalidateCombatTags(c); }); }
   const customs = getCustomMonsters();
   const i = customs.findIndex(x=>x.slug===m.slug);
   if(i>=0) customs[i]=m; else customs.push(m);
@@ -13205,7 +13332,7 @@ function parseStatBlock(raw) {
 
   // Format detection
   if (/Initiative\s*[+\-]?\d|Creature Type|\bAC\s+\d|\bHP\s+\d.*\(\d*d\d/i.test(fullText)) r._format = '2024 Monster Manual';
-  else if (/Armor Class|Hit Points|Challenge/i.test(fullText)) r._format = '2014 SRD';
+  else if (/Armou?r Class|Hit Points|Challenge/i.test(fullText)) r._format = '2014 SRD';
 
   // Name + type line — handle both "Name\nSize type, alignment" and "Name Size type, alignment"
   r.name = lines[0] || null;
@@ -13254,7 +13381,7 @@ function parseStatBlock(raw) {
     // Section headers (Actions, Reactions, …) stand alone on their own segment, so
     // they're matched separately allowing end-of-line / pipe after them.
     let v = m[1];
-    const FIELD_KW = /\s+(?:Damage (?:Vulnerabilities|Resistances|Immunities)|Condition Immunities|Senses|Languages|Challenge|CR|Skills|Saving Throws|Speed|Armor Class|Hit Points|Initiative|Proficiency Bonus|Gear)\s+(?=[A-Z0-9+\-]|telepathy|blindsight|darkvision|truesight|tremorsense|acid\b|bludgeoning|cold\b|fire\b|force\b|lightning|necrotic|piercing|poison|psychic|radiant|slashing|thunder|blinded|charmed|deafened|exhaustion|frightened|grappled|incapacitated|invisible|paraly[sz]ed|petrified|prone\b|restrained|stunned|unconscious|all\b|none\b|understands)/;
+    const FIELD_KW = /\s+(?:Damage (?:Vulnerabilities|Resistances|Immunities)|Condition Immunities|Senses|Languages|Challenge|CR|Skills|Saving Throws|Speed|Armou?r Class|Hit Points|Initiative|Proficiency Bonus|Gear)\s*:?\s+(?=[A-Z0-9+\-]|telepathy|blindsight|darkvision|truesight|tremorsense|acid\b|bludgeoning|cold\b|fire\b|force\b|lightning|necrotic|piercing|poison|psychic|radiant|slashing|thunder|blinded|charmed|deafened|exhaustion|frightened|grappled|incapacitated|invisible|paraly[sz]ed|petrified|prone\b|restrained|stunned|unconscious|all\b|none\b|understands)/;
     const SECTION_KW = /\s+(?:Traits|Actions|Bonus Actions|Reactions|Legendary Actions|Lair Actions)\s*(?:\||$|\n)/i;
     let cut = -1;
     const fm = v.match(FIELD_KW); if (fm) cut = fm.index;
@@ -13262,23 +13389,32 @@ function parseStatBlock(raw) {
     if (cut !== -1) v = v.slice(0, cut);
     return v.replace(/\s*\|\s*$/,'').trim();   // drop any trailing pipe separator
   };
-  const acM = fullText.match(/Armor Class\s+(\d+)(?:\s*\(([^)]+)\))?/i)
-           || fullText.match(/\bAC\s+(\d+)(?:\s*\(([^)]+)\))?/i);
+  // Labels are matched generically (v1.126): either spelling of Armour/Armor,
+  // the short 2024 forms (AC, HP), and an optional colon after any label
+  // ("Armour Class: 17", "Speed: 30 ft.").
+  const acM = fullText.match(/\bArmou?r\s+Class\s*:?\s*(\d+)(?:\s*\(([^)]+)\))?/i)
+           || fullText.match(/\bAC\s*:?\s*(\d+)(?:\s*\(([^)]+)\))?/i);
   if (acM) { r.armor_class = parseInt(acM[1]); r.armor_desc = acM[2]||null; }
-  const hpM = fullText.match(/Hit Points\s+(\d+)(?:\s*\(([^)]+)\))?/i)
-           || fullText.match(/\bHP\s+(\d+)(?:\s*\(([^)]+)\))?/i);
+  const hpM = fullText.match(/\bHit\s+Points\s*:?\s*(\d+)(?:\s*\(([^)]+)\))?/i)
+           || fullText.match(/\bHP\s*:?\s*(\d+)(?:\s*\(([^)]+)\))?/i);
   if (hpM) { r.hit_points = parseInt(hpM[1]); r.hit_dice = hpM[2]||null; }
-  r.speed          = kw(/Speed\s+(.+?)(?:\n|$)/i);
-  r.saving_throws  = kwB(/Saving Throws\s+(.+)/i);
-  r.skills         = kwB(/Skills\s+(.+)/i);
-  r.damage_vulnerabilities = kwB(/Damage Vulnerabilities?\s+(.+)/i);
-  r.damage_resistances     = kwB(/Damage Resistances?\s+(.+)/i);
-  r.damage_immunities      = kwB(/Damage Immunities?\s+(.+)/i);
-  r.condition_immunities   = kwB(/Condition Immunities?\s+(.+)/i);
-  r.senses         = kwB(/Senses\s+(.+)/i);
-  const langRaw    = kwB(/Languages?\s+(.+)/i);
+  // Speed (v1.126): the label followed by a number, up to the end of its line
+  // and before any other field sharing that line ("HP 21 (6d6) Speed 30 ft.").
+  // It used to run to the end of the whole stat block, filling the editor's
+  // Speed boxes with everything after it. A number is required, so prose such
+  // as "moves up to its Speed" is never taken for the field.
+  { const sp = kwB(/\bSpeed\s*:?\s*(\d[^|]*)/i);
+    r.speed = sp ? sp.replace(/\s+(?:STR|DEX|CON|INT|WIS|CHA)\s+\d.*$/i, '').trim() || null : null; }
+  r.saving_throws  = kwB(/Saving Throws\s*:?\s+(.+)/i);
+  r.skills         = kwB(/Skills\s*:?\s+(.+)/i);
+  r.damage_vulnerabilities = kwB(/Damage Vulnerabilities?\s*:?\s+(.+)/i);
+  r.damage_resistances     = kwB(/Damage Resistances?\s*:?\s+(.+)/i);
+  r.damage_immunities      = kwB(/Damage Immunities?\s*:?\s+(.+)/i);
+  r.condition_immunities   = kwB(/Condition Immunities?\s*:?\s+(.+)/i);
+  r.senses         = kwB(/Senses\s*:?\s+(.+)/i);
+  const langRaw    = kwB(/Languages?\s*:?\s+(.+)/i);
   r.languages      = (langRaw === '--' || langRaw === '—') ? null : langRaw;
-  const crM = fullText.match(/Challenge\s+([\d/]+)\s*(?:\((\d[\d,]*)\s*XP\))?/i)
+  const crM = fullText.match(/Challenge\s*:?\s*([\d/]+)\s*(?:\((\d[\d,]*)\s*XP\))?/i)
            || fullText.match(/\bCR\s+([\d/]+)\s*(?:\(XP\s+(\d[\d,]*)\s*[;,)])/i)
            || fullText.match(/\bCR\s+([\d/]+)\s*(?:\((\d[\d,]*)\s*XP[;,)])/i)
            || fullText.match(/\bCR\s+([\d/]+)/i);
@@ -13334,7 +13470,7 @@ function parseStatBlock(raw) {
     legendary_lair:    /^Lair Actions?\s*$/i,
     regional_effects:  /^Regional Effects?\s*$/i,
   };
-  const SKIP_RE = /^(armor class|hit points|\bac\b|\bhp\b|speed|str |dex |con |int |wis |cha |saving throw|skill|damage vuln|damage res|damage imm|condition imm|sens|language|challenge|cr |passive|proficiency|blindsight|darkvision|tremorsense|truesight|initiative)/i;
+  const SKIP_RE = /^(armou?r class|hit points|\bac\b|\bhp\b|speed|str |dex |con |int |wis |cha |saving throw|skill|damage vuln|damage res|damage imm|condition imm|sens|language|challenge|cr |passive|proficiency|blindsight|darkvision|tremorsense|truesight|initiative)/i;
   const ABILITY_NAME_RE = /^(STR|DEX|CON|INT|WIS|CHA)$/i;
   const SCORE_LINE_RE   = /^\d+\s*\([+-]\d+\)$/;
   // Entry names normally end with a full stop ('Multiattack.'), but homebrew
@@ -13626,10 +13762,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.125] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.126] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.125)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.125] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.126)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.126] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -16833,7 +16969,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.125</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.126</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -17081,7 +17217,7 @@ function closeGuidePanel() {
     <p>Monster cards now show small <b>reminder pills</b> for things that are easy to forget mid-fight. They're read-only: tap one to see the detail in a popover (on a tablet or phone this opens as a bottom sheet, so it always works on touch), then check the stat block to resolve.</p>
     <table><tr><th>Pill</th><th>Shows</th></tr>
     <tr><td>🛡 Defenses</td><td>Damage resistances, immunities, condition immunities, and vulnerabilities. The pill turns amber when the creature has a vulnerability, and the popover highlights vulnerabilities (the exploitable "takes extra" damage) so you don't miss them. To apply one to a hit, use the optional <b>Type ▾</b> button next to DMG (see <i>Damage Types</i>).</td></tr>
-    <tr><td>⚔ Traits</td><td>The forgettable combat traits: <b>Multiattack</b>, <b>Magic Resistance</b> (advantage on saves vs spells), and <b>Pack Tactics</b>. Tap for the trait text.</td></tr>
+    <tr><td>⚔ Traits</td><td>The forgettable combat traits: <b>Multiattack</b>, <b>Bonus actions</b> and <b>Reactions</b> <span style="color:var(--gold)">(v1.126)</span>, <b>Magic Resistance</b> (advantage on saves vs spells), and <b>Pack Tactics</b>. Tap for the text and a button to open the stat block. On the creature&rsquo;s own turn the reminder lights up if it has a bonus action, and the reaction button gets a gold dot when the stat block lists reactions.</td></tr>
     <tr><td>⟳ Start/End of turn</td><td>As before — start- or end-of-turn abilities such as regeneration. Now tappable too, so its detail works on touch.</td></tr>
     </table>
     <p>These appear only on creatures whose stat block has the relevant feature, so a plain combatant stays uncluttered. Legendary Resistance isn't a pill — it's already tracked by its own Per Day counter. Recharge stays its own separate tracker.</p>
@@ -17129,6 +17265,9 @@ function closeGuidePanel() {
     <p><b>Advanced filters (v1.36):</b> The <b>⚙ Filters</b> button opens a panel to narrow the list by <b>Type</b> (Beast, Dragon, Undead…), <b>Size</b> (Tiny–Gargantuan) and <b>Challenge Rating</b> (a min–max range). Tap chips to toggle them; the button shows a count of active filters. Everything combines — type, size, CR, the source filter, the All/Official/Custom buttons and the search box all apply together — so you can ask for, say, "Large dragons of CR 5–10" in a couple of taps. The type and size chips only show values that exist in your database. <b>Clear all</b> resets them.</p>
     <p><b>⚗ Parse Block:</b> paste any stat block — D&D Beyond, PDF, Homebrewery, plain text, or <b>Tetra-cube Markdown</b> — into the parser, or paste a <b>Tetra-cube <code>.monster</code> JSON</b>. You can also click <b>⬆ File</b> to load a <code>.monster</code>, <code>.json</code>, <code>.md</code> or <code>.txt</code> file directly. → preview → Open in Editor → Save.</p>
     <p style="border-left:3px solid var(--amber);padding-left:10px"><b>Always check what the parser guessed <span style="color:var(--gold)">(v1.75)</span>:</b> parsing is a time-saving starting point, not a guarantee. Stat blocks copied from PDFs and websites arrive with broken columns, lost line breaks and stray punctuation, and the parser has to infer structure from that. Before you save, review <b>AC, HP and hit dice, attack bonuses and damage, recharge text, legendary actions and lair actions</b> in the preview or the editor — these create real game mechanics at the table, and a misread number is easier to fix now than mid-combat.</p>
+
+    <p><b>Edit, or Clone &amp; Edit <span style="color:var(--gold)">(v1.126)</span>:</b> your own custom monsters have <b>✏ Edit</b> in their stat block (and a ✏ beside the 🗑 in the list). It opens the monster in the editor, and saving changes that monster. <b>⎘ Clone &amp; Edit</b> makes a copy to change and leaves the original as it is. Monsters from the Open5e library have Clone &amp; Edit only, because a library refresh would overwrite any change made to them. If the monster you edited is already in the encounter and its AC or HP changed, the tracker asks whether to update those cards too. Damage already taken is kept, and a card whose HP was rolled or set by hand keeps its own maximum.</p>
+    <p><b>Labels are read flexibly <span style="color:var(--gold)">(v1.126)</span>:</b> <i>Armour Class</i> and <i>Armor Class</i> both work, as do the short forms <i>AC</i> and <i>HP</i>, and a colon after any label (<span style="font-family:monospace">Speed: 30 ft.</span>). Every speed is kept: the walking speed, plus fly, swim, climb and burrow in the editor&rsquo;s <b>Other Speeds</b> box.</p>
 
     <h3>How the parser reads ability names <span style="color:var(--gold)">(v1.113)</span></h3>
     <p>Within Traits, Actions, Bonus Actions, Reactions and Legendary Actions, the parser has to work out where each ability's <i>name</i> ends and its description begins. Published stat blocks always put a full stop after the name, but homebrew varies, so the following are all understood:</p>

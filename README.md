@@ -24,10 +24,10 @@ Both are also built into the app under **Help**.
 - **Conditions with rule reminders** — apply any of the 5e conditions to a combatant. Tap the ⓘ on a condition for a short, plain‑language reminder of what it does, with **2014 / 2024** edition pills for the conditions whose rules changed between editions. Durations end at the **start or end** of the creature's turn — the distinction the rules draw — and can carry a repeat saving throw (e.g. CON 13) as a reminder. Add your own custom “Other” marker for anything the list doesn’t cover.
 - **Monster database (Open5e)** — search thousands of monsters with full stat blocks, cached offline after first load. Filter by ruleset (2014 / 2024) and by **source book** (e.g. SRD only, or specific bestiaries) with a multi‑select Sources filter.
 - **Spell reference** — full spell stat blocks, including 2014 / 2024 versions where they differ, viewable inline.
-- **Monster machinery tracked for you** — legendary action budgets (multi‑cost actions spend correctly), lair actions on initiative count 20 which can be promoted to their own combatant card, recharge abilities, spell slots, innate and at‑will casting, X/Day abilities, and wild shape / polymorph that swaps the stat block and swaps it back. Small reminder pills flag each creature's defences, easily forgotten traits (Multiattack, Magic Resistance, Pack Tactics) and start‑ or end‑of‑turn abilities such as regeneration.
+- **Monster machinery tracked for you** — legendary action budgets (multi‑cost actions spend correctly), lair actions on initiative count 20 which can be promoted to their own combatant card, recharge abilities, spell slots, innate and at‑will casting, X/Day abilities, and wild shape / polymorph that swaps the stat block and swaps it back. Small reminder pills flag each creature's defences, easily forgotten traits (Multiattack, bonus actions, reactions, Magic Resistance, Pack Tactics) and start‑ or end‑of‑turn abilities such as regeneration. A creature's bonus action reminder lights up on its own turn.
 - **Concentration & death saves** — concentration prompts the saving throw with the right DC when the caster takes damage. A hit entered in parts (slashing, then fire) still gets one save, casters caught in the same blast each get their check in turn, and the 2024 cap of DC 30 applies when you play by the 2024 rules. Death saves track successes, failures, stabilisation and a Revivify countdown.
 - **Combat log & quick notes** — a timestamped log by round that runs for the whole session, with a divider for each new fight. A floating **📝 Notes** box (or **L**) lets you jot things down mid-fight without opening the log; each note is stamped with whose turn it is. Exportable as plain text, Markdown (Obsidian‑ready) or JSON, plus an AI‑ready recap prompt and an end‑of‑session summary for your players.
-- **Custom content** — create your own monsters and spells, or paste a stat block (D&D Beyond, PDF, Homebrewery, plain text or **Tetra‑cube** Markdown / `.monster` JSON) and let the parser do the work — it's a time‑saver rather than a guarantee, so give AC, HP, attacks and recharge text a glance before saving.
+- **Custom content** — create your own monsters and spells, or paste a stat block (D&D Beyond, PDF, Homebrewery, plain text or **Tetra‑cube** Markdown / `.monster` JSON) and let the parser do the work — it's a time‑saver rather than a guarantee, so give AC, HP, attacks and recharge text a glance before saving. Your own monsters can be edited in place (✏ Edit) or copied first (⎘ Clone & Edit); library monsters are cloned.
 - **Random encounter generator** — a bit of cheeky fun for when you can't decide what to throw at the party. Build by difficulty and shape (horde, skirmish, boss, boss + minions), filtered by environment and by its own independent source‑book selection. Every result is checked against the real XP thresholds for *your* party before it's offered, and minions are picked to suit the boss — a Hobgoblin Captain arrives with hobgoblins, not random wildlife. It's a prompt to run or adapt, not a ruling.
 - **Parties** — save your regular party once (levels, AC, HP, portraits, and optionally passive Perception, Investigation and Insight, which then show on each player's card), then drop them into any encounter at full health. Your roster is remembered between sessions, so XP thresholds and generated encounters always use your real party. Update a saved party in place, and export / import parties between devices.
 - **XP & difficulty** — live Easy / Medium / Hard / Deadly readout that updates as monsters fall, for both the 2014 and 2024 rulesets.
@@ -71,7 +71,7 @@ Stat blocks in the Monster DB end with one optional link that searches the MitzN
 
 ## Tests
 
-Thirteen Node runners guard every release, run against both the dev and the live build. They use
+Fourteen Node runners guard every release, run against both the dev and the live build. They use
 [Playwright](https://playwright.dev/) (Chromium) and run against the built file directly — there's
 nothing to compile:
 
@@ -93,6 +93,7 @@ node tests/run-initiative.js  index.html   # Roll Initiative dialog, entry list,
 node tests/run-log.js         index.html   # session-long log and quick notes
 node tests/run-display.js     index.html   # table display (dev preview): sync, privacy, fit
 node tests/run-privacy.js     index.html   # nothing goes online without agreement
+node tests/run-monsters.js    index.html   # custom monsters: parse, edit, clone; card reminders
 ```
 
 `run-cardhtml.js --record` deliberately re‑records the golden hashes when card markup is meant to

@@ -641,6 +641,15 @@ t('an open stat block follows the turn unless pinned (📌 or the More menu swit
   /id="sbFollowBtn"/.test(html) && /data-action="mSbFollow"/.test(html));
 t('narrower cards let the action row wrap instead of overflowing (real Cinzel)', /\.list-area\.lw-narrow \.act-row\{flex-wrap:wrap;row-gap:5px\}/.test(html));
 
+// ── v1.126: generic parser labels, Edit for your own monsters, saves for library
+// monsters, bonus action and reaction reminders.
+t('parser: AC label takes either spelling and a colon', /\\bArmou\?r\\s\+Class\\s\*:\?\\s\*\(\\d\+\)/.test(html));
+t('parser: Speed stops at the end of its line (never the whole block)', /const sp = kwB\(\/\\bSpeed\\s\*:\?\\s\*\(\\d\[\^\|\]\*\)\/i\);/.test(html) && !/kw\(\/Speed\\s\+\(\.\+\?\)\(\?:\\n\|\$\)\/i\)/.test(html));
+t('editor: Other Speeds are saved and restored', /_cmOtherSpeedsFromText\(document\.getElementById\('cmSpeed2'\)\.value\)/.test(html) && /s\('cmSpeed2', _cmOtherSpeedsText\(m\.speed\)\)/.test(html));
+t('Edit is only for your own monsters; library ones clone', /function editCustomMonster\(slug\) \{\s*const m = monsterDB\.find\(x => x\.slug === slug\);\s*if \(!m \|\| !m\._custom\) return;/.test(html) && /\$\{m\._custom \? `<button class="btn-ghost"[^`]*data-action="editCustomMonster"/.test(html));
+t('saving throws read both key styles (strength_save, str_save)', /function monsterSave\(m, ability\)/.test(html) && !/\+\$\{m\[k\]\}/.test(html) && !/\+\$\{m\[ab\.slice\(0,3\)\+'_save'\]\}/.test(html));
+t('reminders: bonus actions and reactions, cache kept out of saved state', /kind:'bonus', label:/.test(html) && /kind:'reaction', label:/.test(html) && /const _combatTagsCache = new WeakMap\(\);/.test(html) && !/c\._combatTags = /.test(html));
+
 // ── v1.125: a first visit gets the welcome screen, then the online notice.
 t('first visit: the welcome screen first, then the online notice (and only at start-up)',
   /_firstRunNotices\(\);   \/\/ welcome screen first on a first visit/.test(html) && /const _FIRST_VISIT = \(\(\) => \{/.test(html) &&

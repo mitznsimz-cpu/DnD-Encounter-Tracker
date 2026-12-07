@@ -1,0 +1,15 @@
+Marsh Lurker
+Small monstrosity, unaligned
+Armor Class: 13 (natural armour)
+Hit Points: 22 (5d6 + 5)
+Speed: 25 ft., swim 30 ft.
+STR 12 (+1) DEX 16 (+3) CON 12 (+1) INT 3 (-4) WIS 12 (+1) CHA 5 (-3)
+Skills: Stealth +5
+Senses: darkvision 60 ft., passive Perception 11
+Languages: --
+Challenge: 1/2 (100 XP)
+Amphibious. The lurker can breathe air and water.
+Actions
+Bite. Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 6 (1d6 + 3) piercing damage.
+Reactions
+Slip Away. When a creature the lurker can see misses it with an attack, the lurker moves up to half its speed without provoking opportunity attacks.

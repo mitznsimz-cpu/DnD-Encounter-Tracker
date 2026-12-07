@@ -1,0 +1,80 @@
+Barrow Warden
+Medium undead, lawful evil
+
+Armour Class 17 (half plate)
+
+Hit Points 76 (9d8 + 36)
+
+Speed 30 ft., climb 20 ft.
+
+STR
+
+18
+(+4)
+
+DEX
+
+12
+(+1)
+
+CON
+
+18
+(+4)
+
+INT
+
+10
+(+0)
+
+WIS
+
+14
+(+2)
+
+CHA
+
+11
+(+0)
+
+
+
+Saving Throws Str +7, Con +7
+
+Skills Athletics +7, Perception +5, Stealth +4 (disadvantage from armour)
+
+Damage Resistances Necrotic; bludgeoning, piercing and slashing from nonmagical attacks that aren't silvered
+
+Damage Immunities Poison
+
+Condition Immunities Exhaustion, poisoned
+
+Senses Darkvision 60 ft., passive Perception 15
+
+Languages Common, plus one language of your choice
+
+Challenge 5 (1,800 XP), provisional
+
+Proficiency Bonus +3
+
+Traits
+Grave Bond. While the warden is within 30 feet of its master, it has advantage on saving throws against being charmed or frightened.
+
+Actions
+Multiattack. The warden makes two Barrow Blade attacks.
+
+Barrow Blade. Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) slashing damage plus 3 (1d6) necrotic damage.
+
+Chill Touch. Melee Weapon Attack: +7 to hit, reach 5 ft., one creature. Hit: 13 (2d8 + 4) necrotic damage. The target must succeed on a DC 15 Constitution saving throw or its hit point maximum is reduced by the damage taken.
+
+A creature killed in this way rises at the next dusk as a zombie under the warden's control.
+
+Dirge of the Barrow (Recharge 5–6). Each creature of the warden's choice within 10 feet must make a DC 15 Wisdom saving throw or be frightened until the end of its next turn.
+
+Bonus Actions
+Shield the Master. The warden moves up to 15 feet towards its master without provoking opportunity attacks.
+
+Reactions
+Interpose. When the warden's master is hit by an attack while within 5 feet of the warden, the warden becomes the target of that attack instead.
+
+Vengeful Strike. When a creature within 5 feet of the warden damages its master, the warden makes one Barrow Blade attack against that creature.

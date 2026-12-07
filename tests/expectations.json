@@ -6,7 +6,8 @@
     "languages": "understands Giant but can't speak",
     "challenge_rating": "6",
     "actions_min": 3,
-    "traits_min": 1
+    "traits_min": 1,
+    "speed": "40 ft."
   },
   "beyond_flat_goblin.txt": {
     "name": "Goblin Boss",
@@ -14,7 +15,8 @@
     "challenge_rating": "1",
     "actions_min": 2,
     "bonus_actions_min": 1,
-    "skills_contains": "Stealth"
+    "skills_contains": "Stealth",
+    "speed": "30 ft."
   },
   "zombie.txt": {
     "name": "Zombie",
@@ -22,7 +24,8 @@
     "damage_immunities": "Poison",
     "condition_immunities": "Poisoned",
     "challenge_rating": "1/4",
-    "actions_min": 1
+    "actions_min": 1,
+    "speed": "20 ft."
   },
   "archmage.txt": {
     "name": "Archmage",
@@ -31,7 +34,8 @@
     "actions_min": 2,
     "traits_min": 2,
     "reactions_min": 1,
-    "damage_resistances_contains": "Cold"
+    "damage_resistances_contains": "Cold",
+    "speed": "30 ft."
   },
   "vampire.txt": {
     "name": "Vampire",
@@ -39,14 +43,16 @@
     "challenge_rating": "13",
     "actions_min": 2,
     "traits_min": 1,
-    "legendary_min": 1
+    "legendary_min": 1,
+    "speed": "30 ft., Climb 30 ft."
   },
   "lich.txt": {
     "name": "Lich",
     "languages": "All; telepathy 120 ft.",
     "condition_immunities_contains": "Paralyzed",
     "challenge_rating": "21",
-    "actions_min": 1
+    "actions_min": 1,
+    "speed": "30 ft."
   },
   "telepathy_only.txt": {
     "name": "Test Aberration",
@@ -54,14 +60,16 @@
     "senses_contains": "Blindsight 30 ft.",
     "senses_not_contains": "Languages",
     "challenge_rating": "8",
-    "actions_min": 1
+    "actions_min": 1,
+    "speed": "30 ft."
   },
   "knight_gear.txt": {
     "name": "Knight",
     "languages": "Common plus one other language",
     "languages_not_contains": "Gear",
     "challenge_rating": "3",
-    "actions_min": 1
+    "actions_min": 1,
+    "speed": "30 ft."
   },
   "swarm_of_rats.txt": {
     "name": "Swarm of Rats",
@@ -69,7 +77,8 @@
     "damage_resistances": "Bludgeoning, Piercing, Slashing",
     "condition_immunities_contains": "Stunned",
     "challenge_rating": "1/4",
-    "actions_min": 1
+    "actions_min": 1,
+    "speed": "30 ft., Climb 30 ft."
   },
   "ancient_red_dragon.txt": {
     "name": "Ancient Red Dragon",
@@ -78,20 +87,23 @@
     "challenge_rating": "24",
     "actions_min": 3,
     "traits_min": 1,
-    "legendary_min": 1
+    "legendary_min": 1,
+    "speed": "40 ft., Climb 40 ft., Fly 80 ft."
   },
   "commoner.txt": {
     "name": "Commoner",
     "languages": "Common",
     "challenge_rating": "0",
-    "actions_min": 1
+    "actions_min": 1,
+    "speed": "30 ft."
   },
   "guard.txt": {
     "name": "Guard",
     "languages": "Common",
     "languages_not_contains": "Gear",
     "challenge_rating": "1/8",
-    "actions_min": 1
+    "actions_min": 1,
+    "speed": "30 ft."
   },
   "cairn_thane.txt": {
     "name": "Cairn Thane",
@@ -105,7 +117,8 @@
     "reactions_min": 1,
     "legendary_min": 2,
     "traits_min": 7,
-    "legendary_desc_contains": "can take 2 legendary actions"
+    "legendary_desc_contains": "can take 2 legendary actions",
+    "speed": "30 ft."
   },
   "homebrew_exclamation_names.txt": {
     "name": "Captain Ysolde Brinemark, Drowned Corsair",
@@ -115,7 +128,8 @@
     "traits_min": 3,
     "actions_min": 5,
     "bonus_actions_min": 1,
-    "reactions_min": 1
+    "reactions_min": 1,
+    "speed": "30 ft."
   },
   "homebrew_mixed_delimiters.txt": {
     "name": "Delimiter Test Beast",
@@ -123,6 +137,39 @@
     "traits_min": 1,
     "actions_min": 2,
     "bonus_actions_min": 2,
+    "reactions_min": 1,
+    "speed": "30 ft."
+  },
+  "barrow_warden_british.txt": {
+    "name": "Barrow Warden",
+    "armor_class": 17,
+    "armor_desc": "half plate",
+    "hit_points": 76,
+    "speed": "30 ft., climb 20 ft.",
+    "strength": 18,
+    "charisma": 11,
+    "saving_throws": "Str +7, Con +7",
+    "challenge_rating": "5",
+    "xp": 1800,
+    "languages": "Common, plus one language of your choice",
+    "traits_min": 1,
+    "actions_min": 4,
+    "bonus_actions_min": 1,
+    "reactions_min": 2
+  },
+  "colon_labels.txt": {
+    "name": "Marsh Lurker",
+    "armor_class": 13,
+    "armor_desc": "natural armour",
+    "hit_points": 22,
+    "hit_dice": "5d6 + 5",
+    "speed": "25 ft., swim 30 ft.",
+    "skills": "Stealth +5",
+    "senses_contains": "darkvision 60 ft.",
+    "challenge_rating": "1/2",
+    "xp": 100,
+    "traits_min": 1,
+    "actions_min": 1,
     "reactions_min": 1
   }
 }
