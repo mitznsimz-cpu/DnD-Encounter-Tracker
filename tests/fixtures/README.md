@@ -5,7 +5,9 @@ plain text), each checked by `run-parser.js` against `../expectations.json`.
 
 **Invented test creatures** — written for these tests, not taken from any book:
 `cairn_thane.txt`, `rimebone_sentinel.txt`, `homebrew_exclamation_names.txt`,
-`homebrew_mixed_delimiters.txt`, `telepathy_only.txt`.
+`homebrew_mixed_delimiters.txt`, `telepathy_only.txt`, `barrow_warden_british.txt` (British
+spelling, scores split across lines, bonus actions and reactions), `colon_labels.txt` (a colon after
+every label).
 
 **SRD 5.2 creatures** — all the other fixtures.
 
