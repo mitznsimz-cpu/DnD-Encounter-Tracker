@@ -1,0 +1,18 @@
+Stampede
+Huge swarm of Large beasts, unaligned
+Armour Class 10
+Hit Points 60 (8d12 + 8)
+Speed 50 ft.
+STR 20 (+5) DEX 10 (+0) CON 12 (+1) INT 2 (−4) WIS 10 (+0) CHA 4 (−3)
+Condition Immunities charmed, frightened, grappled, prone, restrained
+Senses passive Perception 10
+Languages —
+Challenge 0 (0 XP)
+Traits
+Swarm. The stampede can occupy other creatures’ spaces and they can occupy its. It can’t regain hit points.
+Unstoppable. On its turn the stampede moves its full speed in a straight line. When it has 30 hit points or fewer, it scatters at the end of its turn.
+Actions
+Trample. Each creature in the stampede’s path must make a DC 14 Dexterity saving throw. On a failure, a creature takes 16 (3d8 + 3) bludgeoning damage and is knocked prone. On a success, it takes half as much damage and isn’t knocked prone.
+Thundering Hooves (Recharge 5–6). The ground shakes within 30 feet of the stampede. Each creature there must succeed on a DC 13 Constitution saving throw or be knocked prone.
+Reactions
+Veer. When a creature within 10 feet of the stampede’s path damages it, the stampede swerves up to 10 feet towards that creature.

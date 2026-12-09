@@ -8,7 +8,10 @@
 //  - library monsters' saving throws show in their stat blocks (strength_save);
 //  - bonus action and reaction reminders on the card, lit on the creature's turn,
 //    with the reaction names on the reaction button and a stat block button;
-//  - the reminder cache isn't saved with the encounter.
+//  - the reminder cache isn't saved with the encounter;
+//  - Hazards (v1.127): the guide's stampede, ticked as a Hazard, joins as an Other
+//    card that keeps its stat block, rolls initiative once, keeps it through Roll
+//    Init, earns no XP, and is marked defeated at 0 HP.
 // Usage: node tests/run-monsters.js <file.html>
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -139,6 +142,50 @@ const target = process.argv[2] || 'tracker.html';
     /Interpose/.test(rem.pop) && /Vengeful Strike/.test(rem.pop) && !/\(Bonus Action\)/.test(rem.pop), rem.pop.slice(0, 200));
   t('pop-up: 📖 Open stat block opens it', rem.opened.popClosed && rem.opened.showSB, JSON.stringify(rem.opened));
   t('the reminder cache is not saved with the encounter', !rem.cacheSaved);
+
+  // ── 4. Hazards (v1.127): the guide's stampede
+  const stampede = fs.readFileSync(path.join(__dirname, 'fixtures', 'stampede_hazard.txt'), 'utf8');
+  const hz = await ev(async (raw) => {
+    const w = ms => new Promise(r => setTimeout(r, ms));
+    openCustomMonster(); await w(80);
+    populateCustomMonsterFromParser(parseStatBlock(raw)); await w(160);
+    const form = { size: document.getElementById('cmSize').value, type: document.getElementById('cmType').value,
+                   hazardBox: !!document.getElementById('cmHazard'), ticked: document.getElementById('cmHazard').checked };
+    document.getElementById('cmHazard').checked = true;
+    saveAndAddCustomMonster(); await w(100);
+    const m = getCustomMonsters().find(x => x.name === 'Stampede');
+    const c = cbs.find(x => x.statSlug === (m && m.slug));
+    const el = c && document.querySelector(`#listArea .cb [data-id="${c.id}"]`) && document.querySelector(`#listArea [data-action=toggleReaction][data-id="${c.id}"]`);
+    const card = { type: c && c.type, hazard: c && c.hazard, init: c && c.initiative, max: c && c.maxHP,
+                   sbBtn: !!(c && c.statSlug === m.slug), recharge: c && Object.keys(c.rechargeState || {}).length,
+                   reactPip: !!el, dot: !!(el && el.classList.contains('has-react')) };
+    // XP: monsters only
+    const xpMonsters = cbs.filter(x => x.type === 'monster').some(x => x.id === c.id);
+    // Roll Init keeps it
+    const before = c.initiative; rollInitFor(cbs); const kept = c.initiative === before;
+    // Edit keeps the tick
+    editCustomMonster(m.slug); await w(160);
+    const editTicked = document.getElementById('cmHazard').checked;
+    document.getElementById('cmModal').classList.remove('on');
+    // Stat block and list say Hazard
+    showStatBlock(m.slug); await w(60);
+    const sbSays = /· Hazard/.test(document.getElementById('sbMeta').textContent);
+    const listSays = /· Hazard/.test(renderMonsterSearchItem(m));
+    // Damage to 0 → defeated
+    applyDmg(c.id, 999); await w(40);
+    const dead = cbs.find(x => x.id === c.id).dead;
+    const lairLike = cbs.filter(x => x.type === 'other' && !x.hazard).every(x => !x.dead);
+    return { form, saved: m && m.hazard, card, xpMonsters, kept, editTicked, sbSays, listSays, dead, lairLike };
+  }, stampede);
+  t('hazard: the stampede parses as a Huge beast swarm', hz.form.size === 'Huge' && hz.form.type === 'beast', JSON.stringify(hz.form));
+  t('hazard: the editor has the tick box, unticked by default', hz.form.hazardBox && !hz.form.ticked);
+  t('hazard: saved on the monster', hz.saved === true);
+  t('hazard: joins as an Other card that keeps its stat block', hz.card.type === 'other' && hz.card.hazard === true && hz.card.sbBtn && hz.card.max === 60, JSON.stringify(hz.card));
+  t('hazard: initiative rolled once on joining (d20 + 0)', hz.card.init >= 1 && hz.card.init <= 20, String(hz.card.init));
+  t('hazard: recharge pill, and the reaction button with its dot', hz.card.recharge >= 1 && hz.card.reactPip && hz.card.dot, JSON.stringify(hz.card));
+  t('hazard: no XP, and Roll Init leaves it alone', !hz.xpMonsters && hz.kept);
+  t('hazard: Edit keeps the tick; stat block and list say Hazard', hz.editTicked && hz.sbSays && hz.listSays, JSON.stringify([hz.editTicked, hz.sbSays, hz.listSays]));
+  t('hazard: marked defeated at 0 HP', hz.dead === true);
 
   let pass = 0, fail = 0;
   res.forEach(([name, ok, extra]) => { if (ok) pass++; else { fail++; console.log('  ✗', name, extra); } });
