@@ -300,25 +300,29 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
   t('…with no turn announcement (nothing in the fight changed)', await disp.evaluate(() => document.getElementById('tddSplash').hidden));
   t('…and the tracker\'s turn and round untouched', await dm.evaluate(() => round === 2 && /Lair/.test(cbs[active].name)));
 
-  // The DM's own curtain: words and a picture (v1.121).
+  // The DM's own curtain: words and a picture (v1.121), now slide 1 of up to 10 (v1.127).
   const CURTAIN_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+  const png = (name) => ({ name, mimeType: 'image/png', buffer: CURTAIN_PNG });
   await dm.evaluate(() => tdOpenPanel()); await wait(dm, 100);
   await dm.fill('#tdCurtainTitle', 'Curse of Strahd'); await dm.locator('#tdCurtainTitle').press('Tab');
   await dm.fill('#tdCurtainSub', '<b>Session 12</b>'); await dm.locator('#tdCurtainSub').press('Tab');
-  await dm.setInputFiles('#tdCurtainFile', { name: 'art.png', mimeType: 'image/png', buffer: CURTAIN_PNG });
+  await dm.setInputFiles('#tdCurtainFile', png('art.png'));
   await wait(dm, 500);
-  t('curtain picture redrawn on a canvas and kept, outside the mini-photo library', await dm.evaluate(async () =>
-    /^data:image\/(webp|jpeg);base64,/.test(_tdCurtainImg || '') && (await _photoTx('readonly', st => st.get('td:curtain'))) === _tdCurtainImg &&
-    !('td:curtain' in miniIndex) && document.getElementById('tdCurtainThumb').classList.contains('custom')));
+  t('curtain picture redrawn on a canvas and kept, outside the mini-photo library', await dm.evaluate(async () => {
+    const S = _tdS(), x = S.slides[0], uri = x && _tdSlideImgs.get(x.id);
+    return S.slides.length === 1 && /^data:image\/(webp|jpeg);base64,/.test(uri || '') && (await _photoTx('readonly', st => st.get('td:slide:' + x.id))) === uri &&
+      !Object.keys(miniIndex).some(k => k.startsWith('td:')) && document.getElementById('tdCurtainThumb').classList.contains('custom'); }));
+  t('adding a picture switches the curtain to Your pictures', await dm.evaluate(() => _tdS().curtainMode === 'pictures'));
   t('curtain words remembered with the other settings', await dm.evaluate(() => { const v = JSON.parse(localStorage.getItem('enc_td')); return v.curtainTitle === 'Curse of Strahd' && v.curtainSub === '<b>Session 12</b>'; }));
   await dm.evaluate(() => { tdClosePanel(); tdToggleCurtain(); }); await wait(dm, 450);
-  const cov = () => disp.evaluate(() => { const c = document.getElementById('tddCover'); const im = c.querySelector('.tdd-curtain-img');
-    return { pic: c.classList.contains('has-img') && !!im && /url\("data:image\//.test(im.style.backgroundImage), whole: c.classList.contains('fit-whole'),
-             text: c.innerText.replace(/\s+/g, ' '), b: !!c.querySelector('b'), logo: !!c.querySelector('.tdd-logo') }; });
+  const cov = () => disp.evaluate(() => { const c = document.getElementById('tddCover'); const on = c.querySelector('.tdd-slide.on'); const im = on && on.querySelector('.tdd-curtain-img');
+    return { pic: !!im && /url\("data:image\//.test(im.style.backgroundImage), whole: c.classList.contains('fit-whole'), n: c.querySelectorAll('.tdd-slide').length,
+             text: (on || c).innerText.replace(/\s+/g, ' '), b: !!c.querySelector('b:not(.tdd-rules b)'), logo: !!c.querySelector('.tdd-logo'), timer: !!_tdd.slideTimer, idx: _tdd.slideIdx }; });
   let cv = await cov();
   t('the curtain shows your picture with your words over it (as text)', cv.pic && /Curse of Strahd/.test(cv.text) && /<b>Session 12<\/b>/.test(cv.text) && !cv.b, JSON.stringify(cv));
+  t('one picture stays put: no slideshow timer', cv.n === 1 && !cv.timer);
   await dm.evaluate(() => tdSetSetting('curtainFit', 'contain')); await wait(dm, 150);
-  t('"Show it whole" fits the picture inside the screen', (await cov()).whole);
+  t('"Show them whole" fits the picture inside the screen', (await cov()).whole);
   await dm.evaluate(() => tdSetSetting('curtainWords', false)); await wait(dm, 150);
   cv = await cov();
   t('the words can be left off the picture', cv.pic && !/Curse/.test(cv.text));
@@ -328,11 +332,107 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
   await dm.setInputFiles('#tdCurtainFile', { name: 'evil.svg', mimeType: 'image/svg+xml', buffer: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" onload="alert(1)"/>') });
   await wait(dm, 250);
   t('an SVG is refused, and the picture you had is kept', await dm.evaluate(() => document.getElementById('mtzModalBg').classList.contains('on') &&
-    /Unsupported image type/.test(document.getElementById('mtzModalMsg').textContent) && !!_tdCurtainImg));
+    /Unsupported image type/.test(document.getElementById('mtzModalMsg').textContent) && _tdS().slides.length === 1));
   await dm.evaluate(() => mtzModalClose(false, true));
+
+  // ── Slideshow (v1.127) ──
+  console.log('Curtain slideshow');
+  await dm.setInputFiles('#tdCurtainFile', [png('forest.png'), png('volcano.png')]);
+  await wait(dm, 600);
+  const ids = await dm.evaluate(() => _tdS().slides.map(x => x.id));
+  t('several pictures at once: three slides', ids.length === 3, String(ids.length));
+  await dm.evaluate((ids) => {
+    tdSlideEdit(ids[0], { cap: 'The Yawning Portal' });
+    tdSlideEdit(ids[1], { cap: 'The Misty Forest', pos: 'top' });
+    tdSlideEdit(ids[2], { cap: '<img src=x onerror="window.__pwned=1">', pos: 'middle' });
+    tdSetSetting('curtainInterval', '5');
+  }, ids); await wait(dm, 250);
+  const dshow = () => disp.evaluate(() => [...document.querySelectorAll('#tddCover .tdd-slide')].map(el => ({
+    pic: el.classList.contains('pic'), cap: (el.querySelector('.tdd-cap') || {}).className || '', capText: (el.querySelector('.tdd-cap') || {}).textContent || '',
+    h: (el.querySelector('.tdd-rules-h') || {}).textContent || '', on: el.classList.contains('on') })));
+  let sl = await dshow();
+  t('display: three picture slides, captions where the DM put them', sl.length === 3 && sl.every(x => x.pic) && sl[0].cap === 'tdd-cap bottom' &&
+    sl[1].cap === 'tdd-cap top' && sl[2].cap === 'tdd-cap middle' && sl.filter(x => x.on).length === 1, JSON.stringify(sl));
+  t('a caption with markup shows as text', await disp.evaluate(() => !document.querySelector('#tddCover img') && !window.__pwned) && /<img src=x/.test(sl[2].capText));
+  t('the interval reaches the display', await dm.evaluate(() => __sent.filter(m => m.k === 'state').at(-1).s.cint === 5) && (await cov()).timer);
+  const i0 = (await cov()).idx;
+  const imgCount = () => dm.evaluate(() => { const keys = new Set(_tdCurtainShow().map(x => x.img)); return __sent.filter(m => m.k === 'img' && keys.has(m.key)).length; });
+  const sentBefore = await imgCount();
+  await wait(disp, 5600);
+  t('slides change on their own after the interval', (await cov()).idx === (i0 + 1) % 3, String((await cov()).idx));
+  // Each picture is sent once per route (channel and window link), and not again as slides change.
+  t('pictures are sent once, not again on every slide change', sentBefore > 0 && sentBefore <= 6 && (await imgCount()) === sentBefore, String(sentBefore));
+  await dm.evaluate((id) => tdSlideMove(id, -1), ids[2]); await wait(dm, 200);
+  t('◀ moves a picture earlier', await dm.evaluate((ids) => { const o = _tdS().slides.map(x => x.id); return o[1] === ids[2] && o[2] === ids[1]; }, ids));
+  await dm.evaluate((id) => tdSlideDel(id), ids[1]); await wait(dm, 250);
+  t('✕ removes a picture from the curtain and the photo store', await dm.evaluate(async (id) => _tdS().slides.length === 2 &&
+    !_tdSlideImgs.has(id) && (await _photoTx('readonly', st => st.get('td:slide:' + id))) == null, ids[1]) && (await dshow()).length === 2);
+
+  // Rules reminders, and the mix
+  await dm.evaluate(() => tdSetSetting('curtainMode', 'rules')); await wait(dm, 250);
+  sl = await dshow();
+  t('Rules reminders: ten slides with paw bullets', sl.length === 10 && sl.every(x => !x.pic && x.h) && await disp.evaluate(() => document.querySelectorAll('#tddCover .tdd-paw').length >= 20), String(sl.length));
+  t('…worded for 2014 by default', await disp.evaluate(() => /advantage on one roll/.test(document.getElementById('tddCover').textContent) && !/Heroic Inspiration/.test(document.getElementById('tddCover').textContent)));
+  await dm.evaluate(() => setXPRuleset('2024')); await wait(dm, 250);
+  t('…and reworded when the rules setting changes to 2024', await disp.evaluate(() => /Heroic Inspiration/.test(document.getElementById('tddCover').textContent) && /roll initiative with disadvantage/.test(document.getElementById('tddCover').textContent)));
+  await dm.evaluate(() => { setXPRuleset('2014'); tdRuleTick('damage', false); }); await wait(dm, 250);
+  t('an unticked reminder slide is left out', (await dshow()).length === 9 && !(await dshow()).some(x => x.h === 'Damage'));
+  await dm.evaluate(() => tdSetSetting('curtainMode', 'mix')); await wait(dm, 250);
+  sl = await dshow();
+  t('Pictures and reminders: alternating, every reminder shown each loop', sl.length === 18 && sl.every((x, i) => x.pic === (i % 2 === 0)) &&
+    new Set(sl.filter(x => !x.pic).map(x => x.h)).size === 9, JSON.stringify(sl.map(x => x.pic ? 'p' : 'r').join('')));
+  await disp.emulateMedia({ reducedMotion: 'reduce' }); await wait(disp, 50);
+  t('reduced motion: slides switch without fading', await disp.evaluate(() => parseFloat(getComputedStyle(document.querySelector('#tddCover .tdd-slide')).transitionDuration) < 0.01));
+  await disp.emulateMedia({ reducedMotion: 'no-preference' });
+  await dm.evaluate(() => tdToggleCurtain()); await wait(dm, 200);
+  t('lifting the curtain stops the slideshow', await disp.evaluate(() => !_tdd.slideTimer));
+  const idxBefore = (await disp.evaluate(() => _tdd.slideIdx));
+  await dm.evaluate(() => tdToggleCurtain()); await wait(dm, 250);
+  t('dropping it again carries on from the next slide', (await cov()).idx === (idxBefore + 1) % 18, String((await cov()).idx));
+
+  // Backup: the pictures travel, and a restore replaces the device's
+  console.log('Curtain pictures in the backup');
+  const bk = await dm.evaluate(async () => {
+    let text = null;
+    const orig = URL.createObjectURL;
+    URL.createObjectURL = (b) => { b.text().then(t => { text = t; }); return 'blob:x'; };
+    const origClick = HTMLAnchorElement.prototype.click; HTMLAnchorElement.prototype.click = function () {};
+    await exportFullBackup();
+    await new Promise(r => setTimeout(r, 200));
+    URL.createObjectURL = orig; HTMLAnchorElement.prototype.click = origClick;
+    const data = JSON.parse(text);
+    const td = data.tableDisplay;
+    // As if on another device: different pictures, then restore
+    const keep = _tdS().slides.map(x => ({ cap: x.cap, pos: x.pos }));
+    await tdSlideDel(_tdS().slides[0].id);
+    tdSlideEdit(_tdS().slides[0].id, { cap: 'Something else' });
+    const n0 = await _restoreCurtain({ slides: [] });          // a backup with none leaves the device's alone
+    const after0 = _tdS().slides.length;
+    const n = await _restoreCurtain(td);
+    const S = _tdS();
+    return { has: !!td, slides: td && td.slides.length, caps: td && td.slides.map(x => x.cap), keep, n0, after0, n,
+             now: S.slides.map(x => ({ cap: x.cap, pos: x.pos })), loaded: S.slides.every(x => _tdSlideImgs.has(x.id)), mode: S.curtainMode, ruleOff: S.rulesOff };
+  });
+  t('Full Backup includes the curtain pictures, captions and settings', bk.has && bk.slides === 2 && JSON.stringify(bk.caps) === JSON.stringify(bk.keep.map(x => x.cap)), JSON.stringify(bk));
+  t('a backup without curtain pictures leaves the device\'s alone', bk.n0 === 0 && bk.after0 === 1);
+  t('restoring replaces the device\'s pictures with the backup\'s, in order', bk.n === 2 && JSON.stringify(bk.now) === JSON.stringify(bk.keep) && bk.loaded && bk.mode === 'mix' && bk.ruleOff.includes('damage'), JSON.stringify(bk));
+
+  // Upgrading: the one picture from before v1.127 becomes slide 1
+  const up = await dm.evaluate(async () => {
+    for (const x of _tdS().slides) await _photoTx('readwrite', st => st.delete(_tdSlideKey(x.id)));
+    await _photoTx('readwrite', st => st.put('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'td:curtain'));
+    localStorage.setItem('enc_td', JSON.stringify({ curtainTitle: 'Old words', curtainFit: 'cover', curtainWords: true }));
+    tdSettings = null;
+    await _tdLoadCurtainImg();
+    const S = _tdS();
+    return { slides: S.slides.map(x => x.id), mode: S.curtainMode, img: _tdSlideImgs.has('curtain'), title: S.curtainTitle, saved: 'slides' in JSON.parse(localStorage.getItem('enc_td')) };
+  }).catch(e => ({ err: e.message }));
+  t('upgrading: the old curtain picture becomes slide 1, still shown', JSON.stringify(up.slides) === '["curtain"]' && up.mode === 'pictures' && up.img && up.title === 'Old words' && up.saved, JSON.stringify(up));
+
   await dm.evaluate(async () => { tdSetSetting('curtainTitle', ''); await tdClearCurtain(); }); await wait(dm, 250);
   cv = await cov();
-  t('back to the standard curtain: logo and the standard words', !cv.pic && cv.logo && /Prepare for battle/.test(cv.text) && /MitzNSimz Encounter Tracker/.test(cv.text), JSON.stringify(cv));
+  t('back to the standard curtain: logo and the standard words, pictures kept', !cv.pic && cv.logo && /Prepare for battle/.test(cv.text) && /MitzNSimz Encounter Tracker/.test(cv.text) &&
+    await dm.evaluate(() => _tdS().curtainMode === 'standard' && _tdS().slides.length === 1), JSON.stringify(cv));
   await dm.evaluate(() => tdToggleCurtain()); await wait(dm, 150);
   await dm.click('#tdDockHold'); await wait(dm, 100);
   await dm.evaluate(() => { const c = cbs.find(x => x.name === 'Green Hag'); c.currentHP = 82; render(); save(); });

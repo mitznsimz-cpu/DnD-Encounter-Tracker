@@ -650,6 +650,17 @@ t('Edit is only for your own monsters; library ones clone', /function editCustom
 t('saving throws read both key styles (strength_save, str_save)', /function monsterSave\(m, ability\)/.test(html) && !/\+\$\{m\[k\]\}/.test(html) && !/\+\$\{m\[ab\.slice\(0,3\)\+'_save'\]\}/.test(html));
 t('reminders: bonus actions and reactions, cache kept out of saved state', /kind:'bonus', label:/.test(html) && /kind:'reaction', label:/.test(html) && /const _combatTagsCache = new WeakMap\(\);/.test(html) && !/c\._combatTags = /.test(html));
 
+// ── v1.127: hazards, curtain slides, rules reminders, and three parser fixes.
+t('hazards: a ticked custom monster joins as an Other card with its stat block', /function _hazardCards\(m, from\)/.test(html) &&
+  (html.match(/_hazardCards\(m, _hz0\);/g) || []).length >= 5 && /hazard: document\.getElementById\('cmHazard'\)\?\.checked \? true : undefined/.test(html));
+t('hazards: defeated at 0 HP, unlike lair cards', /c\.currentHP === 0 && c\.type !== 'player' && \(c\.type !== 'other' \|\| c\.hazard\)/.test(html));
+t('parser: the size is the first size word ("Huge swarm of Large beasts")', /\\b\(Tiny\|Small\|Medium\|Large\|Huge\|Gargantuan\)\\b\/i\);/.test(html) && !/for \(const sz of SIZES\) \{\s*if \(line\.toLowerCase\(\)\.includes/.test(html));
+t('parser: a field label starting the next line ends the field', /const LINE_KW = /.test(html) && /passive\\b\|telepathy/.test(html));
+t('curtain: up to 10 pictures, four modes, an interval', /const TD_SLIDE_MAX = 10;/.test(html) && /curtainMode: \['standard', 'pictures', 'rules', 'mix'\]/.test(html) && /const TD_INTERVALS  = \[5, 10, 20, 30, 60\];/.test(html));
+t('curtain: ten reminder slides, worded per edition', (html.match(/\{ id: '[a-z]+', h: '/g) || []).length === 10 && /it\['x' \+ ed\] \|\| it\.x/.test(html));
+t('curtain: slide captions and reminder text drawn as text on the display', /'<div class="tdd-cap ' \+ pos \+ '">' \+ escText\(cap\)/.test(html) && /'<span><b>' \+ escText\(it\.b\) \+ '<\/b> ' \+ escText\(it\.x\)/.test(html));
+t('curtain: pictures in the Full Backup; a restore replaces the device\'s', /if \(tableDisplay\) payload\.tableDisplay = tableDisplay;/.test(html) && /async function _restoreCurtain\(td\)/.test(html));
+
 // ── v1.125: a first visit gets the welcome screen, then the online notice.
 t('first visit: the welcome screen first, then the online notice (and only at start-up)',
   /_firstRunNotices\(\);   \/\/ welcome screen first on a first visit/.test(html) && /const _FIRST_VISIT = \(\(\) => \{/.test(html) &&

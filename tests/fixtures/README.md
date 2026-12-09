@@ -7,7 +7,8 @@ plain text), each checked by `run-parser.js` against `../expectations.json`.
 `cairn_thane.txt`, `rimebone_sentinel.txt`, `homebrew_exclamation_names.txt`,
 `homebrew_mixed_delimiters.txt`, `telepathy_only.txt`, `barrow_warden_british.txt` (British
 spelling, scores split across lines, bonus actions and reactions), `colon_labels.txt` (a colon after
-every label).
+every label), `stampede_hazard.txt` (a Huge swarm of Large
+beasts with a recharge and a reaction: the guide's hazard example).
 
 **SRD 5.2 creatures** — all the other fixtures.
 
