@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.137 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.138 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -2458,7 +2458,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.137</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.138</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2867,7 +2867,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.137</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.138</p>
   </div>
   <div class="help-body">
 
@@ -8823,7 +8823,7 @@ const XP_ACTIONS = {
   updatePartyConfig:   (el) => updatePartyConfig(+el.dataset.idx),
   addPartyToEncounter: (el) => addPartyToEncounter(+el.dataset.idx),
   deletePartyConfig:   (el) => deletePartyConfig(+el.dataset.idx),
-  addGeneratedMonster: (el) => addGeneratedMonster(el.dataset.slug, +el.dataset.count),
+  addGeneratedMonster: (el) => addGeneratedMonster(el.dataset.slug, +el.dataset.count, el.dataset.boss === '1'),
   addAllGenerated:     ()   => addAllGenerated(),
 };
 
@@ -15175,10 +15175,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.137] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.138] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.137)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.137] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.138)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.138] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -16245,6 +16245,10 @@ function generateEncounter() {
   }
   if (!selected.length) selected = best || [validPool[Math.floor(Math.random()*validPool.length)]];
 
+  // The boss of a Boss or Boss + Minions build is the first pick (minions never
+  // share its kind); it joins the encounter marked 👑 (v1.138).
+  const bossSlug = (type === 'boss' || type === 'boss_minions') && selected[0] ? selected[0].slug : null;
+
   // Group duplicates
   const grouped = [];
   const countMap = {};
@@ -16266,9 +16270,9 @@ function generateEncounter() {
     ${typeof _envFellBack !== 'undefined' && _envFellBack && env ? `<div style="font-size:11.5px;color:var(--text3);margin:2px 0 6px">No ${escapeHtml(env)} monsters matched the current filters — drew from all environments instead.</div>` : ''}
     ${grouped.map(m => `
       <div class="regen-monster-row">
-        <span class="regen-monster-name">${countMap[m.slug]>1?countMap[m.slug]+'× ':''}${escapeHtml(m.name)}</span>
+        <span class="regen-monster-name">${m.slug===bossSlug?'<span title="The boss: joins marked 👑" aria-label="Boss">👑</span> ':''}${countMap[m.slug]>1?countMap[m.slug]+'× ':''}${escapeHtml(m.name)}</span>
         <span class="regen-monster-cr">CR ${m.challenge_rating}</span>
-        <button class="regen-add-btn" data-action="addGeneratedMonster" data-slug="${escapeHtml(m.slug)}" data-count="${countMap[m.slug]}">+ Add</button>
+        <button class="regen-add-btn" data-action="addGeneratedMonster" data-slug="${escapeHtml(m.slug)}" data-count="${countMap[m.slug]}"${m.slug===bossSlug?' data-boss="1"':''}>+ Add</button>
       </div>`).join('')}
     <div style="margin-top:8px;display:flex;gap:8px">
       <button class="btn-primary" style="font-size:12px;padding:5px 12px" data-action="addAllGenerated">Add All to Encounter</button>
@@ -16276,10 +16280,10 @@ function generateEncounter() {
     </div>`;
 
   // Store for "Add All"
-  window._lastGenerated = grouped.map(m => ({slug:m.slug, count:countMap[m.slug]}));
+  window._lastGenerated = grouped.map(m => ({slug:m.slug, count:countMap[m.slug], boss: m.slug === bossSlug}));
 }
 
-function addGeneratedMonster(slug, count) {
+function addGeneratedMonster(slug, count, boss) {
   const m = monsterDB.find(x => x.slug === slug);
   if (!m) return;
   const _addAs = addAsType;
@@ -16293,6 +16297,7 @@ function addGeneratedMonster(slug, count) {
     cbs.push({id:++uid,name:name2,type:'monster',initiative:0,ac:m.armor_class||10,maxHP:hp2,currentHP:hp2,tempHP:0,conditions:[],concentrating:false,note:'',dead:false,deathSaves:{success:0,failure:0},deathSavesEnabled:false,statSlug:m.slug,showSB:false,reactionUsed:false,readyAction:{active:false,trigger:''},legendaryUsed:0,legendaryMax:detectLegendaryMax(m),lairUsed:0,lairMax:detectLairMax(m),rechargeState:detectRecharge(m),spellSlots:_sc3.slots,innateSpells:_sc3.innate,atWillSpells:_sc3.atWill,xDayAbilities:detectXPerDay(m),absent:false});
   }
   _hazardCards(m, _hz0);
+  if (boss) cbs.slice(_hz0).forEach(c => { c.boss = true; });     // the generated boss, marked 👑 (v1.138)
   // Initiative left at 0 — DM rolls and enters manually
   addAsType = _addAs;
   sortInit(); render(); save();
@@ -16300,7 +16305,7 @@ function addGeneratedMonster(slug, count) {
 
 function addAllGenerated() {
   if (!window._lastGenerated) return;
-  window._lastGenerated.forEach(({slug, count}) => addGeneratedMonster(slug, count));
+  window._lastGenerated.forEach(({slug, count, boss}) => addGeneratedMonster(slug, count, boss));
   closeModal('xpModal');
 }
 
@@ -18471,7 +18476,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.137</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.138</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -18852,7 +18857,7 @@ function closeGuidePanel() {
     <p>Set difficulty, type (Horde/Skirmish/Boss/Boss+Minions), environment. ⚄ Generate. ⚄ Reroll. Add All in one click.</p>
     <p><b>Difficulty you can trust <span style="color:var(--gold)">(v1.65)</span>:</b> the XP budget is computed from your <b>current party</b> (the Party &amp; XP roster — set it up for accurate results; without one, four level-5 characters are assumed), using the official rules for your chosen ruleset: 2014 thresholds with the encounter multiplier (including the party-size adjustment), or 2024 XP budgets, which correctly use <i>no</i> multiplier. Every generated encounter is verified to actually land in the requested difficulty band before it's shown, and the result is labelled by what was really built — in the rare case the monster pool can't hit the band (e.g. a heavily filtered source list), the label says so honestly rather than pretending.</p>
     <p><b>Environment filter <span style="color:var(--gold)">(v1.67)</span>:</b> the Environment dropdown is built from the monster database itself — it lists the environment tags actually present in your cached data, with monster counts (e.g. "Forest (214)"), so a choice always matches real monsters. Open5e provides these tags per creature; they join the local cache with this version, so the tracker will re-download the database once, automatically. If your chosen environment has no monsters within your selected source books, the generator says so honestly and draws from all environments instead.</p>
-    <p><b>Smarter Boss + Minions <span style="color:var(--gold)">(v1.68)</span>:</b> minions are chosen by affinity with the boss — first by <b>name family</b> (a Hobgoblin Captain leads Hobgoblins), then by <b>creature type</b> (undead lead undead), and only then by pure numbers, so the pairing is thematic whenever your monster pool allows and generation never fails when it doesn't. Sometimes the retinue mixes <b>two minion kinds</b> from the same family for variety. Retinues are built <b>size-first <span style="color:var(--gold)">(v1.71)</span></b> — a boss plus roughly 2–6 minions, with the boss taking about half the budget — so you always get a proper entourage rather than a lone bodyguard, and hordes occasionally mix in a same-family companion. The difficulty maths is unchanged and still verified.</p>
+    <p><b>Smarter Boss + Minions <span style="color:var(--gold)">(v1.68)</span>:</b> minions are chosen by affinity with the boss — first by <b>name family</b> (a Hobgoblin Captain leads Hobgoblins), then by <b>creature type</b> (undead lead undead), and only then by pure numbers, so the pairing is thematic whenever your monster pool allows and generation never fails when it doesn't. Sometimes the retinue mixes <b>two minion kinds</b> from the same family for variety. Retinues are built <b>size-first <span style="color:var(--gold)">(v1.71)</span></b> — a boss plus roughly 2–6 minions, with the boss taking about half the budget — so you always get a proper entourage rather than a lone bodyguard, and hordes occasionally mix in a same-family companion. The difficulty maths is unchanged and still verified. The boss of a <b>Boss</b> or <b>Boss + Minions</b> build shows a 👑 in the list and joins the encounter marked as a boss <span style="color:var(--gold)">(v1.138)</span>; click 👑 on its card to unmark it.</p>
     <p><b>Your party is remembered <span style="color:var(--gold)">(v1.71)</span>:</b> the Party &amp; XP roster now persists between sessions, so the generator always budgets for your real party. Previously it reverted to a default four level-5 characters after a reload until you reopened Party &amp; XP — which quietly made generated encounters too soft for a higher-level party.</p>
     <p><b>Source filter (v1.31):</b> The generator has its own <b>Sources ▾</b> dropdown (independent of the Monster DB browser filter) so you can roll encounters from only the books you choose — e.g. SRD-only, or a single bestiary. Your generator source choice is remembered separately from the browser filter.</p>
 

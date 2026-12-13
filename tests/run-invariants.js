@@ -674,6 +674,8 @@ t('table controls floater: — folds it to a pill that drags like the notes pill
 t('table display: each defeat effect plays once (classes come off after; changed rows swap in place)', /const TDD_DFX_PLAY = 2000;/.test(html) && /if \(st\.dead && !was\.dead\) _tddPlayOnce\(el, 'dfx-go', TDD_DFX_PLAY\);/.test(html) && /if \(el\) \{ el\.replaceWith\(ne\); keep\.add\(ne\); \}/.test(html));
 t('bosses: a general mark on the creature (c.boss), 👑 on the card beside ☠ DS, never for the party; old td.boss migrates', /if \(c\.boss === true \|\| c\.boss === false\) return c\.boss;/.test(html) &&
   /data-action="toggleBoss"/.test(html) && /if \(!c \|\| c\.type === 'player' \|\| c\.type === 'npc'/.test(html) && /if \(typeof c\.boss !== 'boolean'\) c\.boss = c\.td\.boss === 'on';/.test(html));
+t('generator: the boss of a Boss / Boss + Minions build joins marked 👑', /const bossSlug = \(type === 'boss' \|\| type === 'boss_minions'\) && selected\[0\] \? selected\[0\]\.slug : null;/.test(html) &&
+  /if \(boss\) cbs\.slice\(_hz0\)\.forEach\(c => \{ c\.boss = true; \}\);/.test(html) && /addGeneratedMonster\(slug, count, boss\)\);/.test(html));
 t('high contrast for the DM\'s screen: both themes, remembered, wins over the accent swatches', /:root\[data-contrast="high"\]:not\(\[data-theme="light"\]\)\{/.test(html) && /:root\[data-contrast="high"\]\[data-theme="light"\]\{/.test(html) &&
   /localStorage\.setItem\('enc_contrast', on \? 'high' : 'off'\)/.test(html) && /data-action="mToggleContrast"/.test(html));
 t('death saves: a monster making them is Down at 0 HP until the last fails, on the display and when HP is set', /if \(!c\.dead && c\.deathSavesEnabled && max > 0 && cur <= 0\) return \{ s: 'down'/.test(html) &&
