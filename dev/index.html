@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.134 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.135 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -2445,7 +2445,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.134</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.135</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2854,7 +2854,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.134</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.135</p>
   </div>
   <div class="help-body">
 
@@ -8598,7 +8598,7 @@ const TD_ACTIONS = {
   // v1.134: the floating table controls
   tdPanel:       () => tdOpenPanel(),
   tdFloatClose:  () => tdFloatSet(false),
-  tdFloatHome:   () => { resetPopPos(document.getElementById('tdFloat'), 'enc_tdfloat_pos'); },
+  tdFloatHome:   () => { resetPopPos(document.getElementById('tdFloat'), 'enc_tdfloat_pos'); _tdFloatFit(); },
   tdfBannerShow: () => { const i = document.getElementById('tdfBannerIn'); if (i) { tdSetBanner(i.value); i.value = ''; } },
   tdBossOn:      (el) => tdEdit(+el.dataset.id, { boss: 'on' }),
   tdBossOff:     (el) => tdEdit(+el.dataset.id, { boss: 'off' }),
@@ -11313,7 +11313,23 @@ function tdFloatSet(open) {
   if (open) { _tdFloatKeepOnScreen(); const b = f.querySelector('.tdf-body button'); if (b) setTimeout(() => b.focus(), 0); }
 }
 function tdFloatToggle() { tdFloatSet(!_tdFloatOpen()); }
+// In its corner the box never grows up over the toolbar (its own 🎛, Hold,
+// Curtain and Next turn): on a short screen it scrolls inside instead. Once
+// dragged, it may use the full height of the window.
+function _tdFloatFit() {
+  const f = document.getElementById('tdFloat');
+  if (!f || f.hidden) return;
+  const panel = f.querySelector('.tdf-panel');
+  // Below whichever is lowest: the toolbar holding the dock, the dock itself,
+  // or the slim bar with Next turn that replaces the toolbar when the header is collapsed on a phone.
+  const bottom = (id) => { const el = document.getElementById(id); return el && !el.hidden ? el.getBoundingClientRect().bottom : 0; };
+  const below = Math.max(0, bottom('toolbarPrimary'), bottom('tdDock'), bottom('collapsedBar'));
+  const bulk = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bulkbar-h')) || 0;
+  const room = f.dataset.dragged === '1' ? window.innerHeight - 16 : window.innerHeight - below - 16 - bulk - 10;
+  panel.style.maxHeight = Math.max(180, Math.floor(room)) + 'px';
+}
 function _tdFloatKeepOnScreen() {
+  _tdFloatFit();
   const f = document.getElementById('tdFloat');
   if (!f || f.dataset.dragged !== '1') return;
   const r = f.getBoundingClientRect(), M = 8;
@@ -11326,6 +11342,7 @@ function initTdFloat() {
   if (!f || !TD_ENABLED) return;
   try { f.dataset.open = localStorage.getItem('enc_tdfloat_open') === '1' ? '1' : '0'; } catch (e) {}
   makeDraggable(f, document.getElementById('tdFloatBar'), { storeKey: 'enc_tdfloat_pos', afterMove: _tdFloatKeepOnScreen });
+  window.addEventListener('resize', _tdFloatFit);
   if (window.innerWidth >= DRAG_MIN_VW) {
     try { const pos = JSON.parse(localStorage.getItem('enc_tdfloat_pos') || 'null'); if (pos && typeof pos.left === 'number') _applyPopPos(f, pos); } catch (e) {}
   }
@@ -11335,6 +11352,7 @@ function _tdRenderFloat() {
   if (!f) return;
   f.hidden = !(TD_ENABLED && _tdLive && _tdFloatOpen());
   if (f.hidden) return;
+  _tdFloatFit();
   const S = _tdS();
   // Keep focus on the control being used: the box is refreshed after each change.
   const ae = document.activeElement;
@@ -15089,10 +15107,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.134] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.135] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.134)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.134] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.135)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.135] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -18374,7 +18392,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.134</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.135</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -18881,7 +18899,7 @@ function closeGuidePanel() {
     </ul>
 
     <h3>Table controls: the floating box <span style="color:var(--gold);font-size:13px">(v1.134)</span></h3>
-    <p>The changes you make most during a fight, without opening the panel. Press <b>🎛</b> in the toolbar (or <b>T</b>) while the display is open, and a small box floats over the tracker, like the 📝 Notes box. There&rsquo;s no overlay, so the tracker keeps working underneath. Drag it by its top bar; <b>⌂</b> puts it back in the corner, <b>⚙</b> opens the full panel and <b>✕</b> (or T again) closes it. It remembers where you put it and whether it was open.</p>
+    <p>The changes you make most during a fight, without opening the panel. Press <b>🎛</b> in the toolbar (or <b>T</b>) while the display is open, and a small box floats over the tracker, like the 📝 Notes box. There&rsquo;s no overlay, so the tracker keeps working underneath. In its corner it never grows up over the toolbar; on a short screen it scrolls inside instead. Drag it by its top bar; <b>⌂</b> puts it back in the corner, <b>⚙</b> opens the full panel and <b>✕</b> (or T again) closes it. It remembers where you put it and whether it was open.</p>
     <ul>
       <li><b>🎭 Curtain</b> and <b>⏸ Hold</b>.</li>
       <li><b>Monster health</b>: Hidden, Status, Damage or Exact, in one click.</li>
