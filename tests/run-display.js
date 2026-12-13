@@ -973,6 +973,19 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     t('…which brings it in', /Goblin/.test(await txt(disp9)));
     await dm9.evaluate(() => tdSetSetting('firstTurn', false));
     t('no spotlight pictures: the box says where to add them', /No pictures for this encounter/.test((await fl()).text));
+    // Short screens: in its corner the box stays below the toolbar and scrolls inside
+    for (const [w, h] of [[1024, 600], [390, 844], [360, 640]]) {
+      await dm9.setViewportSize({ width: w, height: h }); await wait(dm9, 200);
+      const fit = await dm9.evaluate(() => {
+        const hit = (el) => { if (!el || !el.offsetParent) return false; el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' }); const q = el.getBoundingClientRect(); const x = document.elementFromPoint((q.left + q.right) / 2, (q.top + q.bottom) / 2); return !!x && el.contains(x); };
+        const f = document.getElementById('tdFloat').getBoundingClientRect();
+        const dock = [...document.querySelectorAll('#tdDock .td-dock-btn')].filter(b => !b.hidden);
+        // on phones the toolbar is a sideways-scrolling row: each button is scrolled into view first
+        return { dock: dock.every(hit), inside: f.top >= 0 && f.bottom <= innerHeight + 1 && f.right <= innerWidth + 1, close: hit(document.querySelector('#tdFloat [data-action="tdFloatClose"]')) };
+      });
+      t(`${w}×${h}: the box leaves the toolbar (🎛, Hold, Curtain) reachable and stays on screen`, fit.dock && fit.inside && fit.close, JSON.stringify(fit));
+    }
+    await dm9.setViewportSize({ width: 1400, height: 900 }); await wait(dm9, 150);
     // T toggles it; open/closed is remembered
     await dm9.evaluate(() => document.activeElement && document.activeElement.blur());
     await dm9.keyboard.press('t'); await wait(dm9, 150);
