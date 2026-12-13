@@ -1016,6 +1016,61 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     await c10.close();
   }
 
+  console.log("The players' view (v1.141)");
+  {
+    const c11 = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+    const e11 = []; c11.on('weberror', e => e11.push(e.error().message));
+    const dm11 = await openPair(c11);
+    await setup(dm11, SCENE);
+    t('no 👁 pill before a display is open', await dm11.evaluate(() => document.getElementById('tdView').hidden));
+    const disp11 = await openDisplay(c11, dm11);
+    await disp11.setViewportSize({ width: 1600, height: 900 }); await wait(dm11, 600);
+    const vs = () => dm11.evaluate(() => { const v = document.getElementById('tdView'), b = document.getElementById('tdViewBox').getBoundingClientRect(), p = document.getElementById('tdViewPill');
+      return { shown: !v.hidden, open: v.dataset.open, pill: getComputedStyle(p).display !== 'none', frame: !!document.getElementById('tdViewFrame'), w: Math.round(b.width), h: Math.round(b.height),
+               displays: _tdDisplays.size, state: document.getElementById('tdDockState').textContent, size: document.getElementById('tdViewSizeBtn').textContent }; });
+    let v = await vs();
+    t('with the display open, a 👁 Players\' view pill appears, folded, with no frame yet', v.shown && v.open === 'min' && v.pill && !v.frame, JSON.stringify(v));
+    await dm11.click('#tdViewPill'); await wait(dm11, 2000);
+    const pv = () => dm11.frames().find(f => /#table-display-preview$/.test(f.url()));
+    const pvText = async () => { const f = pv(); return f ? await f.evaluate(() => { const r = document.getElementById('tdRoot'); return r ? r.innerText.replace(/\s+/g, ' ') : ''; }) : ''; };
+    v = await vs();
+    let tx = await pvText();
+    t('opened, it shows the display itself: the same names, the alias, the hidden creature left out', v.frame && /Lyra/.test(tx) && /Old woman/.test(tx) && !/Green Hag/.test(tx) && !/Ogre/.test(tx) &&
+      await pv().evaluate(() => document.getElementById('tddList').innerText) === await disp11.evaluate(() => document.getElementById('tddList').innerText), tx.slice(0, 200));
+    t('…in the shape of the display window (16:9 here), medium size', Math.abs(v.w / v.h - 16 / 9) < 0.03 && v.w === 384 && v.size === 'M', JSON.stringify(v));
+    t('…and it never counts as a display', v.displays === 1 && v.state === 'Live', JSON.stringify(v));
+    t('the preview has no keys of its own and no hint', await pv().evaluate(() => !document.getElementById('tddHint') && document.getElementById('tdRoot').classList.contains('tdd-preview')));
+    await dm11.evaluate(() => { const c = cbs.find(x => x.name === 'Lyra'); c.currentHP = 10; render(); save(); tdToggleCurtain(); }); await wait(dm11, 500);
+    t('it follows live: the curtain shows in the preview too', await pv().evaluate(() => !document.getElementById('tddCover').hidden && /Prepare/.test(document.getElementById('tddCover').innerText)));
+    await dm11.evaluate(() => tdToggleCurtain()); await wait(dm11, 400);
+    t('…and changes such as damage', /Lyra 10 \/ 24/.test(await pvText()), await pvText());
+    await disp11.setViewportSize({ width: 1000, height: 1000 }); await wait(dm11, 800);
+    v = await vs();
+    t('a square display window makes a square preview', Math.abs(v.w - v.h) <= 2, JSON.stringify(v));
+    await disp11.setViewportSize({ width: 1600, height: 900 }); await wait(dm11, 800);
+    await dm11.click('#tdViewSizeBtn'); await wait(dm11, 150); const vL = await vs();
+    await dm11.click('#tdViewSizeBtn'); await wait(dm11, 150); const vS = await vs();
+    await dm11.click('#tdViewSizeBtn'); await wait(dm11, 150); const vM = await vs();
+    t('the size button goes Large, Small, then Medium', vL.size === 'L' && vL.w === 544 && vS.size === 'S' && vS.w === 256 && vM.size === 'M' && vM.w === 384, JSON.stringify([vL, vS, vM].map(x => x.size + x.w)));
+    await dm11.evaluate(() => tdFloatSet(true)); await wait(dm11, 250);
+    t('the table controls sit below it in the corner, without overlapping', await dm11.evaluate(() => {
+      const a = document.getElementById('tdView').getBoundingClientRect(), b = document.getElementById('tdFloat').getBoundingClientRect();
+      return b.top >= a.bottom && b.bottom <= innerHeight; }));
+    await dm11.click('#tdView [data-action="tdViewMin"]'); await wait(dm11, 200);
+    v = await vs();
+    t('— folds it back to the pill, and the frame goes', v.open === 'min' && v.pill && !v.frame, JSON.stringify(v));
+    await dm11.evaluate(() => document.activeElement && document.activeElement.blur());
+    await dm11.keyboard.press('v'); await wait(dm11, 1500);
+    t('V opens it again', (await vs()).open === '1' && (await vs()).frame && /Lyra/.test(await pvText()));
+    await dm11.reload(); await wait(dm11, 900); await wait(dm11, 1500);
+    t('open is remembered across a reload of the tracker', (await vs()).open === '1' && (await vs()).frame && /Lyra/.test(await pvText()));
+    await disp11.close(); await wait(dm11, 3600);
+    v = await vs();
+    t('with the display window closed, it still turns off by itself: the preview doesn\'t keep it on', !v.shown && !v.frame && !(await dm11.evaluate(() => _tdLive)), JSON.stringify(v));
+    t('no page errors', e11.length === 0, e11.join(' | '));
+    await c11.close();
+  }
+
   console.log('Floating table controls, high contrast for the DM (v1.134)');
   {
     const c9 = await browser.newContext({ viewport: { width: 1400, height: 900 } });
