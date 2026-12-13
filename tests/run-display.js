@@ -956,6 +956,53 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
   }
 
   // ── v1.134: floating table controls; high contrast on the DM's screen ──
+  console.log('Bring to front and turn off (v1.139)');
+  {
+    const c10 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const e10 = []; c10.on('weberror', e => e10.push(e.error().message));
+    const dm10 = await openPair(c10);
+    await setup(dm10, SCENE);
+    const disp10 = await openDisplay(c10, dm10);
+    const dk = () => dm10.evaluate(() => ({ shown: !document.getElementById('tdDock').hidden, state: document.getElementById('tdDockState').textContent, off: !document.getElementById('tdDockOff').hidden,
+      chips: document.querySelectorAll('.td-chip').length, live: _tdLive, float: !document.getElementById('tdFloat').hidden }));
+    t('the toolbar group has ⚙ for the settings', await dm10.evaluate(() => { document.getElementById('tdDockPanel').click(); const on = document.getElementById('tdModal').classList.contains('on'); tdClosePanel(); return on; }));
+    await disp10.evaluate(() => { window.__mark = 'still here'; });
+    const pages0 = c10.pages().length;
+    await dm10.click('#tdDockFront'); await wait(dm10, 400);
+    t('📺 Live brings the same display window forward: no second window, no reload', c10.pages().length === pages0 && await disp10.evaluate(() => window.__mark) === 'still here' && (await dk()).state === 'Live');
+    t('…and ⏻ Off stays out of the way while the display is open', !(await dk()).off);
+    await disp10.close(); await wait(dm10, 400);
+    let k = await dk();
+    t('closing the display window: the toolbar says Closed and offers ⏻ Off; the chips stay for now', k.shown && k.state === 'Closed' && k.off && k.chips > 0, JSON.stringify(k));
+    const [again] = await Promise.all([c10.waitForEvent('page'), dm10.click('#tdDockFront')]);
+    await again.waitForLoadState(); await wait(dm10, 600);
+    t('📺 Closed opens the display window again', (await dk()).state === 'Live' && /Lyra/.test(await txt(again)));
+    await dm10.evaluate(() => { tdFloatSet(true); tdSetBanner('Rocks fall'); tdOpenPanel(); }); await wait(dm10, 200);
+    t('the panel offers ⏻ Turn off while it is on', await dm10.locator('#tdOffBtn').isVisible());
+    const closed = again.waitForEvent('close', { timeout: 4000 }).then(() => true).catch(() => false);
+    await dm10.click('#tdOffBtn'); await wait(dm10, 400);
+    k = await dk();
+    t('⏻ Turn off closes the display window', await closed);
+    t('…and the 📺 chips, the toolbar group and the table controls go', !k.shown && k.chips === 0 && !k.live && !k.float, JSON.stringify(k));
+    t('…the panel says it is off, and offers Open display window again', /Off\./.test(await dm10.locator('#tdStatus').innerText()) && !(await dm10.locator('#tdOffBtn').isVisible()) && /Open display window/.test(await dm10.locator('#tdOpenBtn').innerText()));
+    t('…settings and creature choices are kept; the banner ends', await dm10.evaluate(() => _tdS().foes === 'status' && cbs.some(c => c.td && c.td.alias) && _tdBanner === ''));
+    // A display opened by hand says hello: it doesn't switch things back on
+    const hand = await c10.newPage(); await hand.goto(url + '#table-display'); await wait(hand, 900);
+    t('a display opening by itself doesn\'t turn it back on', !(await dk()).live && !(await dk()).shown);
+    const [back] = await Promise.all([c10.waitForEvent('page'), dm10.click('#tdOpenBtn')]);
+    await back.waitForLoadState(); await wait(dm10, 600);
+    k = await dk();
+    t('Open display window turns it all back on', k.live && k.shown && k.chips > 0 && /Lyra/.test(await txt(back)), JSON.stringify(k));
+    t('…and the hand-opened display follows the fight again too', /Lyra/.test(await txt(hand)));
+    await dm10.evaluate(() => tdTurnOff()); await wait(hand, 600);
+    t('a display opened by hand, which can\'t close itself, says it is off', /The table display is off/.test(await hand.evaluate(() => document.getElementById('tddCover').hidden ? '' : document.getElementById('tddCover').innerText)));
+    t('…and the fight comes back when the display is opened again', await (async () => {
+      const [w2] = await Promise.all([c10.waitForEvent('page'), dm10.evaluate(() => tdOpenWindow())]); await w2.waitForLoadState(); await wait(dm10, 700);
+      return /Lyra/.test(await txt(hand)) && await hand.evaluate(() => document.getElementById('tddCover').hidden); })());
+    t('no page errors', e10.length === 0, e10.join(' | '));
+    await c10.close();
+  }
+
   console.log('Floating table controls, high contrast for the DM (v1.134)');
   {
     const c9 = await browser.newContext({ viewport: { width: 1400, height: 900 } });
