@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.127 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.128 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -2041,6 +2041,15 @@ html:not(.td-on) .td-only{display:none!important}
 .td-sl-btn{padding:3px 9px;font-size:12px;min-width:30px}
 .td-sl-btn[disabled]{opacity:.35;cursor:default}
 .td-sl-count{margin:0 0 0 8px}
+.td-spot-go{padding:3px 10px;font-size:12px}
+.td-spot-go[disabled]{opacity:.4;cursor:default}
+.td-spot-now:empty{display:none}
+.td-spot-now{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;color:var(--accent-bright)}
+.td-pop-btn.td-spot-pick{display:flex;align-items:center;gap:8px}
+.td-pop-btn.td-spot-pick[disabled]{opacity:.5;cursor:default}
+.td-spot-th{width:44px;height:25px;flex-shrink:0;border-radius:4px;background:#000 center/cover no-repeat}
+.td-hint-in{margin:-2px 0 8px 26px}
+.td-ac-tick{margin-top:2px}
 .td-rules-box{margin-top:12px}
 .td-rules{display:flex;flex-direction:column;gap:2px}
 .td-rule{align-items:flex-start}
@@ -2191,6 +2200,25 @@ html.td-display-mode[data-td-contrast] .tdd-row{border-width:2px}
 html.td-display-mode[data-td-contrast] .tdd-row.cur{box-shadow:inset 0 0 0 4px var(--accent)}
 html.td-display-mode[data-td-contrast] .tdd-cond{background:#000!important;color:#fff!important;border:1px solid #fff}
 html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
+/* v1.128: AC badge, condition lines under Now, and the spotlight */
+.tdd-ac{flex-shrink:0;font-family:var(--font-display);font-size:.72em;font-weight:700;color:var(--text);border:1px solid var(--border2);background:var(--bg4);border-radius:.35em;padding:.1em .5em;white-space:nowrap}
+.tdd-ac-pill{color:var(--text);font-weight:700}
+.tdd-now-tips{display:flex;flex-direction:column;gap:.35vh;margin-top:.8vh;font-size:calc(1.8vh*var(--hs));color:var(--text2);line-height:1.3;max-width:62vw}
+.tdd-tip b{color:var(--accent-bright);font-weight:700;margin-right:.3em}
+.tdd-spot{position:fixed;inset:0;z-index:6;background:#000;display:flex;align-items:center;justify-content:center;overflow:hidden;opacity:0;transition:opacity .45s ease}
+.tdd-spot.on{opacity:1}
+.tdd-spot-bg{position:absolute;inset:-4vh;background:#000 center/cover no-repeat;filter:blur(28px) brightness(.38);transform:scale(1.06)}
+.tdd-spot-img{position:absolute;inset:0;background:transparent center/contain no-repeat}
+.tdd-spot.on .tdd-spot-img{animation:tdd-spot-in 1.1s cubic-bezier(.16,.84,.3,1) both}
+.tdd-spot.card .tdd-spot-img{position:relative;inset:auto;width:min(62vh,62vw);height:min(62vh,62vw);background-size:cover;border:.5vh solid var(--accent);border-radius:2.4vh;box-shadow:0 0 6vh rgba(0,0,0,.8),0 0 3vh var(--accent-fill)}
+.tdd-spot.card{flex-direction:column;gap:3vh}
+.tdd-spot-cap{position:absolute;left:0;right:0;bottom:0;padding:12vh 7vw 7vh;text-align:center;font-family:var(--font-display);font-weight:700;font-size:6.4vh;line-height:1.15;color:#fff;text-shadow:0 2px 16px #000,0 0 4px #000;background:linear-gradient(to top,rgba(0,0,0,.85),rgba(0,0,0,0))}
+.tdd-spot.card .tdd-spot-cap{position:relative;padding:0 6vw;background:none;color:#f3d98b}
+.tdd-spot.on .tdd-spot-cap{animation:tdd-spot-cap .8s .45s ease-out both}
+@keyframes tdd-spot-in{0%{opacity:0;transform:scale(1.22)}100%{opacity:1;transform:none}}
+@keyframes tdd-spot-cap{0%{opacity:0;transform:translateY(2.5vh)}100%{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.tdd-spot{transition:none}.tdd-spot.on .tdd-spot-img,.tdd-spot.on .tdd-spot-cap{animation:none}}
+html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border-color:#fff}
 </style>
 </head>
 <body>
@@ -2280,7 +2308,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.127</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.128</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2369,6 +2397,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
         <button class="td-dock-btn" data-action="tdPanel" title="Table display settings">📺 <span id="tdDockState">Live</span></button>
         <button class="td-dock-btn" id="tdDockHold" data-action="tdHold" aria-pressed="false">⏸</button>
         <button class="td-dock-btn" id="tdDockCurtain" data-action="tdCurtain" aria-pressed="false">🎭</button>
+        <button class="td-dock-btn" id="tdDockSpot" data-action="tdSpotDock" aria-pressed="false" hidden>✨</button>
         <button class="td-dock-btn" id="tdDockBanner" data-action="tdBannerClear" hidden>📣 Clear</button>
       </div>
       <div class="jump-wrap">
@@ -2685,7 +2714,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.127</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.128</p>
   </div>
   <div class="help-body">
 
@@ -3199,7 +3228,7 @@ function tdDisplayBoot() {
       '<div class="tdd-banner" id="tddBanner" hidden></div>' +
       '<div class="tdd-head">' +
         '<div class="tdd-round" id="tddRound"></div>' +
-        '<div class="tdd-now"><span class="tdd-face" id="tddNowFace" hidden></span><div class="tdd-now-txt"><span class="tdd-lbl" id="tddNowLbl">Now</span><span class="tdd-now-name" id="tddNow"></span><span class="tdd-now-conds" id="tddNowConds"></span></div></div>' +
+        '<div class="tdd-now"><span class="tdd-face" id="tddNowFace" hidden></span><div class="tdd-now-txt"><span class="tdd-lbl" id="tddNowLbl">Now</span><span class="tdd-now-name" id="tddNow"></span><span class="tdd-now-conds" id="tddNowConds"></span><span class="tdd-now-tips" id="tddNowTips" hidden></span></div></div>' +
         '<div class="tdd-next"><span class="tdd-face sm" id="tddNextFace" hidden></span><div class="tdd-next-txt"><span class="tdd-lbl">Up next</span><span class="tdd-next-name" id="tddNext"></span></div></div>' +
       '</div>' +
       '<div class="tdd-timer" id="tddTimer" hidden><div class="tdd-timer-track"><div class="tdd-timer-bar" id="tddTimerBar"></div></div><span class="tdd-timer-txt" id="tddTimerTxt"></span></div>' +
@@ -3207,6 +3236,7 @@ function tdDisplayBoot() {
     '</div>' +
     '<div class="tdd-cover" id="tddCover" hidden></div>' +
     '<div class="tdd-splash" id="tddSplash" hidden></div>' +
+    '<div class="tdd-spot" id="tddSpot" hidden></div>' +
     '<div class="tdd-conn" id="tddConn" hidden></div>' +
     '<div class="tdd-hint" id="tddHint">Press <b>F</b> for full screen · <b>+</b> / <b>−</b> to resize · <b>0</b> to auto-fit</div>';
   document.body.appendChild(root);
@@ -3279,6 +3309,7 @@ function _tddApply(s) {
   _tdd.timer = (s.timer && typeof s.timer === 'object') ? s.timer : null;
   _tddRender();
   _tddTimer();
+  _tddSpot(s.spot);
   // Announce a new turn, but not on connecting (or reconnecting) mid-fight,
   // and not when the curtain or the initiative call-out lifts: the turn that
   // was showing before them hasn't changed, so it isn't announced again.
@@ -3371,12 +3402,13 @@ function _tddRowHTML(r, look) {
   } else {
     hp = _tddHpHTML(r.hp);
   }
+  const ac = Number.isFinite(r.ac) ? '<span class="tdd-ac" aria-label="Armour Class ' + (r.ac | 0) + '">AC ' + (r.ac | 0) + '</span>' : '';
   return '<div class="' + cls + '" data-row="' + escapeHtml(String(r.id || '')) + '">' +
     '<span class="tdd-mark" aria-hidden="true">▶</span>' +
     _tddImgHTML(r) +
     (look.init && Number.isFinite(r.init) ? '<span class="tdd-init">' + (r.init | 0) + '</span>' : '') +
     '<div class="tdd-main"><div class="tdd-name">' + escText(r.name || '') + '</div>' +
-    (sub ? '<div class="tdd-sub">' + sub + '</div>' : '') + '</div>' + hp + '</div>';
+    (sub ? '<div class="tdd-sub">' + sub + '</div>' : '') + '</div>' + ac + hp + '</div>';
 }
 
 // ── Curtain slides on the display (v1.127) ────────────────────────────────
@@ -3472,8 +3504,14 @@ function _tddRender() {
   _tddFace(_tddEl('tddNowFace'), s.now);
   _tddFace(_tddEl('tddNextFace'), s.next);
   const nc = _tddEl('tddNowConds');
-  nc.innerHTML = s.now ? _tddCondsHTML(s.now.conds) : '';
+  const nowAc = s.now && Number.isFinite(s.now.ac) ? '<span class="tdd-cond tdd-ac-pill">AC ' + (s.now.ac | 0) + '</span>' : '';
+  nc.innerHTML = s.now ? nowAc + _tddCondsHTML(s.now.conds) : '';
   nc.hidden = !nc.innerHTML;
+  // What those conditions do (v1.128), when the DM shows it.
+  const nt = _tddEl('tddNowTips');
+  const tips = s.now && Array.isArray(s.now.tips) ? s.now.tips.filter(x => x && typeof x.n === 'string' && typeof x.t === 'string').slice(0, 4) : [];
+  nt.innerHTML = tips.map(x => '<span class="tdd-tip"><b>' + escText(x.n) + '</b> ' + escText(x.t) + '</span>').join('');
+  nt.hidden = !tips.length;
   _tddEl('tddNext').textContent = s.next && s.next.name ? s.next.name : '—';
   const rows = Array.isArray(s.rows) ? s.rows : [];
   const list = _tddEl('tddList');
@@ -3629,6 +3667,44 @@ function _tddAnnounce(s) {
   _tdd.splashTimer = setTimeout(() => { sp.hidden = true; }, 2200);
 }
 
+// ── Spotlight (v1.128) ───────────────────────────────────────────────────
+// Over everything else: the fight, the curtain, a turn announcement. An
+// encounter picture fills the screen, shown whole over a blurred copy of
+// itself; a creature's portrait or mini photo is shown framed, as those are
+// small pictures. Each spotlight has a number: an update for the same one
+// leaves it be, and one that has timed out here isn't shown again.
+function _tddSpot(sp) {
+  const el = _tddEl('tddSpot');
+  if (!el) return;
+  const ok = sp && typeof sp === 'object' && typeof sp.img === 'string' && /^i\d+$/.test(sp.img) && Number.isFinite(sp.n);
+  if (!ok || _tdd.spotGone === sp.n) { _tddSpotHide(); return; }
+  if (_tdd.spotN === sp.n && !el.hidden && !el.classList.contains('out')) return;
+  _tdd.spotN = sp.n;
+  clearTimeout(_tdd.spotOut);
+  const cap = typeof sp.cap === 'string' ? sp.cap.slice(0, 80) : '';
+  el.className = 'tdd-spot ' + (sp.k === 'c' ? 'card' : 'full');
+  el.innerHTML = '<div class="tdd-spot-bg" data-img="' + escapeHtml(sp.img) + '"></div>' +
+    '<div class="tdd-spot-img" data-img="' + escapeHtml(sp.img) + '"></div>' +
+    (cap ? '<div class="tdd-spot-cap">' + escText(cap) + '</div>' : '');
+  el.hidden = false;
+  void el.offsetWidth;            // start the entrance afresh for each new spotlight
+  el.classList.add('on');
+  _tddImages();
+  clearTimeout(_tdd.spotTimer);
+  const t = +sp.t, n = sp.n;
+  if (TD_INTERVALS.includes(t)) _tdd.spotTimer = setTimeout(() => { _tdd.spotGone = n; _tddSpotHide(); }, t * 1000);
+}
+function _tddSpotHide() {
+  const el = _tddEl('tddSpot');
+  clearTimeout(_tdd.spotTimer);
+  if (!el || el.hidden || el.classList.contains('out')) return;
+  el.classList.remove('on');
+  el.classList.add('out');
+  _tdd.spotN = null;
+  clearTimeout(_tdd.spotOut);
+  _tdd.spotOut = setTimeout(() => { el.hidden = true; el.innerHTML = ''; el.className = 'tdd-spot'; }, 450);
+}
+
 function _tddKey(e) {
   if (e.ctrlKey || e.metaKey || e.altKey) return;
   if (e.key === 'f' || e.key === 'F') { e.preventDefault(); _tddFullscreen(); return; }
@@ -3733,6 +3809,11 @@ let _tdChan = null, _tdWin = null, _tdSid = '', _tdSeq = 0, _tdClaim = 0;
 let _tdHold = false, _tdCurtain = false, _tdBanner = '', _tdQnTable = false, _tdPopFor = null;
 let _tdLastJson = '', _tdHeldState = null, _tdPending = false, _tdShownCurId = null;
 let _tdDisplays = new Set(), _tdMiniTried = new Set();
+// Spotlight (v1.128): the encounter's own pictures, saved with it, and what's
+// showing now. Declared here because loadState() fills encSpots during boot.
+const TD_SPOT_MAX = 10;
+let encSpots = [];                             // [{ id, cap }] for this encounter
+let _tdSpot = null, _tdSpotN = 0, _tdSpotTimer = null, _tdSpotImgs = new Map();
 let _tdImgKeys = new Map(), _tdImgByKey = new Map(), _tdImgN = 0;
 let xpRuleset        = '2014';      // '2014' | '2024'
 let _saveFailed      = false;       // true once a save failure has been surfaced to the user
@@ -6046,8 +6127,9 @@ function newEncounterConfirmed() {
   // history — Undo restores combatants/round/turn. The combat log is NOT part of
   // undo snapshots; since v1.120 it runs for the whole session, so a new
   // encounter adds a divider instead of wiping it.
-  if (cbs.length) pushHistory();
+  if (cbs.length || encSpots.length) pushHistory({ spots: encSpots });
   cbs=[];round=1;active=-1;uid=0;selectedIds.clear();collapsedGroups.clear();
+  encSpots = []; if (_tdSpot) tdSpotClear();
   render(); save();
   _logEncounterStart('⚔ New encounter started');
   // Banner visibility is owned by render() (v1.64): it removes the 'on' class
@@ -7768,6 +7850,9 @@ const FIELD_ACTIONS = {
   tdCurtainText:     (el) => tdSetSetting(el.dataset.set, el.value),
   tdSlideCap:        (el) => tdSlideEdit(el.dataset.id, { cap: el.value }),
   tdRuleTick:        (el) => tdRuleTick(el.dataset.id, el.checked),
+  tdAc:              (el) => tdRevealAC(+el.dataset.id, el.checked),
+  tdSpotFile:        (el) => tdSpotChosen(el),
+  tdSpotCap:         (el) => tdSpotEdit(el.dataset.id, { cap: el.value }),
   sbFollowCheck:     (el) => { if (el.checked !== sbFollow) toggleSbFollow(); },
   tdBannerKey:       _enter((el) => tdSetBanner(el.value)),
   // Roll Initiative entry list (v1.120)
@@ -8172,6 +8257,7 @@ const TOOLBAR_ACTIONS = {
   tdHold:          () => tdToggleHold(),
   tdCurtain:       () => tdToggleCurtain(),
   tdBannerClear:   () => tdSetBanner(''),
+  tdSpotDock:      (el) => { if (_tdSpot) tdSpotClear(); else tdOpenPop('spot', el); },
   mAbout:          () => { closeMoreMenu(); openAbout(); },
   mInitMode:       () => { toggleInitRollMode(); closeMoreMenu(); },
   mSbMode:         () => { closeMoreMenu(); openSbModeChooser(); },
@@ -8266,6 +8352,17 @@ const TD_ACTIONS = {
   tdPicShow:     (el) => tdRevealPicture(+el.dataset.id, true),
   tdPicHide:     (el) => tdRevealPicture(+el.dataset.id, false),
   tdMore:        (el) => { const id = +el.dataset.id; tdClosePop(); tdOpenPanel(id); },
+  // v1.128: early show, AC reveal and the spotlight
+  tdEarly:       (el) => tdShowEarly(+el.dataset.id),
+  tdAcShow:      (el) => tdRevealAC(+el.dataset.id, true),
+  tdAcHide:      (el) => tdRevealAC(+el.dataset.id, false),
+  tdSpotlight:   (el) => tdSpotCreature(+el.dataset.id),
+  tdSpotShow:    (el) => tdSpotShow(el.dataset.id),
+  tdSpotClear:   () => tdSpotClear(),
+  tdSpotPick:    () => tdPickSpot(),
+  tdSpotMove:    (el) => tdSpotMove(el.dataset.id, +el.dataset.dir),
+  tdSpotDel:     (el) => tdSpotDel(el.dataset.id),
+  tdSpotMore:    () => { tdClosePop(); tdOpenPanel('spot'); },
 };
 
 const INIT_ACTIONS = {
@@ -8331,7 +8428,7 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', e => {
     const pop = document.getElementById('tdPop');
     if (!pop || !pop.classList.contains('on')) return;
-    if (e.target.closest('#tdPop') || e.target.closest('.td-chip')) return;
+    if (e.target.closest('#tdPop') || e.target.closest('.td-chip') || e.target.closest('#tdDockSpot')) return;
     tdClosePop();
   });
   if (TD_ENABLED) tdInit();
@@ -9343,7 +9440,8 @@ function save() {
     // (~175 KB worst case, ≈95 full 10-combatant rounds) so the per-action
     // stringify cost stays bounded even if New Encounter is never clicked.
     if (combatLog.length > 2000) combatLog = combatLog.slice(-2000);
-    localStorage.setItem('enc_state',JSON.stringify({cbs,round,active,uid,combatLog}));
+    // Spotlight pictures (v1.128) are saved with the encounter, when it has any.
+    localStorage.setItem('enc_state',JSON.stringify({cbs,round,active,uid,combatLog, ...(encSpots.length ? {spots: encSpots} : {})}));
     _saveFailed = false;
   } catch(e) {
     console.error('save() failed:', e);
@@ -9359,13 +9457,16 @@ function save() {
 function loadState() {
   try {
     const s=localStorage.getItem('enc_state');
-    if(s){ const d=JSON.parse(s); cbs=d.cbs||[]; round=d.round||1; active=d.active!=null?d.active:-1; uid=d.uid||cbs.length; combatLog=Array.isArray(d.combatLog)?d.combatLog:[];
+    if(s){ const d=JSON.parse(s); cbs=d.cbs||[]; round=d.round||1; active=d.active!=null?d.active:-1; uid=d.uid||cbs.length; encSpots=_spotClean(d.spots); combatLog=Array.isArray(d.combatLog)?d.combatLog:[];
            cbs.forEach(c => _normaliseCbTypes(c)); }
   } catch(e){}
 }
 
-function saveEnc() {
-  const blob=new Blob([JSON.stringify({cbs,round,active,uid},null,2)],{type:'application/json'});
+async function saveEnc() {
+  const d = {cbs,round,active,uid};
+  // Spotlight pictures travel inside the file (v1.128), so it opens anywhere.
+  if (encSpots.length) { d.spots = encSpots; const imgs = await _spotImgsFor([encSpots]); if (Object.keys(imgs).length) d.spotImgs = imgs; }
+  const blob=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});
   const a=document.createElement('a');
   a.href=URL.createObjectURL(blob);
   a.download=`encounter_${new Date().toISOString().slice(0,10)}.json`;
@@ -9382,6 +9483,7 @@ function loadEnc() {
       try {
         const d=JSON.parse(ev.target.result);
         cbs=d.cbs||[]; round=d.round||1; active=d.active!=null?d.active:-1; uid=d.uid||cbs.length;
+        _spotReplace(d.spots, d.spotImgs);
         actionHistory=[]; updateUndoBtn();
         cbs.forEach(c=>ensureCbDefaults(c));
         sortInit(); render(); save();
@@ -9413,12 +9515,14 @@ function loadEnc() {
 const TD_DEFAULTS = { party: 'exact', foes: 'status', ds: true, conc: false, hiddenAs: 'off', groups: 'grouped',
                       init: false, size: 0, font: 'follow', contrast: false, announce: 'animated',
                       curtainWords: true, curtainFit: 'cover', curtainTitle: '', curtainSub: '',
-                      curtainMode: 'standard', curtainInterval: 10, slides: [], rulesOff: [] };
+                      curtainMode: 'standard', curtainInterval: 10, slides: [], rulesOff: [],
+                      firstTurn: false, condTips: false, spotTime: 0 };
 const TD_CHOICES  = { party: ['exact', 'bar', 'hidden'], foes: ['hidden', 'status', 'damage', 'exact'],
                       hiddenAs: ['off', 'unknown'], groups: ['grouped', 'separate'],
                       font: ['follow', 'legible', 'standard'], announce: ['animated', 'simple', 'off'],
                       curtainFit: ['cover', 'contain'], curtainMode: ['standard', 'pictures', 'rules', 'mix'] };
-const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast', 'curtainWords'];
+const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast', 'curtainWords', 'firstTurn', 'condTips'];
+const TD_SPOT_TIMES = [0].concat(TD_INTERVALS);    // how long a spotlight stays up; 0 = until cleared (v1.128)
 const TD_TEXTS    = { curtainTitle: 60, curtainSub: 80 };     // the DM's own curtain words, with their length caps
 const TD_CURTAIN_WORDS = ['Prepare for battle\u2026', 'MitzNSimz Encounter Tracker'];
 const TD_HP_NAMES = { exact: 'Exact', bar: 'Bar', hidden: 'Hidden', status: 'Status', damage: 'Damage taken' };
@@ -9440,6 +9544,7 @@ function _tdClean(raw) {
   if (raw && typeof raw === 'object') {
     // Curtain slides (v1.127): up to 10 pictures, each with a caption and where it sits.
     if (TD_INTERVALS.includes(+raw.curtainInterval)) s.curtainInterval = +raw.curtainInterval;
+    if (raw.spotTime != null && TD_SPOT_TIMES.includes(+raw.spotTime)) s.spotTime = +raw.spotTime;
     if (Array.isArray(raw.slides)) {
       const seen = new Set();
       s.slides = raw.slides.filter(x => x && typeof x.id === 'string' && /^(curtain|p[a-z0-9]{4,16})$/.test(x.id) && !seen.has(x.id) && seen.add(x.id))
@@ -9459,6 +9564,7 @@ function _tdClean(raw) {
 function tdSetSetting(k, v) {
   tdSettings = _tdClean(Object.assign({}, _tdS(), { [k]: v }));
   try { localStorage.setItem('enc_td', JSON.stringify(tdSettings)); } catch (e) {}
+  if (k === 'firstTurn') render();          // the cards' 📺 chips show who is waiting (v1.128)
   _tdRenderPanel();
   tdSchedule();
 }
@@ -9478,6 +9584,7 @@ function tdInit() {
   });
   window.addEventListener('pagehide', () => _tdPost({ k: 'dm-bye' }));
   _tdLoadCurtainImg();
+  _tdSpotLoad().then(() => _spotSweep());
   // A display left open from before (this window was reloaded) answers this
   // and is driven again straight away.
   _tdPost({ k: 'dm-hello' });
@@ -9543,6 +9650,9 @@ function tdPublish() {
   }
   else if (_tdHold && _tdHeldState) s = Object.assign({}, _tdHeldState, look);
   else { s = Object.assign(tdBuildSummary(), look); _tdHeldState = s; }
+  // A spotlight (v1.128) shows over the fight, the curtain or a held display.
+  const spot = _tdSpotSummary();
+  if (spot) s = Object.assign({}, s, { spot });
   const json = JSON.stringify(s);
   if (json === _tdLastJson) return;
   _tdLastJson = json;
@@ -9577,6 +9687,31 @@ function _tdTimerState() {
 function _tdOff(c) { return !!(c && c.td && c.td.off); }
 function _tdIsLair(c) { return !!(c && c.statSlug && /^lair-/.test(c.statSlug)); }
 function _tdKind(c) { return (c.type === 'player' || c.type === 'npc') ? 'party' : c.type === 'monster' ? 'foe' : 'other'; }
+// Foes appear on their first turn (v1.128): with the setting on, anything that
+// isn't the party stays off the display, or shows as ???, until its turn has
+// come in round 1, so players can't read the order ahead. Worked out from the
+// turn itself rather than stored, so it holds through undo, a reload or a
+// display opened mid-fight. A creature that falls before acting shows (the
+// players saw it go down), and the DM can show one early.
+function _tdHasActed(c) {
+  if (round > 1) return true;
+  if (active < 0) return false;
+  const i = cbs.indexOf(c);
+  if (i >= 0 && i <= active) return true;
+  const a = cbs[active], base = n => String(n || '').replace(/\s+\d+$/, '');
+  return !!a && +a.initiative === +c.initiative && base(a.name) === base(c.name);   // a group acts together
+}
+function _tdWaiting(c, S) {
+  S = S || _tdS();
+  if (!S.firstTurn || !c || _tdKind(c) === 'party') return false;
+  if (c.td && c.td.early) return false;
+  if (c.dead || (+c.maxHP > 0 && +c.currentHP <= 0)) return false;
+  return !_tdHasActed(c);
+}
+function _tdHiddenNow(c, S) { return _tdOff(c) || _tdWaiting(c, S); }
+// The AC reveal (v1.128): never for a lair card, which has no AC.
+function _tdAcAllowed(c) { return !!c && !_tdIsLair(c) && Number.isFinite(+c.ac) && +c.ac > 0; }
+function _tdAcOf(c) { return (c && c.td && c.td.acShown && _tdAcAllowed(c)) ? Math.max(0, Math.min(99, c.ac | 0)) : null; }
 // The name players see in place of the real one, or '' when the real name shows.
 function _tdAliasOf(c) {
   const td = c.td || {};
@@ -9610,7 +9745,7 @@ function _tdNames(vis) {
   const real = vis.filter(c => !_tdAliasOf(c));
   real.forEach(c => names.set(c.id, c.name));
   sets.forEach((list, b) => {
-    if (list.length < 2 || !list.some(c => _tdOff(c) || _tdAliasOf(c))) return;
+    if (list.length < 2 || !list.some(c => _tdHiddenNow(c) || _tdAliasOf(c))) return;
     const members = real.filter(c => /\s\d+$/.test(c.name) && baseOf(c.name) === b)
                         .sort((x, y) => numOf(x.name) - numOf(y.name));
     members.forEach((c, k) => names.set(c.id, members.length > 1 ? b + ' ' + (k + 1) : b));
@@ -9710,6 +9845,8 @@ function _tdRow(c, name, S, curId) {
   const r = { id: 'c' + c.id, kind, name, ini: _tdInitials(name) };
   if (S.init && Number.isFinite(+c.initiative)) r.init = +c.initiative;
   if (c.id === curId) r.cur = true;
+  const ac = _tdAcOf(c);
+  if (ac != null) r.ac = ac;
   const pic = _tdPicture(c);
   if (pic.ph) r.ph = pic.ph; else if (pic.img) r.img = pic.img;
   if (kind !== 'other') {
@@ -9747,6 +9884,8 @@ function _tdGroupRow(members, S, curId) {
               group: { n: members.length, up: pips.filter(p => p !== 'd').length, pips } };
   if (S.init && Number.isFinite(+first.initiative)) r.init = +first.initiative;
   if (members.some(c => c.id === curId)) r.cur = true;
+  const ac = _tdAcOf(first);
+  if (ac != null) r.ac = ac;
   if (!r.group.up) r.dead = true;
   // The members' conditions, counted: "Prone ×2 · Poisoned".
   const tally = new Map();
@@ -9759,6 +9898,23 @@ function _tdGroupRow(members, S, curId) {
   return r;
 }
 
+// What the acting creature's conditions do (v1.128): one line each under Now,
+// from the tracker's own reviewed condition reminders, worded for the table's
+// 2014/2024 rules. Official conditions only: the non-standard markers depend on
+// whatever caused them, so they'd only mislead here.
+function _tdCondTips(c) {
+  const ed = xpRuleset === '2024' ? 'y2024' : 'y2014', out = [], seen = new Set();
+  (c.conditions || []).forEach(x => {
+    const n = typeof x === 'string' ? x : (x && x.n);
+    const r = n && Object.prototype.hasOwnProperty.call(CONDITION_RULES, n) ? CONDITION_RULES[n] : null;
+    if (!r || r.kind !== 'std' || seen.has(n)) return;
+    seen.add(n);
+    const t = r.both !== undefined ? r.both : (r[ed] || r.y2014);
+    if (t) out.push({ n: n === 'Exhausted' && x && x.dur ? n + ' ' + (x.dur | 0) : n, t: String(t).slice(0, 240) });
+  });
+  return out.slice(0, 4);
+}
+
 function _tdFace(c, name, S) {
   const f = { id: 'c' + c.id, name, ini: _tdInitials(name) };
   // The acting creature's conditions also show under its name at the top, so
@@ -9767,6 +9923,9 @@ function _tdFace(c, name, S) {
     const conds = _tdConds(c);
     if (S.conc && c.concentrating) conds.push({ n: '\u25c9 Concentrating', c: '', bg: '' });
     if (conds.length) f.conds = conds;
+    const ac = _tdAcOf(c);
+    if (ac != null) f.ac = ac;
+    if (S.condTips) { const tips = _tdCondTips(c); if (tips.length) f.tips = tips; }
   }
   const pic = _tdPicture(c);
   if (pic.ph) f.ph = pic.ph; else if (pic.img) f.img = pic.img;
@@ -9794,7 +9953,7 @@ function tdBuildSummary() {
   cbs.forEach((c, i) => {
     if (c.absent) return;
     if (hideDead && c.dead && i !== active) return;      // follows the main screen's Hide defeated
-    if (_tdOff(c)) { if (S.hiddenAs === 'unknown' && !c.dead) shown.push({ c, unknown: true }); return; }
+    if (_tdHiddenNow(c, S)) { if (S.hiddenAs === 'unknown' && !c.dead) shown.push({ c, unknown: true }); return; }
     shown.push({ c, unknown: false });
   });
   const vis = shown.filter(x => !x.unknown).map(x => x.c);
@@ -9867,12 +10026,15 @@ function tdSetBanner(text) {
 
 // Per-creature choices. Empty values are dropped, so a creature put back to
 // the defaults carries no c.td at all.
-function tdEdit(id, patch) {
-  const c = cbs.find(x => x.id === id);
-  if (!c) return null;
+function _tdPatch(c, patch) {
   const td = Object.assign({}, c.td || {}, patch);
   Object.keys(td).forEach(k => { if (td[k] === '' || td[k] === false || td[k] == null) delete td[k]; });
   if (Object.keys(td).length) c.td = td; else delete c.td;
+}
+function tdEdit(id, patch) {
+  const c = cbs.find(x => x.id === id);
+  if (!c) return null;
+  _tdPatch(c, patch);
   render(); save(); _tdRenderPanel(); _tdRenderPop();
   return c;
 }
@@ -9916,17 +10078,41 @@ function _tdOwnPictureLabel(c) {
 }
 function tdToggleOff(id) {
   const c = cbs.find(x => x.id === id);
-  if (c) tdEdit(id, { off: !_tdOff(c) });
+  // Showing a hidden creature means now, even before its first turn (v1.128).
+  if (c) tdEdit(id, _tdOff(c) ? { off: false, early: _tdS().firstTurn || undefined } : { off: true });
+}
+// Shows a creature that is waiting for its first turn straight away (v1.128).
+function tdShowEarly(id) {
+  const c = cbs.find(x => x.id === id);
+  if (!c || !_tdWaiting(c)) return;
+  tdEdit(id, { early: true });
+  logEvent('note', '📺 Shown to the table before its turn: ' + c.name);
+}
+// The AC reveal (v1.128). Once the players know a goblin's AC they know every
+// goblin's, so it applies to each creature of that kind with the same AC.
+function _tdAcKin(c) {
+  if (c.type === 'player' || c.type === 'npc') return [c];
+  const base = n => String(n || '').replace(/\s+\d+$/, '');
+  return cbs.filter(x => x.type === c.type && +x.ac === +c.ac && base(x.name) === base(c.name));
+}
+function tdRevealAC(id, on) {
+  const c = cbs.find(x => x.id === id);
+  if (!c || !_tdAcAllowed(c)) return;
+  const kin = _tdAcKin(c);
+  if (kin.every(x => !!(x.td && x.td.acShown) === !!on)) return;
+  kin.forEach(x => _tdPatch(x, { acShown: !!on }));
+  render(); save(); _tdRenderPanel(); _tdRenderPop();
+  if (on) logEvent('note', '📺 AC revealed to the table: ' + c.name.replace(/\s+\d+$/, '') + (kin.length > 1 ? ' ×' + kin.length : '') + ' (AC ' + (c.ac | 0) + ')');
 }
 
 // What the DM's own screen shows about the display: a chip on each card while
 // a display is open, and a small dock in the toolbar.
 function cardTdChipHTML(c) {
   if (!TD_ENABLED || !_tdLive) return '';
-  const off = _tdOff(c), alias = off ? '' : _tdAliasOf(c);
+  const off = _tdOff(c), wait = !off && _tdWaiting(c), alias = off ? '' : _tdAliasOf(c);
   const pic = !off && c.td && c.td.imgHidden;
-  const sees = off ? 'hidden from the table' : alias ? 'shown as “' + alias + '”' : 'shown by name';
-  return `<button type="button" class="td-chip${off ? ' off' : alias ? ' alias' : ''}" data-action="tdPop" data-id="${c.id}" title="Table display: ${escapeHtml(sees)}${pic ? ', picture hidden' : ''}" aria-label="Table display: ${escapeHtml(sees)}">📺${off ? ' Hidden' : alias ? ' ' + escapeHtml(alias) : ''}${pic ? ' <span aria-hidden="true">◌</span>' : ''}</button>`;
+  const sees = off ? 'hidden from the table' : wait ? 'waiting for its first turn' : alias ? 'shown as “' + alias + '”' : 'shown by name';
+  return `<button type="button" class="td-chip${off || wait ? ' off' : alias ? ' alias' : ''}" data-action="tdPop" data-id="${c.id}" title="Table display: ${escapeHtml(sees)}${pic ? ', picture hidden' : ''}" aria-label="Table display: ${escapeHtml(sees)}">📺${off ? ' Hidden' : wait ? ' <span aria-hidden="true">⏳</span>' : alias ? ' ' + escapeHtml(alias) : ''}${pic ? ' <span aria-hidden="true">◌</span>' : ''}</button>`;
 }
 // The toolbar dock: shown while this window drives a display.
 function _tdSyncDock() {
@@ -9945,6 +10131,11 @@ function _tdSyncDock() {
       _tdHold ? 'Held: the table display is frozen. Click to send the changes.' : 'Hold: freeze the table display while you fix something');
   set('tdDockCurtain', _tdCurtain, _tdCurtain ? '🎭 Curtain up' : '🎭',
       _tdCurtain ? 'The table display shows the curtain. Click to show the fight.' : 'Curtain: cover the table display with a Prepare for battle screen');
+  const sb = document.getElementById('tdDockSpot');
+  sb.hidden = !(_tdSpot || encSpots.length);
+  sb.textContent = _tdSpot ? '✨ Clear' : '✨';
+  sb.setAttribute('aria-pressed', _tdSpot ? 'true' : 'false');
+  sb.title = _tdSpot ? 'Clear the spotlight on the table display' : 'Spotlight: put one of this encounter\u2019s pictures across the table display';
   const bb = document.getElementById('tdDockBanner');
   bb.hidden = !_tdBanner;
   bb.title = _tdBanner ? 'Clear the banner on the table display: ' + _tdBanner : '';
@@ -10146,6 +10337,246 @@ function tdRuleTick(id, on) {
   tdSetSetting('rulesOff', [...off]);
 }
 
+// ── Spotlight (v1.128) ───────────────────────────────────────────────────
+// A picture across the whole display, mid-fight: the dragon swooping in as its
+// mini lands on the table. Two kinds: the encounter's own pictures (up to 10,
+// saved with the encounter, so a library encounter brings its pictures with
+// it), or a creature's portrait or mini photo, captioned with the name the
+// players know it by. It stays until the DM clears it, or for the time they
+// chose. Pictures are made like curtain pictures (redrawn, never kept as they
+// came) and live in the photo store under td:spot:<id>.
+const _tdSpotKey = id => 'td:spot:' + id;
+function _spotClean(list) {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set();
+  return list.filter(x => x && typeof x.id === 'string' && /^s[a-z0-9]{4,16}$/.test(x.id) && !seen.has(x.id) && seen.add(x.id))
+    .slice(0, TD_SPOT_MAX)
+    .map(x => ({ id: x.id, cap: typeof x.cap === 'string' ? x.cap.replace(/\s+/g, ' ').trim().slice(0, 80) : '' }));
+}
+// Every picture id something still uses: this encounter, the library, and the
+// undo history (New Encounter can be undone).
+function _spotRefs() {
+  const refs = new Set();
+  const add = list => _spotClean(list).forEach(x => refs.add(x.id));
+  add(encSpots);
+  getLibrary().forEach(l => add(l && l.data && l.data.spots));
+  actionHistory.forEach(h => { if (h.indexOf('"spots"') < 0) return; try { add(JSON.parse(h).spots); } catch (e) {} });
+  return refs;
+}
+async function _spotImgsFor(lists) {
+  const out = {};
+  for (const list of lists) for (const x of _spotClean(list)) {
+    if (out[x.id]) continue;
+    const u = _tdSpotImgs.get(x.id) || await _tdReadImg(_tdSpotKey(x.id));
+    if (u) out[x.id] = u;
+  }
+  return out;
+}
+async function _spotStoreImgs(map) {
+  if (!map || typeof map !== 'object') return 0;
+  let n = 0;
+  for (const [id, uri] of Object.entries(map).slice(0, 500)) {
+    if (!/^s[a-z0-9]{4,16}$/.test(id) || typeof uri !== 'string' || !TD_IMG_RE.test(uri)) continue;
+    try { await _photoTx('readwrite', st => st.put(uri, _tdSpotKey(id))); _tdSpotImgs.set(id, uri); n++; } catch (e) {}
+  }
+  if (n && TD_ENABLED && _tdSid) { _tdRenderPanel(); tdSchedule(); }
+  return n;
+}
+// A loaded encounter brings its own list (and, from a file, its pictures).
+function _spotReplace(list, imgs) {
+  if (_tdSpot) tdSpotClear();
+  encSpots = _spotClean(list);
+  const done = imgs ? _spotStoreImgs(imgs) : Promise.resolve();
+  done.then(() => { _tdSpotLoad(); _spotSweep(); });
+}
+async function _tdSpotLoad() {
+  for (const x of encSpots) {
+    if (_tdSpotImgs.has(x.id)) continue;
+    const u = await _tdReadImg(_tdSpotKey(x.id));
+    if (u) _tdSpotImgs.set(x.id, u);
+  }
+  if (TD_ENABLED && _tdSid) { _tdRenderPanel(); updateHeader(); tdSchedule(); }
+}
+// Removes stored pictures nothing uses any more.
+let _spotSweeping = null;
+function _spotSweep() {
+  if (_spotSweeping) return _spotSweeping;
+  _spotSweeping = (async () => {
+    try {
+      const refs = _spotRefs();
+      const keys = await _photoTx('readonly', st => st.getAllKeys());
+      for (const k of (keys || [])) {
+        if (typeof k !== 'string' || k.indexOf('td:spot:') !== 0) continue;
+        const id = k.slice(8);
+        if (!refs.has(id)) { try { await _photoTx('readwrite', st => st.delete(k)); } catch (e) {} _tdSpotImgs.delete(id); }
+      }
+    } catch (e) {}
+    _spotSweeping = null;
+  })();
+  return _spotSweeping;
+}
+
+function tdPickSpot() {
+  const i = document.getElementById('tdSpotFile');
+  if (i) { i.value = ''; i.click(); }
+}
+async function tdSpotChosen(el) {
+  const files = [...(el.files || [])];
+  el.value = '';
+  if (!files.length) return;
+  const room = TD_SPOT_MAX - encSpots.length;
+  if (room <= 0) { mtzAlert('Ten Pictures Already', 'An encounter holds up to ' + TD_SPOT_MAX + ' spotlight pictures. Remove one to add another.'); return; }
+  let added = 0;
+  const errs = [];
+  for (const file of files.slice(0, room)) {
+    try {
+      const uri = await makeCurtainImage(file);
+      const id = 's' + Math.random().toString(36).slice(2, 10);
+      await _photoTx('readwrite', st => st.put(uri, _tdSpotKey(id)));
+      _tdSpotImgs.set(id, uri);
+      encSpots = encSpots.concat([{ id, cap: '' }]);
+      added++;
+    } catch (err) { errs.push((files.length > 1 ? file.name + ': ' : '') + ((err && err.message) ? err.message : 'Unknown error reading that image.')); }
+  }
+  if (files.length > room) errs.push('Only ' + room + ' more picture' + (room === 1 ? '' : 's') + ' fit: an encounter holds up to ' + TD_SPOT_MAX + '.');
+  if (added) { save(); _tdRenderPanel(); updateHeader(); mtzToast(added === 1 ? 'Spotlight picture added' : added + ' spotlight pictures added'); }
+  if (errs.length) mtzAlert('Could Not Use That Picture', errs.join('\n'));
+}
+function tdSpotEdit(id, patch) {
+  encSpots = _spotClean(encSpots.map(x => x.id === id ? Object.assign({}, x, patch) : x));
+  save(); _tdRenderPanel();
+}
+function tdSpotMove(id, dir) {
+  const list = encSpots.slice(), i = list.findIndex(x => x.id === id), j = i + dir;
+  if (i < 0 || j < 0 || j >= list.length) return;
+  [list[i], list[j]] = [list[j], list[i]];
+  encSpots = list; save(); _tdRenderPanel();
+  const b = document.querySelector('#tdSpotBox .td-sl[data-id="' + id + '"] [data-action="tdSpotMove"][data-dir="' + dir + '"]');
+  if (b && !b.disabled) b.focus();
+}
+function tdSpotDel(id) {
+  if (_tdSpot && _tdSpot.k === 'p' && _tdSpot.id === id) tdSpotClear();
+  encSpots = encSpots.filter(x => x.id !== id);
+  save(); _tdRenderPanel(); updateHeader();
+  _spotSweep();
+}
+function _tdSpotSet(sp) {
+  clearTimeout(_tdSpotTimer);
+  const n = ++_tdSpotN;
+  _tdSpot = Object.assign({ n }, sp);
+  const t = _tdS().spotTime;
+  // The display hides it on time by itself; this keeps the DM's side in step.
+  if (t > 0) _tdSpotTimer = setTimeout(() => { if (_tdSpot && _tdSpot.n === n) tdSpotClear(); }, t * 1000 + 250);
+  tdClosePop(); updateHeader(); _tdRenderPanel();
+  tdPublish();
+}
+function tdSpotShow(id) {
+  const x = encSpots.find(y => y.id === id);
+  if (!x) return;
+  _tdSpotSet({ k: 'p', id });
+  logEvent('note', '📺 Spotlight: ' + (x.cap || 'picture ' + (encSpots.indexOf(x) + 1)));
+}
+// A creature's own picture. Spotlighting it reveals the picture, and shows the
+// creature now if it was waiting for its first turn; the name stays as the
+// players know it.
+function tdSpotCreature(id) {
+  const c = cbs.find(x => x.id === id);
+  if (!c || !_tdHasPicture(c) || _tdOff(c)) return;
+  const patch = {};
+  if (c.td && c.td.imgHidden) patch.imgHidden = false;
+  if (_tdWaiting(c)) patch.early = true;
+  if (Object.keys(patch).length) tdEdit(id, patch);
+  _tdSpotSet({ k: 'c', id });
+  logEvent('note', '📺 Spotlight: ' + c.name);
+}
+function tdSpotClear() {
+  clearTimeout(_tdSpotTimer); _tdSpotTimer = null;
+  if (!_tdSpot) return;
+  _tdSpot = null;
+  updateHeader(); _tdRenderPanel(); _tdRenderPop();
+  tdPublish();
+}
+// What the display gets: the picture by key, its caption, a number that tells
+// one spotlight from the next, and how long it stays (0 = until cleared).
+function _tdSpotSummary() {
+  const sp = _tdSpot;
+  if (!sp) return null;
+  const t = _tdS().spotTime;
+  if (sp.k === 'p') {
+    const x = encSpots.find(y => y.id === sp.id), uri = _tdSpotImgs.get(sp.id);
+    if (!x || !uri || !TD_IMG_RE.test(uri)) return null;
+    return { k: 'p', img: _tdImgKey(uri), cap: x.cap, n: sp.n, t };
+  }
+  const c = cbs.find(y => y.id === sp.id);
+  if (!c || c.absent || _tdOff(c)) return null;
+  let uri = typeof c.avatar === 'string' && c.avatar ? c.avatar : null;
+  if (!uri && c.statSlug && hasMiniPhoto(c.statSlug)) {
+    uri = _miniMem.get(c.statSlug) || null;
+    if (!uri) getMiniPhoto(c.statSlug).then(u => { if (u) tdSchedule(); });
+  }
+  if (!uri || !TD_IMG_RE.test(uri)) return null;
+  const name = _tdNames(cbs.filter(y => !y.absent && !_tdHiddenNow(y))).get(c.id) || _tdAliasOf(c) || c.name;
+  return { k: 'c', img: _tdImgKey(uri), cap: String(name).slice(0, 80), n: sp.n, t };
+}
+function _tdSpotLabel(x, i) { return x.cap || 'Picture ' + (i + 1); }
+// The Spotlight part of the panel; like the curtain's, rebuilt only when the
+// list changes, so a caption being typed is never replaced.
+function _tdRenderSpotPanel(S) {
+  const box = document.getElementById('tdSpotBox');
+  if (!box) return;
+  const key = encSpots.map(x => x.id + (_tdSpotImgs.has(x.id) ? '' : '!')).join(',');
+  if (box.dataset.key !== key) { box.innerHTML = _tdSpotListHTML(); box.dataset.key = key; }
+  encSpots.forEach(x => {
+    const row = box.querySelector('.td-sl[data-id="' + x.id + '"]');
+    if (!row) return;
+    const inp = row.querySelector('.td-sl-cap');
+    if (inp && document.activeElement !== inp) inp.value = x.cap;
+    const on = !!(_tdSpot && _tdSpot.k === 'p' && _tdSpot.id === x.id);
+    const b = row.querySelector('.td-spot-go');
+    b.dataset.action = on ? 'tdSpotClear' : 'tdSpotShow';
+    b.textContent = on ? '■ Clear' : '✨ Show';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const cr = _tdSpot && _tdSpot.k === 'c' ? cbs.find(c => c.id === _tdSpot.id) : null;
+  document.getElementById('tdSpotNow').innerHTML = cr
+    ? '<span>Showing ' + escapeHtml(cr.name) + '.</span> <button type="button" class="btn-ghost td-sl-btn" data-action="tdSpotClear">■ Clear</button>' : '';
+  document.getElementById('tdSpotOpts').innerHTML =
+    '<div class="td-field"><span class="td-lbl">Clears</span>' + _tdSegHTML('spotTime', TD_SPOT_TIMES.map(v => [v, v ? 'After ' + v + ' s' : 'When you clear it'])) + '</div>';
+}
+function _tdSpotListHTML() {
+  const n = encSpots.length;
+  return (n ? '<div class="td-sl-list">' + encSpots.map((x, i) => {
+    const uri = _tdSpotImgs.get(x.id), k = i + 1;
+    return `<div class="td-sl" data-id="${x.id}">
+      <div class="td-sl-img"${uri ? ` style="background-image:url('${escapeHtml(uri)}')"` : ''}><span class="td-sl-n">${k}</span>${uri ? '' : '<span class="td-sl-miss">Picture missing</span>'}</div>
+      <div class="td-sl-body">
+        <input class="td-in td-sl-cap" type="text" maxlength="80" placeholder="Caption (optional)" data-on-change="tdSpotCap" data-id="${x.id}" aria-label="Caption for spotlight picture ${k}">
+        <div class="td-sl-row">
+          <button type="button" class="td-tog td-spot-go" data-action="tdSpotShow" data-id="${x.id}" aria-pressed="false"${uri ? '' : ' disabled'}>✨ Show</button>
+          <button type="button" class="btn-ghost td-sl-btn" data-action="tdSpotMove" data-id="${x.id}" data-dir="-1" aria-label="Move spotlight picture ${k} earlier"${i === 0 ? ' disabled' : ''}>◀</button>
+          <button type="button" class="btn-ghost td-sl-btn" data-action="tdSpotMove" data-id="${x.id}" data-dir="1" aria-label="Move spotlight picture ${k} later"${i === n - 1 ? ' disabled' : ''}>▶</button>
+          <button type="button" class="btn-ghost td-sl-btn" data-action="tdSpotDel" data-id="${x.id}" aria-label="Remove spotlight picture ${k}" title="Remove this picture">✕</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('') + '</div>' : '') +
+  (n < TD_SPOT_MAX
+    ? `<div class="td-banner-row"><button class="btn-ghost" id="tdSpotPickBtn" data-action="tdSpotPick">+ Add picture${n ? '' : 's'}…</button><span class="td-hint td-sl-count">${n} of ${TD_SPOT_MAX}</span></div>`
+    : `<p class="td-hint">That’s the limit of ${TD_SPOT_MAX} pictures for one encounter. Remove one to add another.</p>`);
+}
+// The toolbar's ✨ list: this encounter's pictures, one click each.
+function _tdSpotPopHTML() {
+  let b = '';
+  if (_tdSpot) b += `<button type="button" class="td-pop-btn" data-action="tdSpotClear">■ Clear the spotlight</button>`;
+  b += encSpots.map((x, i) => {
+    const uri = _tdSpotImgs.get(x.id), on = _tdSpot && _tdSpot.k === 'p' && _tdSpot.id === x.id;
+    return `<button type="button" class="td-pop-btn td-spot-pick" data-action="tdSpotShow" data-id="${x.id}"${uri && !on ? '' : ' disabled'}><span class="td-spot-th"${uri ? ` style="background-image:url('${escapeHtml(uri)}')"` : ''}></span><span>${escapeHtml(_tdSpotLabel(x, i))}${on ? ' (showing)' : ''}</span></button>`;
+  }).join('');
+  if (!encSpots.length) b += '<p class="td-pop-sees">No pictures for this encounter yet. A creature with a mini photo or portrait can be spotlit from its 📺 chip.</p>';
+  b += `<button type="button" class="td-pop-btn td-pop-more" data-action="tdSpotMore">Spotlight settings…</button>`;
+  return '<h4>✨ Spotlight</h4>' + b;
+}
+
 // ── The Table Display panel ──────────────────────────────────────────────
 function tdOpenPanel(focusId) {
   tdInit();
@@ -10153,7 +10584,10 @@ function tdOpenPanel(focusId) {
   if (!m) return;
   m.classList.add('on');
   _tdRenderPanel();
-  if (focusId != null) {
+  if (focusId === 'spot') {
+    const h = document.getElementById('tdSpotH');
+    if (h) { h.scrollIntoView({ block: 'start' }); const f = document.querySelector('#tdSpotBox button, #tdSpotBox input'); if (f) f.focus(); }
+  } else if (focusId != null) {
     const row = m.querySelector('.td-cr[data-id="' + (+focusId) + '"]');
     if (row) { row.scrollIntoView({ block: 'center' }); row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1200);
                const f = row.querySelector('input,select,button'); if (f) f.focus(); }
@@ -10285,18 +10719,22 @@ function _tdCreatureHTML(c) {
         </select></label>`}
       <label class="${kind === 'other' ? 'td-wide' : ''}">Note for the table
         <input class="td-in" type="text" maxlength="140" placeholder="Shown under the name, e.g. Blessed" data-on-change="tdPub" data-id="${id}" aria-label="Note for the table about ${nm}"></label>
+      ${_tdAcAllowed(c) ? `<label class="td-check td-wide td-ac-tick"><input type="checkbox" data-on-change="tdAc" data-id="${id}"> <span>Show the AC: <b class="td-ac-n"></b></span></label>` : ''}
     </div>
   </div>`;
 }
 function _tdPatchCreature(row, c, names, S) {
-  const td = c.td || {}, off = _tdOff(c), kind = _tdKind(c);
+  const td = c.td || {}, off = _tdOff(c), kind = _tdKind(c), wait = !off && _tdWaiting(c, S);
   const typing = (el) => !!el && document.activeElement === el;
   row.classList.toggle('off', off);
   const vis = row.querySelector('.td-vis');
   vis.setAttribute('aria-pressed', off ? 'false' : 'true');
   vis.textContent = off ? '🚫 Hidden' : '📺 Shown';
   vis.title = off ? 'Hidden from the table: click to show' : 'On the table display: click to hide';
-  row.querySelector('.td-cr-sees b').textContent = off ? (S.hiddenAs === 'unknown' ? '???' : 'not shown') : (names.get(c.id) || c.name);
+  row.querySelector('.td-cr-sees b').textContent = off ? (S.hiddenAs === 'unknown' ? '???' : 'not shown')
+    : wait ? 'not yet (its first turn)' : (names.get(c.id) || c.name);
+  const act = row.querySelector('[data-on-change="tdAc"]');
+  if (act) { act.checked = !!td.acShown; row.querySelector('.td-ac-n').textContent = String(c.ac | 0); }
   const ai = row.querySelector('[data-on-change="tdAlias"]');
   if (!typing(ai)) ai.value = typeof td.alias === 'string' ? td.alias : '';
   // Both names side by side; the highlighted one is what the players see.
@@ -10340,17 +10778,22 @@ function _tdRenderPanel() {
     '<div class="td-field"><span class="td-lbl">Identical monsters</span>' + _tdSegHTML('groups', [['grouped', 'One row with a count'], ['separate', 'A row each']]) + '</div>' +
     '<p class="td-hint">One row shows \u201c3 of 5 standing\u201d for monsters that share a roll (Grouped initiative). A row each shows every one by name and number, with its own health.</p>' +
     '<div class="td-field"><span class="td-lbl">Hidden creatures</span>' + _tdSegHTML('hiddenAs', [['off', 'Left off'], ['unknown', 'Shown as ???']]) + '</div>' +
-    _tdCheckHTML('ds', 'Party death saves') + _tdCheckHTML('conc', 'Concentration') + _tdCheckHTML('init', 'Initiative numbers');
-  const names = _tdNames(cbs.filter(c => !c.absent && !_tdOff(c)));
+    _tdCheckHTML('firstTurn', 'Foes appear on their first turn') +
+    '<p class="td-hint td-hint-in">Monsters, lair actions and other cards join the display as their turn comes in round 1, so players can\u2019t read the order ahead. Until then they count as hidden creatures. The party always shows.</p>' +
+    _tdCheckHTML('ds', 'Party death saves') + _tdCheckHTML('conc', 'Concentration') + _tdCheckHTML('init', 'Initiative numbers') +
+    _tdCheckHTML('condTips', 'What the acting creature\u2019s conditions do') +
+    '<p class="td-hint td-hint-in">One line per condition under Now, worded for the ' + (xpRuleset === '2024' ? '2024' : '2014') + ' rules (the setting in \u2694 Party &amp; XP).</p>';
+  const names = _tdNames(cbs.filter(c => !c.absent && !_tdHiddenNow(c, S)));
   const list = cbs.filter(c => !c.absent);
   const box = document.getElementById('tdCreatures');
-  const key = list.map(c => [c.id, c.type, c.name, _tdOwnPictureLabel(c), _tdIsLair(c)].join('\u0001')).join('\u0002');
+  const key = list.map(c => [c.id, c.type, c.name, _tdOwnPictureLabel(c), _tdIsLair(c), _tdAcAllowed(c)].join('\u0001')).join('\u0002');
   if (box.dataset.key !== key) {
     box.innerHTML = list.length ? list.map(_tdCreatureHTML).join('') : '<p class="td-hint">Add combatants and they’ll appear here.</p>';
     box.dataset.key = key;
   }
   list.forEach(c => { const row = box.querySelector('.td-cr[data-id="' + c.id + '"]'); if (row) _tdPatchCreature(row, c, names, S); });
   _tdRenderCurtainPanel(S);
+  _tdRenderSpotPanel(S);
   const bi = document.getElementById('tdBannerIn');
   if (bi && document.activeElement !== bi) bi.value = _tdBanner;
   document.getElementById('tdBannerClearBtn').hidden = !_tdBanner;
@@ -10376,6 +10819,7 @@ function tdOpenPop(id, btn) {
   if (!pop) return;
   if (pop.classList.contains('on') && _tdPopFor === id) { tdClosePop(); return; }
   _tdPopFor = id;
+  pop.setAttribute('aria-label', id === 'spot' ? 'Spotlight a picture' : 'Table display for this creature');
   _tdRenderPop();
   pop.classList.add('on');
   anchorPopupToButton(pop, btn, { gap: 4 });
@@ -10390,21 +10834,29 @@ function tdClosePop() {
 function _tdRenderPop() {
   const pop = document.getElementById('tdPop');
   if (!pop || _tdPopFor == null) return;
+  if (_tdPopFor === 'spot') { pop.innerHTML = _tdSpotPopHTML(); return; }
   const c = cbs.find(x => x.id === _tdPopFor);
   if (!c) { tdClosePop(); return; }
-  const td = c.td || {}, off = _tdOff(c), alias = _tdAliasOf(c);
-  const vis = cbs.filter(x => !x.absent && !_tdOff(x));
-  const sees = off ? (_tdS().hiddenAs === 'unknown' ? '???' : 'not shown') : (_tdNames(vis).get(c.id) || c.name);
+  const S = _tdS(), td = c.td || {}, off = _tdOff(c), wait = !off && _tdWaiting(c, S), alias = _tdAliasOf(c);
+  const vis = cbs.filter(x => !x.absent && !_tdHiddenNow(x, S));
+  const sees = off ? (S.hiddenAs === 'unknown' ? '???' : 'not shown')
+             : wait ? (S.hiddenAs === 'unknown' ? '??? until its first turn' : 'not yet: it appears on its first turn')
+             : (_tdNames(vis).get(c.id) || c.name);
   const hasPic = !!(c.avatar || (c.statSlug && hasMiniPhoto(c.statSlug)));
+  const own = c.avatar ? 'portrait' : 'mini photo';
   let b = '';
   if (off) b += `<button type="button" class="td-pop-btn" data-action="tdVis" data-id="${c.id}">📺 Show on the table</button>`;
   else {
+    if (wait) b += `<button type="button" class="td-pop-btn" data-action="tdEarly" data-id="${c.id}">📺 Show it now</button>`;
     if (alias || td.nameShown) b += `<button type="button" class="td-pop-btn" data-action="tdName" data-id="${c.id}">${td.nameShown
       ? 'Show \u201c' + escapeHtml((typeof td.alias === 'string' && td.alias.trim()) || 'Lair actions') + '\u201d again'
       : 'Reveal the name: ' + escapeHtml(c.name)}</button>`;
-    const own = c.avatar ? 'portrait' : 'mini photo';
     if (td.imgHidden && hasPic) b += `<button type="button" class="td-pop-btn" data-action="tdPicShow" data-id="${c.id}">Show the ${own}</button>`;
     else if (hasPic) b += `<button type="button" class="td-pop-btn" data-action="tdPicHide" data-id="${c.id}">Hide the ${own}</button>`;
+    if (_tdAcAllowed(c)) b += td.acShown
+      ? `<button type="button" class="td-pop-btn" data-action="tdAcHide" data-id="${c.id}">Hide the AC</button>`
+      : `<button type="button" class="td-pop-btn" data-action="tdAcShow" data-id="${c.id}">Show the AC: ${c.ac | 0}</button>`;
+    if (hasPic) b += `<button type="button" class="td-pop-btn" data-action="tdSpotlight" data-id="${c.id}">✨ Spotlight the ${own}${td.imgHidden ? ' (reveals it)' : ''}</button>`;
     b += `<button type="button" class="td-pop-btn" data-action="tdVis" data-id="${c.id}">🚫 Hide from the table</button>`;
   }
   b += `<button type="button" class="td-pop-btn td-pop-more" data-action="tdMore" data-id="${c.id}">More settings…</button>`;
@@ -10915,7 +11367,7 @@ function saveToLibraryNamed(name) {
   libs.unshift({name, savedAt:Date.now(), combatants:cbs.length,
     players:cbs.filter(c=>c.type==='player').length,
     monsters:cbs.filter(c=>c.type==='monster'||c.type==='npc').length,
-    data:{cbs,round,active,uid}});
+    data:Object.assign({cbs,round,active,uid}, encSpots.length ? {spots: encSpots} : {})});
   saveLibrary(libs);
   renderLibrary();
 }
@@ -10926,6 +11378,7 @@ function loadFromLibrary(i) {
   const loadFn = () => {
     const d = libs[i].data;
     cbs = d.cbs||[]; round = d.round||1; active = d.active!=null?d.active:-1; uid = d.uid||cbs.length;
+    _spotReplace(d.spots, null);
     actionHistory=[]; updateUndoBtn();
     cbs.forEach(c => ensureCbDefaults(c));
     sortInit(); closeModal('libModal'); render(); save();
@@ -10944,12 +11397,15 @@ function deleteFromLibrary(i) {
 
 function deleteEncounterConfirmed(idx) {
   const libs = getLibrary(); libs.splice(idx, 1); saveLibrary(libs); renderLibrary();
+  _spotSweep();          // its spotlight pictures go too, unless something else uses them
 }
 
-function exportLibraryItem(i) {
+async function exportLibraryItem(i) {
   const libs = getLibrary(); if (!libs[i]) return;
   // Export in a format the importer understands
   const exportData = { name: libs[i].name, savedAt: libs[i].savedAt, state: libs[i].data };
+  const imgs = await _spotImgsFor([libs[i].data && libs[i].data.spots]);
+  if (Object.keys(imgs).length) exportData.spotImgs = imgs;             // v1.128
   const blob = new Blob([JSON.stringify(exportData, null, 2)], {type:'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
@@ -14098,10 +14554,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.127] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.128] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.127)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.127] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.128)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.128] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -14706,9 +15162,9 @@ function clearReadyAction(id) {
 // UNDO — 20 action history
 // ════════════════════════════════════════════════════════════════
 
-function pushHistory() {
+function pushHistory(extra) {
   try {
-    actionHistory.push(JSON.stringify({cbs, active, round}));
+    actionHistory.push(JSON.stringify(Object.assign({cbs, active, round}, extra || {})));
     if (actionHistory.length > MAX_HISTORY) actionHistory.shift();
     updateUndoBtn();
   } catch(e) { console.warn('pushHistory failed:', e); }
@@ -14794,6 +15250,8 @@ function undo() {
   // Table display choices (aliases, reveals) are not part of the undo history:
   // undoing a hit must not take back a reveal made since (v1.121).
   const _tdKeep = new Map(cbs.map(c => [c.id, c.td]));
+  // Undoing New Encounter brings its spotlight pictures back too (v1.128).
+  if (Array.isArray(prev.spots)) { encSpots = _spotClean(prev.spots); _tdSpotLoad(); }
   cbs    = prev.cbs;
   cbs.forEach(c => { if (!_tdKeep.has(c.id)) return; const t = _tdKeep.get(c.id); if (t) c.td = t; else delete c.td; });
   active = prev.active != null ? prev.active : -1;
@@ -14849,10 +15307,13 @@ function updateUndoBtn() {
 // ═══════════════════════════════════
 // ENCOUNTER EXPORT / IMPORT
 // ═══════════════════════════════════
-function exportAllEncounters() {
+async function exportAllEncounters() {
   const libs = getLibrary();
   if (!libs.length) { mtzAlert('Nothing to Export', 'No saved encounters in the library.'); return; }
-  const blob = new Blob([JSON.stringify({exported: new Date().toISOString(), encounters: libs}, null, 2)], {type: 'application/json'});
+  const out = {exported: new Date().toISOString(), encounters: libs};
+  const imgs = await _spotImgsFor(libs.map(l => l && l.data && l.data.spots));
+  if (Object.keys(imgs).length) out.spotImgs = imgs;                    // v1.128
+  const blob = new Blob([JSON.stringify(out, null, 2)], {type: 'application/json'});
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = 'encounter_library_' + new Date().toISOString().slice(0,10) + '.json';
@@ -14871,6 +15332,7 @@ function importEncounter() {
     reader.onload = ev => {
       try {
         const data = JSON.parse(ev.target.result);
+        if (data && data.spotImgs) _spotStoreImgs(data.spotImgs);       // spotlight pictures (v1.128)
         // Handle three formats:
         // 1. Full library export: {encounters:[{name, state:{cbs,round,active,uid}},...]}
         // 2. Single encounter (new format): {name, state:{cbs,round,active,uid}}
@@ -16696,6 +17158,9 @@ async function exportFullBackup() {
     miniPhotos
   };
   if (tableDisplay) payload.tableDisplay = tableDisplay;
+  // Spotlight pictures of the saved encounters (v1.128), by the id they're saved under.
+  const spotPictures = await _spotImgsFor(encounters.map(l => l && l.data && l.data.spots));
+  if (Object.keys(spotPictures).length) payload.spotPictures = spotPictures;
   const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
   stampBackup();
   const a = document.createElement('a');
@@ -16819,6 +17284,7 @@ function importFullBackup(event) {
     let c = (data && data.collections) ? data.collections : null;
     const _photos = (data && data.miniPhotos && typeof data.miniPhotos === 'object') ? data.miniPhotos : null;
     const _curtain = (data && data.tableDisplay && typeof data.tableDisplay === 'object') ? data.tableDisplay : null;   // v1.127
+    if (data && data.spotPictures) _spotStoreImgs(data.spotPictures);                                                 // v1.128
     if (!c) {
       if (data.parties)        c = { parties: data.parties };
       else if (data.encounters)c = { encounters: data.encounters };
@@ -17272,6 +17738,13 @@ function closeGuidePanel() {
       </div>
       <p class="td-hint">Or press 📺 in Quick notes (L) to send a note to the table as you write it.</p>
 
+      <h3 class="td-h" id="tdSpotH">Spotlight</h3>
+      <p class="td-hint">Put a picture across the whole display mid-fight: the dragon swooping in as its mini lands on the table. These pictures belong to this encounter, so save it to the library to keep them with it. A creature with a mini photo or portrait can be spotlit from its 📺 chip, under the name the players know it by.</p>
+      <div class="td-spot-now" id="tdSpotNow"></div>
+      <div id="tdSpotBox" class="td-slides"></div>
+      <div id="tdSpotOpts"></div>
+      <input type="file" id="tdSpotFile" accept="image/png,image/jpeg,image/webp" multiple hidden data-on-change="tdSpotFile" aria-label="Choose spotlight pictures">
+
       <h3 class="td-h">Curtain</h3>
       <div class="td-field td-curtain-mode"><span class="td-lbl">Show</span><div id="tdCurtainMode"></div></div>
       <div class="td-curtain">
@@ -17359,7 +17832,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.127</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.128</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -17762,7 +18235,7 @@ function closeGuidePanel() {
     <div class="td-only" id="g-display-wrap">
     <h2 id="g-display">Table Display <span style="color:var(--gold);font-size:14px">(preview)</span></h2>
     <p>The Table Display is a second window for a screen the players can see. It shows whose turn it is, who&rsquo;s up next, the turn order, and as much about each creature as you choose to share. You keep running the fight in the tracker as usual, and the display follows every change straight away.</p>
-    <p>It&rsquo;s entirely optional: nothing changes unless you open it. It runs on this computer, in this browser, with no account and no server, and nothing is sent anywhere. The display window never holds the encounter itself. It only receives a summary built for the players, so your notes, AC and stat blocks can never appear on it, whatever you click.</p>
+    <p>It&rsquo;s entirely optional: nothing changes unless you open it. It runs on this computer, in this browser, with no account and no server, and nothing is sent anywhere. The display window never holds the encounter itself. It only receives a summary built for the players, so your notes and stat blocks can never appear on it, whatever you click, and a creature&rsquo;s AC only shows if you reveal it.</p>
 
     <h3>What you need</h3>
     <ul>
@@ -17777,7 +18250,7 @@ function closeGuidePanel() {
       <li>Choose <b>More ▸ Table Display…</b> to open the panel.</li>
       <li>Press <b>Open display window</b>. If your browser asks, allow pop-ups for the tracker.</li>
       <li>Drag the new window onto the players&rsquo; screen and press <b>F</b> in it (or double-click it) for full screen. F or Esc leaves full screen again.</li>
-      <li>The panel&rsquo;s status line says <b>Display connected</b>. While the display is open, a small group of controls sits in the toolbar, beside the ☰ jump list: <b>📺 Live</b>, <b>⏸</b> Hold and <b>🎭</b> Curtain, and every card gains a small 📺 <b>display chip</b>.</li>
+      <li>The panel&rsquo;s status line says <b>Display connected</b>. While the display is open, a small group of controls sits in the toolbar, beside the ☰ jump list: <b>📺 Live</b>, <b>⏸</b> Hold and <b>🎭</b> Curtain (and <b>✨</b> Spotlight once the encounter has spotlight pictures), and every card gains a small 📺 <b>display chip</b>.</li>
     </ol>
     <div class="tip">Still setting up? Turn on the Curtain first, in the panel or the toolbar, and the players see a &ldquo;Prepare for battle…&rdquo; screen until you lift it.</div>
 
@@ -17806,7 +18279,7 @@ function closeGuidePanel() {
 
     <h3>What the players see</h3>
     <ul>
-      <li><b>Across the top:</b> the round, who&rsquo;s acting <b>now</b> (with its conditions underneath) and who&rsquo;s <b>up next</b>, each with its picture when it has one, with the turn timer&rsquo;s countdown underneath when More ▸ Turn Timer is on. A banner, if you send one, runs above them.</li>
+      <li><b>Across the top:</b> the round, who&rsquo;s acting <b>now</b> (with its conditions underneath, and if you choose, a line on what each one does) and who&rsquo;s <b>up next</b>, each with its picture when it has one, with the turn timer&rsquo;s countdown underneath when More ▸ Turn Timer is on. A banner, if you send one, runs above them.</li>
       <li><b>The turn order:</b> each creature with its picture, name, health and conditions. The acting creature is marked with an arrow and an outline; defeated creatures are struck through.</li>
       <li><b>A turn announcement</b> each time a new turn starts: the creature&rsquo;s picture and &ldquo;Brakka&rsquo;s turn&rdquo; for a couple of seconds.</li>
       <li>The display follows this screen&rsquo;s <b>theme and accent</b>, and its <b>Hide defeated</b> setting (H). Absent players are left off, as they are out of the turn order.</li>
@@ -17820,11 +18293,13 @@ function closeGuidePanel() {
       <tr><td>Monster health</td><td>Hidden; Status (Healthy, Bloodied, Defeated); Damage taken (&ldquo;12 damage&rdquo;); or Exact (&ldquo;47 / 59&rdquo;). Defeated always shows.</td><td>Status</td></tr>
       <tr><td>Identical monsters</td><td>One row with a count (&ldquo;3 of 5 standing&rdquo;, with a dot for each, and their conditions counted, such as &ldquo;Prone ×2&rdquo;), or a row each with its own name, number and health. Applies to monsters sharing a roll in Grouped initiative.</td><td>One row</td></tr>
       <tr><td>Hidden creatures</td><td>Left off the display, or shown as &ldquo;???&rdquo;.</td><td>Left off</td></tr>
+      <tr><td>Foes appear on their first turn <span style="color:var(--gold)">(v1.128)</span></td><td>Monsters, lair actions and other cards join the display as their turn comes in round 1, so players can&rsquo;t read the order ahead. Until then they count as hidden creatures (left off, or &ldquo;???&rdquo;). See <i>Hiding a creature</i>, below.</td><td>Off</td></tr>
       <tr><td>Party death saves</td><td>Shown or not, for anyone at 0 HP with death saves.</td><td>Shown</td></tr>
       <tr><td>Concentration</td><td>Shown or not.</td><td>Not shown</td></tr>
       <tr><td>Initiative numbers</td><td>Shown beside each name, or the order alone.</td><td>Not shown</td></tr>
+      <tr><td>What the acting creature&rsquo;s conditions do <span style="color:var(--gold)">(v1.128)</span></td><td>One line per condition under <b>Now</b>, such as &ldquo;Prone: can only crawl; disadvantage on its attacks…&rdquo;, worded for your <b>2014 / 2024</b> rules setting in ⚔ Party &amp; XP. Official conditions only: markers such as Hasted or Raging depend on what caused them, so they get no line.</td><td>Not shown</td></tr>
     </table>
-    <p><b>Never shown, whatever the settings:</b> AC, stat blocks, resistances and immunities, legendary and lair action counts, your notes on cards, the combat log, XP and difficulty.</p>
+    <p><b>Never shown, whatever the settings:</b> AC (unless you reveal it, below), stat blocks, resistances and immunities, legendary and lair action counts, your notes on cards, the combat log, XP and difficulty.</p>
 
     <h3>Hiding a creature</h3>
     <ul>
@@ -17832,6 +18307,7 @@ function closeGuidePanel() {
       <li>A hidden creature is left off the display (or shown as &ldquo;???&rdquo;, if you chose that). <b>The turn marker never lands on it:</b> during its turn the display stays on the last creature it showed, so the players can&rsquo;t tell something else is acting.</li>
       <li>Hidden creatures don&rsquo;t leave gaps in numbering: with Goblin 2 hidden, the players see Goblin 1 and Goblin 2, not Goblin 1 and Goblin 3.</li>
       <li>Show it again the same way when it steps out of the shadows.</li>
+      <li><b>Foes appear on their first turn</b> <span style="color:var(--gold)">(v1.128)</span>: with this ticked under What players see, everything except the party is treated as hidden until its turn comes in round 1, then joins the display as it acts. Before the fight starts the display shows the party alone. A group of identical monsters acting together joins together; one that falls before it acts shows as defeated, since the players saw it go down; and from round 2 everyone shows. Its 📺 chip shows <b>⏳</b> while it waits, and <b>Show it now</b> on the chip brings it in early, for the dragon that lands before its turn.</li>
     </ul>
 
     <h3>Names, pictures and reveals</h3>
@@ -17842,9 +18318,24 @@ function closeGuidePanel() {
       <li><b>Picture:</b> its own picture (<b>Mini photo</b> for a monster whose miniature you&rsquo;ve photographed, <b>Their portrait</b> for a player, otherwise initials), or a placeholder: <b>Hooded figure</b>, <b>Horned beast</b>, <b>Claw marks</b> or <b>Question mark</b>. The name and the picture are separate, so a mini photo can show while the name stays hidden.</li>
       <li><b>Health:</b> Default follows the setting above; any other choice applies to this creature alone, such as Exact for a boss everyone has been studying.</li>
       <li><b>Note for the table:</b> a short line shown under the name, such as &ldquo;Blessed until round 5&rdquo;. Your own card notes are never shown.</li>
+      <li><b>Show the AC</b> <span style="color:var(--gold)">(v1.128)</span>: puts &ldquo;AC 15&rdquo; on its row, and under its name when it acts, for when the players have worked it out. Once they know one goblin&rsquo;s AC they know them all, so it applies to every creature with the same name and AC. Lair cards have no AC to show.</li>
     </ul>
-    <p><b>Mid-fight reveals:</b> click a card&rsquo;s 📺 display chip for the quick actions: <b>Reveal the name</b>, <b>Show the mini photo</b> (or portrait), <b>Hide from the table</b>, and <b>More settings…</b> for the full list. Each reveal is noted in the combat log. Undo never takes back a reveal.</p>
+    <p><b>Mid-fight reveals:</b> click a card&rsquo;s 📺 display chip for the quick actions: <b>Reveal the name</b>, <b>Show the mini photo</b> (or portrait), <b>Show the AC</b>, <b>✨ Spotlight</b> (below), <b>Show it now</b> for a foe waiting for its first turn, <b>Hide from the table</b>, and <b>More settings…</b> for the full list. Each reveal is noted in the combat log. Undo never takes back a reveal.</p>
     <p><b>Lair cards</b> show as &ldquo;Lair actions&rdquo;, so they don&rsquo;t name their monster; reveal the name if you want it shown.</p>
+
+    <h3>Spotlight <span style="color:var(--gold);font-size:13px">(v1.128)</span></h3>
+    <p>A picture across the whole display, mid-fight: the dragon swooping in just as its mini lands on the table. It shows over everything, the fight, the curtain or a held display, and the fight carries on underneath.</p>
+    <ol>
+      <li>In the panel, under <b>Spotlight</b>, press <b>+ Add pictures…</b> and pick up to 10 pictures for this encounter: PNG, JPEG or WebP, made ready like curtain pictures. Give each a <b>caption</b> if you like, such as &ldquo;The dragon swoops in!&rdquo;, and use <b>◀ ▶</b> and <b>✕</b> to order and remove them.</li>
+      <li>Choose when it <b>Clears</b>: <b>When you clear it</b>, or after 5, 10, 20, 30 or 60 seconds.</li>
+      <li>When the moment comes, press <b>✨ Show</b> beside the picture, or the toolbar&rsquo;s <b>✨</b> for a quick list. The picture fills the screen, shown whole over a blurred copy of itself, with a short zoom in and the caption rising underneath (simply appearing when the device asks for reduced motion).</li>
+      <li>Press <b>■ Clear</b>, or the toolbar&rsquo;s <b>✨ Clear</b>, to take it away, or let the time run out.</li>
+    </ol>
+    <ul>
+      <li><b>A creature&rsquo;s own picture:</b> <b>✨ Spotlight the mini photo</b> (or portrait) on a card&rsquo;s 📺 chip shows it framed in the middle of the display, captioned with the name the players know it by, so an alias stays an alias. It reveals the picture if it was hidden behind a placeholder, and brings in a foe still waiting for its first turn.</li>
+      <li><b>Saved with the encounter:</b> the pictures belong to the encounter you&rsquo;re running, so save it to the Encounter library to keep them with it; loading it brings them back. <b>New Encounter</b> starts without them (Undo brings them back). They also travel inside an encounter file you save or export, and in a Full Backup with your saved encounters. Like other pictures they stay on this computer, and a picture is deleted once neither this encounter nor a saved one uses it.</li>
+      <li>Each spotlight is noted in the combat log.</li>
+    </ul>
 
     <h3>During the fight</h3>
     <ul>
@@ -17854,6 +18345,7 @@ function closeGuidePanel() {
       <li><b>📣 Banner:</b> a message across the top of the display, such as &ldquo;The bridge is collapsing!&rdquo;. Type it under <b>Banner for the table</b> in the panel, or press the 📺 table button in Quick notes (L) before writing a note: the note goes in the log and on the display. Clear it with the toolbar&rsquo;s <b>📣 Clear</b> button or <b>Clear</b> in the panel; a new banner replaces the old one.</li>
       <li><b>Roll for initiative:</b> while you type rolls into the Roll Initiative list (&ldquo;Roll monsters, I&rsquo;ll enter players&rdquo; or &ldquo;Enter everyone myself&rdquo;), the display calls &ldquo;Roll for initiative!&rdquo; and lists the players still to call out their number. Each name drops off as you type it in.</li>
       <li><b>Turn timer:</b> More ▸ Turn Timer shows on the display as a countdown bar, with &ldquo;Paused&rdquo; and &ldquo;Time!&rdquo;. The Next turn / Stay question stays on your screen.</li>
+      <li><b>✨ Spotlight:</b> a picture across the whole display for a dramatic moment (see <i>Spotlight</i>, above).</li>
     </ul>
 
     <h3>Size and readability</h3>
@@ -17882,7 +18374,8 @@ function closeGuidePanel() {
     <ul>
       <li><b>The display says &ldquo;Waiting for the tracker…&rdquo;</b>: the tracker isn&rsquo;t open in this browser. Open it, in the same browser and profile and not in a private window, and the display connects by itself.</li>
       <li><b>Nothing opened:</b> the browser blocked the pop-up. Allow pop-ups for the tracker, then press Open display window again.</li>
-      <li><b>The display isn&rsquo;t changing:</b> check the toolbar for <b>⏸ Held</b> or <b>🎭 Curtain up</b>.</li>
+      <li><b>The display isn&rsquo;t changing:</b> check the toolbar for <b>⏸ Held</b>, <b>🎭 Curtain up</b> or <b>✨ Clear</b> (a spotlight is up).</li>
+      <li><b>A monster isn&rsquo;t on the display:</b> it may be hidden, or waiting for its first turn if <b>Foes appear on their first turn</b> is ticked; its 📺 chip says which.</li>
       <li><b>The toolbar says 📺 Closed:</b> the display window was closed. Open it again from the panel.</li>
       <li><b>Reloading</b> either window is safe: they find each other again. If the tracker is open in two tabs, the one opened most recently drives the display.</li>
     </ul>

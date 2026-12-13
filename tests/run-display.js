@@ -580,6 +580,162 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
   t('no page errors in either window', errs.length === 0, errs.join(' | '));
   await ctx.close();
 
+  // ── v1.128: AC reveal, foes on their first turn, condition lines, spotlight ──
+  console.log('AC reveal, first turn, condition lines (v1.128)');
+  {
+    const c6 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const e6 = []; c6.on('weberror', e => e6.push(e.error().message));
+    const dm6 = await openPair(c6);
+    await setup(dm6, SCENE);
+    const disp6 = await openDisplay(c6, dm6);
+    const last = () => dm6.evaluate(() => __sent.filter(m => m.k === 'state').at(-1).s);
+    const idOf = (n) => dm6.evaluate((n) => cbs.find(x => x.name === n).id, n);
+    t('no AC is sent until the DM reveals one', !/"ac":/.test(await dm6.evaluate(() => JSON.stringify(__sent))));
+
+    // AC reveal
+    await dm6.evaluate((id) => tdRevealAC(id, true), await idOf('Goblin 2')); await wait(dm6, 200);
+    t('Show the AC on one goblin marks every goblin with that AC, nobody else', await dm6.evaluate(() =>
+      cbs.filter(x => /^Goblin/.test(x.name)).every(x => x.td && x.td.acShown) && cbs.filter(x => !/^Goblin/.test(x.name)).every(x => !(x.td && x.td.acShown))));
+    let st = await last();
+    t('…the goblins\' row carries AC 15 and no other row has an AC', st.rows.filter(r => r.ac != null).length === 1 && st.rows.find(r => r.ac != null).ac === 15 && st.rows.find(r => r.ac != null).name === 'Goblin',
+      JSON.stringify(st.rows.map(r => [r.name, r.ac])));
+    t('display: an AC 15 badge on that row', /AC 15/.test(await rowText(disp6, 'Goblin') || ''), await rowText(disp6, 'Goblin'));
+    t('the reveal is logged once', (await dm6.evaluate(() => combatLog.filter(e => /AC revealed to the table: Goblin ×3 \(AC 15\)/.test(e.text)).length)) === 1);
+    await dm6.evaluate((id) => tdRevealAC(id, true), await idOf('Green Hag')); await wait(dm6, 200);
+    st = await last();
+    t('an aliased creature shows its AC under its alias', st.rows.some(r => r.name === 'Old woman' && r.ac === 17) && !/Green Hag/.test(JSON.stringify(st)));
+    await dm6.evaluate((id) => tdRevealAC(id, true), await idOf('Ogre Ambusher')); await wait(dm6, 200);
+    t('a hidden creature\'s AC is never sent', !(await last()).rows.some(r => r.ac === 11));
+    t('a lair card has no AC to show', await dm6.evaluate(() => !_tdAcAllowed(cbs.find(x => /Lair/.test(x.name)))));
+    await dm6.evaluate((id) => { tdOpenPop(id, document.querySelector('.td-chip[data-id="' + id + '"]')); }, await idOf('Goblin 1')); await wait(dm6, 100);
+    t('the 📺 chip offers Hide the AC once shown', /Hide the AC/.test(await dm6.locator('#tdPop').innerText()));
+    await dm6.evaluate(() => { tdClosePop(); cbs.forEach(c => { if (c.td && c.td.acShown) tdRevealAC(c.id, false); }); }); await wait(dm6, 200);
+    t('hiding it again takes every AC off the display', !(await last()).rows.some(r => r.ac != null) && !(await disp6.evaluate(() => /AC \d/.test(document.getElementById('tddList').textContent))));
+
+    // Foes appear on their first turn
+    await dm6.evaluate(() => tdSetSetting('firstTurn', true)); await wait(dm6, 200);
+    const names = async () => (await last()).rows.map(r => r.name);
+    t('first turn: before the fight starts, only the party shows', JSON.stringify(await names()) === JSON.stringify(['Lyra', 'Brakka']), JSON.stringify(await names()));
+    t('…and the cards say they are waiting (⏳)', await dm6.evaluate(() => [...document.querySelectorAll('.td-chip')].filter(x => /⏳/.test(x.textContent)).length === 5));
+    await dm6.evaluate(() => nextTurn()); await wait(dm6, 150);
+    t('the lair card joins on its turn', (await names()).includes('Lair actions') && !(await names()).includes('Old woman'), JSON.stringify(await names()));
+    await dm6.evaluate(() => nextTurn()); await wait(dm6, 150);
+    st = await last();
+    t('Up next skips a foe that hasn\'t acted (no reading ahead)', st.now.name === 'Lyra' && st.next.name === 'Brakka', JSON.stringify([st.now.name, st.next && st.next.name]));
+    await dm6.evaluate(() => nextTurn()); await wait(dm6, 150);
+    t('the next foe appears when its turn comes, and is Now', (await names()).includes('Old woman') && (await last()).now.name === 'Old woman' && !(await names()).some(n => /Goblin/.test(n)));
+    await dm6.evaluate((id) => tdShowEarly(id), await idOf('Goblin 3')); await wait(dm6, 150);
+    t('Show it now brings one in early, without numbering away the others', (await names()).includes('Goblin') && !(await names()).some(n => /Goblin \d/.test(n)), JSON.stringify(await names()));
+    await dm6.evaluate(() => tdSetSetting('hiddenAs', 'unknown')); await wait(dm6, 150);
+    t('with Shown as ???, waiting foes are ??? rows', (await last()).rows.filter(r => r.kind === 'unknown').length === 3, JSON.stringify(await names()));
+    await dm6.evaluate(() => { tdSetSetting('hiddenAs', 'off'); nextTurn(); }); await wait(dm6, 150);
+    t('a group acts together: all three goblins show on their turn', /3 of 3 standing/.test(await txt(disp6)), await txt(disp6));
+    await dm6.evaluate(() => { let k = 0; while (round < 2 && k++ < 20) nextTurn(); }); await wait(dm6, 150);
+    t('from round 2 everything not hidden shows', await dm6.evaluate(() => round === 2) && (await names()).length === 5 && !(await names()).includes('Ogre Ambusher'), JSON.stringify(await names()));
+    await dm6.evaluate(() => { round = 1; active = -1; cbs.find(x => x.name === 'Goblin 1').currentHP = 0; render(); save(); }); await wait(dm6, 150);
+    t('a foe that falls before acting shows (defeated)', (await last()).rows.some(r => /Goblin/.test(r.name)));
+    await dm6.evaluate(() => { cbs.find(x => x.name === 'Goblin 1').currentHP = 7; tdSetSetting('firstTurn', false); render(); save(); }); await wait(dm6, 150);
+    t('turning it off shows everyone again', (await names()).length === 5, JSON.stringify(await names()));
+
+    // What the acting creature's conditions do
+    await dm6.evaluate(() => { const b = cbs.find(x => x.name === 'Brakka'); b.conditions = [{ n: 'Prone' }, { n: 'Grappled' }, { n: 'Hasted' }]; active = cbs.indexOf(b); render(); save(); }); await wait(dm6, 200);
+    t('condition lines are off by default', !(await last()).now.tips && await disp6.evaluate(() => document.getElementById('tddNowTips').hidden));
+    await dm6.evaluate(() => tdSetSetting('condTips', true)); await wait(dm6, 200);
+    st = await last();
+    t('on: one line per official condition (markers like Hasted left out)', st.now.tips && st.now.tips.map(x => x.n).join(',') === 'Prone,Grappled', JSON.stringify(st.now.tips));
+    t('…worded for 2014 by default', /no speed bonuses/.test(st.now.tips[1].t));
+    t('display: the lines sit under Now', await disp6.evaluate(() => { const el = document.getElementById('tddNowTips'); return !el.hidden && el.querySelectorAll('.tdd-tip').length === 2 && /Can only crawl/.test(el.textContent); }));
+    await dm6.evaluate(() => setXPRuleset('2024')); await wait(dm6, 200);
+    t('…and reworded for 2024', /anyone but the grappler/.test((await last()).now.tips[1].t));
+    await dm6.evaluate(() => { setXPRuleset('2014'); tdSetSetting('condTips', false); }); await wait(dm6, 150);
+
+    // Spotlight
+    console.log('Spotlight (v1.128)');
+    const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
+    await dm6.evaluate(() => tdOpenPanel()); await wait(dm6, 100);
+    await dm6.setInputFiles('#tdSpotFile', [{ name: 'dragon.png', mimeType: 'image/png', buffer: PNG }, { name: 'letter.png', mimeType: 'image/png', buffer: PNG }]);
+    await wait(dm6, 700);
+    const sids = await dm6.evaluate(() => encSpots.map(x => x.id));
+    t('two spotlight pictures added, redrawn and kept in the photo store', sids.length === 2 && await dm6.evaluate(async (ids) =>
+      (await Promise.all(ids.map(id => _photoTx('readonly', st => st.get('td:spot:' + id))))).every(u => /^data:image\/(webp|jpeg);base64,/.test(u || '')), sids));
+    t('…and saved with the encounter', await dm6.evaluate(() => (JSON.parse(localStorage.getItem('enc_state')).spots || []).length === 2));
+    t('the toolbar gains a ✨ button', await dm6.evaluate(() => !document.getElementById('tdDockSpot').hidden));
+    await dm6.evaluate((id) => { tdSpotEdit(id, { cap: 'The dragon swoops in!' }); tdSpotShow(id); }, sids[0]); await wait(dm6, 400);
+    st = await last();
+    t('the spotlight is sent with its caption and the picture by key', st.spot && st.spot.k === 'p' && /^i\d+$/.test(st.spot.img) && st.spot.cap === 'The dragon swoops in!' && st.spot.t === 0, JSON.stringify(st.spot));
+    const spotState = () => disp6.evaluate(() => { const el = document.getElementById('tddSpot'); return { shown: !el.hidden && el.classList.contains('on'), full: el.classList.contains('full'), card: el.classList.contains('card'),
+      text: el.textContent, img: !!(el.querySelector('.tdd-spot-img') && el.querySelector('.tdd-spot-img').style.backgroundImage) }; });
+    let ss = await spotState();
+    t('display: the picture fills the screen with its caption', ss.shown && ss.full && ss.img && /dragon swoops/.test(ss.text), JSON.stringify(ss));
+    t('the toolbar ✨ becomes Clear while it\'s up', await dm6.evaluate(() => /Clear/.test(document.getElementById('tdDockSpot').textContent)));
+    t('the spotlight is logged', await dm6.evaluate(() => combatLog.some(e => e.text === '📺 Spotlight: The dragon swoops in!')));
+    await disp6.evaluate(() => { document.querySelector('#tddSpot .tdd-spot-img')._keep = 1; });
+    await dm6.evaluate(() => { const c = cbs.find(x => x.name === 'Lyra'); c.currentHP = 20; render(); save(); }); await wait(dm6, 200);
+    t('the fight updating underneath leaves the spotlight be', await disp6.evaluate(() => document.querySelector('#tddSpot .tdd-spot-img')._keep === 1) && /Lyra 20 \/ 24/.test(await txt(disp6)));
+    await disp6.emulateMedia({ reducedMotion: 'reduce' }); await wait(disp6, 50);
+    t('reduced motion: no zoom on the picture', await disp6.evaluate(() => { const a = getComputedStyle(document.querySelector('#tddSpot .tdd-spot-img')); return a.animationName === 'none' || parseFloat(a.animationDuration) < 0.01; }));
+    await disp6.emulateMedia({ reducedMotion: 'no-preference' });
+    await dm6.evaluate(() => tdSpotClear()); await wait(dm6, 700);
+    t('Clear takes it away', !(await spotState()).shown && await disp6.evaluate(() => document.getElementById('tddSpot').hidden) && !(await last()).spot);
+    await dm6.evaluate((id) => { tdSpotEdit(id, { cap: '<img src=x onerror="window.__pw2=1">' }); tdSetSetting('spotTime', '5'); tdSpotShow(id); }, sids[1]); await wait(dm6, 400);
+    t('a caption with markup shows as text', await disp6.evaluate(() => !document.querySelector('#tddSpot img') && !window.__pw2) && /<img src=x/.test((await spotState()).text));
+    t('timed: it goes out with its time', (await last()).spot.t === 5 && (await spotState()).shown);
+    await wait(dm6, 5700);
+    t('…and is gone after 5 s, on the display and the DM\'s side', !(await spotState()).shown && await dm6.evaluate(() => _tdSpot === null));
+    await dm6.evaluate((id) => { tdSetSetting('spotTime', 0); tdToggleCurtain(); tdSpotShow(id); }, sids[0]); await wait(dm6, 400);
+    t('it shows over the curtain', (await spotState()).shown && await disp6.evaluate(() => !document.getElementById('tddCover').hidden));
+    await dm6.evaluate((id) => { tdSpotClear(); tdToggleCurtain(); tdToggleHold(); tdSpotShow(id); }, sids[0]); await wait(dm6, 400);
+    t('…and while the display is held', (await spotState()).shown);
+    await dm6.evaluate(() => { tdSpotClear(); tdToggleHold(); }); await wait(dm6, 600);
+
+    // A creature's own picture, under the name the players know
+    const AV = 'data:image/png;base64,' + PNG.toString('base64');
+    await dm6.evaluate((av) => { const h = cbs.find(x => x.name === 'Green Hag'); h.avatar = av; render(); save(); }, AV); await wait(dm6, 150);
+    const hagId = await idOf('Green Hag');
+    await dm6.evaluate((id) => tdOpenPop(id, document.querySelector('.td-chip[data-id="' + id + '"]')), hagId); await wait(dm6, 100);
+    t('the 📺 chip offers ✨ Spotlight the portrait (reveals it)', /Spotlight the portrait \(reveals it\)/.test(await dm6.locator('#tdPop').innerText()));
+    await dm6.evaluate((id) => tdSpotCreature(id), hagId); await wait(dm6, 400);
+    st = await last();
+    t('creature spotlight: framed, under the name the players know', st.spot && st.spot.k === 'c' && st.spot.cap === 'Old woman' && (await spotState()).card && /Old woman/.test((await spotState()).text), JSON.stringify(st.spot));
+    t('…it reveals the picture, not the name', await dm6.evaluate((id) => { const h = cbs.find(x => x.id === id); return !(h.td && h.td.imgHidden) && !(h.td && h.td.nameShown); }, hagId));
+    await dm6.evaluate(() => tdSpotClear()); await wait(dm6, 300);
+
+    // Saved with the encounter: the library, New Encounter and Undo
+    await dm6.evaluate(() => { tdSpotEdit(encSpots[1].id, { cap: 'A letter' }); saveToLibraryNamed('Dragon fight'); newEncounterConfirmed(); }); await wait(dm6, 200);
+    t('New Encounter starts without the pictures', await dm6.evaluate(() => encSpots.length === 0 && document.getElementById('tdDockSpot').hidden));
+    await dm6.evaluate(() => undo()); await wait(dm6, 200);
+    t('…and Undo brings them back', await dm6.evaluate(() => encSpots.length === 2));
+    await dm6.evaluate(() => { newEncounterConfirmed(); loadFromLibrary(0); }); await wait(dm6, 500);
+    t('loading the encounter from the library brings its pictures and captions', await dm6.evaluate(() => encSpots.length === 2 && encSpots[1].cap === 'A letter' && encSpots.every(x => _tdSpotImgs.has(x.id))));
+    const has = (id) => dm6.evaluate(async (id) => !!(await _photoTx('readonly', st => st.get('td:spot:' + id))), id);
+    await dm6.evaluate((id) => tdSpotDel(id), sids[1]); await wait(dm6, 400);
+    t('removing a picture the library still uses keeps it stored', await has(sids[1]) && await dm6.evaluate(() => encSpots.length === 1));
+    await dm6.evaluate(() => deleteEncounterConfirmed(0)); await wait(dm6, 500);
+    t('…deleting that library encounter removes it; the one still in use stays', !(await has(sids[1])) && await has(sids[0]));
+    const capture = (fn) => dm6.evaluate(async (fn) => {
+      let text = null;
+      const o = URL.createObjectURL, oc = HTMLAnchorElement.prototype.click;
+      URL.createObjectURL = (b) => { b.text().then(t => { text = t; }); return 'blob:x'; };
+      HTMLAnchorElement.prototype.click = function () {};
+      await window[fn]();
+      await new Promise(r => setTimeout(r, 250));
+      URL.createObjectURL = o; HTMLAnchorElement.prototype.click = oc;
+      return JSON.parse(text);
+    }, fn);
+    const file = await capture('saveEnc');
+    t('an encounter file carries its spotlight pictures', file.spots && file.spots.length === 1 && /^data:image\//.test((file.spotImgs || {})[file.spots[0].id] || ''));
+    await dm6.evaluate(() => saveToLibraryNamed('Again'));
+    const bk = await capture('exportFullBackup');
+    t('…and so does the Full Backup, for library encounters', !!bk.spotPictures && Object.keys(bk.spotPictures).length === 1);
+
+    // Nothing that shouldn't be: AC only where revealed; hidden and aliased names never.
+    const sent6 = await dm6.evaluate(() => __sent);
+    const bad6 = scan(sent6, ['SECRET', 'Ogre', 'Green Hag', 'Harn Jarl']).filter(x => !/\.ac$/.test(x));
+    t('never sent: notes, raw HP, hidden or aliased names, through all of the above (' + sent6.length + ' messages)', bad6.length === 0, bad6.slice(0, 5).join(' | '));
+    t('no page errors', e6.length === 0, e6.join(' | '));
+    await c6.close();
+  }
+
   // ── The backup route alone (no BroadcastChannel) ───────────────────────
   console.log('Direct window link only');
   {

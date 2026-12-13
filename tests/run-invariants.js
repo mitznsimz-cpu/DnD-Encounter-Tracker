@@ -148,7 +148,7 @@ t('render owns banner visibility (defensive clear)', /bnr\.style\.display = '';/
 t('2024 ruleset uses no encounter multiplier', /xpRuleset === '2024' \? \(\(\) => 1\)/.test(html));
 t('generator verifies band and classifies honestly', /classify\(adj2\) === difficulty/.test(html) && /diffLabels\[actualDiff\]/.test(html));
 // ── 22. Undoable New Encounter (v1.66 guards)
-t('new encounter snapshots before wipe, keeps history', /if \(cbs\.length\) pushHistory\(\);\n  cbs=\[\];round=1/.test(html) && !/cbs=\[\];round=1;active=-1;uid=0;selectedIds\.clear\(\);collapsedGroups\.clear\(\);\n  combatLog=\[\]; actionHistory=\[\]/.test(html));
+t('new encounter snapshots before wipe, keeps history', /if \(cbs\.length(?: \|\| encSpots\.length)?\) pushHistory\((?:\{ spots: encSpots \})?\);\n  cbs=\[\];round=1/.test(html) && !/cbs=\[\];round=1;active=-1;uid=0;selectedIds\.clear\(\);collapsedGroups\.clear\(\);\n  combatLog=\[\]; actionHistory=\[\]/.test(html));
 t('history-clearing sites refresh the undo badge', (html.match(/actionHistory=\[\]; updateUndoBtn\(\);/g)||[]).length === 2);
 t('new-encounter dialog mentions Undo and that the log carries on (v1.120)', /Start a new encounter\? Undo can bring the combatants back\. The combat log carries on/.test(html));
 // ── 23. Environment pipeline (v1.67 guards)
@@ -649,6 +649,24 @@ t('editor: Other Speeds are saved and restored', /_cmOtherSpeedsFromText\(docume
 t('Edit is only for your own monsters; library ones clone', /function editCustomMonster\(slug\) \{\s*const m = monsterDB\.find\(x => x\.slug === slug\);\s*if \(!m \|\| !m\._custom\) return;/.test(html) && /\$\{m\._custom \? `<button class="btn-ghost"[^`]*data-action="editCustomMonster"/.test(html));
 t('saving throws read both key styles (strength_save, str_save)', /function monsterSave\(m, ability\)/.test(html) && !/\+\$\{m\[k\]\}/.test(html) && !/\+\$\{m\[ab\.slice\(0,3\)\+'_save'\]\}/.test(html));
 t('reminders: bonus actions and reactions, cache kept out of saved state', /kind:'bonus', label:/.test(html) && /kind:'reaction', label:/.test(html) && /const _combatTagsCache = new WeakMap\(\);/.test(html) && !/c\._combatTags = /.test(html));
+
+// ── v1.128: spotlight, AC reveal, foes on their first turn, condition lines.
+t('spotlight: up to 10 pictures per encounter, kept under td:spot:<id>, ids checked on the way in', /const TD_SPOT_MAX = 10;/.test(html) &&
+  /const _tdSpotKey = id => 'td:spot:' \+ id;/.test(html) && /\/\^s\[a-z0-9\]\{4,16\}\$\/\.test\(x\.id\)/.test(html));
+t('spotlight: saved with the encounter (state, library, files, Full Backup) and undone with New Encounter',
+  /combatLog, \.\.\.\(encSpots\.length \? \{spots: encSpots\} : \{\}\)\}\)\);/.test(html) && /data:Object\.assign\(\{cbs,round,active,uid\}, encSpots\.length \? \{spots: encSpots\} : \{\}\)/.test(html) &&
+  /if \(Object\.keys\(spotPictures\)\.length\) payload\.spotPictures = spotPictures;/.test(html) && /pushHistory\(\{ spots: encSpots \}\)/.test(html) &&
+  /if \(Array\.isArray\(prev\.spots\)\) \{ encSpots = _spotClean\(prev\.spots\);/.test(html));
+t('spotlight: pictures nothing uses are deleted, counting the library and undo history', /function _spotRefs\(\)/.test(html) && /actionHistory\.forEach\(h => \{ if \(h\.indexOf\('"spots"'\) < 0\) return;/.test(html));
+t('spotlight: rides on every summary, held or curtain, and its caption is drawn as text', /const spot = _tdSpotSummary\(\);\n  if \(spot\) s = Object\.assign\(\{\}, s, \{ spot \}\);/.test(html) &&
+  /'<div class="tdd-spot-cap">' \+ escText\(cap\) \+ '<\/div>'/.test(html));
+t('AC reveal: only when revealed, never for a lair card, same name and AC together', /function _tdAcOf\(c\) \{ return \(c && c\.td && c\.td\.acShown && _tdAcAllowed\(c\)\)/.test(html) &&
+  /function _tdAcAllowed\(c\) \{ return !!c && !_tdIsLair\(c\)/.test(html) && /function _tdAcKin\(c\)/.test(html));
+t('first turn: worked out from the turn (round, position, a group acting together), hidden like hidden creatures',
+  /function _tdHasActed\(c\) \{\n  if \(round > 1\) return true;\n  if \(active < 0\) return false;/.test(html) && /if \(_tdHiddenNow\(c, S\)\) \{ if \(S\.hiddenAs === 'unknown'/.test(html) &&
+  /list\.some\(c => _tdHiddenNow\(c\) \|\| _tdAliasOf\(c\)\)/.test(html));
+t('condition lines: official conditions only, from the reviewed reminders, per edition', /if \(!r \|\| r\.kind !== 'std' \|\| seen\.has\(n\)\) return;/.test(html) &&
+  /const ed = xpRuleset === '2024' \? 'y2024' : 'y2014'/.test(html) && /'<span class="tdd-tip"><b>' \+ escText\(x\.n\) \+ '<\/b> ' \+ escText\(x\.t\) \+ '<\/span>'/.test(html));
 
 // ── v1.127: hazards, curtain slides, rules reminders, and three parser fixes.
 t('hazards: a ticked custom monster joins as an Other card with its stat block', /function _hazardCards\(m, from\)/.test(html) &&
