@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.131 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.132 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -333,13 +333,10 @@ html[data-theme="light"] .btn-next:hover{background:var(--gold2);color:var(--bg)
 .cb-dfx .cb-avatar{border-color:var(--red2)}
 .cb-dfx.dfx-fade .cb-avatar,.cb-dfx.dfx-skull .cb-avatar,.cb-dfx.dfx-paw .cb-avatar{filter:grayscale(1) brightness(.45)}
 .cb-dfx.dfx-blood .cb-avatar{filter:grayscale(1) sepia(1) saturate(5) hue-rotate(-30deg) brightness(.7)}
-.cb-name-dfx.dfx-fade{text-decoration:line-through;text-decoration-color:var(--red2);text-decoration-thickness:2px}
-.cb-name-dfx.dfx-blood{color:var(--red2)}
-.cb-name-dfx.dfx-skull::before,.cb-name-dfx.dfx-paw::before{content:'';display:inline-block;width:1.15em;height:1.15em;margin-right:.35em;vertical-align:-.2em;background:center/contain no-repeat}
-.cb-name-dfx.dfx-skull::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23f7c1c1' stroke-width='9' stroke-linecap='round'%3E%3Cline x1='14' y1='70' x2='86' y2='96'/%3E%3Cline x1='86' y1='70' x2='14' y2='96'/%3E%3C/g%3E%3Cpath d='M50 6C29 6 16 20 16 38c0 11 5 19 12 24v12h44V62c7-5 12-13 12-24C84 20 71 6 50 6z' fill='%23f7c1c1'/%3E%3Cellipse cx='37' cy='40' rx='8' ry='9' fill='%23501313'/%3E%3Cellipse cx='63' cy='40' rx='8' ry='9' fill='%23501313'/%3E%3Cpath d='M50 50l-5 9h10z' fill='%23501313'/%3E%3Cg stroke='%23501313' stroke-width='3'%3E%3Cline x1='40' y1='64' x2='40' y2='74'/%3E%3Cline x1='50' y1='64' x2='50' y2='74'/%3E%3Cline x1='60' y1='64' x2='60' y2='74'/%3E%3C/g%3E%3C/svg%3E")}
-.cb-name-dfx.dfx-paw::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='5' y='5' width='90' height='90' rx='14' fill='none' stroke='%23e8c766' stroke-width='6'/%3E%3Cg fill='%23e8c766'%3E%3Cellipse cx='50' cy='62' rx='19' ry='15'/%3E%3Ccircle cx='30' cy='42' r='7.5'/%3E%3Ccircle cx='43' cy='31' r='7.5'/%3E%3Ccircle cx='57' cy='31' r='7.5'/%3E%3Ccircle cx='70' cy='42' r='7.5'/%3E%3C/g%3E%3C/svg%3E")}
-html[data-theme="light"] .cb-name-dfx.dfx-paw::before{filter:brightness(.62)}
-html[data-theme="light"] .cb-name-dfx.dfx-skull::before{filter:brightness(.55) saturate(1.6)}
+.cb-dfx.dfx-fade .cb-avatar-chip.cb-avatar-chip,.cb-dfx.dfx-skull .cb-avatar-chip.cb-avatar-chip,.cb-dfx.dfx-paw .cb-avatar-chip.cb-avatar-chip{filter:none;color:#8a8580;background:#3b3834}
+.cb-dfx.dfx-blood .cb-avatar-chip.cb-avatar-chip{filter:none;color:#f7c1c1;background:#6b1f1f}
+.cb-avatar-chip.cb-avatar-foe{color:var(--red2);background:var(--bg3);border-color:var(--border2)}
+.cb-avatar-chip.cb-avatar-other{color:var(--teal2);background:var(--bg3);border-color:var(--border2)}
 .cb.player{border-left:3px solid var(--blue)}
 .cb.monster{border-left:3px solid var(--red)}
 .cb.npc{border-left:3px solid var(--purple)}
@@ -2358,7 +2355,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.131</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.132</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2426,6 +2423,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
         <button class="more-menu-item" data-action="mToggleTimer" id="timerToggleBtn">⏱ Turn Timer: Off</button>
         <div class="more-menu-sep"></div>
         <button class="more-menu-item" data-action="mToggleFont" id="fontToggleBtn">🅰 Legible Font: Off</button>
+        <button class="more-menu-item" data-action="mDfx" id="mDfxItem" title="How a defeated monster's card looks on your screen">☠ Defeated monsters: Plain</button>
         <button class="more-menu-item" data-action="mToggleShopLinks" id="shopLinksBtn" title="The quiet “Looking for a mini?” line at the foot of Monster DB stat blocks">🛒 Mini Shop Links: On</button>
         <div class="more-menu-sep"></div>
         <div class="more-menu-accent-label">🎨 Accent</div>
@@ -2764,7 +2762,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.131</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.132</p>
   </div>
   <div class="help-body">
 
@@ -3879,6 +3877,10 @@ try { if (localStorage.getItem('enc_init_mode') === 'individual') initRollMode =
 let miniIndex = {};     // mini photos (v1.77): slug -> {bytes, added, used}; read by render()
 let _miniMem  = new Map();   // session cache of slug -> dataURI
 let hideDead = false;   // hide-defeated preference (v1.60) — must live here, see toggleHideDead
+// Defeated monsters on the DM's own cards (v1.132): a choice of its own, apart
+// from the table display's. Read by render(), so it lives up here.
+let cardDfx = 'plain';
+try { const _d = localStorage.getItem('enc_dfx_cards'); if (['fade', 'blood', 'skull', 'paw'].includes(_d)) cardDfx = _d; } catch(e) {}
 try { hideDead = localStorage.getItem('enc_hide_dead') === '1'; } catch(e) {}
 
 // ── A11Y/SECURITY: escape user- and import-controlled strings before innerHTML ──
@@ -8370,6 +8372,7 @@ const TOOLBAR_ACTIONS = {
   mAbout:          () => { closeMoreMenu(); openAbout(); },
   mInitMode:       () => { toggleInitRollMode(); closeMoreMenu(); },
   mSbMode:         () => { closeMoreMenu(); openSbModeChooser(); },
+  mDfx:            () => { closeMoreMenu(); openCardDfxChooser(); },
   mSbFollow:       () => { toggleSbFollow(); },
   mMiniPhotos:     () => { closeMoreMenu(); openMiniPhotoManager(); },
   mFullBackup:     () => { exportFullBackup(); closeMoreMenu(); },
@@ -8603,6 +8606,7 @@ const WELCOME_ACTIONS = {
 
 const MTZMODAL_ACTIONS = {
   setSbModeChoice: (el) => setSbMode(el.dataset.mode),
+  setCardDfxChoice: (el) => setCardDfx(el.dataset.mode),
   copyLayoutDiagnostic: () => copyLayoutDiagnostic(),
   dropMiniPhotoFromManager: (el) => dropMiniPhoto(el.dataset.slug),
   mtzModalClose: (el) => mtzModalClose(el.dataset.ok === 'true', el.dataset.ok === 'false'),
@@ -9213,19 +9217,51 @@ function cardTransformBadgeHTML(c) {
       <button class="transform-revert-btn" data-action="revertTransform" data-id="${c.id}" title="Revert to original form">↩ Revert</button>`
     : '';
 }
-// The DM's own cards (v1.131): with a Defeated foes effect chosen and "Your
-// cards too" ticked, a defeated monster's picture takes the effect's final look,
-// or its name does when it has no picture. No animation; never the party.
+// The DM's own cards (v1.131, v1.132): More ▸ Defeated monsters gives a
+// defeated monster's card picture the chosen effect's final look, the same
+// marks as the table display's, without the animation. A monster with no
+// picture gets a lettered icon to carry it. Never the party, never lair cards.
+const CARD_DFX = ['plain', 'fade', 'blood', 'skull', 'paw'];
+const CARD_DFX_LABEL = { plain: 'Plain', fade: 'Fade', blood: 'Blood drip', skull: 'Skull', paw: 'Paw stamp' };
+const CARD_DFX_DESC = {
+  plain: 'Faded back, as always.',
+  fade: 'Its picture greys, with a red line across.',
+  blood: 'Its picture turns red, with a dark red drip.',
+  skull: 'Skull and crossbones over its picture.',
+  paw: 'The gold MitzNSimz paw stamped on its picture.'
+};
 function cardDefeatFx(c) {
-  if (!TD_ENABLED || !c || !c.dead || c.type === 'player' || c.type === 'npc' || (c.statSlug && /^lair-/.test(c.statSlug))) return '';
-  let S;
-  try { S = _tdS(); } catch (e) { return ''; }
-  return S.dfxCards && TD_DEFEAT_FX.includes(S.defeatFx) ? S.defeatFx : '';
+  if (!c || !c.dead || c.type === 'player' || c.type === 'npc' || (c.statSlug && /^lair-/.test(c.statSlug))) return '';
+  return TD_DEFEAT_FX.includes(cardDfx) ? cardDfx : '';
+}
+function openCardDfxChooser() {
+  const rows = CARD_DFX.map(m => {
+    const on = m === cardDfx;
+    return '<button class="sb-mode-choice' + (on ? ' active' : '') + '" data-action="setCardDfxChoice" data-mode="' + m + '" role="radio" aria-checked="' + on + '">' +
+             '<span class="sb-mode-tick">' + (on ? '\u2713' : '') + '</span>' +
+             '<span><b>' + escapeHtml(CARD_DFX_LABEL[m]) + '</b><span class="sb-mode-desc">' + escapeHtml(CARD_DFX_DESC[m]) + '</span></span></button>';
+  }).join('');
+  mtzAlertHTML('\u2620 Defeated monsters on your cards',
+    '<div role="radiogroup" aria-label="Defeated monsters on your cards">' + rows + '</div>' +
+    '<p class="sb-mode-desc" style="margin-top:8px">Monsters only, never the party. A monster with no picture carries the mark on its lettered icon. This is just for your screen: the table display has its own choice.</p>');
+}
+function setCardDfx(mode) {
+  if (!CARD_DFX.includes(mode)) return;
+  cardDfx = mode;
+  try { localStorage.setItem('enc_dfx_cards', mode); } catch(e) {}
+  render();
+  try { mtzModalClose(false, true); } catch(e) {}
+  mtzToast('Defeated monsters: ' + CARD_DFX_LABEL[mode]);
+}
+function _syncCardDfxLabel() {
+  const el = document.getElementById('mDfxItem');
+  if (el) el.textContent = '\u2620 Defeated monsters: ' + CARD_DFX_LABEL[cardDfx];
 }
 function cardAvatarHTML(c) {
-  // Player avatar (v1.28): rounded-square thumbnail if set; else an initials
-  // chip for players. Monsters/others/allies with no avatar collapse cleanly
-  // (no slot rendered), leaving their cards unchanged.
+  // Player avatar (v1.28): rounded-square thumbnail if set. Since v1.132 every
+  // card without a picture gets a lettered chip, as on the table display
+  // ("Goblin 3" → G3), so the picture slot is always there: party in the
+  // accent colour, monsters in red, other cards (lairs, hazards, timers) in teal.
   let avatarHTML = '';
   // Mini photo (v1.77): a photographed miniature stands in as the card avatar.
   // Emitted empty and filled by hydrateMiniPhotos() so render() stays sync.
@@ -9234,9 +9270,9 @@ function cardAvatarHTML(c) {
   }
   if (c.avatar) {
     avatarHTML = `<span class="cb-avatar" role="img" aria-label="${escapeHtml(c.name)}" style="background-image:url('${c.avatar}')"></span>`;
-  } else if (c.type === 'player') {
-    const initials = (c.name || '?').trim().split(/\s+/).map(w => w[0] || '').join('').slice(0,2).toUpperCase() || '?';
-    avatarHTML = `<span class="cb-avatar cb-avatar-chip" aria-hidden="true">${escapeHtml(initials)}</span>`;
+  } else {
+    const tone = (c.type === 'player' || c.type === 'npc' || c.type === 'ally') ? '' : c.type === 'monster' ? ' cb-avatar-foe' : ' cb-avatar-other';
+    avatarHTML = `<span class="cb-avatar cb-avatar-chip${tone}" aria-hidden="true">${escapeHtml(_tdInitials(c.name))}</span>`;
   }
   return avatarHTML;
 }
@@ -9272,14 +9308,13 @@ function buildCardHTML(c, ctx) {
 
   const dfx = cardDefeatFx(c);
   let avatarHTML = cardAvatarHTML(c);
-  const nameDfx = dfx && !avatarHTML ? ' cb-name-dfx dfx-' + dfx : '';
-  if (dfx && avatarHTML) avatarHTML = `<span class="cb-dfx dfx dfx-${dfx}">${avatarHTML}<span class="tdd-dfx-mark" aria-hidden="true"></span></span>`;
+  if (dfx) avatarHTML = `<span class="cb-dfx dfx dfx-${dfx}">${avatarHTML}<span class="tdd-dfx-mark" aria-hidden="true"></span></span>`;
 
   return `
 ${cardControlsHTML(c)}
       <div class="cb-main">
         <div class="cb-top">
-          ${avatarHTML}<span class="cb-name${nameDfx}" data-action="editName" data-id="${c.id}" role="button" tabindex="0" title="Click to rename">${escapeHtml(c.name)}</span>${transformBadge}${c.absent?'<span class="absent-badge">absent</span>':''}${cardTdChipHTML(c)}
+          ${avatarHTML}<span class="cb-name" data-action="editName" data-id="${c.id}" role="button" tabindex="0" title="Click to rename">${escapeHtml(c.name)}</span>${transformBadge}${c.absent?'<span class="absent-badge">absent</span>':''}${cardTdChipHTML(c)}
           ${conc}
           <span class="type-b ${c.type}">${isLair?"⛰ Lair":c.type==="monster"?"💀 Monster":c.type==="player"?"🛡️ Player":c.type==="other"?"🌍 Other":"💬 Ally"}</span>
           ${isLair?'':`<span class="ac-b" data-action="editAC" data-id="${c.id}" role="button" tabindex="0" title="Click to edit AC">AC <strong>${c.ac}</strong></span>`}
@@ -9639,13 +9674,13 @@ const TD_DEFAULTS = { party: 'exact', foes: 'status', ds: true, conc: false, hid
                       init: false, size: 0, font: 'follow', contrast: false, announce: 'animated',
                       curtainWords: true, curtainFit: 'cover', curtainTitle: '', curtainSub: '',
                       curtainMode: 'standard', curtainInterval: 10, slides: [], rulesOff: [],
-                      firstTurn: false, condTips: false, spotTime: 0, defeatFx: 'plain', bossFx: true, dfxCards: true };
+                      firstTurn: false, condTips: false, spotTime: 0, defeatFx: 'plain', bossFx: true };
 const TD_CHOICES  = { party: ['exact', 'bar', 'hidden'], foes: ['hidden', 'status', 'damage', 'exact'],
                       hiddenAs: ['off', 'unknown'], groups: ['grouped', 'separate'],
                       font: ['follow', 'legible', 'standard'], announce: ['animated', 'simple', 'off'],
                       curtainFit: ['cover', 'contain'], curtainMode: ['standard', 'pictures', 'rules', 'mix'],
                       defeatFx: ['plain', 'fade', 'blood', 'skull', 'paw'] };
-const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast', 'curtainWords', 'firstTurn', 'condTips', 'bossFx', 'dfxCards'];
+const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast', 'curtainWords', 'firstTurn', 'condTips', 'bossFx'];
 const TD_SPOT_TIMES = [0].concat(TD_INTERVALS);    // how long a spotlight stays up; 0 = until cleared (v1.128)
 const TD_TEXTS    = { curtainTitle: 60, curtainSub: 80 };     // the DM's own curtain words, with their length caps
 const TD_CURTAIN_WORDS = ['Prepare for battle\u2026', 'MitzNSimz Encounter Tracker'];
@@ -9688,7 +9723,7 @@ function _tdClean(raw) {
 function tdSetSetting(k, v) {
   tdSettings = _tdClean(Object.assign({}, _tdS(), { [k]: v }));
   try { localStorage.setItem('enc_td', JSON.stringify(tdSettings)); } catch (e) {}
-  if (k === 'firstTurn' || k === 'defeatFx' || k === 'dfxCards') render();   // the cards show these too (v1.128, v1.131)
+  if (k === 'firstTurn') render();          // the cards' 📺 chips show who is waiting (v1.128)
   _tdRenderPanel();
   tdSchedule();
 }
@@ -10997,9 +11032,9 @@ function _tdRenderPanel() {
     '<div class="td-field"><span class="td-lbl">Turn announcement</span>' + _tdSegHTML('announce', [['animated', 'Animated'], ['simple', 'Simple'], ['off', 'Off']]) + '</div>' +
     '<div class="td-field"><span class="td-lbl">Defeated foes</span>' + _tdSegHTML('defeatFx', [['plain', 'Plain'], ['fade', 'Fade'], ['blood', 'Blood drip'], ['skull', 'Skull'], ['paw', 'Paw stamp']]) + '</div>' +
     '<p class="td-hint">A short effect on a monster\u2019s picture as it falls, then it stays that way. Monsters only, never the party; a monster making death saves falls at its last failed save. In a group sharing a row, each fall flashes its dot and the picture changes when the last one goes.</p>' +
-    (S.defeatFx !== 'plain' ? _tdCheckHTML('dfxCards', 'Your cards too: a defeated monster\u2019s picture (or name) takes the final look, without the animation') +
-      _tdCheckHTML('bossFx', 'A big moment for bosses: \u201cDefeated!\u201d across the display') +
+    (S.defeatFx !== 'plain' ? _tdCheckHTML('bossFx', 'A big moment for bosses: \u201cDefeated!\u201d across the display') +
       '<p class="td-hint td-hint-in">For monsters with legendary actions or death saves (☠ DS), and any creature you mark as a boss: 👑 on its card\u2019s 📺 chip, or its Creatures entry below.</p>' : '') +
+    '<p class="td-hint">Your own cards have a setting of their own: More \u25b8 Defeated monsters.</p>' +
     _tdCheckHTML('contrast', 'High contrast (black and white, stronger borders)');
   if (keep) {
     let sel = '[data-action="' + keep.act + '"],[data-on-change="' + keep.act + '"],[data-on-input="' + keep.act + '"]';
@@ -14753,10 +14788,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.131] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.132] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.131)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.131] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.132)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.132] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -16352,6 +16387,7 @@ function _clampMoreMenu() {
 function toggleMoreMenu() {
   _syncInitModeLabel();
   _syncSbModeLabel();
+  _syncCardDfxLabel();
   const menu = document.getElementById('moreMenu');
   const btn  = document.getElementById('moreMenuBtn');
   const isOpen = !menu.classList.contains('on');
@@ -18031,7 +18067,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.131</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.132</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -18554,7 +18590,7 @@ function closeGuidePanel() {
       <li><b>On the display itself:</b> <b>+</b> and <b>&minus;</b> change the size, and <b>0</b> goes back to auto-fit. The panel follows.</li>
       <li><b>Font:</b> the same as this screen (More ▸ Legible Font), Legible, or Standard.</li>
       <li><b>Turn announcement:</b> Animated, Simple or Off. Your computer&rsquo;s reduce-motion setting is respected.</li>
-      <li><b>Defeated foes</b> <span style="color:var(--gold)">(v1.129)</span>: <b>Plain</b> (struck through, as always), or a short effect on the monster&rsquo;s picture as it falls, which then stays that way: <b>Fade</b> (greyed, with a red line across), <b>Blood drip</b> (a red curtain runs down and the picture turns red), <b>Skull</b> (skull and crossbones over it) or <b>Paw stamp</b> (the gold MitzNSimz paw thumps down). It works over initials and placeholders too. Monsters only, never the party. A monster making death saves falls at its last failed save. In a group sharing a row, each member that falls flashes its dot, and the shared picture changes when the last one goes. <b>Bosses</b> get a big moment: &ldquo;Defeated!&rdquo; across the display for a few seconds, with the picture and the name the players know. A boss is a monster with legendary actions or death saves (☠ DS), or any creature you mark: <b>👑 Mark as a boss</b> on its card&rsquo;s 📺 chip, or <i>A big moment when it&rsquo;s defeated</i> in its Creatures entry, so a bandit captain can be the big bad at level 2. Untick <b>A big moment for bosses</b> to leave it out. <b>Your cards too</b> (ticked to start with) gives a defeated monster&rsquo;s picture on your own cards the same final look, without the animation; a monster with no picture gets it on its name instead. With Hide defeated (H) on, a fallen monster stays a moment so the effect can play. A display that reconnects shows the final look without playing it again, and healing a monster back up (or Undo) brings its picture back. With reduce motion on, the picture goes straight to its final look.</li>
+      <li><b>Defeated foes</b> <span style="color:var(--gold)">(v1.129)</span>: <b>Plain</b> (struck through, as always), or a short effect on the monster&rsquo;s picture as it falls, which then stays that way: <b>Fade</b> (greyed, with a red line across), <b>Blood drip</b> (a red curtain runs down and the picture turns red), <b>Skull</b> (skull and crossbones over it) or <b>Paw stamp</b> (the gold MitzNSimz paw thumps down). It works over initials and placeholders too. Monsters only, never the party. A monster making death saves falls at its last failed save. In a group sharing a row, each member that falls flashes its dot, and the shared picture changes when the last one goes. <b>Bosses</b> get a big moment: &ldquo;Defeated!&rdquo; across the display for a few seconds, with the picture and the name the players know. A boss is a monster with legendary actions or death saves (☠ DS), or any creature you mark: <b>👑 Mark as a boss</b> on its card&rsquo;s 📺 chip, or <i>A big moment when it&rsquo;s defeated</i> in its Creatures entry, so a bandit captain can be the big bad at level 2. Untick <b>A big moment for bosses</b> to leave it out. Your own cards have a setting of their own: <b>More ▸ ☠ Defeated monsters</b> (see Appearance). With Hide defeated (H) on, a fallen monster stays a moment so the effect can play. A display that reconnects shows the final look without playing it again, and healing a monster back up (or Undo) brings its picture back. With reduce motion on, the picture goes straight to its final look.</li>
       <li><b>High contrast:</b> plain black and white with heavier borders. Health and conditions are always words as well as colours, so nothing depends on colour vision.</li>
     </ul>
 
@@ -18592,6 +18628,7 @@ function closeGuidePanel() {
     <p>Choose from six accent colours — <b>Gold</b> (the classic), <b>Red</b>, <b>Blue</b>, <b>Green</b>, <b>Purple</b> and <b>Silver</b> — from the swatch row in the More menu. The accent recolours headings, links, buttons, the active-turn highlight and the player initials chips all at once. It applies in <b>both Day and Night</b>, so you can switch base freely and keep your colour. Tapping a swatch leaves the menu open, so you can flick between colours and compare. Health bars always stay green/amber/red regardless of accent — health colour means health, never decoration.</p>
 
     <h3>Legible Font</h3>
+    <p><b>☠ Defeated monsters</b> <span style="color:var(--gold)">(v1.132)</span>: in the More menu, choose how a defeated monster&rsquo;s card looks on your screen. <b>Plain</b> fades it back, as always. <b>Fade</b>, <b>Blood drip</b>, <b>Skull</b> and <b>Paw stamp</b> mark its picture too: greyed with a red line, turned red with a drip, skull and crossbones, or the gold MitzNSimz paw. A monster with no picture carries it on its lettered icon (&ldquo;G3&rdquo; for Goblin 3). There&rsquo;s no animation on your screen, the party&rsquo;s cards never change, and healing a monster back up (or Undo) brings its card back. It&rsquo;s just for your screen; the Table Display has its own choice.</p>
     <p>The <b>Legible Font</b> toggle in the More menu swaps the decorative display type for a clean system sans-serif on the highest-traffic text — names, headers, menu items and badges. Useful in low light or for faster reading at a glance. Like the accent swatches, the toggle leaves the menu open so you can compare on and off instantly.</p>
 
     <h3>Device Accessibility Settings</h3>
@@ -18609,7 +18646,7 @@ function closeGuidePanel() {
       <li><b>Backups</b> — mini photos are included in <b>Full Backup</b>, so they travel with everything else. Restoring with <i>Merge</i> keeps the photos you already have; <i>Clear &amp; Replace</i> swaps in the ones from the file.</li>
     </ul>
     <h3>Player Portraits</h3>
-    <p>You can give a player a <b>portrait</b> in the XP / party panel: use the avatar control on that player's row to pick an image. It then appears as a small rounded thumbnail on the left of that combatant's card during combat. Players without a portrait show a tidy <b>initials chip</b> instead (which follows your accent colour). Portraits are handled privately and efficiently — the image is shrunk to a small thumbnail in your own browser and only that compact version is stored; the original file is never kept or uploaded, and nothing leaves your device. Portraits travel with their party through Export / Import and Quick Save / Load.</p>
+    <p>You can give a player a <b>portrait</b> in the XP / party panel: use the avatar control on that player's row to pick an image. It then appears as a small rounded thumbnail on the left of that combatant's card during combat. Players without a portrait show a tidy <b>initials chip</b> instead (which follows your accent colour). Since v1.132 every card without a picture gets one, as on the Table Display: monsters in red (&ldquo;G3&rdquo; for Goblin 3) and lair, hazard and timer cards in teal, unless a monster has a mini photo. Portraits are handled privately and efficiently — the image is shrunk to a small thumbnail in your own browser and only that compact version is stored; the original file is never kept or uploaded, and nothing leaves your device. Portraits travel with their party through Export / Import and Quick Save / Load.</p>
 
     <h2 id="g-keys">Keyboard Shortcuts</h2>
     <table><tr><th>Key</th><th>Action</th></tr>
@@ -18751,7 +18788,7 @@ function closeGuidePanel() {
     <p>Yes — use the <b>☀ Day / ☽ Night</b> toggle in the header. On first open the tracker matches your device's light/dark setting; your manual choice is then remembered. You can also pick from six accent colours and a high-legibility font in the <b>More</b> menu — see <a href="#g-appearance">Appearance &amp; Accessibility</a>.</p>
 
     <h3>How do I add a player portrait?</h3>
-    <p>In the XP / party panel, use the avatar control on a player's row to choose an image; it shows as a small rounded thumbnail on that player's card. The picture is shrunk to a thumbnail in your browser and only that compact copy is stored — the original is never kept or uploaded. Players without a portrait get an initials chip instead. See <a href="#g-appearance">Appearance &amp; Accessibility</a>.</p>
+    <p>In the XP / party panel, use the avatar control on a player's row to choose an image; it shows as a small rounded thumbnail on that player's card. The picture is shrunk to a thumbnail in your browser and only that compact copy is stored — the original is never kept or uploaded. Players without a portrait get an initials chip instead, as does every other card without a picture (v1.132). See <a href="#g-appearance">Appearance &amp; Accessibility</a>.</p>
 
     <h3>The monster database is not loading</h3>
     <p>Requires internet on first open. Check connection, refresh, wait up to 60 seconds. Once downloaded it will not need to download again.</p>
