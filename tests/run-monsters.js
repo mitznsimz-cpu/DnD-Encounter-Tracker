@@ -12,6 +12,8 @@
 //  - Hazards (v1.127): the guide's stampede, ticked as a Hazard, joins as an Other
 //    card that keeps its stat block, rolls initiative once, keeps it through Roll
 //    Init, earns no XP, and is marked defeated at 0 HP.
+//  - Bosses (v1.137): 👑 on the card marks any creature outside the party; legendary
+//    actions or death saves count until unmarked; an old display-only mark moves over.
 // Usage: node tests/run-monsters.js <file.html>
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -186,6 +188,39 @@ const target = process.argv[2] || 'tracker.html';
   t('hazard: no XP, and Roll Init leaves it alone', !hz.xpMonsters && hz.kept);
   t('hazard: Edit keeps the tick; stat block and list say Hazard', hz.editTicked && hz.sbSays && hz.listSays, JSON.stringify([hz.editTicked, hz.sbSays, hz.listSays]));
   t('hazard: marked defeated at 0 HP', hz.dead === true);
+
+  // ── Bosses (v1.137): 👑 on the card, for any creature outside the party
+  const bs = await ev(async () => {
+    const w = ms => new Promise(r => setTimeout(r, ms));
+    const mk = (o) => Object.assign({ id: ++uid, type: 'monster', initiative: 10, ac: 13, maxHP: 30, currentHP: 30, tempHP: 0, conditions: [], concentrating: false, note: '', dead: false, absent: false }, o);
+    cbs = [mk({ name: 'Lyra', type: 'player', initiative: 20 }), mk({ name: 'Ally Bree', type: 'npc', initiative: 19 }), mk({ name: 'Bandit Captain', initiative: 15 }),
+           mk({ name: 'Young Green Dragon', initiative: 14, legendaryMax: 3 }), mk({ name: 'Ogre', initiative: 13, deathSavesEnabled: true }),
+           mk({ name: 'Old Save', initiative: 12, td: { boss: 'on' } }), mk({ name: 'Old Save 2', initiative: 11, legendaryMax: 2, td: { boss: 'off', alias: 'Shadow' } })];
+    cbs.forEach(c => ensureCbDefaults(c)); active = -1; render(); save();
+    const by = n => cbs.find(c => c.name === n);
+    const card = n => document.querySelector('.cb[data-id="' + by(n).id + '"]');
+    const view = n => ({ badge: !!card(n).querySelector('.boss-badge'), btn: card(n).querySelector('[data-action="toggleBoss"]'), boss: isBoss(by(n)) });
+    const out = {};
+    out.party = !view('Lyra').btn && !view('Ally Bree').btn && !view('Lyra').boss;
+    out.plain = view('Bandit Captain').btn && !view('Bandit Captain').badge && !view('Bandit Captain').boss;
+    out.auto = view('Young Green Dragon').badge && view('Ogre').badge && view('Young Green Dragon').btn.getAttribute('aria-pressed') === 'true';
+    out.migrated = by('Old Save').boss === true && !by('Old Save').td && view('Old Save').badge && by('Old Save 2').boss === false && by('Old Save 2').td.alias === 'Shadow' && !('boss' in by('Old Save 2').td) && !view('Old Save 2').badge;
+    view('Bandit Captain').btn.click(); await w(60);
+    out.marked = by('Bandit Captain').boss === true && view('Bandit Captain').badge && view('Bandit Captain').btn.getAttribute('aria-pressed') === 'true' && !by('Bandit Captain').deathSavesEnabled;
+    view('Young Green Dragon').btn.click(); await w(60);
+    out.unmarked = by('Young Green Dragon').boss === false && !view('Young Green Dragon').badge && by('Young Green Dragon').legendaryMax === 3;
+    undo(); await w(60);
+    out.undo = isBoss(by('Young Green Dragon')) && view('Young Green Dragon').badge;
+    try { out.saved = JSON.parse(localStorage.getItem('enc_state')).cbs.find(c => c.name === 'Bandit Captain').boss === true; } catch (e) { out.saved = 'ERR ' + e.message; }
+    return out;
+  });
+  t('boss: no 👑 for the party or allies', bs.party, JSON.stringify(bs));
+  t('boss: an ordinary monster has the 👑 button, unmarked', bs.plain);
+  t('boss: legendary actions or death saves count until unmarked, shown by the name', bs.auto);
+  t('boss: a display-only mark from dev v1.130–v1.136 moves onto the creature', bs.migrated);
+  t('boss: 👑 marks a bandit captain without death saves', bs.marked);
+  t('boss: 👑 unmarks a dragon; Undo brings it back', bs.unmarked && bs.undo);
+  t('boss: the mark is saved with the encounter', bs.saved === true, String(bs.saved));
 
   let pass = 0, fail = 0;
   res.forEach(([name, ok, extra]) => { if (ok) pass++; else { fail++; console.log('  ✗', name, extra); } });

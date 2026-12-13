@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.136 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.137 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -1712,6 +1712,11 @@ button:focus-visible,
 .ds-toggle-btn{font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:11px;padding:2px 8px;border-radius:3px;cursor:pointer;background:transparent;border:1px solid var(--border2);color:var(--text3);transition:all .2s;letter-spacing:.03em;opacity:.5}
 .ds-toggle-btn.active{border-color:var(--red);color:#fff;background:var(--red);opacity:1;font-weight:bold}
 .ds-toggle-btn:hover{border-color:var(--amber);color:var(--amber2);opacity:1}
+/* v1.137: bosses, marked by the DM (or legendary / death saves until unmarked) */
+.boss-toggle-btn{font-size:12px;line-height:1;padding:2px 6px;border-radius:3px;cursor:pointer;background:transparent;border:1px solid var(--border2);opacity:.55;filter:grayscale(1)}
+.boss-toggle-btn.active{opacity:1;filter:none;border-color:var(--gold);background:var(--bg4)}
+.boss-toggle-btn:hover,.boss-toggle-btn:focus-visible{opacity:1;filter:none;border-color:var(--amber)}
+.boss-badge{font-size:14px;margin-left:5px;flex-shrink:0;line-height:1}
 .resurrect-btn{font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:12px;font-weight:600;padding:5px 12px;border-radius:5px;cursor:pointer;background:#2A6B42;border:none;color:#FFFFFF;transition:all .15s;letter-spacing:.04em}
 .resurrect-btn:hover{background:#1F5233;color:#FFFFFF}
 
@@ -2453,7 +2458,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.136</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.137</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2862,7 +2867,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.136</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.137</p>
   </div>
   <div class="help-body">
 
@@ -7832,6 +7837,26 @@ function resurrect(id) {
   }, {defaultValue: '1', inputType: 'number', placeholder: 'HP restored'});
 }
 
+// Bosses (v1.137, from the display's v1.129): the DM's own mark, kept on the
+// creature as c.boss and shown as 👑 on its card. Left unset, a monster with
+// legendary actions or one given death saves (☠ DS, "death saves for a boss")
+// counts as one; 👑 on the card, its 📺 chip or the Table Display panel marks
+// or unmarks any creature outside the party, so a bandit captain is a click
+// away. A boss's fall gets "Defeated!" on the table display.
+function isBoss(c) {
+  if (!c || c.type === 'player' || c.type === 'npc' || (c.statSlug && /^lair-/.test(c.statSlug))) return false;
+  if (c.boss === true || c.boss === false) return c.boss;
+  return +c.legendaryMax > 0 || !!c.deathSavesEnabled;
+}
+function setBoss(id, on) {
+  const c = cbs.find(x => x.id === id);
+  if (!c || isBoss(c) === !!on && typeof c.boss === 'boolean') return;
+  pushHistory();
+  c.boss = !!on;
+  render(); save();
+  if (typeof _tdRenderPanel === 'function') { _tdRenderPanel(); _tdRenderPop(); }
+}
+function toggleBoss(id) { const c = cbs.find(x => x.id === id); if (c) setBoss(id, !isBoss(c)); }
 function toggleDeathSaves(id) {
   const c = cbs.find(x => x.id === id);
   if (!c) return;
@@ -8100,7 +8125,7 @@ const FIELD_ACTIONS = {
   tdSlideCap:        (el) => tdSlideEdit(el.dataset.id, { cap: el.value }),
   tdRuleTick:        (el) => tdRuleTick(el.dataset.id, el.checked),
   tdAc:              (el) => tdRevealAC(+el.dataset.id, el.checked),
-  tdBoss:            (el) => tdEdit(+el.dataset.id, { boss: el.checked ? 'on' : 'off' }),
+  tdBoss:            (el) => setBoss(+el.dataset.id, el.checked),
   tdSpotFile:        (el) => tdSpotChosen(el),
   tdSpotCap:         (el) => tdSpotEdit(el.dataset.id, { cap: el.value }),
   sbFollowCheck:     (el) => { if (el.checked !== sbFollow) toggleSbFollow(); },
@@ -8625,8 +8650,8 @@ const TD_ACTIONS = {
   tdFloatOpen:   () => tdFloatSet(true),
   tdFloatHome:   () => { resetPopPos(document.getElementById('tdFloat'), 'enc_tdfloat_pos'); _tdFloatFit(); },
   tdfBannerShow: () => { const i = document.getElementById('tdfBannerIn'); if (i) { tdSetBanner(i.value); i.value = ''; } },
-  tdBossOn:      (el) => tdEdit(+el.dataset.id, { boss: 'on' }),
-  tdBossOff:     (el) => tdEdit(+el.dataset.id, { boss: 'off' }),
+  tdBossOn:      (el) => setBoss(+el.dataset.id, true),
+  tdBossOff:     (el) => setBoss(+el.dataset.id, false),
 };
 
 const INIT_ACTIONS = {
@@ -8862,6 +8887,7 @@ const CARD_ACTIONS = {
   openHPMode:       (el, e) => openHPMode(+el.dataset.id, e),
   setReadyAction:   (el)    => setReadyAction(+el.dataset.id),
   toggleDeathSaves: (el)    => toggleDeathSaves(+el.dataset.id),
+  toggleBoss:       (el)    => toggleBoss(+el.dataset.id),
   reinforceCb:      (el)    => reinforceCb(+el.dataset.id),
   removeCb:         (el)    => removeCb(+el.dataset.id),
   toggleCondRule:   (el, e) => toggleCondRule(+el.dataset.id, el.dataset.cond, e),
@@ -9057,6 +9083,7 @@ function cardActRowHTML(c) {
           ${isLair ? '' : c.statSlug&&dbReady&&c.type!=='player' ? '<button class="cond-btn" style="color:var(--amber2);border-color:var(--amber)" data-action="openHPMode" data-id="'+c.id+'" title="Set HP: avg / max / roll">HP ▾</button>' : '<button class="cond-btn" style="color:var(--amber2);border-color:var(--amber)" data-action="openHPMode" data-id="'+c.id+'" title="Set Max HP">HP ▾</button>'}
           <button class="cond-btn" data-action="setReadyAction" data-id="${c.id}" title="${c.readyAction?.active?'Edit ready action':'Set ready action'}${c.readyAction?.active?' (active)':''}"><svg class="ico-sm"><use href="#ico-ready"/></svg></button>
           <button class="cond-btn" data-action="openTransformPanel" data-id="${c.id}" title="Wild Shape / Transform — swap to another stat block"><svg class="ico-sm"><use href="#ico-transform"/></svg></button>
+          ${(c.type!=='player'&&c.type!=='npc'&&!isLair)?`<button class="boss-toggle-btn${isBoss(c)?' active':''}" data-action="toggleBoss" data-id="${c.id}" aria-pressed="${isBoss(c)}" title="${isBoss(c)?'Boss: click to unmark':'Mark as a boss'}" aria-label="${isBoss(c)?'Boss: unmark':'Mark as a boss'}">👑</button>`:''}
           ${(c.type!=='player'&&!isLair)?'<button class="ds-toggle-btn'+(c.deathSavesEnabled?' active':'')+'\" data-action="toggleDeathSaves" data-id="'+c.id+'" title="'+(c.deathSavesEnabled?'Disable death saves':'Enable death saves for boss')+'">☠ DS</button>':''}
           ${c.type==='player'?`<button class="cond-btn${c.absent?' active':''}" data-action="toggleAbsent" data-id="${c.id}" title="${c.absent?'Mark present — return to turn order':'Mark absent — skip in turn order (still counts for XP)'}" aria-pressed="${!!c.absent}">${c.absent?'👤 Absent':'👤'}</button>`:''}
           ${isLair?'':`<button class="btn-reinforce" data-action="reinforceCb" data-id="${c.id}" title="Add another of this combatant">+1</button>`}
@@ -9481,7 +9508,7 @@ function buildCardHTML(c, ctx) {
 ${cardControlsHTML(c)}
       <div class="cb-main">
         <div class="cb-top">
-          ${avatarHTML}<span class="cb-name" data-action="editName" data-id="${c.id}" role="button" tabindex="0" title="Click to rename">${escapeHtml(c.name)}</span>${transformBadge}${c.absent?'<span class="absent-badge">absent</span>':''}${cardTdChipHTML(c)}
+          ${avatarHTML}<span class="cb-name" data-action="editName" data-id="${c.id}" role="button" tabindex="0" title="Click to rename">${escapeHtml(c.name)}</span>${isBoss(c) ? '<span class="boss-badge" role="img" aria-label="Boss" title="Boss">👑</span>' : ''}${transformBadge}${c.absent?'<span class="absent-badge">absent</span>':''}${cardTdChipHTML(c)}
           ${conc}
           <span class="type-b ${c.type}">${isLair?"⛰ Lair":c.type==="monster"?"💀 Monster":c.type==="player"?"🛡️ Player":c.type==="other"?"🌍 Other":"💬 Ally"}</span>
           ${isLair?'':`<span class="ac-b" data-action="editAC" data-id="${c.id}" role="button" tabindex="0" title="Click to edit AC">AC <strong>${c.ac}</strong></span>`}
@@ -10290,15 +10317,8 @@ function _tdJustFell(c, S) {
   _tdJustFell.timer = setTimeout(tdSchedule, left + 30);
   return true;
 }
-// A boss (v1.129): a monster with legendary actions, or one given death saves
-// (the card's ☠ DS, "death saves for a boss"), unless the DM says otherwise for
-// that creature on its 📺 chip or in the panel (td.boss 'on' or 'off'). A low
-// level boss, such as a bandit captain, is a tick away.
-function _tdIsBoss(c) {
-  if (!c || _tdKind(c) === 'party' || _tdIsLair(c)) return false;
-  if (c.td && (c.td.boss === 'on' || c.td.boss === 'off')) return c.td.boss === 'on';
-  return +c.legendaryMax > 0 || !!c.deathSavesEnabled;
-}
+// A boss on the table display is the same as on the DM's cards (v1.137): see isBoss.
+function _tdIsBoss(c) { return isBoss(c); }
 // A boss that has just fallen gets its moment on the display: the summary
 // carries it for a few seconds, numbered by the time it fell so the display
 // plays each one once. Nothing about a boss is sent before it falls.
@@ -11166,7 +11186,7 @@ function _tdCreatureHTML(c) {
       <label class="${kind === 'other' ? 'td-wide' : ''}">Note for the table
         <input class="td-in" type="text" maxlength="140" placeholder="Shown under the name, e.g. Blessed" data-on-change="tdPub" data-id="${id}" aria-label="Note for the table about ${nm}"></label>
       ${_tdAcAllowed(c) ? `<label class="td-check td-wide td-ac-tick"><input type="checkbox" data-on-change="tdAc" data-id="${id}"> <span>Show the AC: <b class="td-ac-n"></b></span></label>` : ''}
-      ${kind !== 'party' && !_tdIsLair(c) ? `<label class="td-check td-wide td-ac-tick"><input type="checkbox" data-on-change="tdBoss" data-id="${id}"> <span>A big moment when it\u2019s defeated (boss)</span></label>` : ''}
+      ${kind !== 'party' && !_tdIsLair(c) ? `<label class="td-check td-wide td-ac-tick"><input type="checkbox" data-on-change="tdBoss" data-id="${id}"> <span>👑 Boss (the same as 👑 on its card)</span></label>` : ''}
     </div>
   </div>`;
 }
@@ -11262,7 +11282,7 @@ function _tdRenderPanel() {
     '<div class="td-field"><span class="td-lbl">Defeated foes</span>' + _tdSegHTML('defeatFx', [['plain', 'Plain'], ['fade', 'Fade'], ['blood', 'Blood drip'], ['skull', 'Skull'], ['paw', 'Paw stamp']]) + '</div>' +
     '<p class="td-hint">A short effect on a monster\u2019s picture as it falls, then it stays that way. Monsters only, never the party; a monster making death saves falls at its last failed save. In a group sharing a row, each fall flashes its dot and the picture changes when the last one goes.</p>' +
     (S.defeatFx !== 'plain' ? _tdCheckHTML('bossFx', 'A big moment for bosses: \u201cDefeated!\u201d across the display') +
-      '<p class="td-hint td-hint-in">For monsters with legendary actions or death saves (☠ DS), and any creature you mark as a boss: 👑 on its card\u2019s 📺 chip, or its entry under Creatures.</p>' : '') +
+      '<p class="td-hint td-hint-in">For bosses: any creature marked 👑 on its card, its 📺 chip or under Creatures. Monsters with legendary actions or death saves (☠ DS) count until you unmark them.</p>' : '') +
     '<p class="td-hint">Your own cards have a setting of their own: More \u25b8 Defeated monsters.</p>';
   if (keep) {
     let sel = '[data-action="' + keep.act + '"],[data-on-change="' + keep.act + '"],[data-on-input="' + keep.act + '"]';
@@ -11315,9 +11335,9 @@ function _tdRenderPop() {
       ? `<button type="button" class="td-pop-btn" data-action="tdAcHide" data-id="${c.id}">Hide the AC</button>`
       : `<button type="button" class="td-pop-btn" data-action="tdAcShow" data-id="${c.id}">Show the AC: ${c.ac | 0}</button>`;
     if (hasPic) b += `<button type="button" class="td-pop-btn" data-action="tdSpotlight" data-id="${c.id}">✨ Spotlight the ${own}${td.imgHidden ? ' (reveals it)' : ''}</button>`;
-    // Boss (v1.129): its fall gets "Defeated!" across the display.
-    if (kind !== 'party' && !_tdIsLair(c) && S.defeatFx !== 'plain' && S.bossFx) b += _tdIsBoss(c)
-      ? `<button type="button" class="td-pop-btn" data-action="tdBossOff" data-id="${c.id}" aria-pressed="true">👑 Boss: a big moment when defeated (click to unmark)</button>`
+    // Boss (v1.129; on every card since v1.137): with an effect on, its fall gets "Defeated!" across the display.
+    if (kind !== 'party' && !_tdIsLair(c)) b += _tdIsBoss(c)
+      ? `<button type="button" class="td-pop-btn" data-action="tdBossOff" data-id="${c.id}" aria-pressed="true">👑 Boss (click to unmark)</button>`
       : `<button type="button" class="td-pop-btn" data-action="tdBossOn" data-id="${c.id}" aria-pressed="false">👑 Mark as a boss</button>`;
     b += `<button type="button" class="td-pop-btn" data-action="tdVis" data-id="${c.id}">🚫 Hide from the table</button>`;
   }
@@ -15155,10 +15175,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.136] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.137] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.136)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.136] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.137)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.137] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -15604,6 +15624,12 @@ function ensureCbDefaults(c) {
   if (c.passives === undefined) c.passives = null;   // v1.114: absent in older saves
   if (c.absent === undefined) c.absent = false;
   if (c.deathSavesEnabled === undefined) c.deathSavesEnabled = (c.type === 'player'); // other defaults off like monsters
+  // v1.137: a boss mark set on the table display (dev v1.130–v1.136) moves onto the creature.
+  if (c.td && (c.td.boss === 'on' || c.td.boss === 'off')) {
+    if (typeof c.boss !== 'boolean') c.boss = c.td.boss === 'on';
+    delete c.td.boss;
+    if (!Object.keys(c.td).length) delete c.td;
+  }
   if (c.order === undefined) c.order = 0;
   if (!c.readyAction) c.readyAction = {active:false,trigger:''};
   if (c.legendaryUsed === undefined) c.legendaryUsed = 0;
@@ -18445,7 +18471,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.136</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.137</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -18655,6 +18681,7 @@ function closeGuidePanel() {
     <p><b>3 successes → Stable:</b> no more death save prompts. Damage while stable resumes saves (2014 + 2024 rules). 3 failures → Dead + ✦ Revive button.</p>
     <p><b>Revivify countdown:</b> after 3 failures, a countdown shows rounds remaining before Revivify is no longer viable (10 rounds = 1 minute). Pulses red in last 3 rounds. Shown in red bold when expired.</p>
     <p><b>Boss DS:</b> click ☠ DS button on any monster card to enable death saves instead of instant death at 0 HP.</p>
+    <p><b>👑 Bosses</b> <span style="color:var(--gold)">(v1.137)</span>: click <b>👑</b> beside ☠ DS on a monster&rsquo;s card to mark it as a boss, and a 👑 shows by its name so you can spot it at a glance. A monster with legendary actions or death saves counts as a boss until you click 👑 to unmark it, so a bandit captain can be the big bad at level 2 without death saves, and a dragon can be just another dragon. The mark is saved with the encounter, and Undo takes it back. With the table display open, a boss&rsquo;s fall can get a big &ldquo;Defeated!&rdquo; moment there.</p>
     <h3>Wild Shape / Transformation</h3>
     <p>Click ⇄ on any card. Monster DB opens in transform mode. Search new form and click ⇄ Transform. HP and AC swap. Click ↩ Revert to restore original stats.</p>
 
@@ -18979,7 +19006,7 @@ function closeGuidePanel() {
       <li><b>On the display itself:</b> <b>+</b> and <b>&minus;</b> change the size, and <b>0</b> goes back to auto-fit. The panel follows.</li>
       <li><b>Font:</b> the same as this screen (More ▸ Legible Font), Legible, or Standard.</li>
       <li><b>Turn announcement:</b> Animated, Simple or Off. Your computer&rsquo;s reduce-motion setting is respected.</li>
-      <li><b>Defeated foes</b> <span style="color:var(--gold)">(v1.129)</span>: <b>Plain</b> (struck through, as always), or a short effect on the monster&rsquo;s picture as it falls, which then stays that way: <b>Fade</b> (greyed, with a red line across), <b>Blood drip</b> (a red curtain runs down and the picture turns red), <b>Skull</b> (skull and crossbones over it) or <b>Paw stamp</b> (the gold MitzNSimz paw thumps down). It works over initials and placeholders too. Monsters only, never the party. A monster making death saves falls at its last failed save. In a group sharing a row, each member that falls flashes its dot, and the shared picture changes when the last one goes. <b>Bosses</b> get a big moment: &ldquo;Defeated!&rdquo; across the display for a few seconds, with the picture and the name the players know. A boss is a monster with legendary actions or death saves (☠ DS), or any creature you mark: <b>👑 Mark as a boss</b> on its card&rsquo;s 📺 chip, or <i>A big moment when it&rsquo;s defeated</i> in its Creatures entry, so a bandit captain can be the big bad at level 2. Untick <b>A big moment for bosses</b> to leave it out. Your own cards have a setting of their own: <b>More ▸ ☠ Defeated monsters</b> (see Appearance). With Hide defeated (H) on, a fallen monster stays a moment so the effect can play. A display that reconnects shows the final look without playing it again, and healing a monster back up (or Undo) brings its picture back. With reduce motion on, the picture goes straight to its final look.</li>
+      <li><b>Defeated foes</b> <span style="color:var(--gold)">(v1.129)</span>: <b>Plain</b> (struck through, as always), or a short effect on the monster&rsquo;s picture as it falls, which then stays that way: <b>Fade</b> (greyed, with a red line across), <b>Blood drip</b> (a red curtain runs down and the picture turns red), <b>Skull</b> (skull and crossbones over it) or <b>Paw stamp</b> (the gold MitzNSimz paw thumps down). It works over initials and placeholders too. Monsters only, never the party. A monster making death saves falls at its last failed save. In a group sharing a row, each member that falls flashes its dot, and the shared picture changes when the last one goes. <b>Bosses</b> get a big moment: &ldquo;Defeated!&rdquo; across the display for a few seconds, with the picture and the name the players know. A boss is any creature marked <b>👑</b> on its card (see Running Combat ▸ Death Saves), on its 📺 chip or in its Creatures entry; monsters with legendary actions or death saves (☠ DS) count until you unmark them, so a bandit captain can be the big bad at level 2. Untick <b>A big moment for bosses</b> to leave it out. Your own cards have a setting of their own: <b>More ▸ ☠ Defeated monsters</b> (see Appearance). With Hide defeated (H) on, a fallen monster stays a moment so the effect can play. A display that reconnects shows the final look without playing it again, and healing a monster back up (or Undo) brings its picture back. With reduce motion on, the picture goes straight to its final look.</li>
       <li><b>High contrast:</b> heavier borders and plain colours: white on black with the Night theme, black on white with Day <span style="color:var(--gold)">(v1.133)</span>. Health and conditions are always words as well as colours, so nothing depends on colour vision.</li>
     </ul>
 
@@ -19116,6 +19143,9 @@ function closeGuidePanel() {
 
     <h3>How do I track a transformed or polymorphed combatant?</h3>
     <p>Click ⇄ on the card. Monster DB opens in transform mode — search the new form, click ⇄ Transform. HP and AC swap. Click ↩ Revert to restore original stats.</p>
+
+    <h3>How do I mark a boss?</h3>
+    <p>Click 👑 on its card, beside ☠ DS. A 👑 then shows by its name. Monsters with legendary actions or death saves are marked already; click 👑 to unmark one. Death saves are separate: a boss doesn&rsquo;t need them.</p>
 
     <h3>How do I apply death saves to a boss monster?</h3>
     <p>Click ☠ DS on the monster card. It turns solid red — the monster shows death save pips at 0 HP instead of dying instantly. Clicking it on a dead monster un-dies it retroactively.</p>
