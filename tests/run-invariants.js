@@ -653,7 +653,7 @@ t('reminders: bonus actions and reactions, cache kept out of saved state', /kind
 // ── v1.129: defeated foes, and death saves decide for monsters that make them.
 t('defeated foes: Plain by default, four effects, never the party', /defeatFx: \['plain', 'fade', 'blood', 'skull', 'paw'\]/.test(html) && /defeatFx: 'plain', bossFx: true \};/.test(html) &&
   /const dfx = r\.dead && kind !== 'party' && TD_DEFEAT_FX\.includes\(look\.dfx\)/.test(html));
-t('defeated foes: played only on the change from alive, and each fallen horde member flashes its dot', /if \(st\.dead && !was\.dead\) \{ el\.classList\.remove\('dfx-go'\);/.test(html) &&
+t('defeated foes: played only on the change from alive, and each fallen horde member flashes its dot', /if \(st\.dead && !was\.dead\) _tddPlayOnce\(el, 'dfx-go', TDD_DFX_PLAY\);/.test(html) &&
   /if \(p === 'd' && was\.pips\[i\] !== 'd' && dots\[i\]\)/.test(html));
 t('defeated foes: Hide defeated keeps a fallen monster a moment for the effect', /if \(hideDead && c\.dead && i !== active && !_tdJustFell\(c, S\)\) return;/.test(html) && /const TD_DEFEAT_HOLD = 1800;/.test(html));
 t('boss moment: legendary actions or death saves, or marked on the card; nothing sent until it falls', /return \+c\.legendaryMax > 0 \|\| !!c\.deathSavesEnabled;/.test(html) &&
@@ -664,11 +664,14 @@ t('every card without a picture has a lettered icon, as on the table display (pa
   /c\.type === 'monster' \? ' cb-avatar-foe' : ' cb-avatar-other';\n    avatarHTML = `<span class="cb-avatar cb-avatar-chip\$\{tone\}" aria-hidden="true">\$\{escapeHtml\(_tdInitials\(c\.name\)\)\}<\/span>`;/.test(html));
 t('your cards: the mark plays once as a monster falls (not on load), and renders during it leave it be', /function _cardFallPlaying\(c\) \{\n  if \(!_cardFellAt\) \{ _cardFellAt = new Map\(\); cbs\.forEach\(x => \{ if \(x\.dead\) _cardFellAt\.set\(x\.id, 1\); \}\); \}/.test(html) &&
   /\$\{_cardFallPlaying\(c\) \? ' dfx-go' : ''\}/.test(html));
-t('table display panel: six folding sections, remembered, Creatures open to start', (html.match(/<details class="td-sec" data-sec="/g) || []).length === 6 && /return \(st && typeof st === 'object'\) \? st : \{ creatures: true \};/.test(html));
+t('table display panel: seven folding sections, remembered, Creatures open to start', (html.match(/<details class="td-sec" data-sec="/g) || []).length === 7 && /return \(st && typeof st === 'object'\) \? st : \{ creatures: true \};/.test(html));
 t('display high contrast has a Day version: black on white', /html\.td-display-mode\[data-td-contrast\]\[data-theme="light"\] #tdRoot\{--bg:#fff;/.test(html));
 t('table controls floater: dev only, shown only while driving a display, T and 🎛 toggle it, position remembered', /<div class="tdf td-only" id="tdFloat" data-open="0" hidden>/.test(html) &&
-  /f\.hidden = !\(TD_ENABLED && _tdLive && _tdFloatOpen\(\)\);/.test(html) && /TD_ENABLED && _tdLive && !document\.getElementById\('sbpanel'\)/.test(html) && /storeKey: 'enc_tdfloat_pos'/.test(html));
+  /f\.hidden = !\(TD_ENABLED && _tdLive && _tdFloatShown\(\)\);/.test(html) && /TD_ENABLED && _tdLive && !document\.getElementById\('sbpanel'\)/.test(html) && /storeKey: 'enc_tdfloat_pos'/.test(html));
 t('table controls floater: in its corner it never grows over the toolbar', /function _tdFloatFit\(\)/.test(html) && /window\.innerHeight - below - 16 - bulk - 10/.test(html));
+t('table controls floater: — folds it to a pill that drags like the notes pill; the pill never shows banner words', /data-action="tdFloatMin"/.test(html) && /_pillDrag\(f, pill, 'enc_tdfloat_pos', _tdFloatKeepOnScreen\);/.test(html) &&
+  /function _qnPillDrag\(q, pill\) \{ _pillDrag\(q, pill, 'enc_qnotes_pos', \(\) => _qnKeepOnScreen\(false\)\); \}/.test(html) && /_tdBanner && \['📢', 'Banner'\]/.test(html));
+t('table display: each defeat effect plays once (classes come off after; changed rows swap in place)', /const TDD_DFX_PLAY = 2000;/.test(html) && /if \(st\.dead && !was\.dead\) _tddPlayOnce\(el, 'dfx-go', TDD_DFX_PLAY\);/.test(html) && /if \(el\) \{ el\.replaceWith\(ne\); keep\.add\(ne\); \}/.test(html));
 t('high contrast for the DM\'s screen: both themes, remembered, wins over the accent swatches', /:root\[data-contrast="high"\]:not\(\[data-theme="light"\]\)\{/.test(html) && /:root\[data-contrast="high"\]\[data-theme="light"\]\{/.test(html) &&
   /localStorage\.setItem\('enc_contrast', on \? 'high' : 'off'\)/.test(html) && /data-action="mToggleContrast"/.test(html));
 t('death saves: a monster making them is Down at 0 HP until the last fails, on the display and when HP is set', /if \(!c\.dead && c\.deathSavesEnabled && max > 0 && cur <= 0\) return \{ s: 'down'/.test(html) &&

@@ -793,9 +793,21 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     await hit('Orc 2', 30); await wait(dm7, 250);
     let o = await orcRow();
     t('a horde member falls: its dot flashes as it turns', o && o.flash[1] === true && o.flash.filter(Boolean).length === 1 && !/dfx/.test(o.cls), JSON.stringify(o));
+    await disp7.evaluate(() => { window.__dfx = []; document.addEventListener('animationstart', e => { const r = e.target.closest('.tdd-row'); if (r && e.target === r && e.animationName === 'tdd-dfx-row') window.__dfx.push(r.querySelector('.tdd-name').textContent); }, true); });
     await hit('Orc 1', 30); await wait(dm7, 150); await hit('Orc 3', 30); await wait(dm7, 250);
     o = await orcRow();
     t('…and with the last one, the shared picture gets the effect', o && /dfx-skull/.test(o.cls) && /dfx-go/.test(o.cls), JSON.stringify(o));
+    // Each effect plays once (v1.136): rows above it changing, or the turn moving on, never replay it
+    await dm7.evaluate(() => { const c = cbs.find(x => x.name === 'Bandit Captain'); c.currentHP = 30; c.deathSaves = { success: 0, failure: 0 }; render(); save(); }); await wait(dm7, 300);
+    await dm7.evaluate(() => nextTurn()); await wait(dm7, 300);
+    let plays = await disp7.evaluate(() => window.__dfx.slice());
+    t('a row above changing while the effect plays doesn\'t restart it', plays.filter(n => /^Orc/.test(n)).length === 1, JSON.stringify(plays));
+    await wait(dm7, 2100);
+    o = await orcRow();
+    t('…once it has played, the row keeps the final look without the effect class', o && /dfx-skull/.test(o.cls) && !/dfx-go/.test(o.cls), JSON.stringify(o));
+    await dm7.evaluate(() => { const c = cbs.find(x => x.name === 'Bandit Captain'); c.currentHP = 20; render(); save(); nextTurn(); }); await wait(dm7, 400);
+    plays = await disp7.evaluate(() => window.__dfx.slice());
+    t('…and later changes, such as another turn, never play it again', plays.filter(n => /^Orc/.test(n)).length === 1, JSON.stringify(plays));
 
     // Hide defeated: the row stays long enough to play, then goes
     await dm7.evaluate(() => { const w = cbs.find(x => x.name === 'Wolf'); w.currentHP = 11; w.dead = false; render(); save(); tdSetSetting('defeatFx', 'blood'); if (!hideDead) toggleHideDead(); }); await wait(dm7, 300);
@@ -906,9 +918,16 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     await dm8.evaluate(() => tdOpenPanel()); await wait(dm8, 150);
     const secs = () => dm8.evaluate(() => Object.fromEntries([...document.querySelectorAll('#tdModal details.td-sec')].map(d => [d.dataset.sec, d.open])));
     let st = await secs();
-    t('six sections, only Creatures open to start', Object.keys(st).length === 6 && st.creatures && Object.entries(st).filter(([k, v]) => v).length === 1, JSON.stringify(st));
+    t('seven sections, only Creatures open to start', Object.keys(st).length === 7 && st.creatures && Object.entries(st).filter(([k, v]) => v).length === 1, JSON.stringify(st));
     t('a folded heading shows where it stands', /Monsters: Status · Party: Exact/.test(await dm8.locator('#tdSumSees').textContent()) && /1 hidden · 2 under another name/.test(await dm8.locator('#tdSumCreatures').textContent()),
       (await dm8.locator('#tdSumSees').textContent()) + ' | ' + (await dm8.locator('#tdSumCreatures').textContent()));
+    // v1.136: Effects (announcement, defeated foes, boss moment) and Text and contrast (size, font, contrast)
+    const parts = await dm8.evaluate(() => { const has = (sec, sel) => !!document.querySelector(`#tdModal details.td-sec[data-sec="${sec}"] ${sel}`);
+      return { fx: has('fx', '[data-set="announce"]') && has('fx', '[data-set="defeatFx"]') && !has('fx', '[data-set="font"]'),
+               look: has('look', '#tdSize') && has('look', '[data-set="font"]') && has('look', '[data-on-change="tdCheck"][data-set="contrast"], input[data-set="contrast"]') && !has('look', '[data-set="defeatFx"]'),
+               titles: [...document.querySelectorAll('#tdModal .td-sec-t')].map(x => x.textContent).join(' | '), fxSum: document.getElementById('tdSumFx').textContent, lookSum: document.getElementById('tdSumLook').textContent }; });
+    t('Effects holds the announcement and defeat effects; Text and contrast holds size, font and contrast; each heading sums up its own', parts.fx && parts.look && /Effects \| Text and contrast$/.test(parts.titles) &&
+      /^Announcement: Animated · Defeated foes: /.test(parts.fxSum) && !/Defeated/.test(parts.lookSum) && /^Auto-fit/.test(parts.lookSum), JSON.stringify(parts));
     await dm8.click('#tdModal details.td-sec[data-sec="look"] > summary'); await wait(dm8, 100);
     await dm8.evaluate(() => tdClosePanel()); await wait(dm8, 50); await dm8.evaluate(() => tdOpenPanel()); await wait(dm8, 150);
     st = await secs();
@@ -995,6 +1014,35 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     await dm9.reload(); await wait(dm9, 700);
     await dm9.evaluate(() => tdOpenWindow()); await wait(dm9, 700);
     t('open is remembered across a reload', (await fl()).open);
+    // — folds it to a pill, like the notes box (v1.136)
+    await dm9.click('#tdFloat [data-action="tdFloatMin"]'); await wait(dm9, 150);
+    const pst = () => dm9.evaluate(() => { const f = document.getElementById('tdFloat'), p = document.getElementById('tdFloatPill'), r = p.getBoundingClientRect();
+      return { state: f.dataset.open, shown: !f.hidden, panel: getComputedStyle(document.getElementById('tdFloatPanel')).display, pill: getComputedStyle(p).display !== 'none' && r.width > 0, text: p.textContent, title: p.title,
+               focus: document.activeElement === p, dock: document.getElementById('tdDockFloat').getAttribute('aria-pressed'), x: Math.round(r.left), y: Math.round(r.top), exp: p.getAttribute('aria-expanded') }; });
+    let ps = await pst();
+    t('— folds the box to a 🎛 Table pill, keeps focus on it, and the 🎛 button reads not pressed', ps.state === 'min' && ps.shown && ps.panel === 'none' && ps.pill && /🎛 Table/.test(ps.text) && ps.focus && ps.dock === 'false' && ps.exp === 'false', JSON.stringify(ps));
+    await dm9.click('#tdDockCurtain'); await dm9.evaluate(() => tdSetBanner('The secret door opens')); await wait(dm9, 200);
+    ps = await pst();
+    t('the pill says what the table shows besides the fight (Curtain up, Banner), never the banner\'s words', /Curtain up/.test(ps.text) && /Banner/.test(ps.text) && !/secret door/.test(ps.text + ps.title) && /Curtain up, Banner/.test(ps.title), JSON.stringify(ps));
+    await dm9.click('#tdDockCurtain'); await dm9.evaluate(() => tdSetBanner('')); await wait(dm9, 200);
+    t('…and goes quiet again when they are cleared', !/Curtain|Banner/.test((await pst()).text));
+    await dm9.reload(); await wait(dm9, 700);
+    await dm9.evaluate(() => tdOpenWindow()); await wait(dm9, 700);
+    ps = await pst();
+    t('folded is remembered across a reload', ps.state === 'min' && ps.shown && ps.pill, JSON.stringify(ps));
+    // the pill drags; a drag doesn't open it, a plain click does
+    const p0 = await pst();
+    await dm9.mouse.move(p0.x + 20, p0.y + 12); await dm9.mouse.down(); await dm9.mouse.move(p0.x - 200, p0.y - 150, { steps: 6 }); await dm9.mouse.up(); await wait(dm9, 150);
+    ps = await pst();
+    t('the pill can be dragged aside, and the drag does not open the box', ps.state === 'min' && Math.abs(ps.x - (p0.x - 220)) < 6 && Math.abs(ps.y - (p0.y - 162)) < 6 && !!(await dm9.evaluate(() => localStorage.getItem(STORAGE_NS + 'enc_tdfloat_pos') || localStorage.getItem('enc_tdfloat_pos'))), JSON.stringify({ p0, ps }));
+    await dm9.click('#tdFloatPill'); await wait(dm9, 200);
+    ps = await pst();
+    const pf = await dm9.evaluate(() => document.getElementById('tdFloat').contains(document.activeElement) && document.activeElement.closest('.tdf-body') !== null);
+    t('a click on the pill opens the box again, focus inside it', ps.state === '1' && ps.panel === 'flex' && ps.dock === 'true' && ps.exp === 'true' && pf, JSON.stringify(ps));
+    await dm9.click('#tdFloat [data-action="tdFloatHome"]'); await dm9.click('#tdFloat [data-action="tdFloatMin"]'); await wait(dm9, 100);
+    await dm9.evaluate(() => document.activeElement && document.activeElement.blur());
+    await dm9.keyboard.press('t'); await wait(dm9, 150);
+    t('T opens a folded box', (await pst()).state === '1');
     // high contrast on the DM's own screen
     await dm9.evaluate(() => toggleMoreMenu()); await wait(dm9, 100);
     t('More ▸ High Contrast starts Off', /High Contrast: Off/.test(await dm9.locator('#contrastToggleBtn').innerText()));
