@@ -813,6 +813,25 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     await dm7.evaluate(() => { const w = cbs.find(x => x.name === 'Wolf'); w.currentHP = 5; w.dead = false; render(); save(); }); await wait(dm7, 250);
     t('healed back up (or undone), the picture is itself again', !/dfx/.test(await rowCls('Wolf')), await rowCls('Wolf'));
 
+    // Your own cards (v1.131): the final look, no animation, never the party
+    const AV7 = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+    await hit('Wolf', 20); await wait(dm7, 200);
+    const card = (n) => dm7.evaluate((n) => { const c = cbs.find(x => x.name === n); const el = document.querySelector('.cb[data-id="' + c.id + '"]');
+      return el ? { card: el.classList.contains('dfx-card'), name: (el.querySelector('.cb-name') || {}).className || '', pic: !!el.querySelector('.cb-dfx.dfx-' + _tdS().defeatFx + ' .cb-avatar'),
+        mark: !!el.querySelector('.cb-dfx .tdd-dfx-mark'), anim: el.querySelector('.cb-dfx .tdd-dfx-mark') ? getComputedStyle(el.querySelector('.cb-dfx .tdd-dfx-mark')).animationName : 'none' } : null; }, n);
+    let cd = await card('Wolf');
+    t('your card: a defeated monster with no picture gets the mark on its name', cd.card && /cb-name-dfx dfx-paw/.test(cd.name) && !cd.mark, JSON.stringify(cd));
+    await dm7.evaluate((av) => { const c = cbs.find(x => x.name === 'Wolf'); c.avatar = av; render(); }, AV7); await wait(dm7, 100);
+    cd = await card('Wolf');
+    t('…one with a picture gets it on the picture instead, without animation', cd.pic && cd.mark && !/cb-name-dfx/.test(cd.name) && cd.anim === 'none', JSON.stringify(cd));
+    await dm7.evaluate(() => tdSetSetting('dfxCards', false)); await wait(dm7, 100);
+    cd = await card('Wolf');
+    t('unticking Your cards too leaves your cards as they were', !cd.card && !cd.mark && !/cb-name-dfx/.test(cd.name), JSON.stringify(cd));
+    await dm7.evaluate(() => tdSetSetting('dfxCards', true)); await wait(dm7, 100);
+    cd = await card('Lyra');
+    t('the party\'s cards never get it', !cd.card && !cd.mark && !/cb-name-dfx/.test(cd.name), JSON.stringify(cd));
+    await dm7.evaluate(() => { const c = cbs.find(x => x.name === 'Wolf'); delete c.avatar; c.currentHP = 11; c.dead = false; render(); save(); }); await wait(dm7, 200);
+
     // A boss falls: "Defeated!" across the display
     await wait(dm7, 3600);                     // the bandit captain's moment (a boss by its death saves) is over
     await dm7.evaluate(() => { window.__sent = []; });
