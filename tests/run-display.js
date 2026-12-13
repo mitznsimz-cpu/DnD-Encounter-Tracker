@@ -812,6 +812,45 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     await disp7.emulateMedia({ reducedMotion: 'no-preference' });
     await dm7.evaluate(() => { const w = cbs.find(x => x.name === 'Wolf'); w.currentHP = 5; w.dead = false; render(); save(); }); await wait(dm7, 250);
     t('healed back up (or undone), the picture is itself again', !/dfx/.test(await rowCls('Wolf')), await rowCls('Wolf'));
+
+    // A boss falls: "Defeated!" across the display
+    await wait(dm7, 3600);                     // the bandit captain's moment (a boss by its death saves) is over
+    await dm7.evaluate(() => { window.__sent = []; });
+    await dm7.evaluate(({ MK }) => { const mk = eval(MK);
+      cbs.push(mk({ name: 'Adult Red Dragon', initiative: 21, maxHP: 256, currentHP: 256, legendaryMax: 3, td: { alias: 'Great wyrm' } }));
+      cbs.push(mk({ name: 'Ogre', initiative: 8, maxHP: 59, currentHP: 59 }));
+      cbs.forEach(c => ensureCbDefaults(c)); sortInit(true); render(); save(); }, { MK }); await wait(dm7, 250);
+    const sentText = () => dm7.evaluate(() => JSON.stringify(__sent));
+    t('nothing about a boss is sent before it falls', !/"fell"|"boss"/.test(await sentText()) && (await sentText()).length > 2, (await sentText()).slice(0, 300));
+    const fellUp = () => disp7.evaluate(() => { const el = document.getElementById('tddFell'); return { up: !el.hidden && el.classList.contains('on'), text: el.textContent, cls: (el.querySelector('.tdd-fell-pic') || {}).className || '' }; });
+    await hit('Adult Red Dragon', 300); await wait(dm7, 300);
+    let fu = await fellUp();
+    t('a monster with legendary actions falls: "Defeated!" across the display, under its alias', fu.up && /Great wyrm/.test(fu.text) && /Defeated!/.test(fu.text) && !/Red Dragon/.test(fu.text), JSON.stringify(fu));
+    t('…its picture takes the chosen effect (Paw stamp)', /dfx-paw/.test(fu.cls) && /dfx-go/.test(fu.cls), fu.cls);
+    t('…and the real name is never sent', !/Adult Red Dragon/.test(await sentText()));
+    await wait(dm7, 3800);
+    t('it goes after a few seconds, and leaves the summary', !(await fellUp()).up && !(await dm7.evaluate(() => __sent.filter(m => m.k === 'state').at(-1).s.fell)));
+    await hit('Ogre', 99); await wait(dm7, 300);
+    t('an ordinary monster gets no big moment', !(await fellUp()).up);
+    await dm7.evaluate(() => { const o = cbs.find(x => x.name === 'Ogre'); o.currentHP = 59; o.dead = false; render(); save(); tdOpenPop(o.id, document.querySelector('.td-chip[data-id="' + o.id + '"]')); }); await wait(dm7, 200);
+    t('the card\'s 📺 chip offers 👑 Mark as a boss', /Mark as a boss/.test(await dm7.locator('#tdPop').innerText()));
+    await dm7.evaluate(() => document.querySelector('#tdPop [data-action="tdBossOn"]').click()); await wait(dm7, 200);
+    t('…and then shows it marked', /Boss: a big moment/.test(await dm7.locator('#tdPop').innerText()));
+    await dm7.evaluate(() => tdClosePop());
+    await hit('Ogre', 99); await wait(dm7, 300);
+    t('a monster marked as a boss on its card gets the moment', (await fellUp()).up && /Ogre/.test((await fellUp()).text));
+    t('a monster given death saves (☠ DS) counts as a boss without marking', await dm7.evaluate(() => _tdIsBoss(cbs.find(x => x.name === 'Bandit Captain')) && !_tdIsBoss(cbs.find(x => x.name === 'Wolf'))));
+    await wait(dm7, 3800);
+    await dm7.evaluate(() => { const o = cbs.find(x => x.name === 'Ogre'); o.currentHP = 59; o.dead = false; render(); save(); tdSetSetting('bossFx', false); }); await wait(dm7, 300);
+    await hit('Ogre', 99); await wait(dm7, 300);
+    t('with the big moment unticked, bosses fall like the rest', !(await fellUp()).up && /dfx-paw/.test(await rowCls('Ogre')));
+    await dm7.evaluate(() => { const o = cbs.find(x => x.name === 'Ogre'); o.currentHP = 59; o.dead = false; render(); save(); tdSetSetting('bossFx', true); tdEdit(o.id, { off: true }); }); await wait(dm7, 300);
+    await hit('Ogre', 99); await wait(dm7, 300);
+    t('a hidden boss gets no moment', !(await fellUp()).up);
+    await dm7.evaluate(() => { const o = cbs.find(x => x.name === 'Ogre'); o.currentHP = 59; o.dead = false; tdEdit(o.id, { off: false }); render(); save(); }); await wait(dm7, 300);
+    await hit('Ogre', 99); await wait(dm7, 150);
+    await disp7.reload(); await disp7.waitForFunction(() => typeof _tdd !== 'undefined' && _tdd && _tdd.got, null, { timeout: 8000 }).catch(() => {}); await wait(disp7, 300);
+    t('a display that connects during the moment doesn\'t play it', !(await fellUp()).up);
     t('no page errors', e7.length === 0, e7.join(' | '));
     await c7.close();
   }

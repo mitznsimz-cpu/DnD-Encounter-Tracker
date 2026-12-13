@@ -651,11 +651,13 @@ t('saving throws read both key styles (strength_save, str_save)', /function mons
 t('reminders: bonus actions and reactions, cache kept out of saved state', /kind:'bonus', label:/.test(html) && /kind:'reaction', label:/.test(html) && /const _combatTagsCache = new WeakMap\(\);/.test(html) && !/c\._combatTags = /.test(html));
 
 // ── v1.129: defeated foes, and death saves decide for monsters that make them.
-t('defeated foes: Plain by default, four effects, never the party', /defeatFx: \['plain', 'fade', 'blood', 'skull', 'paw'\]/.test(html) && /defeatFx: 'plain' \};/.test(html) &&
+t('defeated foes: Plain by default, four effects, never the party', /defeatFx: \['plain', 'fade', 'blood', 'skull', 'paw'\]/.test(html) && /defeatFx: 'plain', bossFx: true \};/.test(html) &&
   /const dfx = r\.dead && kind !== 'party' && TD_DEFEAT_FX\.includes\(look\.dfx\)/.test(html));
 t('defeated foes: played only on the change from alive, and each fallen horde member flashes its dot', /if \(st\.dead && !was\.dead\) \{ el\.classList\.remove\('dfx-go'\);/.test(html) &&
   /if \(p === 'd' && was\.pips\[i\] !== 'd' && dots\[i\]\)/.test(html));
 t('defeated foes: Hide defeated keeps a fallen monster a moment for the effect', /if \(hideDead && c\.dead && i !== active && !_tdJustFell\(c, S\)\) return;/.test(html) && /const TD_DEFEAT_HOLD = 1800;/.test(html));
+t('boss moment: legendary actions or death saves, or marked on the card; nothing sent until it falls', /return \+c\.legendaryMax > 0 \|\| !!c\.deathSavesEnabled;/.test(html) &&
+  /data-action="tdBossOn"/.test(html) && /const fell = _tdFell\(S, /.test(html) && /if \(!t \|\| t === 1 \|\| c\.absent \|\| _tdOff\(c\) \|\| !_tdIsBoss\(c\)\) return;/.test(html));
 t('death saves: a monster making them is Down at 0 HP until the last fails, on the display and when HP is set', /if \(!c\.dead && c\.deathSavesEnabled && max > 0 && cur <= 0\) return \{ s: 'down'/.test(html) &&
   /if\(c\.currentHP===0&&c\.type!=='player'&&!c\.deathSavesEnabled\) c\.dead=true;/.test(html));
 
