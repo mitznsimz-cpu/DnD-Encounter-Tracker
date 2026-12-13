@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.133 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.134 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -82,6 +82,39 @@
   --accent2:       var(--amber);       /* secondary accent line */
   --accent2-text:  var(--amber2);      /* secondary accent text */
 }
+/* High contrast (More menu, v1.134): plain, strong colours and firmer lines on
+   the DM's own screen, for a bright room or weaker eyesight. Night: white on
+   black, yellow accent. Day: black on white, deep blue accent. It re-points
+   the palette tokens, so it wins over the accent swatches while it's on. */
+:root[data-contrast="high"]:not([data-theme="light"]){
+  --bg:#000;--bg2:#000;--bg3:#121212;--bg4:#1e1e1e;--bg5:#2a2a2a;--border:#9a9a9a;--border2:#fff;
+  --text:#fff;--text2:#fff;--text3:#e8e8e8;
+  --gold:#ffd400;--gold2:#ffe14d;--gold-dim:#5a4a00;--gold-d:#3a3000;--amber:#ffb020;--amber2:#ffc04d;
+  --red:#ff5a5a;--red2:#ff7070;--green:#3fbf3f;--green2:#7dff7d;--blue:#6fb0ff;--blue2:#8cc8ff;
+  --purple:#d090ff;--purple2:#e0b0ff;--teal:#3fd6d6;--teal2:#6fe6e6;--teal-bright:#7ff4f4;
+  --hp-high:#3fd13f;--hp-mid:#ffb020;--hp-low:#ff4d4d;--hp-dead:#555;--shadow:rgba(0,0,0,.9);--on-accent:#000;
+}
+:root[data-contrast="high"][data-theme="light"]{
+  --bg:#fff;--bg2:#fff;--bg3:#f0f0f0;--bg4:#e2e2e2;--bg5:#d0d0d0;--border:#555;--border2:#000;
+  --text:#000;--text2:#000;--text3:#222;
+  --gold:#0038a8;--gold2:#002a80;--gold-dim:#0038a8;--gold-d:#dce6ff;--amber:#7a3c00;--amber2:#7a3c00;
+  --red:#a40000;--red2:#a40000;--green:#005c00;--green2:#005c00;--blue:#003d99;--blue2:#003d99;
+  --purple:#5a1a8c;--purple2:#5a1a8c;--teal:#005f5f;--teal2:#005f5f;--teal-bright:#005f5f;
+  --hp-high:#0a7d0a;--hp-mid:#b06000;--hp-low:#b00000;--hp-dead:#999;--shadow:rgba(0,0,0,.35);--on-accent:#fff;
+}
+:root[data-contrast="high"] .cb{border-color:var(--border2)}
+/* Colours that were written in directly (badges, the header counts, condition
+   tags) give way to plain ones: words do the work, as on the table display. */
+:root[data-contrast="high"] .type-b{background:transparent!important;border-width:1.5px!important}
+:root[data-contrast="high"] .type-b.player{color:var(--blue2)!important;border-color:var(--blue2)!important}
+:root[data-contrast="high"] .type-b.monster{color:var(--red2)!important;border-color:var(--red2)!important}
+:root[data-contrast="high"] .type-b.npc{color:var(--purple2)!important;border-color:var(--purple2)!important}
+:root[data-contrast="high"] .type-b.other{color:var(--teal2)!important;border-color:var(--teal2)!important}
+:root[data-contrast="high"] .hpill,:root[data-contrast="high"] .hpill span{color:var(--text)!important}
+:root[data-contrast="high"] .hpill{border-color:var(--border2)!important}
+:root[data-contrast="high"] .cond-tag{background:var(--bg)!important;color:var(--text)!important;border:1px solid var(--border2)!important}
+:root[data-contrast="high"] .cb.dead{opacity:.72}
+:root[data-contrast="high"] .cb.dead.dfx-card{opacity:.8}
 /* Legibility mode (More > Appearance): swap to system sans for higher legibility.
    No web-font dependency; always available. Re-points the role tokens only. */
 html[data-font="legible"] {
@@ -2096,6 +2129,39 @@ html:not(.td-on) .td-only{display:none!important}
 .td-pop-btn:hover,.td-pop-btn:focus-visible{border-color:var(--accent);color:var(--accent-bright)}
 .td-pop-more{color:var(--text2);border-style:dashed}
 .qnotes-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-bright);background:var(--bg4)}
+/* v1.134: floating table controls (built like the quick notes box) */
+.tdf{position:fixed;right:16px;bottom:calc(16px + var(--bulkbar-h,0px));z-index:451;font-size:13px}
+.tdf[data-dragged="1"]{right:auto;bottom:auto}
+.tdf-panel{width:340px;max-width:calc(100vw - 32px);background:var(--bg2);border:1px solid var(--border2);border-radius:10px;box-shadow:0 10px 30px var(--shadow);display:flex;flex-direction:column;max-height:calc(100vh - 32px)}
+.tdf-bar{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;border-bottom:1px solid var(--border);cursor:grab;user-select:none;touch-action:none}
+.tdf-bar.dragging{cursor:grabbing}
+.tdf-title{flex:1;font-size:13px;color:var(--gold);font-weight:600}
+.tdf-body{display:flex;flex-direction:column;gap:10px;padding:10px;overflow-y:auto;min-height:0}
+.tdf-row{display:flex;gap:6px}
+.tdf-row .td-tog{flex:1;font-size:12px;padding:5px 8px}
+.tdf-sec{display:flex;flex-direction:column;gap:5px}
+.tdf-lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text3)}
+.tdf-sec .td-seg button{font-size:11px;padding:4px 8px}
+.tdf-banner{display:flex;gap:6px}
+.tdf-banner .td-in{flex:1;min-width:0;font-size:13px}
+.tdf-banner .btn-ghost{font-size:12px;padding:0 10px}
+.tdf-spots{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tdf-spot{width:62px;height:35px;border-radius:5px;border:2px solid var(--border2);background:#000 center/cover no-repeat;color:#fff;cursor:pointer;font-size:12px}
+.tdf-spot:hover,.tdf-spot:focus-visible{border-color:var(--accent)}
+.tdf-spot.on{border-color:var(--accent-bright);box-shadow:0 0 0 2px var(--accent)}
+.tdf-spot-clear{font-size:12px;padding:4px 10px}
+.tdf-none{font-size:12px;color:var(--text3)}
+.tdf-list{display:flex;flex-direction:column;gap:3px;max-height:260px;overflow-y:auto}
+.tdf-cr{display:flex;align-items:center;gap:6px;padding:3px 4px 3px 6px;border-radius:6px;border:1px solid transparent}
+.tdf-cr.cur{border-color:var(--accent);background:var(--bg3)}
+.tdf-cr.off .tdf-nm,.tdf-cr.dead .tdf-nm{color:var(--text3)}
+.tdf-cr.dead .tdf-nm{text-decoration:line-through}
+.tdf-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;color:var(--text)}
+.tdf-sees{display:block;font-size:11px;color:var(--text3);overflow:hidden;text-overflow:ellipsis}
+.tdf-bs{display:flex;gap:3px;flex-shrink:0}
+.tdf-b{font-size:11px;padding:2px 6px;min-width:28px;border-radius:5px;border:1px solid var(--border2);background:var(--bg3);color:var(--text2);cursor:pointer}
+.tdf-b[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-bright);background:var(--bg4)}
+.tdf-b:hover,.tdf-b:focus-visible{border-color:var(--accent)}
 
 /* ── TABLE DISPLAY WINDOW (v1.121, dev preview) ───────────────────────────
    The second window shows nothing of the tracker: only #tdRoot. Sizes are in
@@ -2379,7 +2445,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.133</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.134</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2447,6 +2513,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
         <button class="more-menu-item" data-action="mToggleTimer" id="timerToggleBtn">⏱ Turn Timer: Off</button>
         <div class="more-menu-sep"></div>
         <button class="more-menu-item" data-action="mToggleFont" id="fontToggleBtn">🅰 Legible Font: Off</button>
+        <button class="more-menu-item" data-action="mToggleContrast" id="contrastToggleBtn" title="Plain, strong colours and firmer lines on your screen">◐ High Contrast: Off</button>
         <button class="more-menu-item" data-action="mDfx" id="mDfxItem" title="How a defeated monster's card looks on your screen">☠ Defeated monsters: Plain</button>
         <button class="more-menu-item" data-action="mToggleShopLinks" id="shopLinksBtn" title="The quiet “Looking for a mini?” line at the foot of Monster DB stat blocks">🛒 Mini Shop Links: On</button>
         <div class="more-menu-sep"></div>
@@ -2469,6 +2536,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
         <button class="td-dock-btn" data-action="tdPanel" title="Table display settings">📺 <span id="tdDockState">Live</span></button>
         <button class="td-dock-btn" id="tdDockHold" data-action="tdHold" aria-pressed="false">⏸</button>
         <button class="td-dock-btn" id="tdDockCurtain" data-action="tdCurtain" aria-pressed="false">🎭</button>
+        <button class="td-dock-btn" id="tdDockFloat" data-action="tdFloatToggle" aria-pressed="false" title="Table controls: a floating box for changes mid-fight (T)">🎛</button>
         <button class="td-dock-btn" id="tdDockSpot" data-action="tdSpotDock" aria-pressed="false" hidden>✨</button>
         <button class="td-dock-btn" id="tdDockBanner" data-action="tdBannerClear" hidden>📣 Clear</button>
       </div>
@@ -2786,7 +2854,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.133</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.134</p>
   </div>
   <div class="help-body">
 
@@ -2947,6 +3015,29 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     <div class="qnotes-entry">
       <input type="text" class="qnotes-in" id="qnotesIn" maxlength="500" autocomplete="off" placeholder="Add a note… (Enter)" aria-label="Add a quick note to the combat log" data-on-key="qnKey">
       <button class="btn-ghost qnotes-add" data-action="qnAdd">Add</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── TABLE CONTROLS FLOATER (v1.134) ─────────────────────────── -->
+<div class="tdf td-only" id="tdFloat" data-open="0" hidden>
+  <div class="tdf-panel" role="region" aria-label="Table controls">
+    <div class="tdf-bar" id="tdFloatBar">
+      <span class="tdf-title">📺 Table controls</span>
+      <button class="qnotes-btn" data-action="tdPanel" title="All Table Display settings" aria-label="Open all Table Display settings">⚙</button>
+      <button class="qnotes-btn" data-action="tdFloatHome" title="Back to the corner" aria-label="Move table controls back to the corner">⌂</button>
+      <button class="qnotes-btn" data-action="tdFloatClose" title="Close (T)" aria-label="Close table controls">✕</button>
+    </div>
+    <div class="tdf-body">
+      <div class="tdf-row" id="tdfToggles"></div>
+      <div class="tdf-sec"><span class="tdf-lbl">Monster health</span><div id="tdfHealth"></div></div>
+      <div class="tdf-banner">
+        <input type="text" class="td-in" id="tdfBannerIn" maxlength="140" autocomplete="off" placeholder="Banner for the table… (Enter)" aria-label="Banner text for the table display" data-on-key="tdfBannerKey">
+        <button class="btn-ghost" data-action="tdfBannerShow">Show</button>
+        <button class="btn-ghost" id="tdfBannerClear" data-action="tdBannerClear" hidden>Clear</button>
+      </div>
+      <div class="tdf-sec"><span class="tdf-lbl">Spotlight</span><div class="tdf-spots" id="tdfSpots"></div></div>
+      <div class="tdf-sec"><span class="tdf-lbl">On the table now</span><div class="tdf-list" id="tdfList"></div></div>
     </div>
   </div>
 </div>
@@ -7991,6 +8082,7 @@ const FIELD_ACTIONS = {
   tdSpotCap:         (el) => tdSpotEdit(el.dataset.id, { cap: el.value }),
   sbFollowCheck:     (el) => { if (el.checked !== sbFollow) toggleSbFollow(); },
   tdBannerKey:       _enter((el) => tdSetBanner(el.value)),
+  tdfBannerKey:      (el, e) => { if (e.key === 'Enter') { e.preventDefault(); tdSetBanner(el.value); el.value = ''; } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); el.blur(); } },
   // Roll Initiative entry list (v1.120)
   initRowInput:      (el) => initRowInput(el),
   initRowKey:        (el, e) => initRowKey(el, e),
@@ -8394,6 +8486,7 @@ const TOOLBAR_ACTIONS = {
   tdCurtain:       () => tdToggleCurtain(),
   tdBannerClear:   () => tdSetBanner(''),
   tdSpotDock:      (el) => { if (_tdSpot) tdSpotClear(); else tdOpenPop('spot', el); },
+  tdFloatToggle:   () => tdFloatToggle(),
   mAbout:          () => { closeMoreMenu(); openAbout(); },
   mInitMode:       () => { toggleInitRollMode(); closeMoreMenu(); },
   mSbMode:         () => { closeMoreMenu(); openSbModeChooser(); },
@@ -8406,6 +8499,7 @@ const TOOLBAR_ACTIONS = {
   mLoadParser:     () => { loadFromParser(); closeMoreMenu(); },
   mToggleTimer:    () => { toggleTimerSetting(); closeMoreMenu(); },
   mToggleFont:     () => { toggleLegibleFont(); },
+  mToggleContrast: () => { toggleHighContrast(); },
   mToggleShopLinks:() => { toggleShopLinks(); },
   setAccent:       (el) => setAccent(el.dataset.accent),
 };
@@ -8501,6 +8595,11 @@ const TD_ACTIONS = {
   tdSpotDel:     (el) => tdSpotDel(el.dataset.id),
   tdSpotMore:    () => { tdClosePop(); tdOpenPanel('spot'); },
   tdSecsAll:     () => tdSecsAll(),
+  // v1.134: the floating table controls
+  tdPanel:       () => tdOpenPanel(),
+  tdFloatClose:  () => tdFloatSet(false),
+  tdFloatHome:   () => { resetPopPos(document.getElementById('tdFloat'), 'enc_tdfloat_pos'); },
+  tdfBannerShow: () => { const i = document.getElementById('tdfBannerIn'); if (i) { tdSetBanner(i.value); i.value = ''; } },
   tdBossOn:      (el) => tdEdit(+el.dataset.id, { boss: 'on' }),
   tdBossOff:     (el) => tdEdit(+el.dataset.id, { boss: 'off' }),
 };
@@ -8565,6 +8664,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (document.getElementById('tdModal').classList.contains('on')) _tdSaveSecs();
   }));
   wireDispatcher(document.getElementById('tdPop'),   TD_ACTIONS);
+  wireDispatcher(document.getElementById('tdFloat'), TD_ACTIONS);
+  initTdFloat();
   document.getElementById('tdModal').addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); tdClosePanel(); }
   });
@@ -10383,7 +10484,7 @@ function _tdSyncDock() {
   const d = document.getElementById('tdDock');
   if (!d) return;
   d.hidden = !(TD_ENABLED && _tdLive);
-  if (d.hidden) return;
+  if (d.hidden) { const f = document.getElementById('tdFloat'); if (f) f.hidden = true; return; }
   const n = _tdDisplays.size;
   d.classList.toggle('live', n > 0);
   document.getElementById('tdDockState').textContent = n ? 'Live' : 'Closed';
@@ -10395,6 +10496,9 @@ function _tdSyncDock() {
       _tdHold ? 'Held: the table display is frozen. Click to send the changes.' : 'Hold: freeze the table display while you fix something');
   set('tdDockCurtain', _tdCurtain, _tdCurtain ? '🎭 Curtain up' : '🎭',
       _tdCurtain ? 'The table display shows the curtain. Click to show the fight.' : 'Curtain: cover the table display with a Prepare for battle screen');
+  const fb = document.getElementById('tdDockFloat');
+  fb.setAttribute('aria-pressed', _tdFloatOpen() ? 'true' : 'false');
+  _tdRenderFloat();
   const sb = document.getElementById('tdDockSpot');
   sb.hidden = !(_tdSpot || encSpots.length);
   sb.textContent = _tdSpot ? '✨ Clear' : '✨';
@@ -11192,6 +11296,84 @@ function _tdRenderPop() {
   pop.innerHTML = `<h4>📺 ${escapeHtml(c.name)}</h4><p class="td-pop-sees">Players see: <b>${escapeHtml(sees)}</b></p>${b}`;
 }
 
+// ── Floating table controls (v1.134) ─────────────────────────────────────
+// The changes a DM makes most during a fight, in a small box that floats over
+// the tracker like the quick notes: Curtain and Hold, monster health, the
+// banner, this encounter's spotlight pictures, and every creature on the table
+// with one-tap show/hide, name, picture and AC. No overlay, so the tracker
+// keeps working underneath. Opened from the toolbar's 🎛 or with T; position
+// and open/closed are remembered. Shown only while this window drives a display.
+function _tdFloatOpen() { const f = document.getElementById('tdFloat'); return !!f && f.dataset.open === '1'; }
+function tdFloatSet(open) {
+  const f = document.getElementById('tdFloat');
+  if (!f) return;
+  f.dataset.open = open ? '1' : '0';
+  try { localStorage.setItem('enc_tdfloat_open', open ? '1' : '0'); } catch (e) {}
+  _tdSyncDock();
+  if (open) { _tdFloatKeepOnScreen(); const b = f.querySelector('.tdf-body button'); if (b) setTimeout(() => b.focus(), 0); }
+}
+function tdFloatToggle() { tdFloatSet(!_tdFloatOpen()); }
+function _tdFloatKeepOnScreen() {
+  const f = document.getElementById('tdFloat');
+  if (!f || f.dataset.dragged !== '1') return;
+  const r = f.getBoundingClientRect(), M = 8;
+  const left = Math.min(Math.max(r.left, M), Math.max(M, window.innerWidth - r.width - M));
+  const top = Math.min(Math.max(r.top, M), Math.max(M, window.innerHeight - r.height - M));
+  f.style.left = Math.round(left) + 'px'; f.style.top = Math.round(top) + 'px';
+}
+function initTdFloat() {
+  const f = document.getElementById('tdFloat');
+  if (!f || !TD_ENABLED) return;
+  try { f.dataset.open = localStorage.getItem('enc_tdfloat_open') === '1' ? '1' : '0'; } catch (e) {}
+  makeDraggable(f, document.getElementById('tdFloatBar'), { storeKey: 'enc_tdfloat_pos', afterMove: _tdFloatKeepOnScreen });
+  if (window.innerWidth >= DRAG_MIN_VW) {
+    try { const pos = JSON.parse(localStorage.getItem('enc_tdfloat_pos') || 'null'); if (pos && typeof pos.left === 'number') _applyPopPos(f, pos); } catch (e) {}
+  }
+}
+function _tdRenderFloat() {
+  const f = document.getElementById('tdFloat');
+  if (!f) return;
+  f.hidden = !(TD_ENABLED && _tdLive && _tdFloatOpen());
+  if (f.hidden) return;
+  const S = _tdS();
+  // Keep focus on the control being used: the box is refreshed after each change.
+  const ae = document.activeElement;
+  const keep = ae && f.contains(ae) && ae.id !== 'tdfBannerIn' ? { act: ae.dataset.action, id: ae.dataset.id, set: ae.dataset.set, val: ae.dataset.val } : null;
+  document.getElementById('tdfToggles').innerHTML =
+    `<button type="button" class="td-tog" data-action="tdCurtain" aria-pressed="${_tdCurtain}">${_tdCurtain ? '🎭 Curtain up' : '🎭 Curtain'}</button>` +
+    `<button type="button" class="td-tog" data-action="tdHold" aria-pressed="${_tdHold}">${_tdHold ? '⏸ Held' : '⏸ Hold'}</button>`;
+  document.getElementById('tdfHealth').innerHTML = _tdSegHTML('foes', [['hidden', 'Hidden'], ['status', 'Status'], ['damage', 'Damage'], ['exact', 'Exact']]);
+  document.getElementById('tdfBannerClear').hidden = !_tdBanner;
+  const bi = document.getElementById('tdfBannerIn');
+  if (bi) bi.placeholder = _tdBanner ? 'Showing: ' + _tdBanner : 'Banner for the table\u2026 (Enter)';
+  const spots = encSpots.map((x, i) => {
+    const uri = _tdSpotImgs.get(x.id), on = !!(_tdSpot && _tdSpot.k === 'p' && _tdSpot.id === x.id);
+    return `<button type="button" class="tdf-spot${on ? ' on' : ''}" data-action="${on ? 'tdSpotClear' : 'tdSpotShow'}" data-id="${x.id}" aria-pressed="${on}" title="${escapeHtml(on ? 'Clear: ' + _tdSpotLabel(x, i) : 'Show: ' + _tdSpotLabel(x, i))}" aria-label="${escapeHtml((on ? 'Clear the spotlight: ' : 'Spotlight: ') + _tdSpotLabel(x, i))}"${uri ? ` style="background-image:url('${escapeHtml(uri)}')"` : ''}>${uri ? '' : i + 1}</button>`;
+  }).join('');
+  document.getElementById('tdfSpots').innerHTML = (spots || '<span class="tdf-none">No pictures for this encounter. Add them in ⚙ settings.</span>') +
+    (_tdSpot ? '<button type="button" class="btn-ghost tdf-spot-clear" data-action="tdSpotClear">■ Clear</button>' : '');
+  const vis = cbs.filter(c => !c.absent && !_tdHiddenNow(c, S)), names = _tdNames(vis);
+  document.getElementById('tdfList').innerHTML = cbs.filter(c => !c.absent).map(c => {
+    const td = c.td || {}, off = _tdOff(c), wait = !off && _tdWaiting(c, S), alias = (typeof td.alias === 'string' && td.alias.trim()) || (_tdIsLair(c) ? 'Lair actions' : '');
+    const hasPic = _tdHasPicture(c), dead = c.dead || (+c.maxHP > 0 && +c.currentHP <= 0 && !c.deathSavesEnabled && c.type !== 'player');
+    const sees = off ? 'hidden' : wait ? 'waits for its turn' : (names.get(c.id) || c.name);
+    const btn = (act, label, pressed, title) => `<button type="button" class="tdf-b" data-action="${act}" data-id="${c.id}" aria-pressed="${pressed}" title="${escapeHtml(title)}">${label}</button>`;
+    let b = btn('tdVis', off ? '🚫' : '📺', !off, off ? 'Hidden from the table: click to show' : 'On the table: click to hide');
+    if (wait) b += btn('tdEarly', '⏳', false, 'Waiting for its first turn: show it now');
+    if (alias && !off) b += btn('tdName', 'Name', !!td.nameShown, td.nameShown ? 'Real name showing: click to show "' + alias + '" again' : 'Reveal the name: ' + c.name);
+    if (hasPic && !off) b += btn(td.imgHidden ? 'tdPicShow' : 'tdPicHide', 'Pic', !td.imgHidden, td.imgHidden ? 'Show the picture' : 'Hide the picture');
+    if (_tdAcAllowed(c) && !off) b += btn(td.acShown ? 'tdAcHide' : 'tdAcShow', 'AC', !!td.acShown, td.acShown ? 'Hide the AC' : 'Show the AC: ' + (c.ac | 0));
+    if (hasPic && !off) b += btn('tdSpotlight', '✨', false, 'Spotlight its picture');
+    return `<div class="tdf-cr${off ? ' off' : ''}${wait ? ' wait' : ''}${dead ? ' dead' : ''}${active >= 0 && cbs[active] === c ? ' cur' : ''}">` +
+      `<span class="tdf-nm" title="${escapeHtml(c.name)}">${escapeHtml(c.name)}${sees !== c.name ? `<span class="tdf-sees">${escapeHtml(off || wait ? sees : '\u201c' + sees + '\u201d')}</span>` : ''}</span>` +
+      `<span class="tdf-bs">${b}</span></div>`;
+  }).join('') || '<span class="tdf-none">Add combatants and they\u2019ll appear here.</span>';
+  if (keep) {
+    const el = [...f.querySelectorAll('[data-action]')].find(x => (x.dataset.action === keep.act || (keep.act && x.dataset.action && x.dataset.action.replace(/Show$|Hide$|Clear$/, '') === keep.act.replace(/Show$|Hide$|Clear$/, ''))) && x.dataset.id === keep.id && x.dataset.set === keep.set && x.dataset.val === keep.val);
+    if (el) el.focus();
+  }
+}
+
 // Quick notes: 📺 sends the next note to the table as a banner as well.
 function qnTableToggle() {
   _tdQnTable = !_tdQnTable;
@@ -11288,6 +11470,11 @@ document.addEventListener('keydown',e=>{
   if((e.key==='l'||e.key==='L') && !e.ctrlKey && !e.metaKey && !e.altKey && !document.getElementById('sbpanel').classList.contains('on')) {
     e.preventDefault();
     qnFocus();
+  }
+  // T — the floating table controls, while a table display is open (v1.134).
+  if((e.key==='t'||e.key==='T') && !e.ctrlKey && !e.metaKey && !e.altKey && TD_ENABLED && _tdLive && !document.getElementById('sbpanel').classList.contains('on')) {
+    e.preventDefault();
+    tdFloatToggle();
   }
   // Space — pause/resume timer (only when timer active and no input focused)
   if(e.key===' ' && timerEnabled && timerInterval !== null) {
@@ -11435,6 +11622,24 @@ function toggleLegibleFont() {
   tdSchedule();
 }
 
+// High contrast for the DM's own screen (v1.134). Like Legible Font, it leaves
+// the menu open so you can compare on and off. The table display has its own.
+function toggleHighContrast() {
+  const html = document.documentElement;
+  const on = html.getAttribute('data-contrast') !== 'high';
+  if (on) html.setAttribute('data-contrast', 'high'); else html.removeAttribute('data-contrast');
+  _syncContrastBtn();
+  try { localStorage.setItem('enc_contrast', on ? 'high' : 'off'); } catch(e){}
+}
+function _syncContrastBtn() {
+  const btn = document.getElementById('contrastToggleBtn');
+  if (btn) btn.textContent = '\u25d0 High Contrast: ' + (document.documentElement.getAttribute('data-contrast') === 'high' ? 'On' : 'Off');
+}
+function loadContrast() {
+  try { if (localStorage.getItem('enc_contrast') === 'high') document.documentElement.setAttribute('data-contrast', 'high'); } catch(e){}
+  _syncContrastBtn();
+}
+
 function loadFont() {
   try {
     const font = localStorage.getItem('enc_font');
@@ -11478,6 +11683,7 @@ loadState();
 loadTheme();
 loadFont();
 syncShopLinksBtn();
+loadContrast();
 loadXPRuleset();
 // ── Logo hydration (v1.40): the MitzNSimz logo is stored once here and stamped
 // into every .js-logo <img> at init, instead of being embedded 3x in the HTML
@@ -14883,10 +15089,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.133] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.134] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.133)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.133] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.134)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.134] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -18168,7 +18374,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.133</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.134</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -18674,6 +18880,16 @@ function closeGuidePanel() {
       <li>Each spotlight is noted in the combat log.</li>
     </ul>
 
+    <h3>Table controls: the floating box <span style="color:var(--gold);font-size:13px">(v1.134)</span></h3>
+    <p>The changes you make most during a fight, without opening the panel. Press <b>🎛</b> in the toolbar (or <b>T</b>) while the display is open, and a small box floats over the tracker, like the 📝 Notes box. There&rsquo;s no overlay, so the tracker keeps working underneath. Drag it by its top bar; <b>⌂</b> puts it back in the corner, <b>⚙</b> opens the full panel and <b>✕</b> (or T again) closes it. It remembers where you put it and whether it was open.</p>
+    <ul>
+      <li><b>🎭 Curtain</b> and <b>⏸ Hold</b>.</li>
+      <li><b>Monster health</b>: Hidden, Status, Damage or Exact, in one click.</li>
+      <li><b>Banner</b>: type and press Enter to show it; <b>Clear</b> takes it away.</li>
+      <li><b>Spotlight</b>: this encounter&rsquo;s pictures as thumbnails. Click one to show it, again (or ■ Clear) to take it away.</li>
+      <li><b>On the table now</b>: every creature in turn order, with what the players see under its name, and one-tap switches: <b>📺/🚫</b> show or hide, <b>⏳</b> show it now (waiting for its first turn), <b>Name</b> and <b>Pic</b> reveals, <b>AC</b>, and <b>✨</b> spotlight its picture. A lit switch is showing.</li>
+    </ul>
+
     <h3>During the fight</h3>
     <ul>
       <li><b>Live updates:</b> damage, healing, conditions, new combatants, reveals and turns all show as you make them.</li>
@@ -18731,6 +18947,7 @@ function closeGuidePanel() {
 
     <h3>Legible Font</h3>
     <p><b>☠ Defeated monsters</b> <span style="color:var(--gold)">(v1.132)</span>: in the More menu, choose how a defeated monster&rsquo;s card looks on your screen. <b>Plain</b> fades it back, as always. <b>Fade</b>, <b>Blood drip</b>, <b>Skull</b> and <b>Paw stamp</b> mark its picture too: greyed with a red line, turned red with a drip, skull and crossbones, or the gold MitzNSimz paw. A monster with no picture carries it on its lettered icon (&ldquo;G3&rdquo; for Goblin 3). The effect plays once on the card as the monster falls (<span style="color:var(--gold)">v1.133</span>; not when the page loads, and not with reduce motion), the party&rsquo;s cards never change, and healing a monster back up (or Undo) brings its card back. It&rsquo;s just for your screen; the Table Display has its own choice.</p>
+    <p><b>◐ High Contrast</b> <span style="color:var(--gold)">(v1.134)</span>: in the More menu, plain strong colours and firmer lines on your screen, for a bright room or weaker eyesight. By night it&rsquo;s white on black with a yellow accent; by day, black on white with a deep blue accent. Badges, the header counts and condition tags go plain too, since their words carry the meaning. While it&rsquo;s on it takes the place of the accent colour you chose; turn it off and your accent comes back. Like Legible Font, the menu stays open so you can compare. The Table Display has its own High contrast setting, for the players&rsquo; screen.</p>
     <p>The <b>Legible Font</b> toggle in the More menu swaps the decorative display type for a clean system sans-serif on the highest-traffic text — names, headers, menu items and badges. Useful in low light or for faster reading at a glance. Like the accent swatches, the toggle leaves the menu open so you can compare on and off instantly.</p>
 
     <h3>Device Accessibility Settings</h3>
@@ -18757,6 +18974,7 @@ function closeGuidePanel() {
     <tr><td><b>/</b></td><td>Open Monster DB and focus search field</td></tr>
     <tr><td><b>S</b></td><td>Show / hide the active combatant's stat block (if it has one) <span style="color:var(--gold)">(v1.33)</span></td></tr>
     <tr><td><b>L</b></td><td>Quick notes: open the notes box and focus it <span style="color:var(--gold)">(v1.120)</span></td></tr>
+    <tr class="td-only"><td><b>T</b></td><td>Table controls: open or close the floating box, while the Table Display is open <span style="color:var(--gold)">(v1.134)</span></td></tr>
     <tr><td><b>Esc</b></td><td>Close any open panel</td></tr>
     <tr><td><b>Enter</b></td><td>Apply damage (when field focused)</td></tr>
     <tr><td><b>H</b></td><td>Apply as healing (when field focused)</td></tr>

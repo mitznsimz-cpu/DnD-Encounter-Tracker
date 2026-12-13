@@ -935,6 +935,71 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     await c8.close();
   }
 
+  // ── v1.134: floating table controls; high contrast on the DM's screen ──
+  console.log('Floating table controls, high contrast for the DM (v1.134)');
+  {
+    const c9 = await browser.newContext({ viewport: { width: 1400, height: 900 } });
+    const e9 = []; c9.on('weberror', e => e9.push(e.error().message));
+    const dm9 = await openPair(c9);
+    await setup(dm9, SCENE);
+    t('no floater before a display is open', await dm9.evaluate(() => document.getElementById('tdFloat').hidden));
+    const disp9 = await openDisplay(c9, dm9);
+    t('…and still closed until asked for', await dm9.evaluate(() => document.getElementById('tdFloat').hidden && !document.getElementById('tdDockFloat').hidden));
+    await dm9.click('#tdDockFloat'); await wait(dm9, 150);
+    const fl = () => dm9.evaluate(() => { const f = document.getElementById('tdFloat'); return { open: !f.hidden, text: f.innerText.replace(/\s+/g, ' ') }; });
+    let f = await fl();
+    t('the toolbar\'s 🎛 opens the table controls', f.open && /Table controls/.test(f.text) && /monster health/i.test(f.text) && /on the table now/i.test(f.text), f.text.slice(0, 200));
+    t('every creature on the table is listed, with what players see', /Green Hag/.test(f.text) && /“Old woman”/.test(f.text) && /Ogre Ambusher hidden/.test(f.text), f.text);
+    const row = (n) => `#tdfList .tdf-cr:has(.tdf-nm[title="${n}"])`;
+    await dm9.click(row('Goblin 2') + ' [data-action="tdVis"]'); await wait(dm9, 250);
+    t('📺 in a row hides that creature from the table', await dm9.evaluate(() => _tdOff(cbs.find(x => x.name === 'Goblin 2'))) && /2 of 2 standing/.test(await txt(disp9)), await txt(disp9));
+    await dm9.click(row('Green Hag') + ' [data-action="tdName"]'); await wait(dm9, 250);
+    t('Name reveals the real name', /Green Hag/.test(await txt(disp9)));
+    t('…and the box stays open, with focus kept on that button', (await fl()).open && await dm9.evaluate(() => document.activeElement && document.activeElement.dataset.action === 'tdName'));
+    await dm9.click(row('Lyra') + ' [data-action="tdAcShow"]'); await wait(dm9, 250);
+    t('AC shows the AC', /AC 17/.test(await rowText(disp9, 'Lyra') || ''), await rowText(disp9, 'Lyra'));
+    await dm9.click('#tdfHealth [data-val="exact"]'); await wait(dm9, 250);
+    t('monster health switches from the box', await dm9.evaluate(() => _tdS().foes === 'exact') && /Green Hag 82 \/ 82/.test(await txt(disp9)));
+    await dm9.fill('#tdfBannerIn', 'The ceiling is coming down!'); await dm9.press('#tdfBannerIn', 'Enter'); await wait(dm9, 250);
+    t('the banner box shows a banner on Enter, and Clear appears', /The ceiling is coming down!/.test(await txt(disp9)) && await dm9.evaluate(() => !document.getElementById('tdfBannerClear').hidden));
+    await dm9.click('#tdfBannerClear'); await wait(dm9, 200);
+    t('…and clears it', !/The ceiling/.test(await txt(disp9)));
+    await dm9.click('#tdfToggles [data-action="tdCurtain"]'); await wait(dm9, 250);
+    t('🎭 Curtain from the box', await disp9.evaluate(() => !document.getElementById('tddCover').hidden) && /Curtain up/.test(await dm9.locator('#tdfToggles').innerText()));
+    await dm9.click('#tdfToggles [data-action="tdCurtain"]'); await wait(dm9, 200);
+    await dm9.evaluate(() => tdSetSetting('firstTurn', true)); await wait(dm9, 200);
+    t('a foe waiting for its first turn gets ⏳ Show it now', await dm9.locator(row('Goblin 1') + ' [data-action="tdEarly"]').count() === 1);
+    await dm9.click(row('Goblin 1') + ' [data-action="tdEarly"]'); await wait(dm9, 200);
+    t('…which brings it in', /Goblin/.test(await txt(disp9)));
+    await dm9.evaluate(() => tdSetSetting('firstTurn', false));
+    t('no spotlight pictures: the box says where to add them', /No pictures for this encounter/.test((await fl()).text));
+    // T toggles it; open/closed is remembered
+    await dm9.evaluate(() => document.activeElement && document.activeElement.blur());
+    await dm9.keyboard.press('t'); await wait(dm9, 150);
+    t('T closes the box', !(await fl()).open);
+    await dm9.keyboard.press('t'); await wait(dm9, 150);
+    t('…and opens it again', (await fl()).open);
+    await dm9.reload(); await wait(dm9, 700);
+    await dm9.evaluate(() => tdOpenWindow()); await wait(dm9, 700);
+    t('open is remembered across a reload', (await fl()).open);
+    // high contrast on the DM's own screen
+    await dm9.evaluate(() => toggleMoreMenu()); await wait(dm9, 100);
+    t('More ▸ High Contrast starts Off', /High Contrast: Off/.test(await dm9.locator('#contrastToggleBtn').innerText()));
+    await dm9.click('#contrastToggleBtn'); await wait(dm9, 500);
+    const hc = () => dm9.evaluate(() => ({ on: document.documentElement.getAttribute('data-contrast') === 'high', bg: getComputedStyle(document.body).backgroundColor, menu: document.getElementById('moreMenu').classList.contains('on'), label: document.getElementById('contrastToggleBtn').textContent }));
+    let h = await hc();
+    const isDark = await dm9.evaluate(() => document.documentElement.getAttribute('data-theme') !== 'light');
+    t('it turns on, the menu stays open to compare, and the background goes plain', h.on && h.menu && /On/.test(h.label) && h.bg === (isDark ? 'rgb(0, 0, 0)' : 'rgb(255, 255, 255)'), JSON.stringify(h));
+    await dm9.evaluate(() => toggleTheme()); await wait(dm9, 500);
+    h = await hc();
+    t('…in both Day and Night', h.on && h.bg === (isDark ? 'rgb(255, 255, 255)' : 'rgb(0, 0, 0)'), JSON.stringify(h));
+    await dm9.reload(); await wait(dm9, 600);
+    t('…remembered across a reload', (await hc()).on);
+    t('the table display keeps its own contrast setting', await dm9.evaluate(() => _tdS().contrast === false));
+    t('no page errors', e9.length === 0, e9.join(' | '));
+    await c9.close();
+  }
+
   // ── The backup route alone (no BroadcastChannel) ───────────────────────
   console.log('Direct window link only');
   {

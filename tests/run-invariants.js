@@ -666,6 +666,10 @@ t('your cards: the mark plays once as a monster falls (not on load), and renders
   /\$\{_cardFallPlaying\(c\) \? ' dfx-go' : ''\}/.test(html));
 t('table display panel: six folding sections, remembered, Creatures open to start', (html.match(/<details class="td-sec" data-sec="/g) || []).length === 6 && /return \(st && typeof st === 'object'\) \? st : \{ creatures: true \};/.test(html));
 t('display high contrast has a Day version: black on white', /html\.td-display-mode\[data-td-contrast\]\[data-theme="light"\] #tdRoot\{--bg:#fff;/.test(html));
+t('table controls floater: dev only, shown only while driving a display, T and 🎛 toggle it, position remembered', /<div class="tdf td-only" id="tdFloat" data-open="0" hidden>/.test(html) &&
+  /f\.hidden = !\(TD_ENABLED && _tdLive && _tdFloatOpen\(\)\);/.test(html) && /TD_ENABLED && _tdLive && !document\.getElementById\('sbpanel'\)/.test(html) && /storeKey: 'enc_tdfloat_pos'/.test(html));
+t('high contrast for the DM\'s screen: both themes, remembered, wins over the accent swatches', /:root\[data-contrast="high"\]:not\(\[data-theme="light"\]\)\{/.test(html) && /:root\[data-contrast="high"\]\[data-theme="light"\]\{/.test(html) &&
+  /localStorage\.setItem\('enc_contrast', on \? 'high' : 'off'\)/.test(html) && /data-action="mToggleContrast"/.test(html));
 t('death saves: a monster making them is Down at 0 HP until the last fails, on the display and when HP is set', /if \(!c\.dead && c\.deathSavesEnabled && max > 0 && cur <= 0\) return \{ s: 'down'/.test(html) &&
   /if\(c\.currentHP===0&&c\.type!=='player'&&!c\.deathSavesEnabled\) c\.dead=true;/.test(html));
 
