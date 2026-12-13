@@ -656,7 +656,7 @@ t('defeated foes: Plain by default, four effects, never the party', /defeatFx: \
 t('defeated foes: played only on the change from alive, and each fallen horde member flashes its dot', /if \(st\.dead && !was\.dead\) _tddPlayOnce\(el, 'dfx-go', TDD_DFX_PLAY\);/.test(html) &&
   /if \(p === 'd' && was\.pips\[i\] !== 'd' && dots\[i\]\)/.test(html));
 t('defeated foes: Hide defeated keeps a fallen monster a moment for the effect', /if \(hideDead && c\.dead && i !== active && !_tdJustFell\(c, S\)\) return;/.test(html) && /const TD_DEFEAT_HOLD = 1800;/.test(html));
-t('boss moment: legendary actions or death saves, or marked on the card; nothing sent until it falls', /return \+c\.legendaryMax > 0 \|\| !!c\.deathSavesEnabled;/.test(html) &&
+t('boss moment: legendary actions or death saves, or marked on the card; nothing sent until it falls', /return \+c\.legendaryMax > 0 \|\| !!c\.deathSavesEnabled;/.test(html) && /function _tdIsBoss\(c\) \{ return isBoss\(c\); \}/.test(html) &&
   /data-action="tdBossOn"/.test(html) && /const fell = _tdFell\(S, /.test(html) && /if \(!t \|\| t === 1 \|\| c\.absent \|\| _tdOff\(c\) \|\| !_tdIsBoss\(c\)\) return;/.test(html));
 t('your cards: their own choice (More ▸ Defeated monsters), never the party', /function cardDefeatFx\(c\) \{\n  if \(c && !c\.dead && _cardFellAt\) _cardFellAt\.delete\(c\.id\);[^\n]*\n  if \(!c \|\| !c\.dead \|\| c\.type === 'player' \|\| c\.type === 'npc'/.test(html) &&
   /return TD_DEFEAT_FX\.includes\(cardDfx\) \? cardDfx : '';/.test(html) && /localStorage\.getItem\('enc_dfx_cards'\)/.test(html) && /data-action="mDfx"/.test(html));
@@ -672,6 +672,8 @@ t('table controls floater: in its corner it never grows over the toolbar', /func
 t('table controls floater: — folds it to a pill that drags like the notes pill; the pill never shows banner words', /data-action="tdFloatMin"/.test(html) && /_pillDrag\(f, pill, 'enc_tdfloat_pos', _tdFloatKeepOnScreen\);/.test(html) &&
   /function _qnPillDrag\(q, pill\) \{ _pillDrag\(q, pill, 'enc_qnotes_pos', \(\) => _qnKeepOnScreen\(false\)\); \}/.test(html) && /_tdBanner && \['📢', 'Banner'\]/.test(html));
 t('table display: each defeat effect plays once (classes come off after; changed rows swap in place)', /const TDD_DFX_PLAY = 2000;/.test(html) && /if \(st\.dead && !was\.dead\) _tddPlayOnce\(el, 'dfx-go', TDD_DFX_PLAY\);/.test(html) && /if \(el\) \{ el\.replaceWith\(ne\); keep\.add\(ne\); \}/.test(html));
+t('bosses: a general mark on the creature (c.boss), 👑 on the card beside ☠ DS, never for the party; old td.boss migrates', /if \(c\.boss === true \|\| c\.boss === false\) return c\.boss;/.test(html) &&
+  /data-action="toggleBoss"/.test(html) && /if \(!c \|\| c\.type === 'player' \|\| c\.type === 'npc'/.test(html) && /if \(typeof c\.boss !== 'boolean'\) c\.boss = c\.td\.boss === 'on';/.test(html));
 t('high contrast for the DM\'s screen: both themes, remembered, wins over the accent swatches', /:root\[data-contrast="high"\]:not\(\[data-theme="light"\]\)\{/.test(html) && /:root\[data-contrast="high"\]\[data-theme="light"\]\{/.test(html) &&
   /localStorage\.setItem\('enc_contrast', on \? 'high' : 'off'\)/.test(html) && /data-action="mToggleContrast"/.test(html));
 t('death saves: a monster making them is Down at 0 HP until the last fails, on the display and when HP is set', /if \(!c\.dead && c\.deathSavesEnabled && max > 0 && cur <= 0\) return \{ s: 'down'/.test(html) &&

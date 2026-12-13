@@ -887,7 +887,8 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     await dm7.evaluate(() => { const o = cbs.find(x => x.name === 'Ogre'); o.currentHP = 59; o.dead = false; render(); save(); tdOpenPop(o.id, document.querySelector('.td-chip[data-id="' + o.id + '"]')); }); await wait(dm7, 200);
     t('the card\'s 📺 chip offers 👑 Mark as a boss', /Mark as a boss/.test(await dm7.locator('#tdPop').innerText()));
     await dm7.evaluate(() => document.querySelector('#tdPop [data-action="tdBossOn"]').click()); await wait(dm7, 200);
-    t('…and then shows it marked', /Boss: a big moment/.test(await dm7.locator('#tdPop').innerText()));
+    t('…and then shows it marked, with 👑 by the name on its card too (v1.137)', /Boss \(click to unmark\)/.test(await dm7.locator('#tdPop').innerText()) &&
+      await dm7.evaluate(() => { const o = cbs.find(x => x.name === 'Ogre'); return o.boss === true && !!document.querySelector('.cb[data-id="' + o.id + '"] .boss-badge'); }));
     await dm7.evaluate(() => tdClosePop());
     await hit('Ogre', 99); await wait(dm7, 300);
     t('a monster marked as a boss on its card gets the moment', (await fellUp()).up && /Ogre/.test((await fellUp()).text));
