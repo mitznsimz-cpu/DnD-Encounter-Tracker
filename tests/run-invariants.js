@@ -677,7 +677,9 @@ t('bosses: a general mark on the creature (c.boss), 👑 on the card beside ☠ 
 t('generator: the boss of a Boss / Boss + Minions build joins marked 👑', /const bossSlug = \(type === 'boss' \|\| type === 'boss_minions'\) && selected\[0\] \? selected\[0\]\.slug : null;/.test(html) &&
   /if \(boss\) cbs\.slice\(_hz0\)\.forEach\(c => \{ c\.boss = true; \}\);/.test(html) && /addGeneratedMonster\(slug, count, boss\)\);/.test(html));
 t('table display: 📺 brings the window forward, ⚙ opens the panel, ⏻ turns it off (and a hello doesn\'t turn it back on)', /data-action="tdFront"/.test(html) && /data-action="tdTurnOff"/.test(html) &&
-  /_tdLive = false; _tdYielded = true; _tdTurnedOff = true;/.test(html) && /\} else if \(m\.k === 'off'\) \{/.test(html));
+  /_tdLive = false; _tdYielded = true; _tdTurnedOff = why === 'closed' \? 'closed' : true;/.test(html) && /\} else if \(m\.k === 'off'\) \{/.test(html));
+t('table display: the last display window closing turns it off after a moment (a reload says hello in time)', /const TD_AUTO_OFF_MS = 3000;/.test(html) && /if \(_tdLive && !_tdDisplays\.size\) _tdAutoOffTimer = setTimeout\(\(\) => \{ if \(_tdLive && !_tdDisplays\.size\) tdTurnOff\('closed'\); \}, TD_AUTO_OFF_MS\);/.test(html) &&
+  /if \(m\.k === 'hello'\) \{\n    clearTimeout\(_tdAutoOffTimer\);/.test(html));
 t('high contrast for the DM\'s screen: both themes, remembered, wins over the accent swatches', /:root\[data-contrast="high"\]:not\(\[data-theme="light"\]\)\{/.test(html) && /:root\[data-contrast="high"\]\[data-theme="light"\]\{/.test(html) &&
   /localStorage\.setItem\('enc_contrast', on \? 'high' : 'off'\)/.test(html) && /data-action="mToggleContrast"/.test(html));
 t('death saves: a monster making them is Down at 0 HP until the last fails, on the display and when HP is set', /if \(!c\.dead && c\.deathSavesEnabled && max > 0 && cur <= 0\) return \{ s: 'down'/.test(html) &&

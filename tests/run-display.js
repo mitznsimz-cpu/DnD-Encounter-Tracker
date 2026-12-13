@@ -956,7 +956,7 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
   }
 
   // ── v1.134: floating table controls; high contrast on the DM's screen ──
-  console.log('Bring to front and turn off (v1.139)');
+  console.log('Bring to front and turn off (v1.139), off when the window closes (v1.140)');
   {
     const c10 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
     const e10 = []; c10.on('weberror', e => e10.push(e.error().message));
@@ -973,10 +973,23 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     t('…and ⏻ Off stays out of the way while the display is open', !(await dk()).off);
     await disp10.close(); await wait(dm10, 400);
     let k = await dk();
-    t('closing the display window: the toolbar says Closed and offers ⏻ Off; the chips stay for now', k.shown && k.state === 'Closed' && k.off && k.chips > 0, JSON.stringify(k));
-    const [again] = await Promise.all([c10.waitForEvent('page'), dm10.click('#tdDockFront')]);
+    t('closing the display window: for a moment the toolbar says Closed and offers ⏻ Off', k.shown && k.state === 'Closed' && k.off && k.chips > 0, JSON.stringify(k));
+    const [again0] = await Promise.all([c10.waitForEvent('page'), dm10.click('#tdDockFront')]);
+    await again0.waitForLoadState(); await wait(dm10, 3400);
+    t('📺 Closed opens the display window straight back, and it stays on', (await dk()).state === 'Live' && (await dk()).live && /Lyra/.test(await txt(again0)));
+    // v1.140: closing the last display window turns it all off by itself
+    await again0.close(); await wait(dm10, 3500);
+    k = await dk();
+    t('…left closed, the table display turns off by itself: no chips, toolbar group or table controls', !k.shown && !k.live && k.chips === 0 && !k.float, JSON.stringify(k));
+    await dm10.evaluate(() => tdOpenPanel()); await wait(dm10, 150);
+    t('…and the panel says the window was closed', /window was closed/.test(await dm10.locator('#tdStatus').innerText()));
+    const [again] = await Promise.all([c10.waitForEvent('page'), dm10.click('#tdOpenBtn')]);
     await again.waitForLoadState(); await wait(dm10, 600);
-    t('📺 Closed opens the display window again', (await dk()).state === 'Live' && /Lyra/.test(await txt(again)));
+    await dm10.evaluate(() => tdClosePanel());
+    k = await dk();
+    t('Open display window pops the chips and toolbar back in', k.live && k.shown && k.chips > 0 && k.state === 'Live' && /Lyra/.test(await txt(again)), JSON.stringify(k));
+    await again.reload(); await again.waitForFunction(() => typeof _tdd !== 'undefined' && _tdd && _tdd.got, null, { timeout: 8000 }).catch(() => {}); await wait(dm10, 3500);
+    t('a display window that only reloads carries on: it stays on', (await dk()).live && (await dk()).chips > 0 && /Lyra/.test(await txt(again)));
     await dm10.evaluate(() => { tdFloatSet(true); tdSetBanner('Rocks fall'); tdOpenPanel(); }); await wait(dm10, 200);
     t('the panel offers ⏻ Turn off while it is on', await dm10.locator('#tdOffBtn').isVisible());
     const closed = again.waitForEvent('close', { timeout: 4000 }).then(() => true).catch(() => false);
