@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.128 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.129 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -2219,6 +2219,34 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
 @keyframes tdd-spot-cap{0%{opacity:0;transform:translateY(2.5vh)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){.tdd-spot{transition:none}.tdd-spot.on .tdd-spot-img,.tdd-spot.on .tdd-spot-cap{animation:none}}
 html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border-color:#fff}
+/* v1.129: defeated foes. The final look sits on the row; .dfx-go plays the way in. */
+.tdd-row.dead.dfx{opacity:.82}
+.tdd-dfx-pic{position:relative;display:inline-flex;flex-shrink:0;border-radius:.35em;overflow:hidden}
+.tdd-dfx-mark{position:absolute;inset:0;pointer-events:none;background:center/contain no-repeat}
+.tdd-row.dfx-fade .tdd-img,.tdd-row.dfx-skull .tdd-img,.tdd-row.dfx-paw .tdd-img{filter:grayscale(1) brightness(.45)}
+.tdd-row.dfx-fade .tdd-dfx-mark{background:linear-gradient(to top right,transparent calc(50% - .1em),var(--red2) calc(50% - .1em),var(--red2) calc(50% + .1em),transparent calc(50% + .1em))}
+.tdd-row.dfx-blood .tdd-img{filter:grayscale(1) sepia(1) saturate(5) hue-rotate(-30deg) brightness(.7)}
+.tdd-row.dfx-blood .tdd-dfx-mark{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 140' preserveAspectRatio='none'%3E%3Cpath d='M0 0H112V96Q104 112 98 96Q92 128 84 98Q76 108 70 96Q62 134 54 98Q46 112 40 96Q32 124 24 98Q16 108 10 96Q5 116 0 98Z' fill='%23a32d2d'/%3E%3C/svg%3E") top/100% 125% no-repeat;opacity:.45}
+.tdd-row.dfx-skull .tdd-dfx-mark{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23f7c1c1' stroke-width='9' stroke-linecap='round'%3E%3Cline x1='14' y1='70' x2='86' y2='96'/%3E%3Cline x1='86' y1='70' x2='14' y2='96'/%3E%3C/g%3E%3Cpath d='M50 6C29 6 16 20 16 38c0 11 5 19 12 24v12h44V62c7-5 12-13 12-24C84 20 71 6 50 6z' fill='%23f7c1c1'/%3E%3Cellipse cx='37' cy='40' rx='8' ry='9' fill='%23501313'/%3E%3Cellipse cx='63' cy='40' rx='8' ry='9' fill='%23501313'/%3E%3Cpath d='M50 50l-5 9h10z' fill='%23501313'/%3E%3Cg stroke='%23501313' stroke-width='3'%3E%3Cline x1='40' y1='64' x2='40' y2='74'/%3E%3Cline x1='50' y1='64' x2='50' y2='74'/%3E%3Cline x1='60' y1='64' x2='60' y2='74'/%3E%3C/g%3E%3C/svg%3E");background-size:80%}
+.tdd-row.dfx-paw .tdd-dfx-mark{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='5' y='5' width='90' height='90' rx='14' fill='none' stroke='%23e8c766' stroke-width='6'/%3E%3Cg fill='%23e8c766'%3E%3Cellipse cx='50' cy='62' rx='19' ry='15'/%3E%3Ccircle cx='30' cy='42' r='7.5'/%3E%3Ccircle cx='43' cy='31' r='7.5'/%3E%3Ccircle cx='57' cy='31' r='7.5'/%3E%3Ccircle cx='70' cy='42' r='7.5'/%3E%3C/g%3E%3C/svg%3E");background-size:88%;transform:rotate(-12deg)}
+.tdd-row.dfx-go.dfx-fade .tdd-img,.tdd-row.dfx-go.dfx-skull .tdd-img,.tdd-row.dfx-go.dfx-paw .tdd-img{animation:tdd-dfx-grey .8s ease both}
+.tdd-row.dfx-go.dfx-fade .tdd-dfx-mark{animation:tdd-dfx-fade .9s .3s ease both}
+.tdd-row.dfx-go.dfx-blood .tdd-dfx-mark{animation:tdd-dfx-drip 1.6s cubic-bezier(.5,0,.3,1) both}
+.tdd-row.dfx-go.dfx-blood .tdd-img{animation:tdd-dfx-redden 1.6s ease both}
+.tdd-row.dfx-go.dfx-skull .tdd-dfx-mark{animation:tdd-dfx-pop .6s .2s cubic-bezier(.2,1.6,.4,1) both}
+.tdd-row.dfx-go.dfx-paw .tdd-dfx-mark{animation:tdd-dfx-stamp .5s .25s cubic-bezier(.3,1.4,.5,1) both}
+.tdd-row.dfx-go{animation:tdd-dfx-row 1.6s ease both}
+@keyframes tdd-dfx-grey{from{filter:none}to{filter:grayscale(1) brightness(.45)}}
+@keyframes tdd-dfx-fade{from{opacity:0}to{opacity:1}}
+@keyframes tdd-dfx-drip{0%{transform:translateY(-105%);opacity:1}55%{transform:none;opacity:1}100%{transform:none;opacity:.45}}
+@keyframes tdd-dfx-redden{0%,45%{filter:none}100%{filter:grayscale(1) sepia(1) saturate(5) hue-rotate(-30deg) brightness(.7)}}
+@keyframes tdd-dfx-pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes tdd-dfx-stamp{from{opacity:0;transform:scale(2.4) rotate(-30deg)}to{opacity:1;transform:rotate(-12deg)}}
+@keyframes tdd-dfx-row{0%,60%{opacity:1}100%{opacity:.82}}
+.tdd-pip.w{background:var(--hp-low)}
+.tdd-pip.flash{animation:tdd-pip-flash 1s ease both}
+@keyframes tdd-pip-flash{0%{background:var(--red2);transform:scale(1.9);box-shadow:0 0 .5em var(--red2)}100%{background:transparent;transform:none;box-shadow:none}}
+@media (prefers-reduced-motion: reduce){.tdd-row.dfx-go,.tdd-row.dfx-go .tdd-img,.tdd-row.dfx-go .tdd-dfx-mark,.tdd-pip.flash{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -2308,7 +2336,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.128</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.129</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2714,7 +2742,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.128</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.129</p>
   </div>
   <div class="help-body">
 
@@ -3383,7 +3411,8 @@ function _tddCondsHTML(list) {
 function _tddRowHTML(r, look) {
   if (!r || typeof r !== 'object') return '';
   const kind = ['party', 'foe', 'other', 'unknown'].includes(r.kind) ? r.kind : 'other';
-  const cls = 'tdd-row k-' + kind + (r.cur ? ' cur' : '') + (r.dead ? ' dead' : '');
+  const dfx = r.dead && kind !== 'party' && TD_DEFEAT_FX.includes(look.dfx) ? ' dfx dfx-' + look.dfx : '';
+  const cls = 'tdd-row k-' + kind + (r.cur ? ' cur' : '') + (r.dead ? ' dead' : '') + dfx;
   let sub = _tddCondsHTML(r.conds);
   if (r.conc) sub += '<span class="tdd-cond tdd-conc">◉ Concentrating</span>';
   if (r.ds && typeof r.ds === 'object') {
@@ -3397,15 +3426,17 @@ function _tddRowHTML(r, look) {
   if (r.group && typeof r.group === 'object') {
     const pips = Array.isArray(r.group.pips) ? r.group.pips.slice(0, 30) : [];
     hp = '<div class="tdd-hp tdd-grp"><span class="tdd-pips" aria-hidden="true">' +
-         pips.map(p => '<span class="tdd-pip ' + (p === 'b' ? 'b' : p === 'd' ? 'd' : 's') + '"></span>').join('') +
+         pips.map(p => '<span class="tdd-pip ' + (p === 'b' ? 'b' : p === 'd' ? 'd' : p === 'w' ? 'w' : 's') + '"></span>').join('') +
          '</span><span class="tdd-hp-t">' + (r.group.up | 0) + ' of ' + (r.group.n | 0) + ' standing</span></div>';
   } else {
     hp = _tddHpHTML(r.hp);
   }
   const ac = Number.isFinite(r.ac) ? '<span class="tdd-ac" aria-label="Armour Class ' + (r.ac | 0) + '">AC ' + (r.ac | 0) + '</span>' : '';
+  // A defeated foe's mark sits on its own layer, so greying the picture leaves it bright.
+  const pic = dfx ? '<span class="tdd-dfx-pic">' + _tddImgHTML(r) + '<span class="tdd-dfx-mark" aria-hidden="true"></span></span>' : _tddImgHTML(r);
   return '<div class="' + cls + '" data-row="' + escapeHtml(String(r.id || '')) + '">' +
     '<span class="tdd-mark" aria-hidden="true">▶</span>' +
-    _tddImgHTML(r) +
+    pic +
     (look.init && Number.isFinite(r.init) ? '<span class="tdd-init">' + (r.init | 0) + '</span>' : '') +
     '<div class="tdd-main"><div class="tdd-name">' + escText(r.name || '') + '</div>' +
     (sub ? '<div class="tdd-sub">' + sub + '</div>' : '') + '</div>' + ac + hp + '</div>';
@@ -3544,8 +3575,34 @@ function _tddFace(el, f) {
   el.innerHTML = key ? _tddImgHTML(img ? { img } : { ph }) : '';
 }
 
+// Defeated foes (v1.129): the row's final look comes with its HTML (so a
+// display that reconnects shows it without the effect); the effect plays only
+// when a row this display was showing alive arrives defeated, and a group's
+// dot flashes as each member falls. Never for the party.
+const TD_DEFEAT_FX = ['fade', 'blood', 'skull', 'paw'];
+function _tddDefeats(list, rows, look) {
+  const prev = _tdd.rowState, next = new Map();
+  rows.forEach(r => { if (r && r.id) next.set(String(r.id), { dead: !!r.dead, pips: r.group && Array.isArray(r.group.pips) ? r.group.pips.slice(0, 30) : null, kind: r.kind }); });
+  _tdd.rowState = next;
+  if (!prev || !TD_DEFEAT_FX.includes(look.dfx)) return;
+  const elOf = id => [...list.children].find(el => el.dataset && el.dataset.row === id);
+  next.forEach((st, id) => {
+    const was = prev.get(id);
+    if (!was || st.kind === 'party') return;
+    const el = elOf(id);
+    if (!el) return;
+    if (st.dead && !was.dead) { el.classList.remove('dfx-go'); void el.offsetWidth; el.classList.add('dfx-go'); }
+    if (st.pips && was.pips && st.pips.length === was.pips.length) {
+      const dots = el.querySelectorAll('.tdd-pip');
+      st.pips.forEach((p, i) => {
+        if (p === 'd' && was.pips[i] !== 'd' && dots[i]) { dots[i].classList.remove('flash'); void dots[i].offsetWidth; dots[i].classList.add('flash'); }
+      });
+    }
+  });
+}
+
 function _tddRows(list, rows, look) {
-  if (!rows.length) { list.innerHTML = '<div class="tdd-empty">No one on the table yet.</div>'; return; }
+  if (!rows.length) { list.innerHTML = '<div class="tdd-empty">No one on the table yet.</div>'; _tdd.rowState = new Map(); return; }
   const old = new Map();
   for (const el of list.children) if (el.dataset && el.dataset.row) old.set(el.dataset.row, el);
   const tmp = document.createElement('div');
@@ -3560,6 +3617,7 @@ function _tddRows(list, rows, look) {
   });
   next.forEach((el, i) => { if (list.children[i] !== el) list.insertBefore(el, list.children[i] || null); });
   while (list.children.length > next.length) list.removeChild(list.lastChild);
+  _tddDefeats(list, rows, look);
 }
 
 // When the list scrolls, keep the acting creature in view: on a new turn (or
@@ -7120,7 +7178,7 @@ function applyHP() {
   if (_maxChanged) logEvent('note', c.name + ' max HP set to ' + newMax + ' (was ' + _prevMax + ')');
   if (_wanted > c.maxHP) logEvent('note', c.name + ' current HP capped at ' + c.currentHP + ' by the new max');
   c.tempHP=Math.max(0,t);
-  if(c.currentHP===0&&c.type!=='player') c.dead=true;
+  if(c.currentHP===0&&c.type!=='player'&&!c.deathSavesEnabled) c.dead=true;   // death saves decide (v1.129)
   if(c.currentHP>0) c.dead=false;
   if (c.currentHP !== _prevHP) logEvent('note', c.name + ' HP set to ' + c.currentHP + '/' + c.maxHP + ' (was ' + _prevHP + ')');
   if (c.tempHP !== _prevTmp) logEvent('note', c.name + ' temp HP set to ' + c.tempHP + ' (was ' + _prevTmp + ')');
@@ -9516,11 +9574,12 @@ const TD_DEFAULTS = { party: 'exact', foes: 'status', ds: true, conc: false, hid
                       init: false, size: 0, font: 'follow', contrast: false, announce: 'animated',
                       curtainWords: true, curtainFit: 'cover', curtainTitle: '', curtainSub: '',
                       curtainMode: 'standard', curtainInterval: 10, slides: [], rulesOff: [],
-                      firstTurn: false, condTips: false, spotTime: 0 };
+                      firstTurn: false, condTips: false, spotTime: 0, defeatFx: 'plain' };
 const TD_CHOICES  = { party: ['exact', 'bar', 'hidden'], foes: ['hidden', 'status', 'damage', 'exact'],
                       hiddenAs: ['off', 'unknown'], groups: ['grouped', 'separate'],
                       font: ['follow', 'legible', 'standard'], announce: ['animated', 'simple', 'off'],
-                      curtainFit: ['cover', 'contain'], curtainMode: ['standard', 'pictures', 'rules', 'mix'] };
+                      curtainFit: ['cover', 'contain'], curtainMode: ['standard', 'pictures', 'rules', 'mix'],
+                      defeatFx: ['plain', 'fade', 'blood', 'skull', 'paw'] };
 const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast', 'curtainWords', 'firstTurn', 'condTips'];
 const TD_SPOT_TIMES = [0].concat(TD_INTERVALS);    // how long a spotlight stays up; 0 = until cleared (v1.128)
 const TD_TEXTS    = { curtainTitle: 60, curtainSub: 80 };     // the DM's own curtain words, with their length caps
@@ -9668,7 +9727,7 @@ function _tdPresentation() {
     accent: h.getAttribute('data-accent') || 'gold',
     legible: S.font === 'legible' || (S.font === 'follow' && h.getAttribute('data-font') === 'legible'),
     look: { size: S.size, contrast: S.contrast, announce: S.announce, init: S.init,
-            cwords: S.curtainWords, cfit: S.curtainFit }
+            cwords: S.curtainWords, cfit: S.curtainFit, dfx: S.defeatFx }
   };
 }
 
@@ -9819,6 +9878,8 @@ function _tdHealth(c, kind, S) {
     return h;
   }
   const mode = TD_CHOICES.foes.includes(ov) ? ov : S.foes;
+  // A monster making death saves is down, not defeated, until the last one fails (v1.129).
+  if (!c.dead && c.deathSavesEnabled && max > 0 && cur <= 0) return { s: 'down', t: c.stable ? 'Stable' : 'Down' };
   if (c.dead || (max > 0 && cur <= 0)) return { s: 'defeated', t: 'Defeated' };
   if (mode === 'hidden') return null;
   if (mode === 'status') return { s: st, t: st === 'bloodied' ? 'Bloodied' : 'Healthy' };
@@ -9877,16 +9938,17 @@ function _tdGroupRow(members, S, curId) {
   const name = _tdAliasOf(first) || first.name.replace(/\s+\d+$/, '');
   const pips = members.map(c => {
     const hp = _tdHealth(c, kind, S);
-    if (hp && (hp.s === 'defeated' || hp.s === 'dead' || hp.s === 'down')) return 'd';
+    if (hp && (hp.s === 'defeated' || hp.s === 'dead')) return 'd';
+    if (hp && hp.s === 'down') return 'w';          // making death saves (v1.129)
     return hp && hp.s === 'bloodied' ? 'b' : 's';
   });
   const r = { id: 'g' + first.id, kind, name, ini: _tdInitials(name),
-              group: { n: members.length, up: pips.filter(p => p !== 'd').length, pips } };
+              group: { n: members.length, up: pips.filter(p => p === 's' || p === 'b').length, pips } };
   if (S.init && Number.isFinite(+first.initiative)) r.init = +first.initiative;
   if (members.some(c => c.id === curId)) r.cur = true;
   const ac = _tdAcOf(first);
   if (ac != null) r.ac = ac;
-  if (!r.group.up) r.dead = true;
+  if (pips.every(p => p === 'd')) r.dead = true;
   // The members' conditions, counted: "Prone ×2 · Poisoned".
   const tally = new Map();
   members.filter(c => !c.dead).forEach(c => _tdConds(c).forEach(x => {
@@ -9945,14 +10007,39 @@ function _tdCallout() {
   return { waiting: waiting.slice(0, 20), total: players.length };
 }
 
+// When each creature was first seen defeated, so that with Hide defeated on a
+// defeat effect can still play before the row goes (v1.129). The first summary
+// marks those already down as long gone.
+let _tdDeadSeen = null;
+const TD_DEFEAT_HOLD = 1800;
+function _tdJustFell(c, S) {
+  if (S.defeatFx === 'plain' || _tdKind(c) === 'party') return false;
+  const t = _tdDeadSeen.get(c.id);
+  if (!t) return false;
+  const left = TD_DEFEAT_HOLD - (Date.now() - t);
+  if (left <= 0) return false;
+  clearTimeout(_tdJustFell.timer);
+  _tdJustFell.timer = setTimeout(tdSchedule, left + 30);
+  return true;
+}
+function _tdTrackDeaths() {
+  const first = !_tdDeadSeen;
+  if (first) _tdDeadSeen = new Map();
+  cbs.forEach(c => {
+    if (!c.dead) { _tdDeadSeen.delete(c.id); return; }
+    if (!_tdDeadSeen.has(c.id)) _tdDeadSeen.set(c.id, first ? 1 : Date.now());
+  });
+}
+
 function tdBuildSummary() {
   const S = _tdS();
+  _tdTrackDeaths();
   const call = _tdCallout();
   if (call) return { v: 1, call };
   const shown = [];
   cbs.forEach((c, i) => {
     if (c.absent) return;
-    if (hideDead && c.dead && i !== active) return;      // follows the main screen's Hide defeated
+    if (hideDead && c.dead && i !== active && !_tdJustFell(c, S)) return;      // follows the main screen's Hide defeated
     if (_tdHiddenNow(c, S)) { if (S.hiddenAs === 'unknown' && !c.dead) shown.push({ c, unknown: true }); return; }
     shown.push({ c, unknown: false });
   });
@@ -10805,6 +10892,8 @@ function _tdRenderPanel() {
   document.getElementById('tdLook').innerHTML =
     '<div class="td-field"><span class="td-lbl">Font</span>' + _tdSegHTML('font', [['follow', 'Same as this screen'], ['legible', 'Legible'], ['standard', 'Standard']]) + '</div>' +
     '<div class="td-field"><span class="td-lbl">Turn announcement</span>' + _tdSegHTML('announce', [['animated', 'Animated'], ['simple', 'Simple'], ['off', 'Off']]) + '</div>' +
+    '<div class="td-field"><span class="td-lbl">Defeated foes</span>' + _tdSegHTML('defeatFx', [['plain', 'Plain'], ['fade', 'Fade'], ['blood', 'Blood drip'], ['skull', 'Skull'], ['paw', 'Paw stamp']]) + '</div>' +
+    '<p class="td-hint">A short effect on a monster\u2019s picture as it falls, then it stays that way. Monsters only, never the party; a monster making death saves falls at its last failed save. In a group sharing a row, each fall flashes its dot and the picture changes when the last one goes.</p>' +
     _tdCheckHTML('contrast', 'High contrast (black and white, stronger borders)');
   if (keep) {
     let sel = '[data-action="' + keep.act + '"],[data-on-change="' + keep.act + '"],[data-on-input="' + keep.act + '"]';
@@ -14554,10 +14643,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.128] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.129] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.128)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.128] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.129)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.129] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -17832,7 +17921,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.128</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.129</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -18290,7 +18379,7 @@ function closeGuidePanel() {
     <table>
       <tr><th>Setting</th><th>Choices</th><th>Starts as</th></tr>
       <tr><td>Party health (players and allies)</td><td>Exact (HP and temporary HP), Bar, or Hidden. Down, Stable and Dead always show.</td><td>Exact</td></tr>
-      <tr><td>Monster health</td><td>Hidden; Status (Healthy, Bloodied, Defeated); Damage taken (&ldquo;12 damage&rdquo;); or Exact (&ldquo;47 / 59&rdquo;). Defeated always shows.</td><td>Status</td></tr>
+      <tr><td>Monster health</td><td>Hidden; Status (Healthy, Bloodied, Defeated); Damage taken (&ldquo;12 damage&rdquo;); or Exact (&ldquo;47 / 59&rdquo;). Defeated always shows. A monster you&rsquo;ve given death saves (☠ DS) shows <b>Down</b> at 0 HP, and is only defeated when its last death save fails <span style="color:var(--gold)">(v1.129)</span>.</td><td>Status</td></tr>
       <tr><td>Identical monsters</td><td>One row with a count (&ldquo;3 of 5 standing&rdquo;, with a dot for each, and their conditions counted, such as &ldquo;Prone ×2&rdquo;), or a row each with its own name, number and health. Applies to monsters sharing a roll in Grouped initiative.</td><td>One row</td></tr>
       <tr><td>Hidden creatures</td><td>Left off the display, or shown as &ldquo;???&rdquo;.</td><td>Left off</td></tr>
       <tr><td>Foes appear on their first turn <span style="color:var(--gold)">(v1.128)</span></td><td>Monsters, lair actions and other cards join the display as their turn comes in round 1, so players can&rsquo;t read the order ahead. Until then they count as hidden creatures (left off, or &ldquo;???&rdquo;). See <i>Hiding a creature</i>, below.</td><td>Off</td></tr>
@@ -18355,6 +18444,7 @@ function closeGuidePanel() {
       <li><b>On the display itself:</b> <b>+</b> and <b>&minus;</b> change the size, and <b>0</b> goes back to auto-fit. The panel follows.</li>
       <li><b>Font:</b> the same as this screen (More ▸ Legible Font), Legible, or Standard.</li>
       <li><b>Turn announcement:</b> Animated, Simple or Off. Your computer&rsquo;s reduce-motion setting is respected.</li>
+      <li><b>Defeated foes</b> <span style="color:var(--gold)">(v1.129)</span>: <b>Plain</b> (struck through, as always), or a short effect on the monster&rsquo;s picture as it falls, which then stays that way: <b>Fade</b> (greyed, with a red line across), <b>Blood drip</b> (a red curtain runs down and the picture turns red), <b>Skull</b> (skull and crossbones over it) or <b>Paw stamp</b> (the gold MitzNSimz paw thumps down). It works over initials and placeholders too. Monsters only, never the party. A monster making death saves falls at its last failed save. In a group sharing a row, each member that falls flashes its dot, and the shared picture changes when the last one goes. With Hide defeated (H) on, a fallen monster stays a moment so the effect can play. A display that reconnects shows the final look without playing it again, and healing a monster back up (or Undo) brings its picture back. With reduce motion on, the picture goes straight to its final look.</li>
       <li><b>High contrast:</b> plain black and white with heavier borders. Health and conditions are always words as well as colours, so nothing depends on colour vision.</li>
     </ul>
 

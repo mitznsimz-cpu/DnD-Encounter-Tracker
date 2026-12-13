@@ -736,6 +736,86 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     await c6.close();
   }
 
+  // ── v1.129: defeated foes ──────────────────────────────────────────────
+  console.log('Defeated foes (v1.129)');
+  {
+    const c7 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+    const e7 = []; c7.on('weberror', e => e7.push(e.error().message));
+    const dm7 = await openPair(c7);
+    await setup(dm7, [
+      { name: 'Lyra', type: 'player', initiative: 18, maxHP: 24, currentHP: 24, deathSavesEnabled: true },
+      { name: 'Orc 1', initiative: 12, maxHP: 15, currentHP: 15 },
+      { name: 'Orc 2', initiative: 12, maxHP: 15, currentHP: 15 },
+      { name: 'Orc 3', initiative: 12, maxHP: 15, currentHP: 15 },
+      { name: 'Bandit Captain', initiative: 15, maxHP: 65, currentHP: 65, deathSavesEnabled: true },
+      { name: 'Wolf', initiative: 11, maxHP: 11, currentHP: 11 }
+    ]);
+    const disp7 = await openDisplay(c7, dm7);
+    const rowCls = (n) => disp7.evaluate((n) => { const r = [...document.querySelectorAll('#tddList .tdd-row')].find(x => x.querySelector('.tdd-name').textContent === n); return r ? r.className : null; }, n);
+    const hit = (n, amt) => dm7.evaluate(([n, amt]) => { const c = cbs.find(x => x.name === n); document.getElementById('dmg_' + c.id).value = String(amt); quickDmg(c.id, false); }, [n, amt]);
+    t('Plain is the default: nothing new on the display', await dm7.evaluate(() => _tdS().defeatFx === 'plain'));
+    await hit('Wolf', 20); await wait(dm7, 250);
+    t('…a defeated wolf is struck through as before, no effect', /\bdead\b/.test(await rowCls('Wolf')) && !/dfx/.test(await rowCls('Wolf')), await rowCls('Wolf'));
+    await dm7.evaluate(() => { const w = cbs.find(x => x.name === 'Wolf'); w.currentHP = 11; w.dead = false; render(); save(); tdSetSetting('defeatFx', 'skull'); }); await wait(dm7, 250);
+    t('the choice reaches the display', (await dm7.evaluate(() => __sent.filter(m => m.k === 'state').at(-1).s.look.dfx)) === 'skull');
+    await hit('Wolf', 20); await wait(dm7, 250);
+    t('Skull: the effect plays as the wolf falls', /dfx dfx-skull/.test(await rowCls('Wolf')) && /dfx-go/.test(await rowCls('Wolf')), await rowCls('Wolf'));
+    t('…its picture greys and the skull shows over it', await disp7.evaluate(() => {
+      const r = [...document.querySelectorAll('#tddList .tdd-row')].find(x => x.querySelector('.tdd-name').textContent === 'Wolf');
+      const img = r.querySelector('.tdd-img'); return /grayscale/.test(getComputedStyle(img).filter + getComputedStyle(img).animationName) || getComputedStyle(img).animationName === 'tdd-dfx-grey';
+    }) && await disp7.evaluate(() => /svg/.test(getComputedStyle(document.querySelector('#tddList .tdd-row.dfx .tdd-dfx-mark')).backgroundImage)));
+    await disp7.reload(); await disp7.waitForFunction(() => typeof _tdd !== 'undefined' && _tdd && _tdd.got, null, { timeout: 8000 }).catch(() => {}); await wait(disp7, 300);
+    t('a display that reconnects shows the final look without playing it again', /dfx-skull/.test(await rowCls('Wolf')) && !/dfx-go/.test(await rowCls('Wolf')), await rowCls('Wolf'));
+
+    // Death saves decide for a monster that makes them
+    await hit('Bandit Captain', 80); await wait(dm7, 250);
+    let st = await dm7.evaluate(() => __sent.filter(m => m.k === 'state').at(-1).s);
+    let cap = st.rows.find(r => r.name === 'Bandit Captain');
+    t('a monster making death saves is Down at 0 HP, not defeated', cap.hp && cap.hp.t === 'Down' && !cap.dead && !/dfx/.test(await rowCls('Bandit Captain')), JSON.stringify(cap));
+    await dm7.evaluate(() => { const c = cbs.find(x => x.name === 'Bandit Captain'); toggleDS(c.id, 'failure', 0); toggleDS(c.id, 'failure', 1); }); await wait(dm7, 200);
+    t('…still Down after two failures', !(await dm7.evaluate(() => __sent.filter(m => m.k === 'state').at(-1).s.rows.find(r => r.name === 'Bandit Captain').dead)));
+    await dm7.evaluate(() => { const c = cbs.find(x => x.name === 'Bandit Captain'); toggleDS(c.id, 'failure', 2); }); await wait(dm7, 250);
+    t('…and defeated, with the effect, at the third', /dfx-skull/.test(await rowCls('Bandit Captain')) && /dfx-go/.test(await rowCls('Bandit Captain')), await rowCls('Bandit Captain'));
+    t('setting a death-saving monster\'s HP to 0 starts its saves rather than killing it', await dm7.evaluate(() => {
+      const c = cbs.find(x => x.name === 'Bandit Captain'); c.dead = false; c.currentHP = 5; c.deathSaves = { success: 0, failure: 0 }; render();
+      openHP(c.id, { stopPropagation() {} }); document.getElementById('hpVal').value = '0'; applyHP();
+      return c.currentHP === 0 && !c.dead;
+    }));
+
+    // Party: never an effect
+    await hit('Lyra', 99); await wait(dm7, 200);
+    await dm7.evaluate(() => { const c = cbs.find(x => x.name === 'Lyra'); toggleDS(c.id, 'failure', 2); }); await wait(dm7, 250);
+    t('the party never gets an effect, even when dead', !/dfx/.test(await rowCls('Lyra') || ''), await rowCls('Lyra'));
+
+    // A horde sharing a row: each fall flashes its dot; the picture changes with the last
+    const orcRow = () => disp7.evaluate(() => { const r = [...document.querySelectorAll('#tddList .tdd-row')].find(x => /^Orc/.test(x.querySelector('.tdd-name').textContent)); return r ? { cls: r.className, flash: [...r.querySelectorAll('.tdd-pip')].map(p => p.classList.contains('flash')), pips: [...r.querySelectorAll('.tdd-pip')].map(p => p.className.replace('tdd-pip ', '')) } : null; });
+    await hit('Orc 2', 30); await wait(dm7, 250);
+    let o = await orcRow();
+    t('a horde member falls: its dot flashes as it turns', o && o.flash[1] === true && o.flash.filter(Boolean).length === 1 && !/dfx/.test(o.cls), JSON.stringify(o));
+    await hit('Orc 1', 30); await wait(dm7, 150); await hit('Orc 3', 30); await wait(dm7, 250);
+    o = await orcRow();
+    t('…and with the last one, the shared picture gets the effect', o && /dfx-skull/.test(o.cls) && /dfx-go/.test(o.cls), JSON.stringify(o));
+
+    // Hide defeated: the row stays long enough to play, then goes
+    await dm7.evaluate(() => { const w = cbs.find(x => x.name === 'Wolf'); w.currentHP = 11; w.dead = false; render(); save(); tdSetSetting('defeatFx', 'blood'); if (!hideDead) toggleHideDead(); }); await wait(dm7, 300);
+    await hit('Wolf', 20); await wait(dm7, 300);
+    t('Hide defeated on: the wolf stays a moment for the effect (Blood drip)', /dfx-blood/.test(await rowCls('Wolf') || '') && /dfx-go/.test(await rowCls('Wolf') || ''), await rowCls('Wolf'));
+    await wait(dm7, 2000);
+    t('…then leaves the display', (await rowCls('Wolf')) === null);
+    await dm7.evaluate(() => { if (hideDead) toggleHideDead(); }); await wait(dm7, 200);
+    await disp7.emulateMedia({ reducedMotion: 'reduce' }); await wait(disp7, 50);
+    await dm7.evaluate(() => { const w = cbs.find(x => x.name === 'Wolf'); w.currentHP = 11; w.dead = false; render(); save(); tdSetSetting('defeatFx', 'paw'); }); await wait(dm7, 250);
+    await hit('Wolf', 20); await wait(dm7, 250);
+    t('reduced motion: straight to the final look (Paw stamp)', /dfx-paw/.test(await rowCls('Wolf')) && await disp7.evaluate(() => {
+      const r = [...document.querySelectorAll('#tddList .tdd-row')].find(x => x.querySelector('.tdd-name').textContent === 'Wolf');
+      return getComputedStyle(r.querySelector('.tdd-dfx-mark')).animationName === 'none'; }));
+    await disp7.emulateMedia({ reducedMotion: 'no-preference' });
+    await dm7.evaluate(() => { const w = cbs.find(x => x.name === 'Wolf'); w.currentHP = 5; w.dead = false; render(); save(); }); await wait(dm7, 250);
+    t('healed back up (or undone), the picture is itself again', !/dfx/.test(await rowCls('Wolf')), await rowCls('Wolf'));
+    t('no page errors', e7.length === 0, e7.join(' | '));
+    await c7.close();
+  }
+
   // ── The backup route alone (no BroadcastChannel) ───────────────────────
   console.log('Direct window link only');
   {
