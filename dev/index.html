@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.138 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.139 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -2458,7 +2458,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.138</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.139</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2546,7 +2546,9 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 
     <div class="toolbar-right" style="margin-left:auto;display:flex;gap:8px;align-items:center">
       <div class="td-dock td-only" id="tdDock" role="group" aria-label="Table display" hidden>
-        <button class="td-dock-btn" data-action="tdPanel" title="Table display settings">📺 <span id="tdDockState">Live</span></button>
+        <button class="td-dock-btn" id="tdDockFront" data-action="tdFront" title="Bring the display window to the front">📺 <span id="tdDockState">Live</span></button>
+        <button class="td-dock-btn" id="tdDockOff" data-action="tdTurnOff" hidden title="Turn the table display off: the 📺 chips and these controls go until you open it again">⏻ Off</button>
+        <button class="td-dock-btn" id="tdDockPanel" data-action="tdPanel" title="Table display settings" aria-label="Table display settings">⚙</button>
         <button class="td-dock-btn" id="tdDockHold" data-action="tdHold" aria-pressed="false">⏸</button>
         <button class="td-dock-btn" id="tdDockCurtain" data-action="tdCurtain" aria-pressed="false">🎭</button>
         <button class="td-dock-btn" id="tdDockFloat" data-action="tdFloatToggle" aria-pressed="false" title="Table controls: a floating box for changes mid-fight (T)">🎛</button>
@@ -2867,7 +2869,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.138</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.139</p>
   </div>
   <div class="help-body">
 
@@ -3476,7 +3478,26 @@ function _tddOnMessage(m) {
     _tddHello();
   } else if (m.k === 'dm-bye') {
     if (m.sid === _tdd.sid) _tddConn('Waiting for the tracker…');
+  } else if (m.k === 'off') {
+    if (!_tdd.sid || m.sid === _tdd.sid) _tddOff();
   }
+}
+// The DM turned the display off (v1.139): the window closes itself. A tab
+// opened by hand can't, so it says so; the next update from the tracker (the
+// DM opening the display again) puts the fight back.
+function _tddOff() {
+  try { window.close(); } catch (e) {}
+  setTimeout(() => {
+    const cover = _tddEl('tddCover'), stage = _tddEl('tddStage');
+    if (!cover) return;
+    _tddStopSlides(); _tddSpotHide();
+    const fell = _tddEl('tddFell'); if (fell) fell.hidden = true;
+    cover.className = 'tdd-cover';
+    cover.innerHTML = TD_LOGO_SVG + '<div class="tdd-cover-title">The table display is off</div>' +
+      '<div class="tdd-cover-sub">You can close this window. To start again, choose <b>Open display window</b> in the tracker.</div>';
+    cover.hidden = false; if (stage) stage.hidden = true;
+    _tddConn('');
+  }, 200);
 }
 
 function _tddApply(s) {
@@ -4059,6 +4080,7 @@ let timerPaused      = false;
 // because render() and updateHeader() read it during boot.
 let tdSettings = null;                         // loaded on first use (_tdS)
 let _tdLive = false, _tdYielded = false;       // this window drives a display
+let _tdTurnedOff = false;                       // the DM turned it off (v1.139), until it's opened again
 let _tdChan = null, _tdWin = null, _tdSid = '', _tdSeq = 0, _tdClaim = 0;
 let _tdHold = false, _tdCurtain = false, _tdBanner = '', _tdQnTable = false, _tdPopFor = null;
 let _tdLastJson = '', _tdHeldState = null, _tdPending = false, _tdShownCurId = null;
@@ -8530,6 +8552,8 @@ const TOOLBAR_ACTIONS = {
   mTableDisplay:   () => { closeMoreMenu(); tdOpenPanel(); },
   // Table display controls in the toolbar, while a display is open (v1.121)
   tdPanel:         () => tdOpenPanel(),
+  tdFront:         () => tdFront(),
+  tdTurnOff:       () => tdTurnOff(),
   tdHold:          () => tdToggleHold(),
   tdCurtain:       () => tdToggleCurtain(),
   tdBannerClear:   () => tdSetBanner(''),
@@ -8615,6 +8639,7 @@ const QN_ACTIONS = {
 const TD_ACTIONS = {
   tdClose:       () => tdClosePanel(),
   tdOpenWindow:  () => tdOpenWindow(),
+  tdTurnOff:     () => tdTurnOff(),
   tdCurtain:     () => tdToggleCurtain(),
   tdHold:        () => tdToggleHold(),
   tdSet:         (el) => tdSetSetting(el.dataset.set, el.dataset.val),
@@ -9977,7 +10002,7 @@ function _tdOnMessage(m, src) {
 }
 
 function _tdGoLive() {
-  _tdLive = true; _tdYielded = false; _tdClaim = Date.now(); _tdLastJson = '';
+  _tdLive = true; _tdYielded = false; _tdTurnedOff = false; _tdClaim = Date.now(); _tdLastJson = '';
   render();            // cards gain their 📺 chip
   tdPublish();
 }
@@ -10415,6 +10440,29 @@ function tdOpenWindow() {
   } else go();
 }
 
+// The toolbar's 📺 (v1.139): bring the display window forward, or open it
+// again if it was closed. Opening the same named window focuses it without
+// reloading it.
+function tdFront() { tdOpenWindow(); }
+// Turn the table display off (v1.139). The display window closes (one opened
+// by hand, which can't, says it's off), and the 📺 chips, the toolbar group
+// and the table controls go until the DM opens the display again. A display
+// saying hello meanwhile doesn't bring it back. Settings, curtain pictures and
+// every creature's choices are kept; Hold, the banner and a spotlight end.
+function tdTurnOff() {
+  if (!_tdLive && !_tdDisplays.size) return;
+  _tdPost({ k: 'off' });
+  try { if (_tdWin && !_tdWin.closed) _tdWin.close(); } catch (e) {}
+  _tdWin = null;
+  _tdDisplays.clear();
+  _tdLive = false; _tdYielded = true; _tdTurnedOff = true;
+  _tdHold = false; _tdBanner = '';
+  clearTimeout(_tdSpotTimer); _tdSpot = null;
+  _tdLastJson = '';
+  tdClosePop();
+  updateHeader(); render(); _tdRenderPanel();
+}
+
 function tdToggleCurtain() {
   _tdCurtain = !_tdCurtain;
   try { localStorage.setItem('enc_td_curtain', _tdCurtain ? '1' : '0'); } catch (e) {}
@@ -10533,6 +10581,9 @@ function _tdSyncDock() {
   const n = _tdDisplays.size;
   d.classList.toggle('live', n > 0);
   document.getElementById('tdDockState').textContent = n ? 'Live' : 'Closed';
+  // v1.139: 📺 brings the display forward (or opens it again); ⏻ Off shows once its window is closed.
+  document.getElementById('tdDockFront').title = n ? 'Bring the display window to the front' : 'The display window is closed: open it again';
+  document.getElementById('tdDockOff').hidden = n > 0;
   const set = (id, on, label, title) => {
     const b = document.getElementById(id);
     b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = label; b.title = title;
@@ -11233,13 +11284,15 @@ function _tdRenderPanel() {
   const keep = ae && m.contains(ae) ? { id: ae.dataset.id, act: ae.dataset.action || ae.dataset.onChange || ae.dataset.onInput, set: ae.dataset.set, val: ae.dataset.val } : null;
   const S = _tdS(), n = _tdDisplays.size;
   document.getElementById('tdStatus').innerHTML = !_tdLive
-    ? '<span class="td-dot"></span> Not open yet. Open the display window, drag it onto the players’ screen and press <b>F</b> there for full screen.'
+    ? (_tdTurnedOff ? '<span class="td-dot"></span> Off. The 📺 chips and toolbar controls are hidden; your settings are kept. Open the display window to start again.'
+                    : '<span class="td-dot"></span> Not open yet. Open the display window, drag it onto the players’ screen and press <b>F</b> there for full screen.')
     : n ? '<span class="td-dot on"></span> Display connected' + (n > 1 ? ' (' + n + ' windows)' : '') + '.' + (_tdHold ? ' <b>Held</b>: changes wait until you let go.' : '') + (_tdCurtain ? ' <b>Curtain up</b>.' : '')
         : '<span class="td-dot warn"></span> The display window is closed. Open it again to carry on.';
   const tog = (id, on, onTxt, offTxt) => { const b = document.getElementById(id); if (b) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.textContent = on ? onTxt : offTxt; } };
   tog('tdCurtainBtn', _tdCurtain, '🎭 Curtain up', '🎭 Curtain');
   tog('tdHoldBtn', _tdHold, '⏸ Held', '⏸ Hold');
   document.getElementById('tdOpenBtn').textContent = _tdLive && n ? 'Bring display to front' : 'Open display window';
+  document.getElementById('tdOffBtn').hidden = !_tdLive;
   document.getElementById('tdSees').innerHTML =
     '<div class="td-field"><span class="td-lbl">Party health</span>' + _tdSegHTML('party', [['exact', 'Exact'], ['bar', 'Bar'], ['hidden', 'Hidden']]) + '</div>' +
     '<div class="td-field"><span class="td-lbl">Monster health</span>' + _tdSegHTML('foes', [['hidden', 'Hidden'], ['status', 'Status'], ['damage', 'Damage taken'], ['exact', 'Exact']]) + '</div>' +
@@ -15175,10 +15228,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.138] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.139] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.138)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.138] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.139)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.139] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -18354,6 +18407,7 @@ function closeGuidePanel() {
       <div class="td-status-row"><div class="td-status" id="tdStatus" role="status"></div><button type="button" class="btn-ghost td-secs-all" id="tdSecsAll" data-action="tdSecsAll">Open all</button></div>
       <div class="td-actions">
         <button class="btn-primary" id="tdOpenBtn" data-action="tdOpenWindow">Open display window</button>
+        <button class="btn-ghost td-off-btn" id="tdOffBtn" data-action="tdTurnOff" hidden title="Close the display and hide the 📺 chips and toolbar controls until you open it again. Your settings are kept.">⏻ Turn off</button>
         <button class="td-tog" id="tdCurtainBtn" data-action="tdCurtain" aria-pressed="false" title="Cover the display with a Prepare for battle screen while you set up">🎭 Curtain</button>
         <button class="td-tog" id="tdHoldBtn" data-action="tdHold" aria-pressed="false" title="Freeze the display while you fix something; letting go sends it all at once">⏸ Hold</button>
       </div>
@@ -18476,7 +18530,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.138</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.139</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -18895,8 +18949,9 @@ function closeGuidePanel() {
       <li>Choose <b>More ▸ Table Display…</b> to open the panel.</li>
       <li>Press <b>Open display window</b>. If your browser asks, allow pop-ups for the tracker.</li>
       <li>Drag the new window onto the players&rsquo; screen and press <b>F</b> in it (or double-click it) for full screen. F or Esc leaves full screen again.</li>
-      <li>The panel&rsquo;s status line says <b>Display connected</b>. While the display is open, a small group of controls sits in the toolbar, beside the ☰ jump list: <b>📺 Live</b>, <b>⏸</b> Hold and <b>🎭</b> Curtain (and <b>✨</b> Spotlight once the encounter has spotlight pictures), and every card gains a small 📺 <b>display chip</b>.</li>
+      <li>The panel&rsquo;s status line says <b>Display connected</b>. While the display is open, a small group of controls sits in the toolbar, beside the ☰ jump list: <b>📺 Live</b>, <b>⚙</b> settings, <b>⏸</b> Hold and <b>🎭</b> Curtain (and <b>✨</b> Spotlight once the encounter has spotlight pictures), and every card gains a small 📺 <b>display chip</b>.</li>
     </ol>
+    <p><b>Back to the front, and off</b> <span style="color:var(--gold)">(v1.139)</span>: click <b>📺 Live</b> in the toolbar to bring the display window to the front when another window has covered it; <b>⚙</b> beside it opens the panel. If the display window is closed, the toolbar says <b>📺 Closed</b>: click it to open the window again, or <b>⏻ Off</b> to put the table display away. <b>⏻ Turn off</b> in the panel does the same at any time: the display window closes, and the 📺 chips, the toolbar group and the table controls go until you press <b>Open display window</b> again. Your settings, curtain pictures and every creature&rsquo;s choices are kept; Hold, the banner and a spotlight end.</p>
     <div class="tip">Still setting up? Turn on the Curtain first, in the panel or the toolbar, and the players see a &ldquo;Prepare for battle…&rdquo; screen until you lift it.</div>
     <p><b>The panel folds</b> <span style="color:var(--gold)">(v1.133)</span>: each part (What players see, Creatures, Banner, Spotlight, Curtain, Effects, Text and contrast) opens and closes with a click on its heading, and a closed heading shows where it stands, such as &ldquo;Monsters: Status · Party: Exact&rdquo;. The panel remembers which parts you keep open; to start with only Creatures is. <b>Open all</b> / <b>Close all</b> sits beside the status line, and a card&rsquo;s 📺 chip (More settings…) or the toolbar&rsquo;s ✨ list (Spotlight settings…) opens the part you need.</p>
 
