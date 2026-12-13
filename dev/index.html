@@ -8,8 +8,8 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.140 - DEV</title>
-<script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
+<title>MitzNSimz D&D Encounter Tracker v1.141 - DEV</title>
+<script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display'||(location.hash==='#table-display-preview'&&window.parent!==window))document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
   <link rel="apple-touch-icon" href="data:image/png;base64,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">
@@ -2135,8 +2135,19 @@ html:not(.td-on) .td-only{display:none!important}
 .td-pop-more{color:var(--text2);border-style:dashed}
 .qnotes-btn[aria-pressed="true"]{border-color:var(--accent);color:var(--accent-bright);background:var(--bg4)}
 /* v1.134: floating table controls (built like the quick notes box) */
-.tdf{position:fixed;right:16px;bottom:calc(16px + var(--bulkbar-h,0px));z-index:451;font-size:13px}
-.tdf[data-dragged="1"]{right:auto;bottom:auto}
+/* v1.141: the players' view and the table controls share the bottom-right
+   corner, one above the other; a box that has been dragged leaves the column. */
+.td-corner{position:fixed;right:16px;bottom:calc(16px + var(--bulkbar-h,0px));z-index:451;display:flex;flex-direction:column;align-items:flex-end;gap:10px;pointer-events:none}
+.td-corner > *{pointer-events:auto}
+.tdf,.tdv{font-size:13px}
+.tdf[data-dragged="1"],.tdv[data-dragged="1"]{position:fixed;z-index:452}
+.tdv .tdv-pill{display:none}
+.tdv[data-open="min"] .tdv-pill{display:inline-flex}
+.tdv[data-open="min"] .tdv-panel{display:none}
+.tdv-panel{background:var(--bg2);border:1px solid var(--border2);border-radius:10px;box-shadow:0 10px 30px var(--shadow);display:flex;flex-direction:column;max-width:calc(100vw - 32px)}
+.tdv-box{position:relative;overflow:hidden;border-radius:0 0 9px 9px;background:#000}
+.tdv-box iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:#000}
+
 /* v1.136: minimised to a pill, like the quick notes */
 .tdf .tdf-pill{display:none;max-width:min(320px,calc(100vw - 150px))}
 .tdf[data-open="min"] .tdf-pill{display:inline-flex}
@@ -2458,7 +2469,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.140</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.141</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2869,7 +2880,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.140</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.141</p>
   </div>
   <div class="help-body">
 
@@ -3034,6 +3045,21 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
   </div>
 </div>
 
+<!-- ── TABLE DISPLAY CORNER (v1.141): the players' view above the table controls ── -->
+<div class="td-corner td-only" id="tdCorner">
+<div class="tdv td-only" id="tdView" data-open="min" hidden>
+  <button class="qnotes-pill tdv-pill" id="tdViewPill" data-action="tdViewOpen" aria-expanded="false" aria-controls="tdViewPanel" title="What the players see (V)">👁 Players&rsquo; view</button>
+  <div class="tdv-panel" id="tdViewPanel" role="region" aria-label="What the players see">
+    <div class="tdf-bar tdv-bar" id="tdViewBar">
+      <span class="tdf-title">👁 What the players see</span>
+      <button class="qnotes-btn" id="tdViewSizeBtn" data-action="tdViewSize" title="Size: small, medium or large" aria-label="Change the preview size">M</button>
+      <button class="qnotes-btn" data-action="tdViewFront" title="Bring the display window to the front" aria-label="Bring the display window to the front">📺</button>
+      <button class="qnotes-btn" data-action="tdViewHome" title="Back to the corner" aria-label="Move the players' view back to the corner">⌂</button>
+      <button class="qnotes-btn" data-action="tdViewMin" title="Minimise (V)" aria-label="Minimise the players' view">—</button>
+    </div>
+    <div class="tdv-box" id="tdViewBox"></div>
+  </div>
+</div>
 <!-- ── TABLE CONTROLS FLOATER (v1.134) ─────────────────────────── -->
 <div class="tdf td-only" id="tdFloat" data-open="0" hidden>
   <button class="qnotes-pill tdf-pill" id="tdFloatPill" data-action="tdFloatOpen" aria-expanded="false" aria-controls="tdFloatPanel" title="Table controls (T)"><span class="tdf-pill-lbl">🎛 Table</span><span class="tdf-pill-st" id="tdFloatPillSt"></span></button>
@@ -3057,6 +3083,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
       <div class="tdf-sec"><span class="tdf-lbl">On the table now</span><div class="tdf-list" id="tdfList"></div></div>
     </div>
   </div>
+</div>
 </div>
 
 <!-- ── COMBAT LOG PANEL ──────────────────────────────────────── -->
@@ -3358,7 +3385,12 @@ if (STORAGE_NS) {
 // functions, and the two escapers (function declarations are hoisted). Nothing
 // in this section may touch a const or let declared later in the script.
 const TD_HASH       = '#table-display';
-const TD_IS_DISPLAY = location.hash === TD_HASH;
+// v1.141: the DM's own small copy of the display, in a frame in the tracker.
+// It is a display in every way, except that it never counts as one (Live,
+// Closed, turning off by itself) and has no keys of its own.
+const TD_PREVIEW_HASH = '#table-display-preview';
+const TD_IS_PREVIEW = location.hash === TD_PREVIEW_HASH && window.parent !== window;
+const TD_IS_DISPLAY = location.hash === TD_HASH || TD_IS_PREVIEW;
 // Entry point on the dev URL only, until the feature is promoted to live.
 const TD_ENABLED    = !!STORAGE_NS;
 const TD_CHANNEL    = 'mtz-table-display-' + (STORAGE_NS || 'live');
@@ -3429,14 +3461,25 @@ function tdDisplayBoot() {
     catch (e) { _tdd.chan = null; }
   }
   window.addEventListener('message', e => {
-    if (!window.opener || e.source !== window.opener || !_tdOriginOk(e)) return;
+    const from = TD_IS_PREVIEW ? window.parent : window.opener;
+    if (!from || e.source !== from || !_tdOriginOk(e)) return;
     _tddOnMessage(e.data);
   });
-  document.addEventListener('keydown', _tddKey);
-  document.addEventListener('dblclick', _tddFullscreen);
-  document.addEventListener('mousemove', _tddWake);
+  if (TD_IS_PREVIEW) {
+    root.classList.add('tdd-preview');
+    const h = _tddEl('tddHint'); if (h) h.remove();
+  } else {
+    document.addEventListener('keydown', _tddKey);
+    document.addEventListener('dblclick', _tddFullscreen);
+    document.addEventListener('mousemove', _tddWake);
+  }
   const refit = () => requestAnimationFrame(() => { _tddFit(_tddEl('tddList').scrollTop); _tddKeepCurInView(false); });
   window.addEventListener('resize', refit);
+  // The real display tells the tracker its size, so the DM's preview has the same shape (v1.141).
+  if (!TD_IS_PREVIEW) {
+    let dimT = null;
+    window.addEventListener('resize', () => { clearTimeout(dimT); dimT = setTimeout(_tddDim, 250); });
+  }
   // Web fonts arriving late change the text width: fit again when they land.
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') _tddHello(); });
@@ -3449,11 +3492,13 @@ function tdDisplayBoot() {
 }
 
 function _tddPost(m) {
-  const msg = Object.assign({ app: TD_APP, did: _tdd.did }, m);
+  const msg = Object.assign({ app: TD_APP, did: _tdd.did }, TD_IS_PREVIEW ? { pv: 1 } : {}, m);
   if (_tdd.chan) { try { _tdd.chan.postMessage(msg); } catch (e) {} }
-  if (window.opener && !window.opener.closed) { try { window.opener.postMessage(msg, _tdTargetOrigin()); } catch (e) {} }
+  const to = TD_IS_PREVIEW ? window.parent : window.opener;
+  if (to && to !== window && !to.closed) { try { to.postMessage(msg, _tdTargetOrigin()); } catch (e) {} }
 }
-function _tddHello() { _tdd.asked.clear(); _tddPost({ k: 'hello' }); }
+function _tddHello() { _tdd.asked.clear(); _tddPost({ k: 'hello' }); if (!TD_IS_PREVIEW) _tddDim(); }
+function _tddDim() { _tddPost({ k: 'dim', w: window.innerWidth, h: window.innerHeight }); }
 
 function _tddOnMessage(m) {
   if (!m || typeof m !== 'object' || m.app !== TD_APP) return;
@@ -3486,7 +3531,7 @@ function _tddOnMessage(m) {
 // opened by hand can't, so it says so; the next update from the tracker (the
 // DM opening the display again) puts the fight back.
 function _tddOff() {
-  try { window.close(); } catch (e) {}
+  if (!TD_IS_PREVIEW) { try { window.close(); } catch (e) {} }
   setTimeout(() => {
     const cover = _tddEl('tddCover'), stage = _tddEl('tddStage');
     if (!cover) return;
@@ -4082,6 +4127,7 @@ let tdSettings = null;                         // loaded on first use (_tdS)
 let _tdLive = false, _tdYielded = false;       // this window drives a display
 let _tdTurnedOff = false;                       // turned off (v1.139): true, or 'closed' when its window closed (v1.140)
 let _tdAutoOffTimer = null;
+let _tdDim = { w: 1280, h: 720 };               // the display window's size, as it reports it (v1.141)
 const TD_AUTO_OFF_MS = 3000;                    // a display that is only reloading says hello again well within this
 let _tdChan = null, _tdWin = null, _tdSid = '', _tdSeq = 0, _tdClaim = 0;
 let _tdHold = false, _tdCurtain = false, _tdBanner = '', _tdQnTable = false, _tdPopFor = null;
@@ -8674,6 +8720,11 @@ const TD_ACTIONS = {
   tdPanel:       () => tdOpenPanel(),
   tdFloatClose:  () => tdFloatSet(false),
   tdFloatMin:    () => tdFloatSet('min'),
+  tdViewOpen:    () => tdViewSet(true),
+  tdViewMin:     () => tdViewSet(false),
+  tdViewSize:    () => tdViewCycleSize(),
+  tdViewFront:   () => tdFront(),
+  tdViewHome:    () => { resetPopPos(document.getElementById('tdView'), 'enc_tdview_pos'); _tdFloatFit(); },
   tdFloatOpen:   () => tdFloatSet(true),
   tdFloatHome:   () => { resetPopPos(document.getElementById('tdFloat'), 'enc_tdfloat_pos'); _tdFloatFit(); },
   tdfBannerShow: () => { const i = document.getElementById('tdfBannerIn'); if (i) { tdSetBanner(i.value); i.value = ''; } },
@@ -8742,7 +8793,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
   wireDispatcher(document.getElementById('tdPop'),   TD_ACTIONS);
   wireDispatcher(document.getElementById('tdFloat'), TD_ACTIONS);
+  wireDispatcher(document.getElementById('tdView'),  TD_ACTIONS);
   initTdFloat();
+  initTdView();
   document.getElementById('tdModal').addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); tdClosePanel(); }
   });
@@ -9975,10 +10028,23 @@ function _tdPost(m) {
   const msg = Object.assign({ app: TD_APP, sid: _tdSid, claim: _tdClaim }, m);
   if (_tdChan) { try { _tdChan.postMessage(msg); } catch (e) {} }
   if (_tdWin && !_tdWin.closed) { try { _tdWin.postMessage(msg, _tdTargetOrigin()); } catch (e) {} }
+  const pv = document.getElementById('tdViewFrame');
+  if (pv && pv.contentWindow) { try { pv.contentWindow.postMessage(msg, _tdTargetOrigin()); } catch (e) {} }
 }
 
 function _tdOnMessage(m, src) {
   if (!m || typeof m !== 'object' || m.app !== TD_APP) return;
+  // The DM's preview (v1.141) gets the state and its pictures, and nothing else:
+  // it never counts as a display, and can't switch anything on.
+  if (m.pv) {
+    if (m.k === 'hello') { if (_tdLive) { _tdLastJson = ''; tdPublish(); } return; }
+    if (m.k !== 'img?') return;
+  }
+  if (m.k === 'dim') {
+    const w = +m.w, h = +m.h;
+    if (w >= 200 && h >= 150 && w <= 8000 && h <= 8000) { _tdDim = { w: Math.round(w), h: Math.round(h) }; _tdViewLayout(); }
+    return;
+  }
   if (m.k === 'hello') {
     clearTimeout(_tdAutoOffTimer);
     if (src) _tdWin = src;
@@ -10587,7 +10653,8 @@ function _tdSyncDock() {
   const d = document.getElementById('tdDock');
   if (!d) return;
   d.hidden = !(TD_ENABLED && _tdLive);
-  if (d.hidden) { const f = document.getElementById('tdFloat'); if (f) f.hidden = true; return; }
+  if (d.hidden) { const f = document.getElementById('tdFloat'); if (f) f.hidden = true; _tdRenderView(); return; }
+  _tdRenderView();
   const n = _tdDisplays.size;
   d.classList.toggle('live', n > 0);
   document.getElementById('tdDockState').textContent = n ? 'Live' : 'Closed';
@@ -11448,7 +11515,10 @@ function _tdFloatFit() {
   const bottom = (id) => { const el = document.getElementById(id); return el && !el.hidden ? el.getBoundingClientRect().bottom : 0; };
   const below = Math.max(0, bottom('toolbarPrimary'), bottom('tdDock'), bottom('collapsedBar'));
   const bulk = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--bulkbar-h')) || 0;
-  const room = f.dataset.dragged === '1' ? window.innerHeight - 16 : window.innerHeight - below - 16 - bulk - 10;
+  // The players' view sits above it in the same corner (v1.141), unless either has been dragged away.
+  const v = document.getElementById('tdView');
+  const above = v && !v.hidden && v.dataset.dragged !== '1' ? v.getBoundingClientRect().height + 10 : 0;
+  const room = f.dataset.dragged === '1' ? window.innerHeight - 16 : window.innerHeight - below - 16 - bulk - 10 - above;
   panel.style.maxHeight = Math.max(180, Math.floor(room)) + 'px';
 }
 function _tdFloatKeepOnScreen() {
@@ -11521,6 +11591,84 @@ function _tdRenderFloat() {
   if (keep) {
     const el = [...f.querySelectorAll('[data-action]')].find(x => (x.dataset.action === keep.act || (keep.act && x.dataset.action && x.dataset.action.replace(/Show$|Hide$|Clear$/, '') === keep.act.replace(/Show$|Hide$|Clear$/, ''))) && x.dataset.id === keep.id && x.dataset.set === keep.set && x.dataset.val === keep.val);
     if (el) el.focus();
+  }
+}
+
+// ── The players' view (v1.141) ───────────────────────────────────────────
+// A small live copy of the table display in the tracker, so the DM can see
+// what the table sees without turning round. It is the display itself, in a
+// frame scaled down to fit: the same page, the same player-safe summary and
+// pictures, the curtain, spotlight and effects included. It folds to a pill
+// like the notes, drags, and comes in three sizes; it keeps the shape of the
+// real display window. The frame exists only while the box is open, and the
+// box only while this window drives a display.
+const TD_VIEW_SIZES = { s: [256, 150], m: [384, 230], l: [544, 330] };   // the most width and height of the picture
+function _tdViewEl() { return document.getElementById('tdView'); }
+function _tdViewSize() { let z = 'm'; try { z = localStorage.getItem('enc_tdview_size') || 'm'; } catch (e) {} return TD_VIEW_SIZES[z] ? z : 'm'; }
+function tdViewSet(open) {
+  const v = _tdViewEl();
+  if (!v) return;
+  const hadFocus = v.contains(document.activeElement);
+  v.dataset.open = open ? '1' : 'min';
+  try { localStorage.setItem('enc_tdview_open', open ? '1' : 'min'); } catch (e) {}
+  _tdRenderView();
+  _tdFloatFit();
+  const pill = document.getElementById('tdViewPill');
+  if (!open && hadFocus && pill) setTimeout(() => pill.focus(), 0);
+}
+function tdViewToggle() { const v = _tdViewEl(); if (v) tdViewSet(v.dataset.open !== '1'); }
+function tdViewCycleSize() {
+  const order = ['s', 'm', 'l'], z = order[(order.indexOf(_tdViewSize()) + 1) % 3];
+  try { localStorage.setItem('enc_tdview_size', z); } catch (e) {}
+  _tdViewLayout(); _tdViewKeepOnScreen(); _tdFloatFit();
+}
+// Fit the display's shape into the chosen size, and scale the frame to match.
+function _tdViewLayout() {
+  const v = _tdViewEl(), box = document.getElementById('tdViewBox');
+  if (!v || !box) return;
+  const z = _tdViewSize(), [mw, mh] = TD_VIEW_SIZES[z];
+  const btn = document.getElementById('tdViewSizeBtn');
+  if (btn) btn.textContent = z.toUpperCase();
+  const W = _tdDim.w, H = _tdDim.h;
+  const k = Math.min(mw / W, mh / H, (window.innerWidth - 34) / W);
+  box.style.width = Math.round(W * k) + 'px';
+  box.style.height = Math.round(H * k) + 'px';
+  const fr = document.getElementById('tdViewFrame');
+  if (fr) { fr.style.width = W + 'px'; fr.style.height = H + 'px'; fr.style.transform = 'scale(' + k.toFixed(4) + ')'; }
+}
+function _tdViewKeepOnScreen() {
+  const v = _tdViewEl();
+  if (!v || v.dataset.dragged !== '1') return;
+  const r = v.getBoundingClientRect(), M = 8;
+  v.style.left = Math.round(Math.min(Math.max(r.left, M), Math.max(M, window.innerWidth - r.width - M))) + 'px';
+  v.style.top = Math.round(Math.min(Math.max(r.top, M), Math.max(M, window.innerHeight - r.height - M))) + 'px';
+}
+function _tdRenderView() {
+  const v = _tdViewEl();
+  if (!v) return;
+  v.hidden = !(TD_ENABLED && _tdLive);
+  const box = document.getElementById('tdViewBox');
+  const want = !v.hidden && v.dataset.open === '1';
+  const pill = document.getElementById('tdViewPill');
+  if (pill) pill.setAttribute('aria-expanded', want ? 'true' : 'false');
+  let fr = document.getElementById('tdViewFrame');
+  if (!want) { if (fr) box.innerHTML = ''; return; }
+  if (!fr) {
+    box.innerHTML = '<iframe id="tdViewFrame" title="What the players see" aria-hidden="true" tabindex="-1"></iframe>';
+    fr = document.getElementById('tdViewFrame');
+    fr.src = location.href.split('#')[0] + TD_PREVIEW_HASH;
+  }
+  _tdViewLayout();
+}
+function initTdView() {
+  const v = _tdViewEl();
+  if (!v || !TD_ENABLED) return;
+  try { v.dataset.open = localStorage.getItem('enc_tdview_open') === '1' ? '1' : 'min'; } catch (e) {}
+  makeDraggable(v, document.getElementById('tdViewBar'), { storeKey: 'enc_tdview_pos', afterMove: () => { _tdViewKeepOnScreen(); _tdFloatFit(); } });
+  _pillDrag(v, document.getElementById('tdViewPill'), 'enc_tdview_pos', () => { _tdViewKeepOnScreen(); _tdFloatFit(); });
+  window.addEventListener('resize', () => { _tdViewLayout(); _tdViewKeepOnScreen(); });
+  if (window.innerWidth >= DRAG_MIN_VW) {
+    try { const pos = JSON.parse(localStorage.getItem('enc_tdview_pos') || 'null'); if (pos && typeof pos.left === 'number') _applyPopPos(v, pos); } catch (e) {}
   }
 }
 
@@ -11620,6 +11768,11 @@ document.addEventListener('keydown',e=>{
   if((e.key==='l'||e.key==='L') && !e.ctrlKey && !e.metaKey && !e.altKey && !document.getElementById('sbpanel').classList.contains('on')) {
     e.preventDefault();
     qnFocus();
+  }
+  // V — the players' view, while a table display is open (v1.141).
+  if((e.key==='v'||e.key==='V') && !e.ctrlKey && !e.metaKey && !e.altKey && TD_ENABLED && _tdLive && !document.getElementById('sbpanel').classList.contains('on')) {
+    e.preventDefault();
+    tdViewToggle();
   }
   // T — the floating table controls, while a table display is open (v1.134).
   if((e.key==='t'||e.key==='T') && !e.ctrlKey && !e.metaKey && !e.altKey && TD_ENABLED && _tdLive && !document.getElementById('sbpanel').classList.contains('on')) {
@@ -15239,10 +15392,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.140] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.141] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.140)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.140] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.141)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.141] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -18541,7 +18694,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.140</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.141</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -19049,6 +19202,14 @@ function closeGuidePanel() {
       <li>Each spotlight is noted in the combat log.</li>
     </ul>
 
+    <h3>The players&rsquo; view <span style="color:var(--gold);font-size:13px">(v1.141)</span></h3>
+    <p>Once the display is on the players&rsquo; screen, you can&rsquo;t see it from your seat. While it&rsquo;s open, a <b>👁 Players&rsquo; view</b> pill sits in the bottom-right corner, above the table controls: click it (or press <b>V</b>) and a small live copy of the display opens, so you can check what the table sees at a glance. It is the display itself, drawn from the same player-safe information, so the curtain, spotlight pictures, defeat effects, names you&rsquo;ve kept hidden and creatures you&rsquo;ve left off all look exactly as they do at the table. It keeps the shape of the display window (a square projector gives a square preview).</p>
+    <ul>
+      <li><b>S / M / L</b> changes its size; <b>📺</b> brings the real display window to the front; <b>⌂</b> puts it back in the corner; <b>—</b> (or V) folds it to the pill.</li>
+      <li>Drag it by its top bar, or drag the pill. In the corner, the table controls sit below it and never overlap it.</li>
+      <li>It remembers its size, where you put it and whether it was open. It doesn&rsquo;t count as a display: closing the display window still turns the table display off, and the preview goes with it.</li>
+    </ul>
+
     <h3>Table controls: the floating box <span style="color:var(--gold);font-size:13px">(v1.134)</span></h3>
     <p>The changes you make most during a fight, without opening the panel. Press <b>🎛</b> in the toolbar (or <b>T</b>) while the display is open, and a small box floats over the tracker, like the 📝 Notes box. There&rsquo;s no overlay, so the tracker keeps working underneath. In its corner it never grows up over the toolbar; on a short screen it scrolls inside instead. <b>—</b> folds it to a small <b>🎛 Table</b> pill, like the notes box, that also says what the players see besides the fight (Curtain up, Held, Spotlight, Banner); click the pill to open the box again, or drag it aside. Drag the box by its top bar; <b>⌂</b> puts it back in the corner, <b>⚙</b> opens the full panel and <b>✕</b> (or T again) closes it. It remembers where you put it and whether it was open, folded or closed.</p>
     <ul>
@@ -19144,6 +19305,7 @@ function closeGuidePanel() {
     <tr><td><b>S</b></td><td>Show / hide the active combatant's stat block (if it has one) <span style="color:var(--gold)">(v1.33)</span></td></tr>
     <tr><td><b>L</b></td><td>Quick notes: open the notes box and focus it <span style="color:var(--gold)">(v1.120)</span></td></tr>
     <tr class="td-only"><td><b>T</b></td><td>Table controls: open or close the floating box, while the Table Display is open <span style="color:var(--gold)">(v1.134)</span></td></tr>
+    <tr class="td-only"><td><b>V</b></td><td>Players&rsquo; view: open or fold the small live copy of the display, while the Table Display is open <span style="color:var(--gold)">(v1.141)</span></td></tr>
     <tr><td><b>Esc</b></td><td>Close any open panel</td></tr>
     <tr><td><b>Enter</b></td><td>Apply damage (when field focused)</td></tr>
     <tr><td><b>H</b></td><td>Apply as healing (when field focused)</td></tr>

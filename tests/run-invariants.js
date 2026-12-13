@@ -582,7 +582,7 @@ t('table display entry gated on the dev namespace until promoted',
 t('display window stops the tracker before any state exists',
   (() => { const g = html.indexOf('if (TD_IS_DISPLAY) {'), st = html.indexOf('let cbs = [], round = 1'); return g > 0 && st > g && /throw tdStop;\n\}/.test(html) && /if \(e\.error === tdStop\) e\.preventDefault\(\);/.test(html); })());
 t('the tracker is hidden in the display window before it paints',
-  /<script>[^<]*if\(location\.hash==='#table-display'\)document\.documentElement\.classList\.add\('td-display-mode'\);<\/script>/.test(html) &&
+  /<script>[^<]*if\(location\.hash==='#table-display'\|\|\(location\.hash==='#table-display-preview'&&window\.parent!==window\)\)document\.documentElement\.classList\.add\('td-display-mode'\);<\/script>/.test(html) &&
   /html\.td-display-mode body > :not\(#tdRoot\)\{display:none!important\}/.test(html));
 t('display state is declared up front (render reads it during boot)',
   html.indexOf('let _tdLive = false') > 0 && html.indexOf('let _tdLive = false') < html.indexOf('function render()'));
@@ -596,7 +596,7 @@ t('display messages: images only as data URIs, colours only as hex', /const TD_I
 t('display shows names and notes as text', /<div class="tdd-name">' \+ escText\(r\.name \|\| ''\)/.test(html) && /'<span class="tdd-pub">' \+ escText\(r\.pub\)/.test(html) && /banner\.textContent = /.test(html));
 t('per-creature choices drop to nothing when back at the defaults', /if \(Object\.keys\(td\)\.length\) c\.td = td; else delete c\.td;/.test(html));
 t('undo leaves table-display choices alone', /const _tdKeep = new Map\(cbs\.map\(c => \[c\.id, c\.td\]\)\);/.test(html));
-t('the direct window link checks its sender', /e\.source !== window\.opener \|\| !_tdOriginOk\(e\)/.test(html) && /function _tdTargetOrigin\(\) \{\n  return location\.protocol === 'file:' \? '\*' : location\.origin;/.test(html));
+t('the direct window link checks its sender (the opener, or the tracker around the preview)', /const from = TD_IS_PREVIEW \? window\.parent : window\.opener;\n    if \(!from \|\| e\.source !== from \|\| !_tdOriginOk\(e\)\) return;/.test(html) && /function _tdTargetOrigin\(\) \{\n  return location\.protocol === 'file:' \? '\*' : location\.origin;/.test(html));
 
 t('quick notes stay wholly on screen; the collapsed pill drags; ⌂ sends it home (v1.121)',
   /function _qnKeepOnScreen\(store\)/.test(html) && /_qnPillDrag\(q, document\.getElementById\('qnotesPill'\)\);/.test(html) &&
@@ -680,6 +680,8 @@ t('table display: 📺 brings the window forward, ⚙ opens the panel, ⏻ turns
   /_tdLive = false; _tdYielded = true; _tdTurnedOff = why === 'closed' \? 'closed' : true;/.test(html) && /\} else if \(m\.k === 'off'\) \{/.test(html));
 t('table display: the last display window closing turns it off after a moment (a reload says hello in time)', /const TD_AUTO_OFF_MS = 3000;/.test(html) && /if \(_tdLive && !_tdDisplays\.size\) _tdAutoOffTimer = setTimeout\(\(\) => \{ if \(_tdLive && !_tdDisplays\.size\) tdTurnOff\('closed'\); \}, TD_AUTO_OFF_MS\);/.test(html) &&
   /if \(m\.k === 'hello'\) \{\n    clearTimeout\(_tdAutoOffTimer\);/.test(html));
+t("players' view: the display itself in a frame, never counted as a display, shaped like the real window", /const TD_IS_PREVIEW = location\.hash === TD_PREVIEW_HASH && window\.parent !== window;/.test(html) &&
+  /if \(m\.pv\) \{\n    if \(m\.k === 'hello'\) \{ if \(_tdLive\) \{ _tdLastJson = ''; tdPublish\(\); \} return; \}\n    if \(m\.k !== 'img\?'\) return;/.test(html) && /fr\.src = location\.href\.split\('#'\)\[0\] \+ TD_PREVIEW_HASH;/.test(html) && /if \(m\.k === 'dim'\) \{/.test(html));
 t('high contrast for the DM\'s screen: both themes, remembered, wins over the accent swatches', /:root\[data-contrast="high"\]:not\(\[data-theme="light"\]\)\{/.test(html) && /:root\[data-contrast="high"\]\[data-theme="light"\]\{/.test(html) &&
   /localStorage\.setItem\('enc_contrast', on \? 'high' : 'off'\)/.test(html) && /data-action="mToggleContrast"/.test(html));
 t('death saves: a monster making them is Down at 0 HP until the last fails, on the display and when HP is set', /if \(!c\.dead && c\.deathSavesEnabled && max > 0 && cur <= 0\) return \{ s: 'down'/.test(html) &&
