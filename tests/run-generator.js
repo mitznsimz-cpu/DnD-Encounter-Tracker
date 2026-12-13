@@ -3,6 +3,7 @@
 // difficulty × shape × ruleset, and asserts each build's ADJUSTED XP classifies
 // into the requested band (DMG 2014 thresholds+multiplier; 2024 budgets, no
 // multiplier). Also asserts the budget scales with the configured party.
+// v1.138: the boss of a Boss / Boss + Minions build joins marked 👑, and nothing else.
 // Usage: node tests/run-generator.js <file.html>
 const { chromium } = require('playwright');
 const path = require('path');
@@ -44,6 +45,25 @@ const target = process.argv[2] || 'tracker.html';
     xpLevels = [2,2,2];   const small = adjFor();
     xpLevels = [10,10,10,10,10]; const big = adjFor();
     out.party = { small, big, scales: big > small * 3 };
+    // v1.138: the boss of a Boss or Boss + Minions build joins marked 👑; nothing else does
+    const bossRun = (type) => {
+      document.getElementById('regenType').value = type; xpLevels = [5,5,5,5];
+      generateEncounter();
+      const rows = [...document.querySelectorAll('.regen-monster-row')];
+      const marked = rows.filter(r => r.querySelector('[data-boss="1"]'));
+      const crowned = rows.filter(r => /👑/.test(r.querySelector('.regen-monster-name').textContent));
+      cbs = []; uid = 0; active = -1; render();
+      addAllGenerated();
+      const bosses = cbs.filter(c => c.boss === true);
+      return { rows: rows.length, marked: marked.length, crowned: crowned.length, firstIsBoss: rows.length ? rows[0] === marked[0] : false,
+               cards: cbs.length, bosses: bosses.length, others: cbs.filter(c => c.boss !== true).length };
+    };
+    out.boss = { solo: bossRun('boss'), minions: bossRun('boss_minions'), any: bossRun('any'), horde: bossRun('horde') };
+    // one card added on its own keeps the mark too
+    document.getElementById('regenType').value = 'boss_minions'; generateEncounter();
+    cbs = []; uid = 0; render();
+    document.querySelector('.regen-monster-row [data-boss="1"]').click();
+    out.boss.single = cbs.length >= 1 && cbs.every(c => c.boss === true);
     return out;
   });
   let pass = 0, fail = 0;
@@ -54,6 +74,11 @@ const target = process.argv[2] || 'tracker.html';
     else { fail++; console.log(`  ✗ ${c.key}: ${c.inBand}/${c.total} in band`); }
   }
   if (r.party.scales) pass++; else { fail++; console.log('  ✗ budget does not scale with party', JSON.stringify(r.party)); }
+  const b = r.boss, chk = (ok, msg) => { if (ok) pass++; else { fail++; console.log('  ✗ ' + msg, JSON.stringify(b)); } };
+  chk(b.solo.marked === 1 && b.solo.crowned === 1 && b.solo.bosses === 1 && b.solo.firstIsBoss, 'Boss: the monster shows 👑 and joins marked as a boss');
+  chk(b.minions.marked === 1 && b.minions.crowned === 1 && b.minions.firstIsBoss && b.minions.bosses === 1 && b.minions.others >= 2, 'Boss + Minions: only the boss is marked 👑, its minions are not');
+  chk(b.any.marked === 0 && b.any.bosses === 0 && b.horde.marked === 0 && b.horde.bosses === 0, 'Any type and Horde builds mark no boss');
+  chk(b.single === true, '+ Add on the boss row alone also marks it');
   if (errs.length) { fail++; console.log('  ✗ page errors:', errs.slice(0,2)); }
   await browser.close();
   console.log(`Generator: ${pass} passed, ${fail} failed (target: ${path.basename(target)})`);
