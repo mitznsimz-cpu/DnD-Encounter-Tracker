@@ -682,6 +682,11 @@ t('table display: the last display window closing turns it off after a moment (a
   /if \(m\.k === 'hello'\) \{\n    clearTimeout\(_tdAutoOffTimer\);/.test(html));
 t("players' view: the display itself in a frame, never counted as a display, shaped like the real window", /const TD_IS_PREVIEW = location\.hash === TD_PREVIEW_HASH && window\.parent !== window;/.test(html) &&
   /if \(m\.pv\) \{\n    if \(m\.k === 'hello'\) \{ if \(_tdLive\) \{ _tdLastJson = ''; tdPublish\(\); \} return; \}\n    if \(m\.k !== 'img\?'\) return;/.test(html) && /fr\.src = location\.href\.split\('#'\)\[0\] \+ TD_PREVIEW_HASH;/.test(html) && /if \(m\.k === 'dim'\) \{/.test(html));
+t('party roster: pictures saved with the party, blanks stay blank, rows removed together, old rows never copied back, pictures checked (v1.142)',
+  /avatars: \(xpAvatars \|\| \[\]\)\.slice\(0, xpLevels\.length\)\.map\(a => _okPic\(a\) \? a : null\)/.test(html) && /xpAC = _take\(_pp\.ac, _posNum\);/.test(html) &&
+  /\[xpLevels, xpNames, xpAvatars, xpAC, xpHP, xpPassives\]\.forEach\(a => \{ if \(Array\.isArray\(a\)\) a\.splice\(i, 1\); \}\);/.test(html) &&
+  /if \(!el \|\| !m \|\| !m\.classList\.contains\('on'\)\) return;/.test(html) && /if \(_okPic\(c\.avatar\)\) \{\n    avatarHTML/.test(html) &&
+  /if \(c\.avatar != null && !_okPic\(c\.avatar\)\) delete c\.avatar;/.test(html));
 t('high contrast for the DM\'s screen: both themes, remembered, wins over the accent swatches', /:root\[data-contrast="high"\]:not\(\[data-theme="light"\]\)\{/.test(html) && /:root\[data-contrast="high"\]\[data-theme="light"\]\{/.test(html) &&
   /localStorage\.setItem\('enc_contrast', on \? 'high' : 'off'\)/.test(html) && /data-action="mToggleContrast"/.test(html));
 t('death saves: a monster making them is Down at 0 HP until the last fails, on the display and when HP is set', /if \(!c\.dead && c\.deathSavesEnabled && max > 0 && cur <= 0\) return \{ s: 'down'/.test(html) &&
