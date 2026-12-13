@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.129 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.130 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -2223,18 +2223,18 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 .tdd-row.dead.dfx{opacity:.82}
 .tdd-dfx-pic{position:relative;display:inline-flex;flex-shrink:0;border-radius:.35em;overflow:hidden}
 .tdd-dfx-mark{position:absolute;inset:0;pointer-events:none;background:center/contain no-repeat}
-.tdd-row.dfx-fade .tdd-img,.tdd-row.dfx-skull .tdd-img,.tdd-row.dfx-paw .tdd-img{filter:grayscale(1) brightness(.45)}
-.tdd-row.dfx-fade .tdd-dfx-mark{background:linear-gradient(to top right,transparent calc(50% - .1em),var(--red2) calc(50% - .1em),var(--red2) calc(50% + .1em),transparent calc(50% + .1em))}
-.tdd-row.dfx-blood .tdd-img{filter:grayscale(1) sepia(1) saturate(5) hue-rotate(-30deg) brightness(.7)}
-.tdd-row.dfx-blood .tdd-dfx-mark{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 140' preserveAspectRatio='none'%3E%3Cpath d='M0 0H112V96Q104 112 98 96Q92 128 84 98Q76 108 70 96Q62 134 54 98Q46 112 40 96Q32 124 24 98Q16 108 10 96Q5 116 0 98Z' fill='%23a32d2d'/%3E%3C/svg%3E") top/100% 125% no-repeat;opacity:.45}
-.tdd-row.dfx-skull .tdd-dfx-mark{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23f7c1c1' stroke-width='9' stroke-linecap='round'%3E%3Cline x1='14' y1='70' x2='86' y2='96'/%3E%3Cline x1='86' y1='70' x2='14' y2='96'/%3E%3C/g%3E%3Cpath d='M50 6C29 6 16 20 16 38c0 11 5 19 12 24v12h44V62c7-5 12-13 12-24C84 20 71 6 50 6z' fill='%23f7c1c1'/%3E%3Cellipse cx='37' cy='40' rx='8' ry='9' fill='%23501313'/%3E%3Cellipse cx='63' cy='40' rx='8' ry='9' fill='%23501313'/%3E%3Cpath d='M50 50l-5 9h10z' fill='%23501313'/%3E%3Cg stroke='%23501313' stroke-width='3'%3E%3Cline x1='40' y1='64' x2='40' y2='74'/%3E%3Cline x1='50' y1='64' x2='50' y2='74'/%3E%3Cline x1='60' y1='64' x2='60' y2='74'/%3E%3C/g%3E%3C/svg%3E");background-size:80%}
-.tdd-row.dfx-paw .tdd-dfx-mark{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='5' y='5' width='90' height='90' rx='14' fill='none' stroke='%23e8c766' stroke-width='6'/%3E%3Cg fill='%23e8c766'%3E%3Cellipse cx='50' cy='62' rx='19' ry='15'/%3E%3Ccircle cx='30' cy='42' r='7.5'/%3E%3Ccircle cx='43' cy='31' r='7.5'/%3E%3Ccircle cx='57' cy='31' r='7.5'/%3E%3Ccircle cx='70' cy='42' r='7.5'/%3E%3C/g%3E%3C/svg%3E");background-size:88%;transform:rotate(-12deg)}
-.tdd-row.dfx-go.dfx-fade .tdd-img,.tdd-row.dfx-go.dfx-skull .tdd-img,.tdd-row.dfx-go.dfx-paw .tdd-img{animation:tdd-dfx-grey .8s ease both}
-.tdd-row.dfx-go.dfx-fade .tdd-dfx-mark{animation:tdd-dfx-fade .9s .3s ease both}
-.tdd-row.dfx-go.dfx-blood .tdd-dfx-mark{animation:tdd-dfx-drip 1.6s cubic-bezier(.5,0,.3,1) both}
-.tdd-row.dfx-go.dfx-blood .tdd-img{animation:tdd-dfx-redden 1.6s ease both}
-.tdd-row.dfx-go.dfx-skull .tdd-dfx-mark{animation:tdd-dfx-pop .6s .2s cubic-bezier(.2,1.6,.4,1) both}
-.tdd-row.dfx-go.dfx-paw .tdd-dfx-mark{animation:tdd-dfx-stamp .5s .25s cubic-bezier(.3,1.4,.5,1) both}
+.dfx-fade .tdd-img,.dfx-skull .tdd-img,.dfx-paw .tdd-img{filter:grayscale(1) brightness(.45)}
+.dfx-fade .tdd-dfx-mark{background:linear-gradient(to top right,transparent calc(50% - .1em),var(--red2) calc(50% - .1em),var(--red2) calc(50% + .1em),transparent calc(50% + .1em))}
+.dfx-blood .tdd-img{filter:grayscale(1) sepia(1) saturate(5) hue-rotate(-30deg) brightness(.7)}
+.dfx-blood .tdd-dfx-mark{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 140' preserveAspectRatio='none'%3E%3Cpath d='M0 0H112V96Q104 112 98 96Q92 128 84 98Q76 108 70 96Q62 134 54 98Q46 112 40 96Q32 124 24 98Q16 108 10 96Q5 116 0 98Z' fill='%23a32d2d'/%3E%3C/svg%3E") top/100% 125% no-repeat;opacity:.45}
+.dfx-skull .tdd-dfx-mark{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23f7c1c1' stroke-width='9' stroke-linecap='round'%3E%3Cline x1='14' y1='70' x2='86' y2='96'/%3E%3Cline x1='86' y1='70' x2='14' y2='96'/%3E%3C/g%3E%3Cpath d='M50 6C29 6 16 20 16 38c0 11 5 19 12 24v12h44V62c7-5 12-13 12-24C84 20 71 6 50 6z' fill='%23f7c1c1'/%3E%3Cellipse cx='37' cy='40' rx='8' ry='9' fill='%23501313'/%3E%3Cellipse cx='63' cy='40' rx='8' ry='9' fill='%23501313'/%3E%3Cpath d='M50 50l-5 9h10z' fill='%23501313'/%3E%3Cg stroke='%23501313' stroke-width='3'%3E%3Cline x1='40' y1='64' x2='40' y2='74'/%3E%3Cline x1='50' y1='64' x2='50' y2='74'/%3E%3Cline x1='60' y1='64' x2='60' y2='74'/%3E%3C/g%3E%3C/svg%3E");background-size:80%}
+.dfx-paw .tdd-dfx-mark{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='5' y='5' width='90' height='90' rx='14' fill='none' stroke='%23e8c766' stroke-width='6'/%3E%3Cg fill='%23e8c766'%3E%3Cellipse cx='50' cy='62' rx='19' ry='15'/%3E%3Ccircle cx='30' cy='42' r='7.5'/%3E%3Ccircle cx='43' cy='31' r='7.5'/%3E%3Ccircle cx='57' cy='31' r='7.5'/%3E%3Ccircle cx='70' cy='42' r='7.5'/%3E%3C/g%3E%3C/svg%3E");background-size:88%;transform:rotate(-12deg)}
+.dfx-go.dfx-fade .tdd-img,.dfx-go.dfx-skull .tdd-img,.dfx-go.dfx-paw .tdd-img{animation:tdd-dfx-grey .8s ease both}
+.dfx-go.dfx-fade .tdd-dfx-mark{animation:tdd-dfx-fade .9s .3s ease both}
+.dfx-go.dfx-blood .tdd-dfx-mark{animation:tdd-dfx-drip 1.6s cubic-bezier(.5,0,.3,1) both}
+.dfx-go.dfx-blood .tdd-img{animation:tdd-dfx-redden 1.6s ease both}
+.dfx-go.dfx-skull .tdd-dfx-mark{animation:tdd-dfx-pop .6s .2s cubic-bezier(.2,1.6,.4,1) both}
+.dfx-go.dfx-paw .tdd-dfx-mark{animation:tdd-dfx-stamp .5s .25s cubic-bezier(.3,1.4,.5,1) both}
 .tdd-row.dfx-go{animation:tdd-dfx-row 1.6s ease both}
 @keyframes tdd-dfx-grey{from{filter:none}to{filter:grayscale(1) brightness(.45)}}
 @keyframes tdd-dfx-fade{from{opacity:0}to{opacity:1}}
@@ -2246,7 +2246,16 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 .tdd-pip.w{background:var(--hp-low)}
 .tdd-pip.flash{animation:tdd-pip-flash 1s ease both}
 @keyframes tdd-pip-flash{0%{background:var(--red2);transform:scale(1.9);box-shadow:0 0 .5em var(--red2)}100%{background:transparent;transform:none;box-shadow:none}}
-@media (prefers-reduced-motion: reduce){.tdd-row.dfx-go,.tdd-row.dfx-go .tdd-img,.tdd-row.dfx-go .tdd-dfx-mark,.tdd-pip.flash{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion: reduce){.tdd-row.dfx-go,.dfx-go .tdd-img,.dfx-go .tdd-dfx-mark,.tdd-pip.flash,.tdd-fell,.tdd-fell-word{animation:none!important;transition:none!important}}
+.tdd-fell{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.4vh;background:rgba(10,4,4,.86);pointer-events:none;opacity:0;transition:opacity .45s ease}
+.tdd-fell.on{opacity:1}
+.tdd-fell-pic{border-radius:2vh;border:.5vh solid var(--red2);box-sizing:content-box}
+.tdd-fell-pic .tdd-img{width:30vh;height:30vh;font-size:11vh;border:none;border-radius:0}
+.tdd-fell-pic .tdd-img.ini{width:30vh;height:30vh}
+.tdd-fell-name{font-family:var(--font-display);font-weight:700;font-size:6vh;color:#f3d98b;text-align:center;line-height:1.1;padding:0 5vw}
+.tdd-fell-word{font-family:var(--font-display);font-weight:700;font-size:10vh;letter-spacing:.12em;text-transform:uppercase;color:#e24b4a;text-shadow:0 0 3vh rgba(226,75,74,.55)}
+.tdd-fell.on .tdd-fell-word{animation:tdd-fell-word .7s .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes tdd-fell-word{from{opacity:0;transform:scale(1.8);letter-spacing:.5em}to{opacity:1;transform:none;letter-spacing:.12em}}
 </style>
 </head>
 <body>
@@ -2336,7 +2345,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.129</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.130</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2742,7 +2751,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.129</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.130</p>
   </div>
   <div class="help-body">
 
@@ -3264,6 +3273,7 @@ function tdDisplayBoot() {
     '</div>' +
     '<div class="tdd-cover" id="tddCover" hidden></div>' +
     '<div class="tdd-splash" id="tddSplash" hidden></div>' +
+    '<div class="tdd-fell" id="tddFell" hidden></div>' +
     '<div class="tdd-spot" id="tddSpot" hidden></div>' +
     '<div class="tdd-conn" id="tddConn" hidden></div>' +
     '<div class="tdd-hint" id="tddHint">Press <b>F</b> for full screen · <b>+</b> / <b>−</b> to resize · <b>0</b> to auto-fit</div>';
@@ -3337,6 +3347,7 @@ function _tddApply(s) {
   _tdd.timer = (s.timer && typeof s.timer === 'object') ? s.timer : null;
   _tddRender();
   _tddTimer();
+  _tddFellShow(s.fell, first);
   _tddSpot(s.spot);
   // Announce a new turn, but not on connecting (or reconnecting) mid-fight,
   // and not when the curtain or the initiative call-out lifts: the turn that
@@ -3723,6 +3734,32 @@ function _tddAnnounce(s) {
   _tddImages();
   clearTimeout(_tdd.splashTimer);
   _tdd.splashTimer = setTimeout(() => { sp.hidden = true; }, 2200);
+}
+
+// ── A boss falls (v1.129) ────────────────────────────────────────────────
+// "Defeated!" across the display for a few seconds, its picture taking the
+// DM's chosen effect. Each fall plays once; not on first connecting.
+function _tddFellShow(f, first) {
+  const el = _tddEl('tddFell');
+  if (!el || !f || typeof f !== 'object' || !Number.isFinite(f.n) || typeof f.name !== 'string') return;
+  _tdd.fellSeen = _tdd.fellSeen || new Set();
+  if (_tdd.fellSeen.has(f.n)) return;
+  _tdd.fellSeen.add(f.n);
+  if (first) return;
+  const fx = TD_DEFEAT_FX.includes(f.fx) ? f.fx : 'skull';
+  el.innerHTML = '<span class="tdd-dfx-pic tdd-fell-pic dfx dfx-' + fx + ' dfx-go">' + _tddImgHTML(f, 'big') + '<span class="tdd-dfx-mark" aria-hidden="true"></span></span>' +
+    '<div class="tdd-fell-name">' + escText(f.name) + '</div><div class="tdd-fell-word">Defeated!</div>';
+  el.className = 'tdd-fell';
+  el.hidden = false;
+  void el.offsetWidth;
+  el.classList.add('on');
+  _tddEl('tddSplash').hidden = true;            // it outranks a turn announcement
+  _tddImages();
+  clearTimeout(_tdd.fellTimer); clearTimeout(_tdd.fellOut);
+  _tdd.fellTimer = setTimeout(() => {
+    el.classList.remove('on'); el.classList.add('out');
+    _tdd.fellOut = setTimeout(() => { el.hidden = true; el.innerHTML = ''; el.className = 'tdd-fell'; }, 500);
+  }, 3000);
 }
 
 // ── Spotlight (v1.128) ───────────────────────────────────────────────────
@@ -7909,6 +7946,7 @@ const FIELD_ACTIONS = {
   tdSlideCap:        (el) => tdSlideEdit(el.dataset.id, { cap: el.value }),
   tdRuleTick:        (el) => tdRuleTick(el.dataset.id, el.checked),
   tdAc:              (el) => tdRevealAC(+el.dataset.id, el.checked),
+  tdBoss:            (el) => tdEdit(+el.dataset.id, { boss: el.checked ? 'on' : 'off' }),
   tdSpotFile:        (el) => tdSpotChosen(el),
   tdSpotCap:         (el) => tdSpotEdit(el.dataset.id, { cap: el.value }),
   sbFollowCheck:     (el) => { if (el.checked !== sbFollow) toggleSbFollow(); },
@@ -8421,6 +8459,8 @@ const TD_ACTIONS = {
   tdSpotMove:    (el) => tdSpotMove(el.dataset.id, +el.dataset.dir),
   tdSpotDel:     (el) => tdSpotDel(el.dataset.id),
   tdSpotMore:    () => { tdClosePop(); tdOpenPanel('spot'); },
+  tdBossOn:      (el) => tdEdit(+el.dataset.id, { boss: 'on' }),
+  tdBossOff:     (el) => tdEdit(+el.dataset.id, { boss: 'off' }),
 };
 
 const INIT_ACTIONS = {
@@ -9574,13 +9614,13 @@ const TD_DEFAULTS = { party: 'exact', foes: 'status', ds: true, conc: false, hid
                       init: false, size: 0, font: 'follow', contrast: false, announce: 'animated',
                       curtainWords: true, curtainFit: 'cover', curtainTitle: '', curtainSub: '',
                       curtainMode: 'standard', curtainInterval: 10, slides: [], rulesOff: [],
-                      firstTurn: false, condTips: false, spotTime: 0, defeatFx: 'plain' };
+                      firstTurn: false, condTips: false, spotTime: 0, defeatFx: 'plain', bossFx: true };
 const TD_CHOICES  = { party: ['exact', 'bar', 'hidden'], foes: ['hidden', 'status', 'damage', 'exact'],
                       hiddenAs: ['off', 'unknown'], groups: ['grouped', 'separate'],
                       font: ['follow', 'legible', 'standard'], announce: ['animated', 'simple', 'off'],
                       curtainFit: ['cover', 'contain'], curtainMode: ['standard', 'pictures', 'rules', 'mix'],
                       defeatFx: ['plain', 'fade', 'blood', 'skull', 'paw'] };
-const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast', 'curtainWords', 'firstTurn', 'condTips'];
+const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast', 'curtainWords', 'firstTurn', 'condTips', 'bossFx'];
 const TD_SPOT_TIMES = [0].concat(TD_INTERVALS);    // how long a spotlight stays up; 0 = until cleared (v1.128)
 const TD_TEXTS    = { curtainTitle: 60, curtainSub: 80 };     // the DM's own curtain words, with their length caps
 const TD_CURTAIN_WORDS = ['Prepare for battle\u2026', 'MitzNSimz Encounter Tracker'];
@@ -10022,6 +10062,39 @@ function _tdJustFell(c, S) {
   _tdJustFell.timer = setTimeout(tdSchedule, left + 30);
   return true;
 }
+// A boss (v1.129): a monster with legendary actions, or one given death saves
+// (the card's ☠ DS, "death saves for a boss"), unless the DM says otherwise for
+// that creature on its 📺 chip or in the panel (td.boss 'on' or 'off'). A low
+// level boss, such as a bandit captain, is a tick away.
+function _tdIsBoss(c) {
+  if (!c || _tdKind(c) === 'party' || _tdIsLair(c)) return false;
+  if (c.td && (c.td.boss === 'on' || c.td.boss === 'off')) return c.td.boss === 'on';
+  return +c.legendaryMax > 0 || !!c.deathSavesEnabled;
+}
+// A boss that has just fallen gets its moment on the display: the summary
+// carries it for a few seconds, numbered by the time it fell so the display
+// plays each one once. Nothing about a boss is sent before it falls.
+const TD_FELL_FOR = 3500;
+function _tdFell(S, names) {
+  if (S.defeatFx === 'plain' || !S.bossFx || !_tdDeadSeen) return null;
+  let best = null;
+  cbs.forEach(c => {
+    const t = _tdDeadSeen.get(c.id);
+    if (!t || t === 1 || c.absent || _tdOff(c) || !_tdIsBoss(c)) return;
+    const age = Date.now() - t;
+    if (age < 0 || age >= TD_FELL_FOR || (best && best.t > t)) return;
+    best = { c, t, left: TD_FELL_FOR - age };
+  });
+  if (!best) return null;
+  clearTimeout(_tdFell.timer);
+  _tdFell.timer = setTimeout(tdSchedule, best.left + 30);
+  const c = best.c, name = names.get(c.id) || _tdAliasOf(c) || c.name;
+  const f = { n: best.t, name: String(name).slice(0, 60), ini: _tdInitials(name), fx: S.defeatFx };
+  const pic = _tdPicture(c);
+  if (pic.ph) f.ph = pic.ph; else if (pic.img) f.img = pic.img;
+  return f;
+}
+
 function _tdTrackDeaths() {
   const first = !_tdDeadSeen;
   if (first) _tdDeadSeen = new Map();
@@ -10064,6 +10137,8 @@ function tdBuildSummary() {
   }
   const nx = _tdNextAfter(visIds, curId);
   if (nx) out.next = _tdFace(nx, names.get(nx.id));
+  const fell = _tdFell(S, _tdNames(cbs.filter(c => !c.absent && !_tdOff(c))));
+  if (fell) out.fell = fell;
   const a = active >= 0 ? cbs[active] : null;
   if (timerEnabled && a && a.id === curId) out.timer = _tdTimerState();
   return out;
@@ -10807,6 +10882,7 @@ function _tdCreatureHTML(c) {
       <label class="${kind === 'other' ? 'td-wide' : ''}">Note for the table
         <input class="td-in" type="text" maxlength="140" placeholder="Shown under the name, e.g. Blessed" data-on-change="tdPub" data-id="${id}" aria-label="Note for the table about ${nm}"></label>
       ${_tdAcAllowed(c) ? `<label class="td-check td-wide td-ac-tick"><input type="checkbox" data-on-change="tdAc" data-id="${id}"> <span>Show the AC: <b class="td-ac-n"></b></span></label>` : ''}
+      ${kind !== 'party' && !_tdIsLair(c) ? `<label class="td-check td-wide td-ac-tick"><input type="checkbox" data-on-change="tdBoss" data-id="${id}"> <span>A big moment when it\u2019s defeated (boss)</span></label>` : ''}
     </div>
   </div>`;
 }
@@ -10820,6 +10896,8 @@ function _tdPatchCreature(row, c, names, S) {
   vis.title = off ? 'Hidden from the table: click to show' : 'On the table display: click to hide';
   row.querySelector('.td-cr-sees b').textContent = off ? (S.hiddenAs === 'unknown' ? '???' : 'not shown')
     : wait ? 'not yet (its first turn)' : (names.get(c.id) || c.name);
+  const bt = row.querySelector('[data-on-change="tdBoss"]');
+  if (bt) bt.checked = _tdIsBoss(c);
   const act = row.querySelector('[data-on-change="tdAc"]');
   if (act) { act.checked = !!td.acShown; row.querySelector('.td-ac-n').textContent = String(c.ac | 0); }
   const ai = row.querySelector('[data-on-change="tdAlias"]');
@@ -10894,6 +10972,8 @@ function _tdRenderPanel() {
     '<div class="td-field"><span class="td-lbl">Turn announcement</span>' + _tdSegHTML('announce', [['animated', 'Animated'], ['simple', 'Simple'], ['off', 'Off']]) + '</div>' +
     '<div class="td-field"><span class="td-lbl">Defeated foes</span>' + _tdSegHTML('defeatFx', [['plain', 'Plain'], ['fade', 'Fade'], ['blood', 'Blood drip'], ['skull', 'Skull'], ['paw', 'Paw stamp']]) + '</div>' +
     '<p class="td-hint">A short effect on a monster\u2019s picture as it falls, then it stays that way. Monsters only, never the party; a monster making death saves falls at its last failed save. In a group sharing a row, each fall flashes its dot and the picture changes when the last one goes.</p>' +
+    (S.defeatFx !== 'plain' ? _tdCheckHTML('bossFx', 'A big moment for bosses: \u201cDefeated!\u201d across the display') +
+      '<p class="td-hint td-hint-in">For monsters with legendary actions or death saves (☠ DS), and any creature you mark as a boss: 👑 on its card\u2019s 📺 chip, or its Creatures entry below.</p>' : '') +
     _tdCheckHTML('contrast', 'High contrast (black and white, stronger borders)');
   if (keep) {
     let sel = '[data-action="' + keep.act + '"],[data-on-change="' + keep.act + '"],[data-on-input="' + keep.act + '"]';
@@ -10926,7 +11006,7 @@ function _tdRenderPop() {
   if (_tdPopFor === 'spot') { pop.innerHTML = _tdSpotPopHTML(); return; }
   const c = cbs.find(x => x.id === _tdPopFor);
   if (!c) { tdClosePop(); return; }
-  const S = _tdS(), td = c.td || {}, off = _tdOff(c), wait = !off && _tdWaiting(c, S), alias = _tdAliasOf(c);
+  const S = _tdS(), td = c.td || {}, off = _tdOff(c), wait = !off && _tdWaiting(c, S), alias = _tdAliasOf(c), kind = _tdKind(c);
   const vis = cbs.filter(x => !x.absent && !_tdHiddenNow(x, S));
   const sees = off ? (S.hiddenAs === 'unknown' ? '???' : 'not shown')
              : wait ? (S.hiddenAs === 'unknown' ? '??? until its first turn' : 'not yet: it appears on its first turn')
@@ -10946,6 +11026,10 @@ function _tdRenderPop() {
       ? `<button type="button" class="td-pop-btn" data-action="tdAcHide" data-id="${c.id}">Hide the AC</button>`
       : `<button type="button" class="td-pop-btn" data-action="tdAcShow" data-id="${c.id}">Show the AC: ${c.ac | 0}</button>`;
     if (hasPic) b += `<button type="button" class="td-pop-btn" data-action="tdSpotlight" data-id="${c.id}">✨ Spotlight the ${own}${td.imgHidden ? ' (reveals it)' : ''}</button>`;
+    // Boss (v1.129): its fall gets "Defeated!" across the display.
+    if (kind !== 'party' && !_tdIsLair(c) && S.defeatFx !== 'plain' && S.bossFx) b += _tdIsBoss(c)
+      ? `<button type="button" class="td-pop-btn" data-action="tdBossOff" data-id="${c.id}" aria-pressed="true">👑 Boss: a big moment when defeated (click to unmark)</button>`
+      : `<button type="button" class="td-pop-btn" data-action="tdBossOn" data-id="${c.id}" aria-pressed="false">👑 Mark as a boss</button>`;
     b += `<button type="button" class="td-pop-btn" data-action="tdVis" data-id="${c.id}">🚫 Hide from the table</button>`;
   }
   b += `<button type="button" class="td-pop-btn td-pop-more" data-action="tdMore" data-id="${c.id}">More settings…</button>`;
@@ -14643,10 +14727,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.129] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.130] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.129)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.129] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.130)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.130] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -17921,7 +18005,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.129</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.130</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -18444,7 +18528,7 @@ function closeGuidePanel() {
       <li><b>On the display itself:</b> <b>+</b> and <b>&minus;</b> change the size, and <b>0</b> goes back to auto-fit. The panel follows.</li>
       <li><b>Font:</b> the same as this screen (More ▸ Legible Font), Legible, or Standard.</li>
       <li><b>Turn announcement:</b> Animated, Simple or Off. Your computer&rsquo;s reduce-motion setting is respected.</li>
-      <li><b>Defeated foes</b> <span style="color:var(--gold)">(v1.129)</span>: <b>Plain</b> (struck through, as always), or a short effect on the monster&rsquo;s picture as it falls, which then stays that way: <b>Fade</b> (greyed, with a red line across), <b>Blood drip</b> (a red curtain runs down and the picture turns red), <b>Skull</b> (skull and crossbones over it) or <b>Paw stamp</b> (the gold MitzNSimz paw thumps down). It works over initials and placeholders too. Monsters only, never the party. A monster making death saves falls at its last failed save. In a group sharing a row, each member that falls flashes its dot, and the shared picture changes when the last one goes. With Hide defeated (H) on, a fallen monster stays a moment so the effect can play. A display that reconnects shows the final look without playing it again, and healing a monster back up (or Undo) brings its picture back. With reduce motion on, the picture goes straight to its final look.</li>
+      <li><b>Defeated foes</b> <span style="color:var(--gold)">(v1.129)</span>: <b>Plain</b> (struck through, as always), or a short effect on the monster&rsquo;s picture as it falls, which then stays that way: <b>Fade</b> (greyed, with a red line across), <b>Blood drip</b> (a red curtain runs down and the picture turns red), <b>Skull</b> (skull and crossbones over it) or <b>Paw stamp</b> (the gold MitzNSimz paw thumps down). It works over initials and placeholders too. Monsters only, never the party. A monster making death saves falls at its last failed save. In a group sharing a row, each member that falls flashes its dot, and the shared picture changes when the last one goes. <b>Bosses</b> get a big moment: &ldquo;Defeated!&rdquo; across the display for a few seconds, with the picture and the name the players know. A boss is a monster with legendary actions or death saves (☠ DS), or any creature you mark: <b>👑 Mark as a boss</b> on its card&rsquo;s 📺 chip, or <i>A big moment when it&rsquo;s defeated</i> in its Creatures entry, so a bandit captain can be the big bad at level 2. Untick <b>A big moment for bosses</b> to leave it out. With Hide defeated (H) on, a fallen monster stays a moment so the effect can play. A display that reconnects shows the final look without playing it again, and healing a monster back up (or Undo) brings its picture back. With reduce motion on, the picture goes straight to its final look.</li>
       <li><b>High contrast:</b> plain black and white with heavier borders. Health and conditions are always words as well as colours, so nothing depends on colour vision.</li>
     </ul>
 
