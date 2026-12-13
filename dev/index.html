@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.135 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.136 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -2132,6 +2132,14 @@ html:not(.td-on) .td-only{display:none!important}
 /* v1.134: floating table controls (built like the quick notes box) */
 .tdf{position:fixed;right:16px;bottom:calc(16px + var(--bulkbar-h,0px));z-index:451;font-size:13px}
 .tdf[data-dragged="1"]{right:auto;bottom:auto}
+/* v1.136: minimised to a pill, like the quick notes */
+.tdf .tdf-pill{display:none;max-width:min(320px,calc(100vw - 150px))}
+.tdf[data-open="min"] .tdf-pill{display:inline-flex}
+.tdf[data-open="min"] .tdf-panel{display:none}
+.tdf-pill-st{font-size:11px;color:var(--gold2);border-left:1px solid var(--border2);padding-left:6px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tdf-pill-st:empty{display:none}
+.tdf-pill-lbl{white-space:nowrap;flex-shrink:0}
+@media (max-width:599px){ .tdf-pill-st .w{display:none} }
 .tdf-panel{width:340px;max-width:calc(100vw - 32px);background:var(--bg2);border:1px solid var(--border2);border-radius:10px;box-shadow:0 10px 30px var(--shadow);display:flex;flex-direction:column;max-height:calc(100vh - 32px)}
 .tdf-bar{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 12px;border-bottom:1px solid var(--border);cursor:grab;user-select:none;touch-action:none}
 .tdf-bar.dragging{cursor:grabbing}
@@ -2445,7 +2453,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.135</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.136</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2854,7 +2862,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.135</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.136</p>
   </div>
   <div class="help-body">
 
@@ -3021,11 +3029,13 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 
 <!-- ── TABLE CONTROLS FLOATER (v1.134) ─────────────────────────── -->
 <div class="tdf td-only" id="tdFloat" data-open="0" hidden>
-  <div class="tdf-panel" role="region" aria-label="Table controls">
+  <button class="qnotes-pill tdf-pill" id="tdFloatPill" data-action="tdFloatOpen" aria-expanded="false" aria-controls="tdFloatPanel" title="Table controls (T)"><span class="tdf-pill-lbl">🎛 Table</span><span class="tdf-pill-st" id="tdFloatPillSt"></span></button>
+  <div class="tdf-panel" id="tdFloatPanel" role="region" aria-label="Table controls">
     <div class="tdf-bar" id="tdFloatBar">
       <span class="tdf-title">📺 Table controls</span>
       <button class="qnotes-btn" data-action="tdPanel" title="All Table Display settings" aria-label="Open all Table Display settings">⚙</button>
       <button class="qnotes-btn" data-action="tdFloatHome" title="Back to the corner" aria-label="Move table controls back to the corner">⌂</button>
+      <button class="qnotes-btn" data-action="tdFloatMin" title="Minimise" aria-label="Minimise table controls">—</button>
       <button class="qnotes-btn" data-action="tdFloatClose" title="Close (T)" aria-label="Close table controls">✕</button>
     </div>
     <div class="tdf-body">
@@ -3717,6 +3727,15 @@ function _tddFace(el, f) {
 // when a row this display was showing alive arrives defeated, and a group's
 // dot flashes as each member falls. Never for the party.
 const TD_DEFEAT_FX = ['fade', 'blood', 'skull', 'paw'];
+// Each effect plays once (v1.136). Its classes come off when it has finished
+// (the longest runs 1.6s), leaving the row's final look; a row that is moved
+// or redrawn later, when someone else falls, can't play it again.
+const TDD_DFX_PLAY = 2000;
+function _tddPlayOnce(el, cls, ms) {
+  el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+  clearTimeout(el['_tddT' + cls]);
+  el['_tddT' + cls] = setTimeout(() => el.classList.remove(cls), ms);
+}
 function _tddDefeats(list, rows, look) {
   const prev = _tdd.rowState, next = new Map();
   rows.forEach(r => { if (r && r.id) next.set(String(r.id), { dead: !!r.dead, pips: r.group && Array.isArray(r.group.pips) ? r.group.pips.slice(0, 30) : null, kind: r.kind }); });
@@ -3728,11 +3747,11 @@ function _tddDefeats(list, rows, look) {
     if (!was || st.kind === 'party') return;
     const el = elOf(id);
     if (!el) return;
-    if (st.dead && !was.dead) { el.classList.remove('dfx-go'); void el.offsetWidth; el.classList.add('dfx-go'); }
+    if (st.dead && !was.dead) _tddPlayOnce(el, 'dfx-go', TDD_DFX_PLAY);
     if (st.pips && was.pips && st.pips.length === was.pips.length) {
       const dots = el.querySelectorAll('.tdd-pip');
       st.pips.forEach((p, i) => {
-        if (p === 'd' && was.pips[i] !== 'd' && dots[i]) { dots[i].classList.remove('flash'); void dots[i].offsetWidth; dots[i].classList.add('flash'); }
+        if (p === 'd' && was.pips[i] !== 'd' && dots[i]) _tddPlayOnce(dots[i], 'flash', 1200);
       });
     }
   });
@@ -3742,18 +3761,22 @@ function _tddRows(list, rows, look) {
   if (!rows.length) { list.innerHTML = '<div class="tdd-empty">No one on the table yet.</div>'; _tdd.rowState = new Map(); return; }
   const old = new Map();
   for (const el of list.children) if (el.dataset && el.dataset.row) old.set(el.dataset.row, el);
-  const tmp = document.createElement('div');
+  const tmp = document.createElement('div'), keep = new Set();
   const next = rows.map(r => {
     const html = _tddRowHTML(r, look);
     const el = old.get(String(r && r.id));
-    if (el && el._tddHtml === html) return el;
+    if (el && el._tddHtml === html) { keep.add(el); return el; }
     tmp.innerHTML = html;
     const ne = tmp.firstElementChild || document.createElement('div');
     ne._tddHtml = html;
+    // A changed row is swapped in where it stands, so the rows around it stay
+    // put: moving a row in the page restarts any effect playing on it (v1.136).
+    if (el) { el.replaceWith(ne); keep.add(ne); }
     return ne;
   });
+  // Rows that left go first, then only rows that are out of order move.
+  [...list.children].forEach(el => { if (!keep.has(el)) el.remove(); });
   next.forEach((el, i) => { if (list.children[i] !== el) list.insertBefore(el, list.children[i] || null); });
-  while (list.children.length > next.length) list.removeChild(list.lastChild);
   _tddDefeats(list, rows, look);
 }
 
@@ -8598,6 +8621,8 @@ const TD_ACTIONS = {
   // v1.134: the floating table controls
   tdPanel:       () => tdOpenPanel(),
   tdFloatClose:  () => tdFloatSet(false),
+  tdFloatMin:    () => tdFloatSet('min'),
+  tdFloatOpen:   () => tdFloatSet(true),
   tdFloatHome:   () => { resetPopPos(document.getElementById('tdFloat'), 'enc_tdfloat_pos'); _tdFloatFit(); },
   tdfBannerShow: () => { const i = document.getElementById('tdfBannerIn'); if (i) { tdSetBanner(i.value); i.value = ''; } },
   tdBossOn:      (el) => tdEdit(+el.dataset.id, { boss: 'on' }),
@@ -10991,7 +11016,8 @@ function _tdSecSummaries(S) {
   const modes = { standard: 'Standard', pictures: 'Your pictures', rules: 'Rules reminders', mix: 'Pictures and reminders' };
   set('tdSumCurtain', modes[S.curtainMode] + (_tdCurtain ? ' \u00b7 up now' : ''));
   const fx = { plain: 'Plain', fade: 'Fade', blood: 'Blood drip', skull: 'Skull', paw: 'Paw stamp' };
-  set('tdSumLook', (S.size ? S.size + '%' : 'Auto-fit') + (S.contrast ? ' \u00b7 High contrast' : '') + ' \u00b7 Defeated foes: ' + fx[S.defeatFx]);
+  set('tdSumFx', 'Announcement: ' + { animated: 'Animated', simple: 'Simple', off: 'Off' }[S.announce] + ' \u00b7 Defeated foes: ' + fx[S.defeatFx] + (S.defeatFx !== 'plain' && S.bossFx ? ' \u00b7 Boss moment' : ''));
+  set('tdSumLook', (S.size ? S.size + '%' : 'Auto-fit') + (S.font !== 'follow' ? ' \u00b7 ' + (S.font === 'legible' ? 'Legible' : 'Standard') + ' font' : '') + (S.contrast ? ' \u00b7 High contrast' : ''));
 }
 
 function tdOpenPanel(focusId) {
@@ -11226,15 +11252,18 @@ function _tdRenderPanel() {
   size.classList.toggle('auto', !S.size);
   document.getElementById('tdSizeVal').textContent = S.size ? S.size + '%' : 'Auto-fit';
   document.getElementById('tdSizeAuto').setAttribute('aria-pressed', S.size ? 'false' : 'true');
+  // v1.136: the panel's last part split in two: Effects (the moments that move)
+  // and Text and contrast (what makes it readable across the table).
   document.getElementById('tdLook').innerHTML =
     '<div class="td-field"><span class="td-lbl">Font</span>' + _tdSegHTML('font', [['follow', 'Same as this screen'], ['legible', 'Legible'], ['standard', 'Standard']]) + '</div>' +
+    _tdCheckHTML('contrast', 'High contrast: stronger borders, black on white by day, white on black by night');
+  document.getElementById('tdFx').innerHTML =
     '<div class="td-field"><span class="td-lbl">Turn announcement</span>' + _tdSegHTML('announce', [['animated', 'Animated'], ['simple', 'Simple'], ['off', 'Off']]) + '</div>' +
     '<div class="td-field"><span class="td-lbl">Defeated foes</span>' + _tdSegHTML('defeatFx', [['plain', 'Plain'], ['fade', 'Fade'], ['blood', 'Blood drip'], ['skull', 'Skull'], ['paw', 'Paw stamp']]) + '</div>' +
     '<p class="td-hint">A short effect on a monster\u2019s picture as it falls, then it stays that way. Monsters only, never the party; a monster making death saves falls at its last failed save. In a group sharing a row, each fall flashes its dot and the picture changes when the last one goes.</p>' +
     (S.defeatFx !== 'plain' ? _tdCheckHTML('bossFx', 'A big moment for bosses: \u201cDefeated!\u201d across the display') +
-      '<p class="td-hint td-hint-in">For monsters with legendary actions or death saves (☠ DS), and any creature you mark as a boss: 👑 on its card\u2019s 📺 chip, or its Creatures entry below.</p>' : '') +
-    '<p class="td-hint">Your own cards have a setting of their own: More \u25b8 Defeated monsters.</p>' +
-    _tdCheckHTML('contrast', 'High contrast: stronger borders, black on white by day, white on black by night');
+      '<p class="td-hint td-hint-in">For monsters with legendary actions or death saves (☠ DS), and any creature you mark as a boss: 👑 on its card\u2019s 📺 chip, or its entry under Creatures.</p>' : '') +
+    '<p class="td-hint">Your own cards have a setting of their own: More \u25b8 Defeated monsters.</p>';
   if (keep) {
     let sel = '[data-action="' + keep.act + '"],[data-on-change="' + keep.act + '"],[data-on-input="' + keep.act + '"]';
     let el = [...m.querySelectorAll(sel)].find(x => x.dataset.id === keep.id && x.dataset.set === keep.set && x.dataset.val === keep.val);
@@ -11303,14 +11332,24 @@ function _tdRenderPop() {
 // with one-tap show/hide, name, picture and AC. No overlay, so the tracker
 // keeps working underneath. Opened from the toolbar's 🎛 or with T; position
 // and open/closed are remembered. Shown only while this window drives a display.
+// v1.136: — folds it to a small pill, like the notes box, that shows what's on
+// the table right now (Curtain up, Held, Spotlight, Banner); the pill drags.
+// data-open: '1' open, 'min' folded to the pill, '0' closed.
 function _tdFloatOpen() { const f = document.getElementById('tdFloat'); return !!f && f.dataset.open === '1'; }
+function _tdFloatShown() { const f = document.getElementById('tdFloat'); return !!f && (f.dataset.open === '1' || f.dataset.open === 'min'); }
 function tdFloatSet(open) {
   const f = document.getElementById('tdFloat');
   if (!f) return;
-  f.dataset.open = open ? '1' : '0';
-  try { localStorage.setItem('enc_tdfloat_open', open ? '1' : '0'); } catch (e) {}
+  const v = open === 'min' ? 'min' : open ? '1' : '0';
+  const hadFocus = f.contains(document.activeElement);
+  f.dataset.open = v;
+  try { localStorage.setItem('enc_tdfloat_open', v); } catch (e) {}
+  const pill = document.getElementById('tdFloatPill');
+  if (pill) pill.setAttribute('aria-expanded', v === '1' ? 'true' : 'false');
   _tdSyncDock();
-  if (open) { _tdFloatKeepOnScreen(); const b = f.querySelector('.tdf-body button'); if (b) setTimeout(() => b.focus(), 0); }
+  if (v !== '0') _tdFloatKeepOnScreen();
+  if (v === '1') { const b = f.querySelector('.tdf-body button'); if (b) setTimeout(() => b.focus(), 0); }
+  else if (v === 'min' && hadFocus && pill) setTimeout(() => pill.focus(), 0);
 }
 function tdFloatToggle() { tdFloatSet(!_tdFloatOpen()); }
 // In its corner the box never grows up over the toolbar (its own 🎛, Hold,
@@ -11340,8 +11379,11 @@ function _tdFloatKeepOnScreen() {
 function initTdFloat() {
   const f = document.getElementById('tdFloat');
   if (!f || !TD_ENABLED) return;
-  try { f.dataset.open = localStorage.getItem('enc_tdfloat_open') === '1' ? '1' : '0'; } catch (e) {}
+  try { const o = localStorage.getItem('enc_tdfloat_open'); f.dataset.open = o === '1' || o === 'min' ? o : '0'; } catch (e) {}
+  const pill = document.getElementById('tdFloatPill');
+  if (pill) pill.setAttribute('aria-expanded', f.dataset.open === '1' ? 'true' : 'false');
   makeDraggable(f, document.getElementById('tdFloatBar'), { storeKey: 'enc_tdfloat_pos', afterMove: _tdFloatKeepOnScreen });
+  _pillDrag(f, pill, 'enc_tdfloat_pos', _tdFloatKeepOnScreen);
   window.addEventListener('resize', _tdFloatFit);
   if (window.innerWidth >= DRAG_MIN_VW) {
     try { const pos = JSON.parse(localStorage.getItem('enc_tdfloat_pos') || 'null'); if (pos && typeof pos.left === 'number') _applyPopPos(f, pos); } catch (e) {}
@@ -11350,8 +11392,14 @@ function initTdFloat() {
 function _tdRenderFloat() {
   const f = document.getElementById('tdFloat');
   if (!f) return;
-  f.hidden = !(TD_ENABLED && _tdLive && _tdFloatOpen());
+  f.hidden = !(TD_ENABLED && _tdLive && _tdFloatShown());
   if (f.hidden) return;
+  // The pill says what the players can see that isn't the fight as usual.
+  // Fixed words only (never the banner text); on a phone just the icons.
+  const st = [_tdCurtain && ['🎭', 'Curtain up'], _tdHold && ['⏸', 'Held'], _tdSpot && ['✨', 'Spotlight'], _tdBanner && ['📢', 'Banner']].filter(Boolean);
+  document.getElementById('tdFloatPillSt').innerHTML = st.map(([i, w]) => `${i}<span class="w"> ${w}</span>`).join(' · ');
+  document.getElementById('tdFloatPill').title = 'Table controls (T)' + (st.length ? ': ' + st.map(x => x[1]).join(', ') : '');
+  if (f.dataset.open === 'min') return;
   _tdFloatFit();
   const S = _tdS();
   // Keep focus on the control being used: the box is refreshed after each change.
@@ -15107,10 +15155,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.135] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.136] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.135)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.135] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.136)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.136] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -16398,7 +16446,9 @@ function qnResetPos() {
 }
 // The collapsed pill moves too (v1.121): press and drag it. A press without a
 // drag still opens the box, so the click that ends a drag is swallowed.
-function _qnPillDrag(q, pill) {
+// Shared with the table controls pill (v1.136).
+function _qnPillDrag(q, pill) { _pillDrag(q, pill, 'enc_qnotes_pos', () => _qnKeepOnScreen(false)); }
+function _pillDrag(q, pill, storeKey, keep) {
   if (!q || !pill) return;
   let sx = 0, sy = 0, sl = 0, st = 0, down = false, moved = false;
   pill.addEventListener('pointerdown', e => {
@@ -16419,9 +16469,9 @@ function _qnPillDrag(q, pill) {
     down = false;
     if (!moved) return;
     pill.classList.remove('dragging');
-    _qnKeepOnScreen(false);
+    keep();
     const r = q.getBoundingClientRect();
-    try { localStorage.setItem('enc_qnotes_pos', JSON.stringify({ left: Math.round(r.left), top: Math.round(r.top) })); } catch (e) {}
+    try { localStorage.setItem(storeKey, JSON.stringify({ left: Math.round(r.left), top: Math.round(r.top) })); } catch (e) {}
     pill.dataset.swallow = '1';
     setTimeout(() => { delete pill.dataset.swallow; }, 0);
   });
@@ -18319,7 +18369,10 @@ function closeGuidePanel() {
       <p class="td-hint">Your own words, such as the campaign&rsquo;s name and tonight&rsquo;s session; leave both empty for the standard ones. Pictures can be campaign art, title cards or photos of your table: PNG, JPEG or WebP, up to 10. Like mini photos, they&rsquo;re resized and kept in this browser; nothing is uploaded, and they travel in a Full Backup.</p>
       </details>
 
-      <details class="td-sec" data-sec="look"><summary class="td-h"><span class="td-sec-t">Size and readability</span><span class="td-sec-sum" id="tdSumLook"></span></summary>
+      <details class="td-sec" data-sec="fx"><summary class="td-h"><span class="td-sec-t">Effects</span><span class="td-sec-sum" id="tdSumFx"></span></summary>
+      <div id="tdFx"></div>
+      </details>
+      <details class="td-sec" data-sec="look"><summary class="td-h"><span class="td-sec-t">Text and contrast</span><span class="td-sec-sum" id="tdSumLook"></span></summary>
       <div class="td-field"><span class="td-lbl">Text size</span>
         <div class="td-size">
           <button type="button" class="td-tog" id="tdSizeAuto" data-action="tdSizeAuto" aria-pressed="true" title="Fit the whole turn order on the screen">Auto-fit</button>
@@ -18392,7 +18445,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.135</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.136</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -18813,7 +18866,7 @@ function closeGuidePanel() {
       <li>The panel&rsquo;s status line says <b>Display connected</b>. While the display is open, a small group of controls sits in the toolbar, beside the ☰ jump list: <b>📺 Live</b>, <b>⏸</b> Hold and <b>🎭</b> Curtain (and <b>✨</b> Spotlight once the encounter has spotlight pictures), and every card gains a small 📺 <b>display chip</b>.</li>
     </ol>
     <div class="tip">Still setting up? Turn on the Curtain first, in the panel or the toolbar, and the players see a &ldquo;Prepare for battle…&rdquo; screen until you lift it.</div>
-    <p><b>The panel folds</b> <span style="color:var(--gold)">(v1.133)</span>: each part (What players see, Creatures, Banner, Spotlight, Curtain, Size and readability) opens and closes with a click on its heading, and a closed heading shows where it stands, such as &ldquo;Monsters: Status · Party: Exact&rdquo;. The panel remembers which parts you keep open; to start with only Creatures is. <b>Open all</b> / <b>Close all</b> sits beside the status line, and a card&rsquo;s 📺 chip (More settings…) or the toolbar&rsquo;s ✨ list (Spotlight settings…) opens the part you need.</p>
+    <p><b>The panel folds</b> <span style="color:var(--gold)">(v1.133)</span>: each part (What players see, Creatures, Banner, Spotlight, Curtain, Effects, Text and contrast) opens and closes with a click on its heading, and a closed heading shows where it stands, such as &ldquo;Monsters: Status · Party: Exact&rdquo;. The panel remembers which parts you keep open; to start with only Creatures is. <b>Open all</b> / <b>Close all</b> sits beside the status line, and a card&rsquo;s 📺 chip (More settings…) or the toolbar&rsquo;s ✨ list (Spotlight settings…) opens the part you need.</p>
 
     <h3>Your own curtain</h3>
     <p>The curtain is what the players see while you set up or between fights. You choose what it shows, and it&rsquo;s remembered for next time. Open <b>More ▸ Table Display…</b> and scroll to <b>Curtain</b>; the preview beside it shows the first slide. Under <b>Show</b> there are four choices <span style="color:var(--gold)">(v1.127)</span>:</p>
@@ -18899,7 +18952,7 @@ function closeGuidePanel() {
     </ul>
 
     <h3>Table controls: the floating box <span style="color:var(--gold);font-size:13px">(v1.134)</span></h3>
-    <p>The changes you make most during a fight, without opening the panel. Press <b>🎛</b> in the toolbar (or <b>T</b>) while the display is open, and a small box floats over the tracker, like the 📝 Notes box. There&rsquo;s no overlay, so the tracker keeps working underneath. In its corner it never grows up over the toolbar; on a short screen it scrolls inside instead. Drag it by its top bar; <b>⌂</b> puts it back in the corner, <b>⚙</b> opens the full panel and <b>✕</b> (or T again) closes it. It remembers where you put it and whether it was open.</p>
+    <p>The changes you make most during a fight, without opening the panel. Press <b>🎛</b> in the toolbar (or <b>T</b>) while the display is open, and a small box floats over the tracker, like the 📝 Notes box. There&rsquo;s no overlay, so the tracker keeps working underneath. In its corner it never grows up over the toolbar; on a short screen it scrolls inside instead. <b>—</b> folds it to a small <b>🎛 Table</b> pill, like the notes box, that also says what the players see besides the fight (Curtain up, Held, Spotlight, Banner); click the pill to open the box again, or drag it aside. Drag the box by its top bar; <b>⌂</b> puts it back in the corner, <b>⚙</b> opens the full panel and <b>✕</b> (or T again) closes it. It remembers where you put it and whether it was open, folded or closed.</p>
     <ul>
       <li><b>🎭 Curtain</b> and <b>⏸ Hold</b>.</li>
       <li><b>Monster health</b>: Hidden, Status, Damage or Exact, in one click.</li>
@@ -18912,15 +18965,15 @@ function closeGuidePanel() {
     <ul>
       <li><b>Live updates:</b> damage, healing, conditions, new combatants, reveals and turns all show as you make them.</li>
       <li><b>🎭 Curtain</b> covers the display with the curtain: &ldquo;Prepare for battle…&rdquo;, or your own words, pictures and rules reminders (see <i>Your own curtain</i>, above). Lift it and the display shows the fight exactly as it stands; nothing in the fight changes. The curtain stays up across a reload, to be safe.</li>
-      <li><b>⏸ Hold</b> freezes the display while you fix a mistake or add creatures. Let go and every change arrives at once. Size and readability changes still apply while held.</li>
+      <li><b>⏸ Hold</b> freezes the display while you fix a mistake or add creatures. Let go and every change arrives at once. Text and contrast changes still apply while held.</li>
       <li><b>📣 Banner:</b> a message across the top of the display, such as &ldquo;The bridge is collapsing!&rdquo;. Type it under <b>Banner for the table</b> in the panel, or press the 📺 table button in Quick notes (L) before writing a note: the note goes in the log and on the display. Clear it with the toolbar&rsquo;s <b>📣 Clear</b> button or <b>Clear</b> in the panel; a new banner replaces the old one.</li>
       <li><b>Roll for initiative:</b> while you type rolls into the Roll Initiative list (&ldquo;Roll monsters, I&rsquo;ll enter players&rdquo; or &ldquo;Enter everyone myself&rdquo;), the display calls &ldquo;Roll for initiative!&rdquo; and lists the players still to call out their number. Each name drops off as you type it in.</li>
       <li><b>Turn timer:</b> More ▸ Turn Timer shows on the display as a countdown bar, with &ldquo;Paused&rdquo; and &ldquo;Time!&rdquo;. The Next turn / Stay question stays on your screen.</li>
       <li><b>✨ Spotlight:</b> a picture across the whole display for a dramatic moment (see <i>Spotlight</i>, above).</li>
     </ul>
 
-    <h3>Size and readability</h3>
-    <p>The display has its own size and readability settings, in the panel under <b>Size and readability</b>, because it&rsquo;s read from across the table by other people. Browser zoom isn&rsquo;t a substitute: browsers remember zoom for the whole site, so zooming the display would zoom your tracker too. The settings are remembered on this computer.</p>
+    <h3>Effects, text and contrast</h3>
+    <p>The display has its own settings for how it looks, in two parts of the panel: <b>Effects</b> (turn announcement, defeated foes, the boss moment) and <b>Text and contrast</b> (size, font, high contrast) <span style="color:var(--gold)">(v1.136)</span>. They&rsquo;re separate from your screen&rsquo;s because it&rsquo;s read from across the table by other people. Browser zoom isn&rsquo;t a substitute: browsers remember zoom for the whole site, so zooming the display would zoom your tracker too. The settings are remembered on this computer.</p>
     <ul>
       <li><b>Text size:</b> <b>Auto-fit</b> makes the text as large as it can while the whole turn order fits, and moves to two columns for a crowd rather than shrinking it too far. Or set a fixed size from 75% to 250%; if that doesn&rsquo;t fit, the list scrolls to keep the acting creature in view.</li>
       <li><b>On the display itself:</b> <b>+</b> and <b>&minus;</b> change the size, and <b>0</b> goes back to auto-fit. The panel follows.</li>
