@@ -658,10 +658,14 @@ t('defeated foes: played only on the change from alive, and each fallen horde me
 t('defeated foes: Hide defeated keeps a fallen monster a moment for the effect', /if \(hideDead && c\.dead && i !== active && !_tdJustFell\(c, S\)\) return;/.test(html) && /const TD_DEFEAT_HOLD = 1800;/.test(html));
 t('boss moment: legendary actions or death saves, or marked on the card; nothing sent until it falls', /return \+c\.legendaryMax > 0 \|\| !!c\.deathSavesEnabled;/.test(html) &&
   /data-action="tdBossOn"/.test(html) && /const fell = _tdFell\(S, /.test(html) && /if \(!t \|\| t === 1 \|\| c\.absent \|\| _tdOff\(c\) \|\| !_tdIsBoss\(c\)\) return;/.test(html));
-t('your cards: their own choice (More ▸ Defeated monsters), never the party', /function cardDefeatFx\(c\) \{\n  if \(!c \|\| !c\.dead \|\| c\.type === 'player' \|\| c\.type === 'npc'/.test(html) &&
+t('your cards: their own choice (More ▸ Defeated monsters), never the party', /function cardDefeatFx\(c\) \{\n  if \(c && !c\.dead && _cardFellAt\) _cardFellAt\.delete\(c\.id\);[^\n]*\n  if \(!c \|\| !c\.dead \|\| c\.type === 'player' \|\| c\.type === 'npc'/.test(html) &&
   /return TD_DEFEAT_FX\.includes\(cardDfx\) \? cardDfx : '';/.test(html) && /localStorage\.getItem\('enc_dfx_cards'\)/.test(html) && /data-action="mDfx"/.test(html));
 t('every card without a picture has a lettered icon, as on the table display (party accent, monsters red, others teal)',
   /c\.type === 'monster' \? ' cb-avatar-foe' : ' cb-avatar-other';\n    avatarHTML = `<span class="cb-avatar cb-avatar-chip\$\{tone\}" aria-hidden="true">\$\{escapeHtml\(_tdInitials\(c\.name\)\)\}<\/span>`;/.test(html));
+t('your cards: the mark plays once as a monster falls (not on load), and renders during it leave it be', /function _cardFallPlaying\(c\) \{\n  if \(!_cardFellAt\) \{ _cardFellAt = new Map\(\); cbs\.forEach\(x => \{ if \(x\.dead\) _cardFellAt\.set\(x\.id, 1\); \}\); \}/.test(html) &&
+  /\$\{_cardFallPlaying\(c\) \? ' dfx-go' : ''\}/.test(html));
+t('table display panel: six folding sections, remembered, Creatures open to start', (html.match(/<details class="td-sec" data-sec="/g) || []).length === 6 && /return \(st && typeof st === 'object'\) \? st : \{ creatures: true \};/.test(html));
+t('display high contrast has a Day version: black on white', /html\.td-display-mode\[data-td-contrast\]\[data-theme="light"\] #tdRoot\{--bg:#fff;/.test(html));
 t('death saves: a monster making them is Down at 0 HP until the last fails, on the display and when HP is set', /if \(!c\.dead && c\.deathSavesEnabled && max > 0 && cur <= 0\) return \{ s: 'down'/.test(html) &&
   /if\(c\.currentHP===0&&c\.type!=='player'&&!c\.deathSavesEnabled\) c\.dead=true;/.test(html));
 

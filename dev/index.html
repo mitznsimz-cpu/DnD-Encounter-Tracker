@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.132 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.133 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -337,6 +337,11 @@ html[data-theme="light"] .btn-next:hover{background:var(--gold2);color:var(--bg)
 .cb-dfx.dfx-blood .cb-avatar-chip.cb-avatar-chip{filter:none;color:#f7c1c1;background:#6b1f1f}
 .cb-avatar-chip.cb-avatar-foe{color:var(--red2);background:var(--bg3);border-color:var(--border2)}
 .cb-avatar-chip.cb-avatar-other{color:var(--teal2);background:var(--bg3);border-color:var(--border2)}
+.cb-dfx.dfx-go.dfx-fade .cb-avatar:not(.cb-avatar-chip),.cb-dfx.dfx-go.dfx-skull .cb-avatar:not(.cb-avatar-chip),.cb-dfx.dfx-go.dfx-paw .cb-avatar:not(.cb-avatar-chip){animation:tdd-dfx-grey .8s ease both}
+.cb-dfx.dfx-go.dfx-blood .cb-avatar:not(.cb-avatar-chip){animation:tdd-dfx-redden 1.6s ease both}
+.cb.dfx-going{animation:cb-dfx-card 1.6s ease both}
+@keyframes cb-dfx-card{0%,60%{opacity:1}100%{opacity:.62}}
+@media (prefers-reduced-motion: reduce){.cb.dfx-going,.cb-dfx.dfx-go .cb-avatar,.cb-dfx.dfx-go .tdd-dfx-mark{animation:none!important}}
 .cb.player{border-left:3px solid var(--blue)}
 .cb.monster{border-left:3px solid var(--red)}
 .cb.npc{border-left:3px solid var(--purple)}
@@ -1997,6 +2002,18 @@ html:not(.td-on) .td-only{display:none!important}
 .td-tog:hover,.td-tog:focus-visible{border-color:var(--accent);color:var(--accent-bright)}
 .td-tog[aria-pressed="true"]{border-color:var(--amber);color:var(--amber2);background:var(--bg4)}
 .td-h{font-family:var(--font-display);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:20px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--border)}
+/* v1.133: folding sections in the Table Display panel */
+.td-sec>summary.td-h{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;margin:14px 0 8px;user-select:none}
+.td-sec>summary.td-h::-webkit-details-marker{display:none}
+.td-sec>summary.td-h::before{content:'\25b8';display:inline-block;width:12px;transition:transform .15s;color:var(--accent)}
+.td-sec[open]>summary.td-h::before{transform:rotate(90deg)}
+.td-sec>summary.td-h:hover .td-sec-t{color:var(--accent-bright)}
+.td-sec-sum{font-family:var(--font-body);font-size:12px;letter-spacing:0;text-transform:none;color:var(--text3);margin-left:auto;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+.td-sec[open]>summary .td-sec-sum{visibility:hidden}
+.td-status-row{display:flex;align-items:flex-start;gap:10px}
+.td-status-row .td-status{flex:1}
+.td-secs-all{flex-shrink:0;font-size:12px;padding:3px 10px}
+@media (prefers-reduced-motion: reduce){.td-sec>summary.td-h::before{transition:none}}
 .td-field{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0}
 .td-lbl{min-width:150px;font-size:14px;color:var(--text2)}
 .td-seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--border2);border-radius:8px;overflow:hidden}
@@ -2210,6 +2227,13 @@ html.td-display-mode[data-td-contrast] .tdd-row{border-width:2px}
 html.td-display-mode[data-td-contrast] .tdd-row.cur{box-shadow:inset 0 0 0 4px var(--accent)}
 html.td-display-mode[data-td-contrast] .tdd-cond{background:#000!important;color:#fff!important;border:1px solid #fff}
 html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
+/* Light high contrast (v1.133): with the Day theme, black on white with heavy
+   borders and a deep blue for "now", rather than switching the display dark
+   (which also left Day's dark health colours on black). */
+html.td-display-mode[data-td-contrast][data-theme="light"] #tdRoot{--bg:#fff;--bg2:#fff;--bg3:#e6ecfb;--bg4:#e4e4e4;--text:#000;--text2:#000;--text3:#1a1a1a;--border:#000;--border2:#000;--accent:#0038a8;--accent-bright:#0038a8;--accent-fill:#0038a8;--on-accent:#fff;--blue2:#000;--teal2:#000;--green2:#005c00;--amber2:#7a3c00;--red2:#a40000;--hp-high:#0a7d0a;--hp-mid:#b06000;--hp-low:#b00000}
+html.td-display-mode[data-td-contrast][data-theme="light"] .tdd-cond{background:#fff!important;color:#000!important;border:1px solid #000}
+html.td-display-mode[data-td-contrast][data-theme="light"] .tdd-splash{background:rgba(255,255,255,.95)}
+html.td-display-mode[data-td-contrast][data-theme="light"] .tdd-ac{background:#fff;color:#000;border-color:#000}
 /* v1.128: AC badge, condition lines under Now, and the spotlight */
 .tdd-ac{flex-shrink:0;font-family:var(--font-display);font-size:.72em;font-weight:700;color:var(--text);border:1px solid var(--border2);background:var(--bg4);border-radius:.35em;padding:.1em .5em;white-space:nowrap}
 .tdd-ac-pill{color:var(--text);font-weight:700}
@@ -2355,7 +2379,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.132</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.133</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2762,7 +2786,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.132</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.133</p>
   </div>
   <div class="help-body">
 
@@ -3880,6 +3904,7 @@ let hideDead = false;   // hide-defeated preference (v1.60) — must live here, 
 // Defeated monsters on the DM's own cards (v1.132): a choice of its own, apart
 // from the table display's. Read by render(), so it lives up here.
 let cardDfx = 'plain';
+let _cardFellAt = null;   // when each card was first drawn defeated, so its mark plays once (v1.133)
 try { const _d = localStorage.getItem('enc_dfx_cards'); if (['fade', 'blood', 'skull', 'paw'].includes(_d)) cardDfx = _d; } catch(e) {}
 try { hideDead = localStorage.getItem('enc_hide_dead') === '1'; } catch(e) {}
 
@@ -8475,6 +8500,7 @@ const TD_ACTIONS = {
   tdSpotMove:    (el) => tdSpotMove(el.dataset.id, +el.dataset.dir),
   tdSpotDel:     (el) => tdSpotDel(el.dataset.id),
   tdSpotMore:    () => { tdClosePop(); tdOpenPanel('spot'); },
+  tdSecsAll:     () => tdSecsAll(),
   tdBossOn:      (el) => tdEdit(+el.dataset.id, { boss: 'on' }),
   tdBossOff:     (el) => tdEdit(+el.dataset.id, { boss: 'off' }),
 };
@@ -8535,6 +8561,9 @@ document.addEventListener('DOMContentLoaded', () => {
   _syncOnlineMenu();
   _firstRunNotices();   // welcome screen first on a first visit (v1.125)
   wireDispatcher(document.getElementById('tdModal'), TD_ACTIONS);
+  document.querySelectorAll('#tdModal details.td-sec').forEach(d => d.addEventListener('toggle', () => {
+    if (document.getElementById('tdModal').classList.contains('on')) _tdSaveSecs();
+  }));
   wireDispatcher(document.getElementById('tdPop'),   TD_ACTIONS);
   document.getElementById('tdModal').addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); tdClosePanel(); }
@@ -9231,8 +9260,20 @@ const CARD_DFX_DESC = {
   paw: 'The gold MitzNSimz paw stamped on its picture.'
 };
 function cardDefeatFx(c) {
+  if (c && !c.dead && _cardFellAt) _cardFellAt.delete(c.id);           // back up: next fall plays again
   if (!c || !c.dead || c.type === 'player' || c.type === 'npc' || (c.statSlug && /^lair-/.test(c.statSlug))) return '';
   return TD_DEFEAT_FX.includes(cardDfx) ? cardDfx : '';
+}
+// The mark plays once on the card as the monster falls (v1.133), as on the
+// table display. Those already down when the page loads just show the look.
+// The card's HTML only changes when the effect ends, so renders during it
+// don't restart it.
+const CARD_FALL_MS = 1700;
+function _cardFallPlaying(c) {
+  if (!_cardFellAt) { _cardFellAt = new Map(); cbs.forEach(x => { if (x.dead) _cardFellAt.set(x.id, 1); }); }
+  let t = _cardFellAt.get(c.id);
+  if (!t) { t = Date.now(); _cardFellAt.set(c.id, t); }
+  return Date.now() - t < CARD_FALL_MS;
 }
 function openCardDfxChooser() {
   const rows = CARD_DFX.map(m => {
@@ -9243,7 +9284,7 @@ function openCardDfxChooser() {
   }).join('');
   mtzAlertHTML('\u2620 Defeated monsters on your cards',
     '<div role="radiogroup" aria-label="Defeated monsters on your cards">' + rows + '</div>' +
-    '<p class="sb-mode-desc" style="margin-top:8px">Monsters only, never the party. A monster with no picture carries the mark on its lettered icon. This is just for your screen: the table display has its own choice.</p>');
+    '<p class="sb-mode-desc" style="margin-top:8px">It plays once as the monster falls, then stays. Monsters only, never the party. A monster with no picture carries the mark on its lettered icon. This is just for your screen: the table display has its own choice.</p>');
 }
 function setCardDfx(mode) {
   if (!CARD_DFX.includes(mode)) return;
@@ -9308,7 +9349,7 @@ function buildCardHTML(c, ctx) {
 
   const dfx = cardDefeatFx(c);
   let avatarHTML = cardAvatarHTML(c);
-  if (dfx) avatarHTML = `<span class="cb-dfx dfx dfx-${dfx}">${avatarHTML}<span class="tdd-dfx-mark" aria-hidden="true"></span></span>`;
+  if (dfx) avatarHTML = `<span class="cb-dfx dfx dfx-${dfx}${_cardFallPlaying(c) ? ' dfx-go' : ''}">${avatarHTML}<span class="tdd-dfx-mark" aria-hidden="true"></span></span>`;
 
   return `
 ${cardControlsHTML(c)}
@@ -9425,7 +9466,8 @@ function ensureCardEl(c, cardCtx, existing) {
   const { isActive } = cardCtx;
   let el = existing[c.id];
   if (!el) { el = document.createElement('div'); el.dataset.id = c.id; }
-  el.className = `cb ${c.type}${isActive?' active':''}${c.dead?' dead' + (cardDefeatFx(c) ? ' dfx-card' : ''):''}${c.showSB?' sb-open':''}${selectedIds.has(c.id)?' selected':''}${c.absent?' absent':''}`;
+  const _dfxc = c.dead && cardDefeatFx(c);
+  el.className = `cb ${c.type}${isActive?' active':''}${c.dead?' dead' + (_dfxc ? ' dfx-card' + (_cardFallPlaying(c) ? ' dfx-going' : '') : ''):''}${c.showSB?' sb-open':''}${selectedIds.has(c.id)?' selected':''}${c.absent?' absent':''}`;
   const html = buildCardHTML(c, cardCtx);
   if (el._lastHTML !== html) {
     // An amount typed but not yet applied survives the rebuild (v1.115) — e.g.
@@ -10800,11 +10842,63 @@ function _tdSpotPopHTML() {
 }
 
 // ── The Table Display panel ──────────────────────────────────────────────
+// Folding sections (v1.133): each remembers whether it's open; only Creatures
+// starts open. A folded heading shows where that section stands.
+function _tdSecState() {
+  let st = null;
+  try { st = JSON.parse(localStorage.getItem('enc_td_secs') || 'null'); } catch (e) {}
+  return (st && typeof st === 'object') ? st : { creatures: true };
+}
+function _tdApplySecs() {
+  const st = _tdSecState();
+  document.querySelectorAll('#tdModal details.td-sec').forEach(d => { d.open = !!st[d.dataset.sec]; });
+  _tdSyncSecsAll();
+}
+function _tdSaveSecs() {
+  const st = {};
+  document.querySelectorAll('#tdModal details.td-sec').forEach(d => { st[d.dataset.sec] = d.open; });
+  try { localStorage.setItem('enc_td_secs', JSON.stringify(st)); } catch (e) {}
+  _tdSyncSecsAll();
+}
+function _tdSyncSecsAll() {
+  const b = document.getElementById('tdSecsAll');
+  if (!b) return;
+  const all = [...document.querySelectorAll('#tdModal details.td-sec')];
+  b.textContent = all.every(d => d.open) ? 'Close all' : 'Open all';
+}
+function tdSecsAll() {
+  const all = [...document.querySelectorAll('#tdModal details.td-sec')];
+  const open = !all.every(d => d.open);
+  all.forEach(d => { d.open = open; });
+  _tdSaveSecs();
+}
+function tdOpenSec(key) {
+  const d = document.querySelector('#tdModal details.td-sec[data-sec="' + key + '"]');
+  if (d && !d.open) { d.open = true; _tdSaveSecs(); }
+}
+function _tdSecSummaries(S) {
+  const set = (id, t) => { const el = document.getElementById(id); if (el) el.textContent = t; };
+  set('tdSumSees', 'Monsters: ' + TD_HP_NAMES[S.foes] + ' \u00b7 Party: ' + TD_HP_NAMES[S.party] + (S.firstTurn ? ' \u00b7 First turn' : ''));
+  const list = cbs.filter(c => !c.absent);
+  const hid = list.filter(c => _tdOff(c)).length, al = list.filter(c => _tdAliasOf(c)).length;
+  set('tdSumCreatures', list.length + ' on the table' + (hid ? ' \u00b7 ' + hid + ' hidden' : '') + (al ? ' \u00b7 ' + al + ' under another name' : ''));
+  set('tdSumBanner', _tdBanner ? '\u201c' + _tdBanner + '\u201d' : 'None showing');
+  set('tdSumSpot', (encSpots.length ? encSpots.length + ' picture' + (encSpots.length === 1 ? '' : 's') : 'No pictures') + (_tdSpot ? ' \u00b7 showing now' : ''));
+  const modes = { standard: 'Standard', pictures: 'Your pictures', rules: 'Rules reminders', mix: 'Pictures and reminders' };
+  set('tdSumCurtain', modes[S.curtainMode] + (_tdCurtain ? ' \u00b7 up now' : ''));
+  const fx = { plain: 'Plain', fade: 'Fade', blood: 'Blood drip', skull: 'Skull', paw: 'Paw stamp' };
+  set('tdSumLook', (S.size ? S.size + '%' : 'Auto-fit') + (S.contrast ? ' \u00b7 High contrast' : '') + ' \u00b7 Defeated foes: ' + fx[S.defeatFx]);
+}
+
 function tdOpenPanel(focusId) {
   tdInit();
   const m = document.getElementById('tdModal');
   if (!m) return;
+  const wasOpen = m.classList.contains('on');
   m.classList.add('on');
+  if (!wasOpen) _tdApplySecs();
+  if (focusId === 'spot') tdOpenSec('spot');
+  else if (focusId != null) tdOpenSec('creatures');
   _tdRenderPanel();
   if (focusId === 'spot') {
     const h = document.getElementById('tdSpotH');
@@ -11019,6 +11113,7 @@ function _tdRenderPanel() {
   list.forEach(c => { const row = box.querySelector('.td-cr[data-id="' + c.id + '"]'); if (row) _tdPatchCreature(row, c, names, S); });
   _tdRenderCurtainPanel(S);
   _tdRenderSpotPanel(S);
+  _tdSecSummaries(S);
   const bi = document.getElementById('tdBannerIn');
   if (bi && document.activeElement !== bi) bi.value = _tdBanner;
   document.getElementById('tdBannerClearBtn').hidden = !_tdBanner;
@@ -11035,7 +11130,7 @@ function _tdRenderPanel() {
     (S.defeatFx !== 'plain' ? _tdCheckHTML('bossFx', 'A big moment for bosses: \u201cDefeated!\u201d across the display') +
       '<p class="td-hint td-hint-in">For monsters with legendary actions or death saves (☠ DS), and any creature you mark as a boss: 👑 on its card\u2019s 📺 chip, or its Creatures entry below.</p>' : '') +
     '<p class="td-hint">Your own cards have a setting of their own: More \u25b8 Defeated monsters.</p>' +
-    _tdCheckHTML('contrast', 'High contrast (black and white, stronger borders)');
+    _tdCheckHTML('contrast', 'High contrast: stronger borders, black on white by day, white on black by night');
   if (keep) {
     let sel = '[data-action="' + keep.act + '"],[data-on-change="' + keep.act + '"],[data-on-input="' + keep.act + '"]';
     let el = [...m.querySelectorAll(sel)].find(x => x.dataset.id === keep.id && x.dataset.set === keep.set && x.dataset.val === keep.val);
@@ -14788,10 +14883,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.132] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.133] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.132)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.132] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.133)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.133] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -17951,36 +18046,40 @@ function closeGuidePanel() {
     </div>
     <div class="modal-body">
       <p class="td-hint" style="margin-top:0">A second window for a screen the players can see: the turn order, whose turn it is and what you choose to show. It runs on this computer only; nothing leaves it.</p>
-      <div class="td-status" id="tdStatus" role="status"></div>
+      <div class="td-status-row"><div class="td-status" id="tdStatus" role="status"></div><button type="button" class="btn-ghost td-secs-all" id="tdSecsAll" data-action="tdSecsAll">Open all</button></div>
       <div class="td-actions">
         <button class="btn-primary" id="tdOpenBtn" data-action="tdOpenWindow">Open display window</button>
         <button class="td-tog" id="tdCurtainBtn" data-action="tdCurtain" aria-pressed="false" title="Cover the display with a Prepare for battle screen while you set up">🎭 Curtain</button>
         <button class="td-tog" id="tdHoldBtn" data-action="tdHold" aria-pressed="false" title="Freeze the display while you fix something; letting go sends it all at once">⏸ Hold</button>
       </div>
 
-      <h3 class="td-h">What players see</h3>
+      <details class="td-sec" data-sec="sees"><summary class="td-h"><span class="td-sec-t">What players see</span><span class="td-sec-sum" id="tdSumSees"></span></summary>
       <div id="tdSees"></div>
+      </details>
 
-      <h3 class="td-h">Creatures</h3>
+      <details class="td-sec" data-sec="creatures"><summary class="td-h"><span class="td-sec-t">Creatures</span><span class="td-sec-sum" id="tdSumCreatures"></span></summary>
       <p class="td-hint">Give a monster another name and a placeholder picture until the players find out what it is. The name and the picture reveal separately. Saved with the encounter.</p>
       <div id="tdCreatures"></div>
+      </details>
 
-      <h3 class="td-h">Banner for the table</h3>
+      <details class="td-sec" data-sec="banner"><summary class="td-h"><span class="td-sec-t">Banner for the table</span><span class="td-sec-sum" id="tdSumBanner"></span></summary>
       <div class="td-banner-row">
         <input class="td-in" type="text" id="tdBannerIn" maxlength="140" placeholder="e.g. The bridge is collapsing!" aria-label="Banner text for the table display" data-on-key="tdBannerKey">
         <button class="btn-ghost" data-action="tdBannerShow">Show</button>
         <button class="btn-ghost" id="tdBannerClearBtn" data-action="tdBannerClear" hidden>Clear</button>
       </div>
       <p class="td-hint">Or press 📺 in Quick notes (L) to send a note to the table as you write it.</p>
+      </details>
 
-      <h3 class="td-h" id="tdSpotH">Spotlight</h3>
+      <details class="td-sec" data-sec="spot"><summary class="td-h" id="tdSpotH"><span class="td-sec-t">Spotlight</span><span class="td-sec-sum" id="tdSumSpot"></span></summary>
       <p class="td-hint">Put a picture across the whole display mid-fight: the dragon swooping in as its mini lands on the table. These pictures belong to this encounter, so save it to the library to keep them with it. A creature with a mini photo or portrait can be spotlit from its 📺 chip, under the name the players know it by.</p>
       <div class="td-spot-now" id="tdSpotNow"></div>
       <div id="tdSpotBox" class="td-slides"></div>
       <div id="tdSpotOpts"></div>
       <input type="file" id="tdSpotFile" accept="image/png,image/jpeg,image/webp" multiple hidden data-on-change="tdSpotFile" aria-label="Choose spotlight pictures">
+      </details>
 
-      <h3 class="td-h">Curtain</h3>
+      <details class="td-sec" data-sec="curtain"><summary class="td-h"><span class="td-sec-t">Curtain</span><span class="td-sec-sum" id="tdSumCurtain"></span></summary>
       <div class="td-field td-curtain-mode"><span class="td-lbl">Show</span><div id="tdCurtainMode"></div></div>
       <div class="td-curtain">
         <div class="td-curtain-thumb" id="tdCurtainThumb" aria-hidden="true"></div>
@@ -17994,8 +18093,9 @@ function closeGuidePanel() {
       <div id="tdRulesBox" class="td-rules-box" hidden></div>
       <input type="file" id="tdCurtainFile" accept="image/png,image/jpeg,image/webp" multiple hidden data-on-change="tdCurtainFile" aria-label="Choose curtain pictures">
       <p class="td-hint">Your own words, such as the campaign&rsquo;s name and tonight&rsquo;s session; leave both empty for the standard ones. Pictures can be campaign art, title cards or photos of your table: PNG, JPEG or WebP, up to 10. Like mini photos, they&rsquo;re resized and kept in this browser; nothing is uploaded, and they travel in a Full Backup.</p>
+      </details>
 
-      <h3 class="td-h">Size and readability</h3>
+      <details class="td-sec" data-sec="look"><summary class="td-h"><span class="td-sec-t">Size and readability</span><span class="td-sec-sum" id="tdSumLook"></span></summary>
       <div class="td-field"><span class="td-lbl">Text size</span>
         <div class="td-size">
           <button type="button" class="td-tog" id="tdSizeAuto" data-action="tdSizeAuto" aria-pressed="true" title="Fit the whole turn order on the screen">Auto-fit</button>
@@ -18005,6 +18105,7 @@ function closeGuidePanel() {
       </div>
       <p class="td-hint">Auto-fit makes the text as large as it can while the whole order fits, and uses two columns for a crowd. On the display itself, + and − change the size and 0 goes back to auto-fit.</p>
       <div id="tdLook"></div>
+      </details>
     </div>
     <div class="modal-footer">
       <span class="td-foot-note">These settings are remembered for next time.</span>
@@ -18067,7 +18168,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.132</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.133</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -18488,6 +18589,7 @@ function closeGuidePanel() {
       <li>The panel&rsquo;s status line says <b>Display connected</b>. While the display is open, a small group of controls sits in the toolbar, beside the ☰ jump list: <b>📺 Live</b>, <b>⏸</b> Hold and <b>🎭</b> Curtain (and <b>✨</b> Spotlight once the encounter has spotlight pictures), and every card gains a small 📺 <b>display chip</b>.</li>
     </ol>
     <div class="tip">Still setting up? Turn on the Curtain first, in the panel or the toolbar, and the players see a &ldquo;Prepare for battle…&rdquo; screen until you lift it.</div>
+    <p><b>The panel folds</b> <span style="color:var(--gold)">(v1.133)</span>: each part (What players see, Creatures, Banner, Spotlight, Curtain, Size and readability) opens and closes with a click on its heading, and a closed heading shows where it stands, such as &ldquo;Monsters: Status · Party: Exact&rdquo;. The panel remembers which parts you keep open; to start with only Creatures is. <b>Open all</b> / <b>Close all</b> sits beside the status line, and a card&rsquo;s 📺 chip (More settings…) or the toolbar&rsquo;s ✨ list (Spotlight settings…) opens the part you need.</p>
 
     <h3>Your own curtain</h3>
     <p>The curtain is what the players see while you set up or between fights. You choose what it shows, and it&rsquo;s remembered for next time. Open <b>More ▸ Table Display…</b> and scroll to <b>Curtain</b>; the preview beside it shows the first slide. Under <b>Show</b> there are four choices <span style="color:var(--gold)">(v1.127)</span>:</p>
@@ -18591,7 +18693,7 @@ function closeGuidePanel() {
       <li><b>Font:</b> the same as this screen (More ▸ Legible Font), Legible, or Standard.</li>
       <li><b>Turn announcement:</b> Animated, Simple or Off. Your computer&rsquo;s reduce-motion setting is respected.</li>
       <li><b>Defeated foes</b> <span style="color:var(--gold)">(v1.129)</span>: <b>Plain</b> (struck through, as always), or a short effect on the monster&rsquo;s picture as it falls, which then stays that way: <b>Fade</b> (greyed, with a red line across), <b>Blood drip</b> (a red curtain runs down and the picture turns red), <b>Skull</b> (skull and crossbones over it) or <b>Paw stamp</b> (the gold MitzNSimz paw thumps down). It works over initials and placeholders too. Monsters only, never the party. A monster making death saves falls at its last failed save. In a group sharing a row, each member that falls flashes its dot, and the shared picture changes when the last one goes. <b>Bosses</b> get a big moment: &ldquo;Defeated!&rdquo; across the display for a few seconds, with the picture and the name the players know. A boss is a monster with legendary actions or death saves (☠ DS), or any creature you mark: <b>👑 Mark as a boss</b> on its card&rsquo;s 📺 chip, or <i>A big moment when it&rsquo;s defeated</i> in its Creatures entry, so a bandit captain can be the big bad at level 2. Untick <b>A big moment for bosses</b> to leave it out. Your own cards have a setting of their own: <b>More ▸ ☠ Defeated monsters</b> (see Appearance). With Hide defeated (H) on, a fallen monster stays a moment so the effect can play. A display that reconnects shows the final look without playing it again, and healing a monster back up (or Undo) brings its picture back. With reduce motion on, the picture goes straight to its final look.</li>
-      <li><b>High contrast:</b> plain black and white with heavier borders. Health and conditions are always words as well as colours, so nothing depends on colour vision.</li>
+      <li><b>High contrast:</b> heavier borders and plain colours: white on black with the Night theme, black on white with Day <span style="color:var(--gold)">(v1.133)</span>. Health and conditions are always words as well as colours, so nothing depends on colour vision.</li>
     </ul>
 
     <h3>Online and hybrid games</h3>
@@ -18628,7 +18730,7 @@ function closeGuidePanel() {
     <p>Choose from six accent colours — <b>Gold</b> (the classic), <b>Red</b>, <b>Blue</b>, <b>Green</b>, <b>Purple</b> and <b>Silver</b> — from the swatch row in the More menu. The accent recolours headings, links, buttons, the active-turn highlight and the player initials chips all at once. It applies in <b>both Day and Night</b>, so you can switch base freely and keep your colour. Tapping a swatch leaves the menu open, so you can flick between colours and compare. Health bars always stay green/amber/red regardless of accent — health colour means health, never decoration.</p>
 
     <h3>Legible Font</h3>
-    <p><b>☠ Defeated monsters</b> <span style="color:var(--gold)">(v1.132)</span>: in the More menu, choose how a defeated monster&rsquo;s card looks on your screen. <b>Plain</b> fades it back, as always. <b>Fade</b>, <b>Blood drip</b>, <b>Skull</b> and <b>Paw stamp</b> mark its picture too: greyed with a red line, turned red with a drip, skull and crossbones, or the gold MitzNSimz paw. A monster with no picture carries it on its lettered icon (&ldquo;G3&rdquo; for Goblin 3). There&rsquo;s no animation on your screen, the party&rsquo;s cards never change, and healing a monster back up (or Undo) brings its card back. It&rsquo;s just for your screen; the Table Display has its own choice.</p>
+    <p><b>☠ Defeated monsters</b> <span style="color:var(--gold)">(v1.132)</span>: in the More menu, choose how a defeated monster&rsquo;s card looks on your screen. <b>Plain</b> fades it back, as always. <b>Fade</b>, <b>Blood drip</b>, <b>Skull</b> and <b>Paw stamp</b> mark its picture too: greyed with a red line, turned red with a drip, skull and crossbones, or the gold MitzNSimz paw. A monster with no picture carries it on its lettered icon (&ldquo;G3&rdquo; for Goblin 3). The effect plays once on the card as the monster falls (<span style="color:var(--gold)">v1.133</span>; not when the page loads, and not with reduce motion), the party&rsquo;s cards never change, and healing a monster back up (or Undo) brings its card back. It&rsquo;s just for your screen; the Table Display has its own choice.</p>
     <p>The <b>Legible Font</b> toggle in the More menu swaps the decorative display type for a clean system sans-serif on the highest-traffic text — names, headers, menu items and badges. Useful in low light or for faster reading at a glance. Like the accent swatches, the toggle leaves the menu open so you can compare on and off instantly.</p>
 
     <h3>Device Accessibility Settings</h3>

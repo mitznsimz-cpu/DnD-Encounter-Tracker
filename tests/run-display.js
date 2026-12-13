@@ -304,6 +304,7 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
   const CURTAIN_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
   const png = (name) => ({ name, mimeType: 'image/png', buffer: CURTAIN_PNG });
   await dm.evaluate(() => tdOpenPanel()); await wait(dm, 100);
+  await dm.evaluate(() => tdOpenSec('curtain'));
   await dm.fill('#tdCurtainTitle', 'Curse of Strahd'); await dm.locator('#tdCurtainTitle').press('Tab');
   await dm.fill('#tdCurtainSub', '<b>Session 12</b>'); await dm.locator('#tdCurtainSub').press('Tab');
   await dm.setInputFiles('#tdCurtainFile', png('art.png'));
@@ -835,6 +836,18 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     t('…one with a picture gets it on the picture', cd.pic && cd.mark && !cd.chip, JSON.stringify(cd));
     cd = await card('Lyra');
     t('the party\'s cards never get it', !cd.card && !cd.mark, JSON.stringify(cd));
+    // v1.133: the mark plays once on your card as the monster falls
+    await dm7.evaluate(() => { const c = cbs.find(x => x.name === 'Wolf'); c.currentHP = 11; c.dead = false; render(); save(); }); await wait(dm7, 100);
+    await hit('Wolf', 20); await wait(dm7, 150);
+    const going = () => dm7.evaluate(() => { const c = cbs.find(x => x.name === 'Wolf'); const el = document.querySelector('.cb[data-id="' + c.id + '"]');
+      const w = el.querySelector('.cb-dfx'); return { go: !!w && w.classList.contains('dfx-go'), card: el.classList.contains('dfx-going'), anim: w ? getComputedStyle(w.querySelector('.tdd-dfx-mark')).animationName : '' }; });
+    let gg = await going();
+    t('your card: the mark plays as the monster falls', gg.go && gg.card && gg.anim === 'tdd-dfx-pop', JSON.stringify(gg));
+    await dm7.evaluate(() => { const c = cbs.find(x => x.name === 'Wolf'); document.querySelector('.cb[data-id="' + c.id + '"] .cb-dfx')._keep = 1; render(); render(); });
+    t('…and renders during it don\'t restart it', await dm7.evaluate(() => { const c = cbs.find(x => x.name === 'Wolf'); return document.querySelector('.cb[data-id="' + c.id + '"] .cb-dfx')._keep === 1; }));
+    await dm7.reload(); await wait(dm7, 700);
+    t('after a reload a defeated card shows the look without playing it', await dm7.evaluate(() => { const c = cbs.find(x => x.name === 'Wolf'); const w = document.querySelector('.cb[data-id="' + c.id + '"] .cb-dfx'); return !!w && !w.classList.contains('dfx-go'); }));
+    await dm7.evaluate(() => { window.__sent = []; const orig = _tdPost; _tdPost = function (m) { window.__sent.push(JSON.parse(JSON.stringify(m))); return orig(m); }; });
     await dm7.evaluate(() => setCardDfx('plain')); await wait(dm7, 100);
     cd = await card('Wolf');
     t('Plain leaves your cards as they were', !cd.card && !cd.mark, JSON.stringify(cd));
@@ -880,6 +893,46 @@ const nowName = (disp) => disp.evaluate(() => document.getElementById('tddNow').
     t('a display that connects during the moment doesn\'t play it', !(await fellUp()).up);
     t('no page errors', e7.length === 0, e7.join(' | '));
     await c7.close();
+  }
+
+  // ── v1.133: folding panel sections; high contrast by day ───────────────
+  console.log('Panel sections and high contrast (v1.133)');
+  {
+    const c8 = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    const e8 = []; c8.on('weberror', e => e8.push(e.error().message));
+    const dm8 = await openPair(c8);
+    await setup(dm8, SCENE);
+    const disp8 = await openDisplay(c8, dm8);
+    await dm8.evaluate(() => tdOpenPanel()); await wait(dm8, 150);
+    const secs = () => dm8.evaluate(() => Object.fromEntries([...document.querySelectorAll('#tdModal details.td-sec')].map(d => [d.dataset.sec, d.open])));
+    let st = await secs();
+    t('six sections, only Creatures open to start', Object.keys(st).length === 6 && st.creatures && Object.entries(st).filter(([k, v]) => v).length === 1, JSON.stringify(st));
+    t('a folded heading shows where it stands', /Monsters: Status · Party: Exact/.test(await dm8.locator('#tdSumSees').textContent()) && /1 hidden · 2 under another name/.test(await dm8.locator('#tdSumCreatures').textContent()),
+      (await dm8.locator('#tdSumSees').textContent()) + ' | ' + (await dm8.locator('#tdSumCreatures').textContent()));
+    await dm8.click('#tdModal details.td-sec[data-sec="look"] > summary'); await wait(dm8, 100);
+    await dm8.evaluate(() => tdClosePanel()); await wait(dm8, 50); await dm8.evaluate(() => tdOpenPanel()); await wait(dm8, 150);
+    st = await secs();
+    t('open sections are remembered', st.look && st.creatures && !st.curtain, JSON.stringify(st));
+    await dm8.click('#tdSecsAll'); await wait(dm8, 100);
+    t('Open all opens them all, and the button becomes Close all', Object.values(await secs()).every(Boolean) && /Close all/.test(await dm8.locator('#tdSecsAll').innerText()));
+    await dm8.click('#tdSecsAll'); await wait(dm8, 100);
+    t('…Close all folds them all', Object.values(await secs()).every(v => !v));
+    await dm8.evaluate(() => { tdClosePanel(); tdOpenPanel('spot'); }); await wait(dm8, 150);
+    t('Spotlight settings… opens the Spotlight section', (await secs()).spot);
+    await dm8.evaluate(() => { tdClosePanel(); tdOpenPanel(cbs.find(x => x.name === 'Lyra').id); }); await wait(dm8, 150);
+    t('More settings… on a 📺 chip opens Creatures at that creature', (await secs()).creatures);
+    // high contrast follows the theme
+    await dm8.evaluate(() => { tdClosePanel(); tdSetSetting('contrast', true); }); await wait(dm8, 250);
+    const bg = () => disp8.evaluate(() => getComputedStyle(document.getElementById('tdRoot')).backgroundColor);
+    if (await dm8.evaluate(() => document.documentElement.getAttribute('data-theme') === 'light')) { await dm8.evaluate(() => toggleTheme()); await wait(dm8, 300); }
+    const darkBg = await bg();
+    await dm8.evaluate(() => toggleTheme()); await wait(dm8, 300);
+    const lightBg = await bg();
+    t('high contrast: white on black by night, black on white by day', darkBg === 'rgb(0, 0, 0)' && lightBg === 'rgb(255, 255, 255)', darkBg + ' / ' + lightBg);
+    t('…and Day\'s health colours are readable (dark on white)', await disp8.evaluate(() => {
+      const r = [...document.querySelectorAll('#tddList .tdd-hp-t')].find(x => /\/ 24/.test(x.textContent)); const c = getComputedStyle(r).color.match(/\d+/g).map(Number); return c[0] + c[1] + c[2] < 300; }));
+    t('no page errors', e8.length === 0, e8.join(' | '));
+    await c8.close();
   }
 
   // ── The backup route alone (no BroadcastChannel) ───────────────────────
