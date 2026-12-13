@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.130 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.131 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -327,6 +327,19 @@ html[data-theme="light"] .btn-next:hover{background:var(--gold2);color:var(--bg)
 .bnr-name[data-action],.cbar-active[data-action]{cursor:pointer;text-decoration:underline dotted transparent;text-underline-offset:3px;transition:text-decoration-color var(--tr)}
 .bnr-name[data-action]:hover,.cbar-active[data-action]:hover{text-decoration-color:var(--gold)}
 .cb.dead{opacity:.38;border-color:var(--bg3)}
+/* v1.131: a defeated monster's final look on the DM's own card (the marks are the display's) */
+.cb.dead.dfx-card{opacity:.62}
+.cb-dfx{position:relative;display:inline-flex;flex-shrink:0;border-radius:7px;overflow:hidden;vertical-align:middle}
+.cb-dfx .cb-avatar{border-color:var(--red2)}
+.cb-dfx.dfx-fade .cb-avatar,.cb-dfx.dfx-skull .cb-avatar,.cb-dfx.dfx-paw .cb-avatar{filter:grayscale(1) brightness(.45)}
+.cb-dfx.dfx-blood .cb-avatar{filter:grayscale(1) sepia(1) saturate(5) hue-rotate(-30deg) brightness(.7)}
+.cb-name-dfx.dfx-fade{text-decoration:line-through;text-decoration-color:var(--red2);text-decoration-thickness:2px}
+.cb-name-dfx.dfx-blood{color:var(--red2)}
+.cb-name-dfx.dfx-skull::before,.cb-name-dfx.dfx-paw::before{content:'';display:inline-block;width:1.15em;height:1.15em;margin-right:.35em;vertical-align:-.2em;background:center/contain no-repeat}
+.cb-name-dfx.dfx-skull::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg stroke='%23f7c1c1' stroke-width='9' stroke-linecap='round'%3E%3Cline x1='14' y1='70' x2='86' y2='96'/%3E%3Cline x1='86' y1='70' x2='14' y2='96'/%3E%3C/g%3E%3Cpath d='M50 6C29 6 16 20 16 38c0 11 5 19 12 24v12h44V62c7-5 12-13 12-24C84 20 71 6 50 6z' fill='%23f7c1c1'/%3E%3Cellipse cx='37' cy='40' rx='8' ry='9' fill='%23501313'/%3E%3Cellipse cx='63' cy='40' rx='8' ry='9' fill='%23501313'/%3E%3Cpath d='M50 50l-5 9h10z' fill='%23501313'/%3E%3Cg stroke='%23501313' stroke-width='3'%3E%3Cline x1='40' y1='64' x2='40' y2='74'/%3E%3Cline x1='50' y1='64' x2='50' y2='74'/%3E%3Cline x1='60' y1='64' x2='60' y2='74'/%3E%3C/g%3E%3C/svg%3E")}
+.cb-name-dfx.dfx-paw::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='5' y='5' width='90' height='90' rx='14' fill='none' stroke='%23e8c766' stroke-width='6'/%3E%3Cg fill='%23e8c766'%3E%3Cellipse cx='50' cy='62' rx='19' ry='15'/%3E%3Ccircle cx='30' cy='42' r='7.5'/%3E%3Ccircle cx='43' cy='31' r='7.5'/%3E%3Ccircle cx='57' cy='31' r='7.5'/%3E%3Ccircle cx='70' cy='42' r='7.5'/%3E%3C/g%3E%3C/svg%3E")}
+html[data-theme="light"] .cb-name-dfx.dfx-paw::before{filter:brightness(.62)}
+html[data-theme="light"] .cb-name-dfx.dfx-skull::before{filter:brightness(.55) saturate(1.6)}
 .cb.player{border-left:3px solid var(--blue)}
 .cb.monster{border-left:3px solid var(--red)}
 .cb.npc{border-left:3px solid var(--purple)}
@@ -2345,7 +2358,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.130</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.131</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2751,7 +2764,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.130</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.131</p>
   </div>
   <div class="help-body">
 
@@ -9200,6 +9213,15 @@ function cardTransformBadgeHTML(c) {
       <button class="transform-revert-btn" data-action="revertTransform" data-id="${c.id}" title="Revert to original form">↩ Revert</button>`
     : '';
 }
+// The DM's own cards (v1.131): with a Defeated foes effect chosen and "Your
+// cards too" ticked, a defeated monster's picture takes the effect's final look,
+// or its name does when it has no picture. No animation; never the party.
+function cardDefeatFx(c) {
+  if (!TD_ENABLED || !c || !c.dead || c.type === 'player' || c.type === 'npc' || (c.statSlug && /^lair-/.test(c.statSlug))) return '';
+  let S;
+  try { S = _tdS(); } catch (e) { return ''; }
+  return S.dfxCards && TD_DEFEAT_FX.includes(S.defeatFx) ? S.defeatFx : '';
+}
 function cardAvatarHTML(c) {
   // Player avatar (v1.28): rounded-square thumbnail if set; else an initials
   // chip for players. Monsters/others/allies with no avatar collapse cleanly
@@ -9248,13 +9270,16 @@ function buildCardHTML(c, ctx) {
   const sbCol = cardSBColHTML(c);
 
 
-  const avatarHTML = cardAvatarHTML(c);
+  const dfx = cardDefeatFx(c);
+  let avatarHTML = cardAvatarHTML(c);
+  const nameDfx = dfx && !avatarHTML ? ' cb-name-dfx dfx-' + dfx : '';
+  if (dfx && avatarHTML) avatarHTML = `<span class="cb-dfx dfx dfx-${dfx}">${avatarHTML}<span class="tdd-dfx-mark" aria-hidden="true"></span></span>`;
 
   return `
 ${cardControlsHTML(c)}
       <div class="cb-main">
         <div class="cb-top">
-          ${avatarHTML}<span class="cb-name" data-action="editName" data-id="${c.id}" role="button" tabindex="0" title="Click to rename">${escapeHtml(c.name)}</span>${transformBadge}${c.absent?'<span class="absent-badge">absent</span>':''}${cardTdChipHTML(c)}
+          ${avatarHTML}<span class="cb-name${nameDfx}" data-action="editName" data-id="${c.id}" role="button" tabindex="0" title="Click to rename">${escapeHtml(c.name)}</span>${transformBadge}${c.absent?'<span class="absent-badge">absent</span>':''}${cardTdChipHTML(c)}
           ${conc}
           <span class="type-b ${c.type}">${isLair?"⛰ Lair":c.type==="monster"?"💀 Monster":c.type==="player"?"🛡️ Player":c.type==="other"?"🌍 Other":"💬 Ally"}</span>
           ${isLair?'':`<span class="ac-b" data-action="editAC" data-id="${c.id}" role="button" tabindex="0" title="Click to edit AC">AC <strong>${c.ac}</strong></span>`}
@@ -9365,7 +9390,7 @@ function ensureCardEl(c, cardCtx, existing) {
   const { isActive } = cardCtx;
   let el = existing[c.id];
   if (!el) { el = document.createElement('div'); el.dataset.id = c.id; }
-  el.className = `cb ${c.type}${isActive?' active':''}${c.dead?' dead':''}${c.showSB?' sb-open':''}${selectedIds.has(c.id)?' selected':''}${c.absent?' absent':''}`;
+  el.className = `cb ${c.type}${isActive?' active':''}${c.dead?' dead' + (cardDefeatFx(c) ? ' dfx-card' : ''):''}${c.showSB?' sb-open':''}${selectedIds.has(c.id)?' selected':''}${c.absent?' absent':''}`;
   const html = buildCardHTML(c, cardCtx);
   if (el._lastHTML !== html) {
     // An amount typed but not yet applied survives the rebuild (v1.115) — e.g.
@@ -9614,13 +9639,13 @@ const TD_DEFAULTS = { party: 'exact', foes: 'status', ds: true, conc: false, hid
                       init: false, size: 0, font: 'follow', contrast: false, announce: 'animated',
                       curtainWords: true, curtainFit: 'cover', curtainTitle: '', curtainSub: '',
                       curtainMode: 'standard', curtainInterval: 10, slides: [], rulesOff: [],
-                      firstTurn: false, condTips: false, spotTime: 0, defeatFx: 'plain', bossFx: true };
+                      firstTurn: false, condTips: false, spotTime: 0, defeatFx: 'plain', bossFx: true, dfxCards: true };
 const TD_CHOICES  = { party: ['exact', 'bar', 'hidden'], foes: ['hidden', 'status', 'damage', 'exact'],
                       hiddenAs: ['off', 'unknown'], groups: ['grouped', 'separate'],
                       font: ['follow', 'legible', 'standard'], announce: ['animated', 'simple', 'off'],
                       curtainFit: ['cover', 'contain'], curtainMode: ['standard', 'pictures', 'rules', 'mix'],
                       defeatFx: ['plain', 'fade', 'blood', 'skull', 'paw'] };
-const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast', 'curtainWords', 'firstTurn', 'condTips', 'bossFx'];
+const TD_FLAGS    = ['ds', 'conc', 'init', 'contrast', 'curtainWords', 'firstTurn', 'condTips', 'bossFx', 'dfxCards'];
 const TD_SPOT_TIMES = [0].concat(TD_INTERVALS);    // how long a spotlight stays up; 0 = until cleared (v1.128)
 const TD_TEXTS    = { curtainTitle: 60, curtainSub: 80 };     // the DM's own curtain words, with their length caps
 const TD_CURTAIN_WORDS = ['Prepare for battle\u2026', 'MitzNSimz Encounter Tracker'];
@@ -9663,7 +9688,7 @@ function _tdClean(raw) {
 function tdSetSetting(k, v) {
   tdSettings = _tdClean(Object.assign({}, _tdS(), { [k]: v }));
   try { localStorage.setItem('enc_td', JSON.stringify(tdSettings)); } catch (e) {}
-  if (k === 'firstTurn') render();          // the cards' 📺 chips show who is waiting (v1.128)
+  if (k === 'firstTurn' || k === 'defeatFx' || k === 'dfxCards') render();   // the cards show these too (v1.128, v1.131)
   _tdRenderPanel();
   tdSchedule();
 }
@@ -10972,7 +10997,8 @@ function _tdRenderPanel() {
     '<div class="td-field"><span class="td-lbl">Turn announcement</span>' + _tdSegHTML('announce', [['animated', 'Animated'], ['simple', 'Simple'], ['off', 'Off']]) + '</div>' +
     '<div class="td-field"><span class="td-lbl">Defeated foes</span>' + _tdSegHTML('defeatFx', [['plain', 'Plain'], ['fade', 'Fade'], ['blood', 'Blood drip'], ['skull', 'Skull'], ['paw', 'Paw stamp']]) + '</div>' +
     '<p class="td-hint">A short effect on a monster\u2019s picture as it falls, then it stays that way. Monsters only, never the party; a monster making death saves falls at its last failed save. In a group sharing a row, each fall flashes its dot and the picture changes when the last one goes.</p>' +
-    (S.defeatFx !== 'plain' ? _tdCheckHTML('bossFx', 'A big moment for bosses: \u201cDefeated!\u201d across the display') +
+    (S.defeatFx !== 'plain' ? _tdCheckHTML('dfxCards', 'Your cards too: a defeated monster\u2019s picture (or name) takes the final look, without the animation') +
+      _tdCheckHTML('bossFx', 'A big moment for bosses: \u201cDefeated!\u201d across the display') +
       '<p class="td-hint td-hint-in">For monsters with legendary actions or death saves (☠ DS), and any creature you mark as a boss: 👑 on its card\u2019s 📺 chip, or its Creatures entry below.</p>' : '') +
     _tdCheckHTML('contrast', 'High contrast (black and white, stronger borders)');
   if (keep) {
@@ -14727,10 +14753,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.130] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.131] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.130)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.130] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.131)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.131] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -18005,7 +18031,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.130</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.131</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -18528,7 +18554,7 @@ function closeGuidePanel() {
       <li><b>On the display itself:</b> <b>+</b> and <b>&minus;</b> change the size, and <b>0</b> goes back to auto-fit. The panel follows.</li>
       <li><b>Font:</b> the same as this screen (More ▸ Legible Font), Legible, or Standard.</li>
       <li><b>Turn announcement:</b> Animated, Simple or Off. Your computer&rsquo;s reduce-motion setting is respected.</li>
-      <li><b>Defeated foes</b> <span style="color:var(--gold)">(v1.129)</span>: <b>Plain</b> (struck through, as always), or a short effect on the monster&rsquo;s picture as it falls, which then stays that way: <b>Fade</b> (greyed, with a red line across), <b>Blood drip</b> (a red curtain runs down and the picture turns red), <b>Skull</b> (skull and crossbones over it) or <b>Paw stamp</b> (the gold MitzNSimz paw thumps down). It works over initials and placeholders too. Monsters only, never the party. A monster making death saves falls at its last failed save. In a group sharing a row, each member that falls flashes its dot, and the shared picture changes when the last one goes. <b>Bosses</b> get a big moment: &ldquo;Defeated!&rdquo; across the display for a few seconds, with the picture and the name the players know. A boss is a monster with legendary actions or death saves (☠ DS), or any creature you mark: <b>👑 Mark as a boss</b> on its card&rsquo;s 📺 chip, or <i>A big moment when it&rsquo;s defeated</i> in its Creatures entry, so a bandit captain can be the big bad at level 2. Untick <b>A big moment for bosses</b> to leave it out. With Hide defeated (H) on, a fallen monster stays a moment so the effect can play. A display that reconnects shows the final look without playing it again, and healing a monster back up (or Undo) brings its picture back. With reduce motion on, the picture goes straight to its final look.</li>
+      <li><b>Defeated foes</b> <span style="color:var(--gold)">(v1.129)</span>: <b>Plain</b> (struck through, as always), or a short effect on the monster&rsquo;s picture as it falls, which then stays that way: <b>Fade</b> (greyed, with a red line across), <b>Blood drip</b> (a red curtain runs down and the picture turns red), <b>Skull</b> (skull and crossbones over it) or <b>Paw stamp</b> (the gold MitzNSimz paw thumps down). It works over initials and placeholders too. Monsters only, never the party. A monster making death saves falls at its last failed save. In a group sharing a row, each member that falls flashes its dot, and the shared picture changes when the last one goes. <b>Bosses</b> get a big moment: &ldquo;Defeated!&rdquo; across the display for a few seconds, with the picture and the name the players know. A boss is a monster with legendary actions or death saves (☠ DS), or any creature you mark: <b>👑 Mark as a boss</b> on its card&rsquo;s 📺 chip, or <i>A big moment when it&rsquo;s defeated</i> in its Creatures entry, so a bandit captain can be the big bad at level 2. Untick <b>A big moment for bosses</b> to leave it out. <b>Your cards too</b> (ticked to start with) gives a defeated monster&rsquo;s picture on your own cards the same final look, without the animation; a monster with no picture gets it on its name instead. With Hide defeated (H) on, a fallen monster stays a moment so the effect can play. A display that reconnects shows the final look without playing it again, and healing a monster back up (or Undo) brings its picture back. With reduce motion on, the picture goes straight to its final look.</li>
       <li><b>High contrast:</b> plain black and white with heavier borders. Health and conditions are always words as well as colours, so nothing depends on colour vision.</li>
     </ul>
 
