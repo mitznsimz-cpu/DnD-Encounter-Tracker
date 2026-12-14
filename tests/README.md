@@ -5,6 +5,8 @@ release against both the dev and prod builds. They follow the dev build: while a
 dev URL only, the live `index.html` passes the suite as it stood at its own release commit. Most of what they check exists because a bug got
 through once — each guard below is a scar with a lesson.
 
+**Live hotfix v1.127.1 (14 Dec 2026):** the v1.142–v1.143 picture and party fixes, ported onto v1.127 for the live site. It passes the suite as it stood at v1.127 (with the version check taking a third number) plus the newer `run-escape.js` and `run-party.js`.
+
 ## What's here
 
 | File | Needs | What it checks |

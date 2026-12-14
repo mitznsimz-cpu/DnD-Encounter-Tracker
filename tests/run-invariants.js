@@ -26,9 +26,9 @@ const t = (label, ok, detail='') => {
 
 // ── 1. Version-string consistency (the 4 display strings must agree)
 const versions = [
-  (html.match(/<title>[^<]*?(v\d+\.\d+)(?: - DEV)?<\/title>/) || [])[1],
-  (html.match(/letter-spacing:\.04em;flex-shrink:0">(v\d+\.\d+)<\/span>/) || [])[1],
-  ...[...html.matchAll(/Encounter Tracker · (v\d+\.\d+)</g)].map(m => m[1]),
+  (html.match(/<title>[^<]*?(v\d+\.\d+(?:\.\d+)?)(?: - DEV)?<\/title>/) || [])[1],
+  (html.match(/letter-spacing:\.04em;flex-shrink:0">(v\d+\.\d+(?:\.\d+)?)<\/span>/) || [])[1],
+  ...[...html.matchAll(/Encounter Tracker · (v\d+\.\d+(?:\.\d+)?)</g)].map(m => m[1]),
 ];
 const vSet = new Set(versions.filter(Boolean));
 t(`version strings consistent (found: ${[...vSet].join(', ') || 'none'})`,
