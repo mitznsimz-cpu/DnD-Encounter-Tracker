@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.127</title>
+<title>MitzNSimz D&D Encounter Tracker v1.127.1</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -2280,7 +2280,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.127</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.127.1</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2685,7 +2685,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.127</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.127.1</p>
   </div>
   <div class="help-body">
 
@@ -8407,8 +8407,17 @@ const GUIDE_ACTIONS = {
 
 
 // -- BATCH B2: NAMED FUNCTIONS
+// v1.127.1: before, AC, HP and passives kept their rows while names and pictures
+// moved up, and the re-render copied the old inputs back into the names, so the
+// last name vanished instead of the one removed.
 function removeXPLevel(i) {
-  xpLevels.splice(i, 1); xpNames.splice(i, 1); xpAvatars.splice(i, 1); renderXPLevels(); calcXP();
+  _xpFlushNames();
+  _syncXpAvatars();
+  [xpLevels, xpNames, xpAvatars, xpAC, xpHP, xpPassives].forEach(a => { if (Array.isArray(a)) a.splice(i, 1); });
+  _xpSkipFlush = true;
+  renderXPLevels();
+  _xpSkipFlush = false;
+  calcXP();
 }
 function removeCMAction(key, i) {
   cmActionData[key].splice(i, 1); renderCMActions(key);
@@ -9012,10 +9021,10 @@ function cardAvatarHTML(c) {
   let avatarHTML = '';
   // Mini photo (v1.77): a photographed miniature stands in as the card avatar.
   // Emitted empty and filled by hydrateMiniPhotos() so render() stays sync.
-  if (!c.avatar && c.statSlug && hasMiniPhoto(c.statSlug)) {
+  if (!_okPic(c.avatar) && c.statSlug && hasMiniPhoto(c.statSlug)) {
     return `<span class="cb-avatar mini-photo" data-mini-slot="${escapeHtml(c.statSlug)}" role="img" aria-label="${escapeHtml(c.name)} miniature"></span>`;
   }
-  if (c.avatar) {
+  if (_okPic(c.avatar)) {
     avatarHTML = `<span class="cb-avatar" role="img" aria-label="${escapeHtml(c.name)}" style="background-image:url('${c.avatar}')"></span>`;
   } else if (c.type === 'player') {
     const initials = (c.name || '?').trim().split(/\s+/).map(w => w[0] || '').join('').slice(0,2).toUpperCase() || '?';
@@ -11017,6 +11026,13 @@ let xpPassives = [];     // parallel: { per, inv, ins } — any field may be nul
 // optional overrides that fall back to the matching player's card when blank.
 let xpAC = [];           // parallel: number or null
 let xpHP = [];           // parallel: number or null
+// v1.127.1: a picture is only ever a small image the tracker made itself, as a
+// data URI. Anything else, say from an edited or hostile file, is not a picture:
+// it is never put into the page, where a stray quote could add markup.
+function _okPic(u) { return typeof u === 'string' && u.length <= 400000 && TD_IMG_RE.test(u); }
+// AC and HP on the roster: a positive whole number, or blank. Blank (null) must
+// stay blank after a reload; +null is 0, which used to turn blanks into 0s.
+function _posNum(v) { if (v == null || v === '') return null; const n = +v; return Number.isFinite(n) && n > 0 ? Math.round(n) : null; }
 // Party persistence (v1.71): xpLevels/xpNames lived in memory only, so every
 // page reload silently reverted the generator's budget to four level-5s until
 // the Party & XP modal was reopened — encounters were then built for the wrong
@@ -11034,21 +11050,28 @@ try {
     const _take = (arr, cast) => Array.isArray(arr)
       ? arr.slice(0, xpLevels.length).map(cast)
       : [];
-    xpAC = _take(_pp.ac, v => Number.isFinite(+v) ? +v : null);
-    xpHP = _take(_pp.hp, v => Number.isFinite(+v) ? +v : null);
+    xpAC = _take(_pp.ac, _posNum);
+    xpHP = _take(_pp.hp, _posNum);
     xpPassives = _take(_pp.passives, v => (v && typeof v === 'object') ? v : null);
+    // Pictures (v1.127.1): before, a roster picture lived only in memory or on a
+    // matching player's card, so after a reload a party without cards in the
+    // encounter (a saved party loaded, a new encounter) came back blank.
+    xpAvatars = _take(_pp.avatars, v => _okPic(v) ? v : null);
+    while (xpAvatars.length < xpLevels.length) xpAvatars.push(null);
     while (xpAC.length < xpLevels.length) xpAC.push(null);
     while (xpHP.length < xpLevels.length) xpHP.push(null);
     while (xpPassives.length < xpLevels.length) xpPassives.push(null);
   }
 } catch(e) {}
 function persistParty() {
+  const base = { levels: xpLevels, names: xpNames, ac: xpAC, hp: xpHP, passives: xpPassives };   // v1.114
   try {
-    localStorage.setItem('enc_party', JSON.stringify({
-      levels: xpLevels, names: xpNames,
-      ac: xpAC, hp: xpHP, passives: xpPassives      // v1.114
-    }));
-  } catch(e) {}
+    localStorage.setItem('enc_party', JSON.stringify(Object.assign({}, base,
+      { avatars: (xpAvatars || []).slice(0, xpLevels.length).map(a => _okPic(a) ? a : null) })));   // v1.127.1
+  } catch (e) {
+    // Out of room: keep the party itself rather than lose everything for the pictures.
+    try { localStorage.setItem('enc_party', JSON.stringify(base)); } catch (e2) {}
+  }
 }
 let _xpSkipFlush = false; // set true during programmatic loads to skip DOM flush
 
@@ -11139,6 +11162,8 @@ async function makeMiniPhoto(file) {
 // Save a photo against a monster slug, enforcing the caps. Returns a result
 // object rather than throwing so callers can show a useful message.
 async function setMiniPhoto(slug, dataURI) {
+  // v1.127.1: only one of the tracker's own small pictures is ever kept.
+  if (!_okPic(dataURI)) return { ok: false, reason: 'type', msg: 'That is not a picture the tracker can use.' };
   const bytes = Math.round(dataURI.length * 0.75);
   const u = miniUsage();
   const replacing = !!miniIndex[slug];
@@ -11174,7 +11199,7 @@ async function getMiniPhoto(slug) {
   if (_miniMem.has(slug)) return _miniMem.get(slug);
   try {
     const v = await photoGet(slug);
-    if (v) { _miniMem.set(slug, v); return v; }
+    if (_okPic(v)) { _miniMem.set(slug, v); return v; }     // v1.127.1: anything else stored before is ignored
   } catch (e) {}
   return null;
 }
@@ -11187,7 +11212,7 @@ async function hydrateMiniPhotos() {
     const slug = el.getAttribute('data-mini-slot');
     if (!slug || el.dataset.miniLoaded === '1') continue;
     const uri = await getMiniPhoto(slug);
-    if (uri) { el.style.backgroundImage = "url('" + uri + "')"; el.dataset.miniLoaded = '1'; }
+    if (_okPic(uri)) { el.style.backgroundImage = "url('" + uri + "')"; el.dataset.miniLoaded = '1'; }
   }
 }
 
@@ -11399,9 +11424,27 @@ function _adoptPlayerStats() {
   });
 }
 
+// Names typed into the roster but not yet committed (v1.127.1: one place for it).
+// Only while the Party & XP window is open: once it closes, its rows are left
+// over from last time, and copying them back put an old party's names onto a
+// new one (Add to Encounter, a roster filled from the encounter's players).
+function _xpFlushNames() {
+  const el = document.getElementById('xpLevelRows'), m = document.getElementById('xpModal');
+  if (!el || !m || !m.classList.contains('on')) return;
+  el.querySelectorAll('.xp-name-input').forEach((inp, i) => {
+    if (i < xpNames.length && inp.value !== undefined) xpNames[i] = inp.value;
+    else if (i >= xpNames.length && inp.value) xpNames[i] = inp.value;
+  });
+}
+// The player card that goes with a roster row: same name, ignoring case and spaces.
+function _xpCardFor(i) {
+  const nm = String(xpNames[i] || '').trim().toLowerCase();
+  return nm ? cbs.find(c => c.type === 'player' && String(c.name || '').trim().toLowerCase() === nm) || null : null;
+}
+
 function _adoptPlayerAvatars() {
   if (!Array.isArray(cbs) || !cbs.length) return;
-  const players = cbs.filter(c => c.type === 'player' && c.avatar);
+  const players = cbs.filter(c => c.type === 'player' && _okPic(c.avatar));
   if (!players.length) return;
   const norm = s => String(s || '').trim().toLowerCase();
   xpNames.forEach((n, i) => {
@@ -11424,7 +11467,10 @@ function pickXpAvatar(i) {
       const dataURI = await makeThumbnail(file);
       _syncXpAvatars();
       xpAvatars[i] = dataURI;
-      renderXPLevels();
+      // v1.127.1: the player's card in this encounter gets it too.
+      const p = _xpCardFor(i);
+      if (p) { p.avatar = dataURI; render(); save(); }
+      renderXPLevels(); persistParty();
     } catch (e) {
       mtzAlert('Image Problem', (e && e.message) ? e.message : 'Could not process that image.');
     }
@@ -11435,7 +11481,10 @@ function pickXpAvatar(i) {
 function clearXpAvatar(i) {
   _syncXpAvatars();
   xpAvatars[i] = null;
-  renderXPLevels();
+  // v1.127.1: and from the player's card, or the roster would take it straight back from there.
+  const p = _xpCardFor(i);
+  if (p && p.avatar) { delete p.avatar; render(); save(); }
+  renderXPLevels(); persistParty();
 }
 
 function openXP() {
@@ -11446,7 +11495,9 @@ function openXP() {
   if (players.length && !hasManualNames) {
     xpLevels = players.map(p => p.level || 5);
     xpNames  = players.map(p => p.name);
-    xpAvatars = players.map(p => p.avatar || null);
+    xpAvatars = players.map(p => _okPic(p.avatar) ? p.avatar : null);
+    // v1.127.1: start blank so each fills from its own card, never from whoever was in that row before.
+    xpAC = players.map(() => null); xpHP = players.map(() => null); xpPassives = players.map(() => null);
   }
   // Nothing set up at all (empty encounter, first open) — seed a usable default
   if (!xpLevels.length) {
@@ -11466,18 +11517,13 @@ function renderXPLevels() {
   // Flush any typed-but-not-yet-committed names from current DOM inputs
   const el = document.getElementById('xpLevelRows');
   // Flush DOM values back to xpNames — skip if a programmatic load just set them
-  if (el && !_xpSkipFlush) {
-    el.querySelectorAll('.xp-name-input').forEach((inp, i) => {
-      if (i < xpNames.length && inp.value !== undefined) xpNames[i] = inp.value;
-      else if (i >= xpNames.length && inp.value) xpNames[i] = inp.value;
-    });
-  }
+  if (el && !_xpSkipFlush) _xpFlushNames();
   _syncXpPassives();
   el.innerHTML = xpLevels.map((lv,i) => {
     const nm = (xpNames[i]||'').replace(/"/g,'&quot;');
     const ph = 'Player '+(i+1);
     const opts = Array.from({length:20},(_,j)=>`<option value="${j+1}"${lv===j+1?' selected':''}>${j+1}</option>`).join('');
-    const av = xpAvatars[i];
+    const av = _okPic(xpAvatars[i]) ? xpAvatars[i] : null;
     const avatarBtn = av
       ? `<button class="xp-avatar-btn has-img" data-action="pickXpAvatar" data-idx="${i}" title="Change picture" aria-label="${ph} picture (change)" style="background-image:url('${av}')"></button><button class="xp-avatar-rm" data-action="clearXpAvatar" data-idx="${i}" title="Remove picture" aria-label="Remove ${ph} picture">✕</button>`
       : `<button class="xp-avatar-btn" data-action="pickXpAvatar" data-idx="${i}" title="Add picture" aria-label="Add ${ph} picture">＋</button>`;
@@ -14098,10 +14144,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.127] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.127.1] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.127)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.127] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.127.1)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.127.1] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -14540,6 +14586,7 @@ function _normaliseCbTypes(c, list) {
 
 function ensureCbDefaults(c) {
   _normaliseCbTypes(c);
+  if (c.avatar != null && !_okPic(c.avatar)) delete c.avatar;   // v1.127.1: from a file, only a real picture
   if (c.reactionUsed === undefined) c.reactionUsed = false;
   if (c._transformSlug === undefined) c._transformSlug = null;
   if (c._transformName === undefined) c._transformName = null;
@@ -15951,21 +15998,17 @@ function savePartyConfig() {
 // each member's ac/maxHP/avatar paired with the right person.
 function buildPartyFromXP() {
   // Flush any typed-but-not-yet-committed names from the DOM first
-  const _rows = document.getElementById('xpLevelRows');
-  if (_rows) _rows.querySelectorAll('.xp-name-input').forEach((inp, i) => {
-    if (i < xpNames.length && inp.value !== undefined) xpNames[i] = inp.value;
-  });
+  _xpFlushNames();
   _syncXpAvatars();
-  const players = cbs.filter(c=>c.type==='player');
   return xpLevels.map((lv, i) => {
     const nm = xpNames[i] || 'Player '+(i+1);
-    const p = players.find(pl => pl.name === nm) || null;
+    const p = _xpCardFor(i);
     return {
       name: nm,
       level: lv,
       ac:    xpAC[i] ?? (p ? p.ac : 10),
       maxHP: xpHP[i] ?? (p ? p.maxHP : 10),
-      avatar: xpAvatars[i] || (p ? p.avatar : null) || null,
+      avatar: (_okPic(xpAvatars[i]) ? xpAvatars[i] : null) || (p && _okPic(p.avatar) ? p.avatar : null),
       passives: _cleanPassives(xpPassives[i] || (p ? p.passives : null)),
     };
   });
@@ -16016,11 +16059,11 @@ function loadPartyConfig(idx) {
   if (!pc) return;
   xpLevels = pc.party.map(p => p.level);
   xpNames  = pc.party.map(p => p.name || '');
-  xpAvatars = pc.party.map(p => p.avatar || null);
+  xpAvatars = pc.party.map(p => _okPic(p.avatar) ? p.avatar : null);
   // Parties saved before v1.114 have no passives; they simply come back blank.
   xpPassives = pc.party.map(p => _cleanPassives(p.passives));
-  xpAC = pc.party.map(p => Number.isFinite(+p.ac)    ? +p.ac    : null);
-  xpHP = pc.party.map(p => Number.isFinite(+p.maxHP) ? +p.maxHP : null);
+  xpAC = pc.party.map(p => _posNum(p.ac));
+  xpHP = pc.party.map(p => _posNum(p.maxHP));
   _xpSkipFlush = true;
   renderXPLevels();
   _xpSkipFlush = false;
@@ -16048,12 +16091,16 @@ function addPartyToEncounter(idx) {
           reactionUsed:false, readyAction:{active:false,trigger:''},
           legendaryUsed:0, legendaryMax:0, rechargeState:{}, absent:false,
           spellSlots:{}, innateSpells:{}, atWillSpells:[], xDayAbilities:{},
-          avatar: p.avatar || null,
+          avatar: _okPic(p.avatar) ? p.avatar : null,
         });
       });
       xpLevels = pc.party.map(p=>p.level);
       xpNames  = pc.party.map(p=>p.name||'');
-      xpAvatars = pc.party.map(p=>p.avatar||null);
+      xpAvatars = pc.party.map(p => _okPic(p.avatar) ? p.avatar : null);
+      // v1.127.1: the roster's stats come with the party, not from the party that was there before.
+      xpAC = pc.party.map(p => _posNum(p.ac)); xpHP = pc.party.map(p => _posNum(p.maxHP));
+      xpPassives = pc.party.map(p => _cleanPassives(p.passives));
+      persistParty();
       _xpSkipFlush = true;
       sortInit(); render(); save();
       _xpSkipFlush = false;
@@ -16089,6 +16136,17 @@ function exportParties() {
   URL.revokeObjectURL(a.href);
 }
 
+// A saved party from a file (a party file or a backup), in the shape the
+// tracker writes: names trimmed, levels 1–20, sane AC/HP, real pictures only.
+function _cleanPartyConfig(p) {
+  if (!p || !p.name || !Array.isArray(p.party)) return null;
+  const party = p.party.slice(0, 10).filter(m => m && typeof m === 'object').map(m => ({
+    name: String(m.name || '').slice(0, 60), level: Math.max(1, Math.min(20, parseInt(m.level, 10) || 1)),
+    ac: _posNum(m.ac) ?? 10, maxHP: _posNum(m.maxHP) ?? 10,
+    avatar: _okPic(m.avatar) ? m.avatar : null, passives: _cleanPassives(m.passives) }));
+  return party.length ? { name: String(p.name).slice(0, 80), savedAt: typeof p.savedAt === 'string' ? p.savedAt : new Date().toISOString(), party } : null;
+}
+
 function importParties(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -16104,7 +16162,9 @@ function importParties(event) {
       const existing = getPartyConfigs();
       // Dedupe by name (parties have no id); skip those that already exist.
       const existingNames = new Set(existing.map(p => p.name));
-      const toAdd = incoming.filter(p => p && p.name && Array.isArray(p.party) && !existingNames.has(p.name));
+      // v1.127.1: keep only what a saved party holds; a picture that isn't one of the tracker's own small images is dropped.
+      const toAdd = incoming.filter(p => p && p.name && Array.isArray(p.party) && !existingNames.has(String(p.name)))
+        .map(_cleanPartyConfig).filter(Boolean);
       const skipped = incoming.length - toAdd.length;
       setPartyConfigs([...existing, ...toAdd]);
       renderPartyConfigs();
@@ -16756,7 +16816,7 @@ function _restoreParties(list) {
   if (!Array.isArray(list)) return null;
   const existing = getPartyConfigs();
   const names = new Set(existing.map(p => p.name));
-  const toAdd = list.filter(p => p && p.name && Array.isArray(p.party) && !names.has(p.name));
+  const toAdd = list.filter(p => p && p.name && Array.isArray(p.party) && !names.has(String(p.name))).map(_cleanPartyConfig).filter(Boolean);   // v1.127.1
   setPartyConfigs([...existing, ...toAdd]);
   return { added: toAdd.length, skipped: list.length - toAdd.length };
 }
@@ -16854,7 +16914,9 @@ async function _restoreMiniPhotos(photos, replace) {
   }
   let added = 0, skipped = 0;
   for (const [slug, uri] of Object.entries(photos)) {
-    if (typeof uri !== 'string' || !uri.startsWith('data:image/')) { skipped++; continue; }
+    // v1.127.1: was "starts with data:image/", which let a crafted value add a web
+    // address to the picture (fetched when shown) or an SVG in.
+    if (!_okPic(uri)) { skipped++; continue; }
     if (!replace && miniIndex[slug]) { skipped++; continue; }   // merge keeps what you have
     const res = await setMiniPhoto(slug, uri);
     if (res.ok) added++; else skipped++;                        // cap reached → stop adding, keep the rest
@@ -17359,7 +17421,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.127</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.127.1</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -17712,6 +17774,7 @@ function closeGuidePanel() {
     <h2 id="g-encounter">Encounter Tools</h2>
     <h3>Party Configurations</h3>
     <p>Save your party once: Party &amp; XP → 💾 Save Party. Each session: Parties → Add to Encounter — players load at full HP. Player portraits are saved with the party and travel with it.</p>
+    <p><b>Kept between visits (v1.127.1):</b> the party in Party &amp; XP comes back as you left it after a refresh or the next launch: names, levels, portraits, AC, HP and passive scores, whether or not those players are in the current encounter. A portrait you pick or remove on a roster row goes onto (or comes off) that player&rsquo;s card in the encounter too; a player&rsquo;s card is matched by name, ignoring capitals and spaces. AC or HP left blank stay blank, and fill from the player&rsquo;s card when there is one. Files you import (encounters, parties, backups) keep only real pictures: anything else in a picture&rsquo;s place is dropped.</p>
     <p><b>Renamed (v1.38):</b> the toolbar button previously called <b>XP Calc</b> is now <b>⚔ Party &amp; XP</b>, since party save/load is its most-used feature. Same panel — party setup, XP &amp; difficulty, and the random encounter generator all still live here.</p>
     <p><b>Updating a saved party (v1.31):</b> Load a party, adjust levels, names or portraits in the calculator, then click <b>⟳ Update</b> on that party's row to overwrite it in place — no more duplicate copies. Load, Update, Add to Encounter and Delete each sit on the party's row.</p>
     <p><b>Backup &amp; transfer (v1.31):</b> Use <b>⬇ Export</b> to save all your parties to a JSON file, and <b>⬆ Import</b> to load them on another device (duplicates by name are skipped). This matches the Export/Import already available for custom monsters, custom spells, monster groups and encounters.</p>
