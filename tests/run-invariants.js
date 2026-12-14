@@ -689,6 +689,15 @@ t('party roster: pictures saved with the party, blanks stay blank, rows removed 
   /if \(c\.avatar != null && !_okPic\(c\.avatar\)\) delete c\.avatar;/.test(html));
 t('pictures from files: mini photos and backup parties checked like portraits (v1.143)', /if \(!_okPic\(dataURI\)\) return \{ ok: false, reason: 'type'/.test(html) && /if \(_okPic\(v\)\) \{ _miniMem\.set\(slug, v\); return v; \}/.test(html) &&
   /if \(!_okPic\(uri\)\) \{ skipped\+\+; continue; \}/.test(html) && /\.map\(_cleanPartyConfig\)\.filter\(Boolean\);   \/\/ v1\.143/.test(html) && !/uri\.startsWith\('data:image\/'\)/.test(html));
+t('security policy: only this page\'s own scripts run (fingerprints in step; run tools/csp.py after every edit and after the live build)', (() => {
+  const meta = (html.match(/<meta http-equiv="Content-Security-Policy" content="([^"]*)">/) || [])[1] || '';
+  const fps = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => "'sha256-" + require('crypto').createHash('sha256').update(m[1], 'utf8').digest('base64') + "'");
+  return fps.length === 2 && fps.every(f => meta.includes(f)) && /connect-src https:\/\/api\.open5e\.com;/.test(meta) && /img-src 'self' data: blob:;/.test(meta) && !/unsafe-eval|script-src[^;]*unsafe-inline/.test(meta)
+    && html.indexOf('Content-Security-Policy') < html.indexOf('<script>');
+})());
+t('every stored record is checked on the way in: round, groups, roster passives, condition rounds and save DCs, spell slots (v1.144)',
+  /function _takeEncState\(d\) \{/.test(html) && /function _cleanGroup\(g\) \{/.test(html) && /xpPassives = _take\(_pp\.passives, _cleanPassives\);/.test(html) &&
+  /if \(x\.save != null\) \{/.test(html) && /const OPEN5E_PAGE_RE = /.test(html));
 t('high contrast for the DM\'s screen: both themes, remembered, wins over the accent swatches', /:root\[data-contrast="high"\]:not\(\[data-theme="light"\]\)\{/.test(html) && /:root\[data-contrast="high"\]\[data-theme="light"\]\{/.test(html) &&
   /localStorage\.setItem\('enc_contrast', on \? 'high' : 'off'\)/.test(html) && /data-action="mToggleContrast"/.test(html));
 t('death saves: a monster making them is Down at 0 HP until the last fails, on the display and when HP is set', /if \(!c\.dead && c\.deathSavesEnabled && max > 0 && cur <= 0\) return \{ s: 'down'/.test(html) &&
@@ -738,7 +747,7 @@ t('combat log shows entries as text',
   (html.match(/escText\(e\.text\)/g) || []).length === 2 && !/\+ e\.text \+/.test(html) && /function _logType\(e\)/.test(html));
 t('stat block descriptions are escaped before formatting', /function fmtSpellText\(text, edition\)\{\n  if\(!text\) return '';\n  const t = escText\(text\)/.test(html));
 t('loaded encounters get numeric fields back on every load path',
-  /function ensureCbDefaults\(c\) \{\n  _normaliseCbTypes\(c\);/.test(html) && /combatLog=Array\.isArray\(d\.combatLog\)\?d\.combatLog:\[\];\n\s+cbs\.forEach\(c => _normaliseCbTypes\(c\)\); \}/.test(html));
+  /function ensureCbDefaults\(c\) \{\n  _normaliseCbTypes\(c\);/.test(html) && /combatLog=Array\.isArray\(d\.combatLog\)\?d\.combatLog\.filter\(e => e && typeof e === 'object'\):\[\];\n\s+cbs\.forEach\(c => _normaliseCbTypes\(c\)\); \}/.test(html));
 
 console.log(`\nInvariants: ${pass} passed, ${fail} failed (${path.basename(target)} as ${buildKind})`);
 process.exit(fail ? 1 : 0);

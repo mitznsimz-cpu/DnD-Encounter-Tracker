@@ -45,7 +45,7 @@ This is a **tracker**, not a virtual tabletop. There’s deliberately no map or 
 
 Everything lives in your browser (via `localStorage` and `IndexedDB`). **Nothing goes online until you agree.** On your first visit a short notice explains the one outside service the tracker uses, [Open5e](https://open5e.com), for the free SRD monster and spell data, and asks first; say *Not now* and the tracker connects to nothing. Once you agree it downloads the library (roughly 30–60 seconds) and checks for updates when it opens; after that it runs entirely offline at the table. **↺ Refresh Monster DB** always asks before it downloads, and **More → Online library** changes your answer at any time. The fonts (Cinzel and Crimson Pro) are built into the file under the SIL Open Font License, so no font service is contacted either; see `LICENSE-FONTS.txt`. You'll only need a connection again to refresh the database on demand, or to re‑fetch it on a new browser or device. Nothing you create is uploaded anywhere — there’s no account and no server. Player portraits and mini photos, for example, are shrunk to a small copy and stored only on your device; the original image is never kept or sent.
 
-Files from other people are treated purely as data. Encounters, parties, custom monsters and spells you import — and stat blocks you paste from the web — are only ever shown as text: a name or description containing code displays as plain characters and can't run in your browser.
+Files from other people are treated purely as data. Encounters, parties, custom monsters and spells you import — and stat blocks you paste from the web — are only ever shown as text: a name or description containing code displays as plain characters and can't run in your browser. Everything that comes in (files, what's saved in your browser, pasted text, the Open5e data) is checked and reshaped on the way in, and the page carries a Content Security Policy as a safety net: the browser runs only the tracker's own code, shows pictures only from the tracker itself, and contacts no site but Open5e.
 
 Stat blocks in the Monster DB end with one optional link that searches the MitzNSimz miniatures shop for that creature. It's an ordinary link: nothing is sent unless you click it, it carries no tracking, and it can be switched off under **More → Mini Shop Links**.
 
@@ -94,7 +94,11 @@ node tests/run-log.js         index.html   # session-long log and quick notes
 node tests/run-display.js     index.html   # table display (dev preview): sync, privacy, fit
 node tests/run-privacy.js     index.html   # nothing goes online without agreement
 node tests/run-monsters.js    index.html   # custom monsters: parse, edit, clone; card reminders
+node tests/run-party.js       index.html   # Party & XP roster: pictures, stats, rows, imports
+node tests/run-hostile.js     index.html   # hostile data in every stored record and reader; security policy
 ```
+
+The page's Content Security Policy names its two inline scripts by fingerprint, so **after every edit, and after building the live `index.html` from `dev/index.html`, run `python3 tools/csp.py <file>`** (it rewrites the fingerprints in place; `--check` only reports). A page whose fingerprints are out of step will not run, and the invariants and `run-hostile.js` fail.
 
 `run-cardhtml.js --record` deliberately re‑records the golden hashes when card markup is meant to
 change. The invariants mostly encode lessons from real bugs — for instance, that every action wired
