@@ -687,6 +687,8 @@ t('party roster: pictures saved with the party, blanks stay blank, rows removed 
   /\[xpLevels, xpNames, xpAvatars, xpAC, xpHP, xpPassives\]\.forEach\(a => \{ if \(Array\.isArray\(a\)\) a\.splice\(i, 1\); \}\);/.test(html) &&
   /if \(!el \|\| !m \|\| !m\.classList\.contains\('on'\)\) return;/.test(html) && /if \(_okPic\(c\.avatar\)\) \{\n    avatarHTML/.test(html) &&
   /if \(c\.avatar != null && !_okPic\(c\.avatar\)\) delete c\.avatar;/.test(html));
+t('pictures from files: mini photos and backup parties checked like portraits (v1.143)', /if \(!_okPic\(dataURI\)\) return \{ ok: false, reason: 'type'/.test(html) && /if \(_okPic\(v\)\) \{ _miniMem\.set\(slug, v\); return v; \}/.test(html) &&
+  /if \(!_okPic\(uri\)\) \{ skipped\+\+; continue; \}/.test(html) && /\.map\(_cleanPartyConfig\)\.filter\(Boolean\);   \/\/ v1\.143/.test(html) && !/uri\.startsWith\('data:image\/'\)/.test(html));
 t('high contrast for the DM\'s screen: both themes, remembered, wins over the accent swatches', /:root\[data-contrast="high"\]:not\(\[data-theme="light"\]\)\{/.test(html) && /:root\[data-contrast="high"\]\[data-theme="light"\]\{/.test(html) &&
   /localStorage\.setItem\('enc_contrast', on \? 'high' : 'off'\)/.test(html) && /data-action="mToggleContrast"/.test(html));
 t('death saves: a monster making them is Down at 0 HP until the last fails, on the display and when HP is set', /if \(!c\.dead && c\.deathSavesEnabled && max > 0 && cur <= 0\) return \{ s: 'down'/.test(html) &&

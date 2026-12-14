@@ -8,7 +8,7 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.142 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.143 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display'||(location.hash==='#table-display-preview'&&window.parent!==window))document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -2469,7 +2469,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.142</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.143</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2880,7 +2880,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.142</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.143</p>
   </div>
   <div class="help-body">
 
@@ -12456,6 +12456,9 @@ async function makeMiniPhoto(file) {
 // Save a photo against a monster slug, enforcing the caps. Returns a result
 // object rather than throwing so callers can show a useful message.
 async function setMiniPhoto(slug, dataURI) {
+  // v1.143: only one of the tracker's own small pictures is ever kept (a backup
+  // file could carry anything in a photo's place).
+  if (!_okPic(dataURI)) return { ok: false, reason: 'type', msg: 'That is not a picture the tracker can use.' };
   const bytes = Math.round(dataURI.length * 0.75);
   const u = miniUsage();
   const replacing = !!miniIndex[slug];
@@ -12491,7 +12494,7 @@ async function getMiniPhoto(slug) {
   if (_miniMem.has(slug)) return _miniMem.get(slug);
   try {
     const v = await photoGet(slug);
-    if (v) { _miniMem.set(slug, v); return v; }
+    if (_okPic(v)) { _miniMem.set(slug, v); return v; }     // v1.143: anything else stored before is ignored
   } catch (e) {}
   return null;
 }
@@ -12504,7 +12507,7 @@ async function hydrateMiniPhotos() {
     const slug = el.getAttribute('data-mini-slot');
     if (!slug || el.dataset.miniLoaded === '1') continue;
     const uri = await getMiniPhoto(slug);
-    if (uri) { el.style.backgroundImage = "url('" + uri + "')"; el.dataset.miniLoaded = '1'; }
+    if (_okPic(uri)) { el.style.backgroundImage = "url('" + uri + "')"; el.dataset.miniLoaded = '1'; }
   }
 }
 
@@ -15437,10 +15440,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.142] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.143] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.142)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.142] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.143)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.143] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -17449,6 +17452,17 @@ function exportParties() {
   URL.revokeObjectURL(a.href);
 }
 
+// A saved party from a file (a party file or a backup), in the shape the
+// tracker writes: names trimmed, levels 1–20, sane AC/HP, real pictures only.
+function _cleanPartyConfig(p) {
+  if (!p || !p.name || !Array.isArray(p.party)) return null;
+  const party = p.party.slice(0, 10).filter(m => m && typeof m === 'object').map(m => ({
+    name: String(m.name || '').slice(0, 60), level: Math.max(1, Math.min(20, parseInt(m.level, 10) || 1)),
+    ac: _posNum(m.ac) ?? 10, maxHP: _posNum(m.maxHP) ?? 10,
+    avatar: _okPic(m.avatar) ? m.avatar : null, passives: _cleanPassives(m.passives) }));
+  return party.length ? { name: String(p.name).slice(0, 80), savedAt: typeof p.savedAt === 'string' ? p.savedAt : new Date().toISOString(), party } : null;
+}
+
 function importParties(event) {
   const file = event.target.files[0];
   if (!file) return;
@@ -17467,12 +17481,7 @@ function importParties(event) {
       // v1.142: keep only what a saved party holds, in the right shape; a
       // picture that isn't one of the tracker's own small images is dropped.
       const toAdd = incoming.filter(p => p && p.name && Array.isArray(p.party) && !existingNames.has(String(p.name)))
-        .map(p => ({ name: String(p.name).slice(0, 80), savedAt: typeof p.savedAt === 'string' ? p.savedAt : new Date().toISOString(),
-          party: p.party.slice(0, 10).filter(m => m && typeof m === 'object').map(m => ({
-            name: String(m.name || '').slice(0, 60), level: Math.max(1, Math.min(20, parseInt(m.level, 10) || 1)),
-            ac: _posNum(m.ac) ?? 10, maxHP: _posNum(m.maxHP) ?? 10,
-            avatar: _okPic(m.avatar) ? m.avatar : null, passives: _cleanPassives(m.passives) })) }))
-        .filter(p => p.party.length);
+        .map(_cleanPartyConfig).filter(Boolean);
       const skipped = incoming.length - toAdd.length;
       setPartyConfigs([...existing, ...toAdd]);
       renderPartyConfigs();
@@ -18127,7 +18136,7 @@ function _restoreParties(list) {
   if (!Array.isArray(list)) return null;
   const existing = getPartyConfigs();
   const names = new Set(existing.map(p => p.name));
-  const toAdd = list.filter(p => p && p.name && Array.isArray(p.party) && !names.has(p.name));
+  const toAdd = list.filter(p => p && p.name && Array.isArray(p.party) && !names.has(String(p.name))).map(_cleanPartyConfig).filter(Boolean);   // v1.143
   setPartyConfigs([...existing, ...toAdd]);
   return { added: toAdd.length, skipped: list.length - toAdd.length };
 }
@@ -18226,7 +18235,9 @@ async function _restoreMiniPhotos(photos, replace) {
   }
   let added = 0, skipped = 0;
   for (const [slug, uri] of Object.entries(photos)) {
-    if (typeof uri !== 'string' || !uri.startsWith('data:image/')) { skipped++; continue; }
+    // v1.143: was "starts with data:image/", which let a crafted value add a web
+    // address to the picture (fetched when shown) or an SVG in.
+    if (!_okPic(uri)) { skipped++; continue; }
     if (!replace && miniIndex[slug]) { skipped++; continue; }   // merge keeps what you have
     const res = await setMiniPhoto(slug, uri);
     if (res.ok) added++; else skipped++;                        // cap reached → stop adding, keep the rest
@@ -18748,7 +18759,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.142</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.143</p>
   </div>
   <div class="guide-body" id="guideBody">
 
