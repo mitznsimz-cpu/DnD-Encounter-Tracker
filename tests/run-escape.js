@@ -1,4 +1,4 @@
-// Escaping regression test (added v1.119).
+// Escaping regression test (added v1.119; picture values from files, v1.143).
 // Text from outside the DM's own typing reaches the page through shared files
 // (encounters, library entries, custom monster and spell imports, backups),
 // pasted stat blocks and the Open5e data feed. Every such string must render as
@@ -11,6 +11,11 @@ const { chromium } = require('playwright');
 const path = require('path');
 const target = process.argv[2] || 'tracker.html';
 const X = tag => `"'><img src=x data-xss=${tag} onerror="__x.push('${tag}')">`;
+// v1.143: a picture value is written into a style attribute, inside url('…'):
+// this one breaks out of both. CSSP keeps to CSS and adds a web address, which
+// would be fetched (and so tell someone you opened it) if it got through.
+const P = tag => `x');" data-xss="${tag}" onfocus="__x.push('${tag}')" y="`;
+const CSSP = tag => `data:image/png;base64,AA'), url('https://xss.invalid/${tag}.png`;
 
 const mon = {
   slug: 'c-fz', name: 'Fuzz' + X('mn'), _custom: true,
@@ -39,6 +44,7 @@ const mk = (id, n, t, init, hp) => ({ id, name: n, type: t, initiative: init, ac
   conditions: [], deathSaves: { success: 0, failure: 0 }, statSlug: null });
 const hero = mk(1, 'Hero' + X('cn'), 'player', 20, 30);
 hero.note = 'n' + X('cno'); hero.readyAction = { active: true, trigger: X('rt') };
+hero.avatar = P('av');
 const ogre = mk(2, 'Ogre' + X('cn2'), 'monster', 10, 20); ogre.statSlug = 'c-fz';
 hero.conditions = [{ name: 'Poisoned' + X('cond'), duration: 2 }];
 // A doctored shared encounter: numeric fields arrive as strings, plus hostile
@@ -48,7 +54,7 @@ Object.assign(evil, { ac: '15' + X('cac'), currentHP: '9' + X('ccu'), tempHP: '2
   _transformSlug: 'c-fz', _transformName: 'Wolf' + X('ctn'), spellSlots: { 1: { max: 2, used: 0 } },
   atWillSpells: ['Light' + X('caw')], innateSpells: { ['Blink' + X('cis')]: { max: 1, used: 0 } },
   xDayAbilities: { ['Roar' + X('cxd')]: { max: 1, used: 0 } }, rechargeState: { ['Gore' + X('crk')]: { available: true, min: '5' + X('crm') } },
-  conditions: [{ name: 'Prone' + X('ccn'), duration: '3' + X('ccd') }] });
+  conditions: [{ name: 'Prone' + X('ccn'), duration: '3' + X('ccd') }], avatar: P('evav') });
 const seed = {
   enc_state: { cbs: [hero, ogre], round: 2, active: 0, uid: 2, combatLog: [
     { type: 'note', text: '📝 ' + X('lnote'), round: 2, ts: Date.now() },
@@ -58,7 +64,8 @@ const seed = {
   custom_spells: [spell],
   enc_library: [{ name: 'Lib' + X('lib'), date: Date.now(), data: { cbs: [mk(9, 'L' + X('libc'), 'monster', 1, 5)], round: 1, active: -1, uid: 9 } },
                 { name: 'Doctored', date: Date.now(), data: { cbs: [evil], round: 1, active: 0, uid: 1 } }],
-  enc_parties: [{ name: 'Party' + X('pty'), party: [{ name: 'Mem' + X('pmem'), level: 3 }], savedAt: new Date().toISOString() }]
+  enc_parties: [{ name: 'Party' + X('pty'), party: [{ name: 'Mem' + X('pmem'), level: 3, avatar: P('pav') }], savedAt: new Date().toISOString() }],
+  enc_party: { levels: [3], names: ['Roster'], ac: [null], hp: [null], passives: [null], avatars: [P('rav')] }
 };
 
 (async () => {
@@ -66,13 +73,17 @@ const seed = {
   const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
   await page.addInitScript(() => { window.__x = []; });
   const errs = []; page.on('pageerror', e => errs.push(e.message));
+  // Caught and stopped here, never sent: the test only needs to know it was asked for.
+  const fetched = [];
+  await page.route(/xss\.invalid/, route => { fetched.push(route.request().url()); route.abort(); });
   await page.goto('file://' + path.resolve(target), { waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(400);
   await page.evaluate(s => { for (const k in s) localStorage.setItem(k, JSON.stringify(s[k])); }, seed);
   await page.reload({ waitUntil: 'domcontentloaded' });
   await page.waitForTimeout(1200);
 
-  const steps = await page.evaluate(async (hostile) => {
+  const steps = await page.evaluate(async (H) => {
+    const hostile = H.text;
     const wait = ms => new Promise(r => setTimeout(r, ms));
     const out = {};
     const step = async (k, fn) => { try { await fn(); await wait(40); out[k] = 'ok'; } catch (e) { out[k] = 'ERR ' + e.message; } };
@@ -97,6 +108,24 @@ const seed = {
     await step('customSpellList', () => renderCustomSpellList());
     await step('library', () => { openLibrary(); renderLibrary(); });
     await step('parties', () => renderPartyConfigs());
+    // Pictures (v1.143): a saved party with a bad picture, loaded and added
+    await step('partyLoad', () => { openXP(); loadPartyConfig(0); renderXPLevels(); });
+    await step('partyAdd', () => { addPartyToEncounter(0); const ok = document.getElementById('mtzModalOk'); if (ok) ok.click(); render(); });
+    // a backup carrying bad mini photos and a party with a bad picture
+    await step('backupPhotos', async () => {
+      const added = await _restoreMiniPhotos({ 'c-fz': H.cssp, 'c-svg': 'data:image/svg+xml;base64,PHN2Zy8+' }, false);
+      if (added) throw new Error('a bad mini photo was kept');
+      _restoreParties([{ name: 'Backup party', party: [{ name: 'Q', level: 2, avatar: H.pic }] }]);
+      const bp = getPartyConfigs().find(x => x.name === 'Backup party');
+      if (!bp || bp.party[0].avatar !== null) throw new Error('a backup party kept a bad picture');
+    });
+    // a bad value already in the photo store (from before this check) is never shown
+    await step('storedPhoto', async () => {
+      await photoPut('c-fz', H.cssp); miniIndex['c-fz'] = { bytes: 10, added: Date.now(), used: Date.now() }; _miniMem.delete('c-fz');
+      clearSBCache(); render(); await hydrateMiniPhotos(); showStatBlock('c-fz'); await hydrateMiniPhotos();
+      if (await getMiniPhoto('c-fz')) throw new Error('a stored bad photo was returned');
+    });
+    out.noRemotePicture = [...document.querySelectorAll('[style]')].some(e => /xss\.invalid/.test(e.getAttribute('style'))) ? 'a web address reached a style' : 'ok';
     await step('concCheck', () => showConcCheck(cbs[0], 12));
     out.logShowsText = (!document.querySelector('#logBody b') && (document.getElementById('logBody') || {}).textContent.includes('x<b>bold</b>')) ? 'ok' : 'typed <b> did not show as text';
     // Last: replace the encounter with the doctored library entry and show it.
@@ -104,7 +133,7 @@ const seed = {
     await step('doctoredViews', () => { openJumpList(); renderJumpList(); openLogPanel(); closeLogPanel(); });
     out.doctoredIdsNumeric = cbs.every(c => typeof c.id === 'number' && Number.isFinite(c.id)) ? 'ok' : 'ids not numeric: ' + JSON.stringify(cbs.map(c => c.id));
     return out;
-  }, X('TAG'));
+  }, { text: X('TAG'), pic: P('bkav'), cssp: CSSP('mini') });
   await page.waitForTimeout(400);
 
   // Boot path: a doctored encounter already sitting in browser storage (for
@@ -138,6 +167,7 @@ const seed = {
   t('doctored encounter boots from storage as cards with numeric ids', boot.cards === 1 && boot.idOk, JSON.stringify(boot));
   t('no hostile payload executed', r.fired.length === 0, 'ran: ' + r.fired.join(', '));
   t('no hostile element injected', r.injected.length === 0, 'injected: ' + r.injected.join(', '));
+  t('no web address from a picture value was fetched (v1.143)', fetched.length === 0, fetched.join(', '));
   console.log(`run-escape: ${pass}/${pass + fail} passed` + (errs.length ? `  (page errors: ${errs.length} — ${errs.slice(0, 2).join(' | ')})` : ''));
   await browser.close();
   process.exit(fail ? 1 : 0);
