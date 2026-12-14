@@ -7,6 +7,8 @@ through once — each guard below is a scar with a lesson.
 
 **Live hotfix v1.127.1 (14 Dec 2026):** the v1.142–v1.143 picture and party fixes, ported onto v1.127 for the live site. It passes the suite as it stood at v1.127 (with the version check taking a third number) plus the newer `run-escape.js` and `run-party.js`.
 
+**Live hotfix v1.127.2 (14 Dec 2026):** the v1.144–v1.145 security-audit fixes and the Content Security Policy, ported onto v1.127.1. It passes the same v1.127 suite (the load-path invariant updated for the combat log filter) plus `run-escape.js`, `run-party.js` (including the existing-data check) and `run-hostile.js` on the live build. Its fingerprints are kept by `tools/csp.py` like the dev file's.
+
 ## What's here
 
 | File | Needs | What it checks |
