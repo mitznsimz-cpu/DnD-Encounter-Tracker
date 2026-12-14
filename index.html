@@ -2,13 +2,18 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
+<!-- Security policy (v1.127.2): only this page's own two scripts may run (named by
+     their fingerprints, kept in step by tools/csp.py); pictures only from the page
+     itself or data the tracker made; network only to Open5e, the monster data it
+     asks before using; no plugins, forms or base-address changes. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sdGTph1Qid6sNQ5iCMKLG4girD/GPXPSiJQQGlpn+/I=' 'sha256-2JQ7NRVofr7WVqfFskEWDNatT5IYuYxg1FspRerYpaA='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Encounter Tracker">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.127.1</title>
+<title>MitzNSimz D&D Encounter Tracker v1.127.2</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display')document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -2280,7 +2285,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.127.1</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.127.2</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2685,7 +2690,7 @@ html.td-display-mode[data-td-contrast] .tdd-splash{background:rgba(0,0,0,.92)}
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.127.1</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.127.2</p>
   </div>
   <div class="help-body">
 
@@ -4476,10 +4481,13 @@ async function loadDB(allowFetch) {
   }
 }
 
+// v1.127.2: only Open5e's own pages are followed.
+const OPEN5E_PAGE_RE = /^https:\/\/api\.open5e\.com\/[^\s]*$/;
 async function fetchAll(url) {
   const results = [];
-  let next = url;
+  let next = url, pages = 0;
   while (next) {
+    if (!OPEN5E_PAGE_RE.test(next) || ++pages > 400) break;
     let pageAttempts = 0;
     let pageOk = false;
     while (!pageOk) {
@@ -4491,8 +4499,8 @@ async function fetchAll(url) {
         clearTimeout(timer);
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         const d = await r.json();
-        results.push(...(d.results || []));
-        next = d.next || null;
+        if (Array.isArray(d.results)) results.push(...d.results.filter(x => x && typeof x === 'object'));
+        next = typeof d.next === 'string' && OPEN5E_PAGE_RE.test(d.next) ? d.next : null;
         setDBStatus('loading', `Fetching… ${results.length} items`);
         pageOk = true;
         // Small pause to avoid hitting open5e rate limit (~100 req/min)
@@ -6815,7 +6823,7 @@ function _applyLairSlot(html, m) {
     const inInit = cbs.some(c => c.statSlug === 'lair-' + m.slug);
     slot = inInit
       ? '<div style="margin:4px 0 8px;font-size:12px;color:var(--text3)">⛰ Lair is in the initiative order</div>'
-      : `<button class="btn-ghost" data-action="spawnLair" data-slug="${m.slug}" style="font-size:12px;padding:5px 10px;margin:4px 0 8px" title="Add the lair as its own combatant at initiative 20 (losing ties) — lair actions become its actions, and it takes a turn once per round">⛰ Add Lair to Initiative</button>`;
+      : `<button class="btn-ghost" data-action="spawnLair" data-slug="${escapeHtml(m.slug)}" style="font-size:12px;padding:5px 10px;margin:4px 0 8px" title="Add the lair as its own combatant at initiative 20 (losing ties) — lair actions become its actions, and it takes a turn once per round">⛰ Add Lair to Initiative</button>`;
   }
   return html.replace('<!--LAIR_SLOT-->', slot);
 }
@@ -9325,7 +9333,7 @@ function updateHeader() {
   const allies=cbs.filter(c=>c.type==='npc'&&!c.dead).length;
   s.innerHTML=`
     ${backupNudgeHTML()}
-    <div class="hpill">Round <span>${round}</span></div>
+    <div class="hpill">Round <span>${+round || 1}</span></div>
     <div class="hpill">Alive <span>${alive}/${total}</span></div>
     <div class="hpill" style="border-color:var(--blue);color:#70A8E0">Players <span style="color:#70A8E0">${players}</span></div>
     <div class="hpill" style="border-color:var(--red);color:#F07070">Monsters <span style="color:#F07070">${monsters}</span></div>
@@ -9368,11 +9376,26 @@ function save() {
 function loadState() {
   try {
     const s=localStorage.getItem('enc_state');
-    if(s){ const d=JSON.parse(s); cbs=d.cbs||[]; round=d.round||1; active=d.active!=null?d.active:-1; uid=d.uid||cbs.length; combatLog=Array.isArray(d.combatLog)?d.combatLog:[];
+    if(s){ const d=JSON.parse(s); _takeEncState(d); combatLog=Array.isArray(d.combatLog)?d.combatLog.filter(e => e && typeof e === 'object'):[];
            cbs.forEach(c => _normaliseCbTypes(c)); }
   } catch(e){}
 }
 
+// An encounter's state, from browser storage, a file or the library (v1.127.2):
+// the combatants as a list of objects, the round a whole number from 1, the
+// active turn an index into that list, the id counter past every id in use.
+// Before, the round went straight into the page header, so an edited file
+// (or storage) carrying markup there could run script.
+function _takeEncState(d) {
+  d = (d && typeof d === 'object') ? d : {};
+  cbs = Array.isArray(d.cbs) ? d.cbs.filter(c => c && typeof c === 'object' && !Array.isArray(c)) : [];
+  const r = parseInt(d.round, 10);
+  round = Number.isFinite(r) && r >= 1 ? Math.min(r, 99999) : 1;
+  const a = parseInt(d.active, 10);
+  active = Number.isFinite(a) && a >= 0 && a < cbs.length ? a : -1;
+  const u = parseInt(d.uid, 10);
+  uid = Math.max(Number.isFinite(u) && u > 0 ? Math.min(u, 1e9) : 0, cbs.length);
+}
 function saveEnc() {
   const blob=new Blob([JSON.stringify({cbs,round,active,uid},null,2)],{type:'application/json'});
   const a=document.createElement('a');
@@ -9390,7 +9413,7 @@ function loadEnc() {
     r.onload=ev=>{
       try {
         const d=JSON.parse(ev.target.result);
-        cbs=d.cbs||[]; round=d.round||1; active=d.active!=null?d.active:-1; uid=d.uid||cbs.length;
+        _takeEncState(d);
         actionHistory=[]; updateUndoBtn();
         cbs.forEach(c=>ensureCbDefaults(c));
         sortInit(); render(); save();
@@ -10896,7 +10919,7 @@ function renderLibrary() {
     <div class="lib-item">
       <div class="lib-item-info">
         <div class="lib-item-name">${escapeHtml(enc.name)}</div>
-        <div class="lib-item-meta">${enc.combatants} combatants · ${enc.players} players · ${enc.monsters} monsters · Saved ${new Date(enc.savedAt).toLocaleDateString()}</div>
+        <div class="lib-item-meta">${+enc.combatants || 0} combatants · ${+enc.players || 0} players · ${+enc.monsters || 0} monsters · Saved ${escapeHtml(new Date(enc.savedAt).toLocaleDateString())}</div>
       </div>
       <div class="lib-item-acts">
         <button class="btn-ghost" style="font-size:12px" data-action="loadFromLibrary" data-idx="${i}">Load</button>
@@ -10934,7 +10957,7 @@ function loadFromLibrary(i) {
   if (!libs[i]) return;
   const loadFn = () => {
     const d = libs[i].data;
-    cbs = d.cbs||[]; round = d.round||1; active = d.active!=null?d.active:-1; uid = d.uid||cbs.length;
+    _takeEncState(d);
     actionHistory=[]; updateUndoBtn();
     cbs.forEach(c => ensureCbDefaults(c));
     sortInit(); closeModal('libModal'); render(); save();
@@ -11041,7 +11064,7 @@ try {
   const _pp = JSON.parse(localStorage.getItem('enc_party') || 'null');
   if (_pp && Array.isArray(_pp.levels) && _pp.levels.length) {
     xpLevels = _pp.levels.map(n => Math.max(1, Math.min(20, parseInt(n) || 1)));
-    xpNames  = Array.isArray(_pp.names) ? _pp.names.slice(0, xpLevels.length) : [];
+    xpNames  = Array.isArray(_pp.names) ? _pp.names.slice(0, xpLevels.length).map(n => typeof n === 'string' ? n.slice(0, 120) : '') : [];
     while (xpNames.length < xpLevels.length) xpNames.push('');
     // AC, HP and passive scores (v1.111). Before this, persistParty() saved only
     // levels and names, so reopening Party & XP after a reload showed the roster
@@ -11052,7 +11075,7 @@ try {
       : [];
     xpAC = _take(_pp.ac, _posNum);
     xpHP = _take(_pp.hp, _posNum);
-    xpPassives = _take(_pp.passives, v => (v && typeof v === 'object') ? v : null);
+    xpPassives = _take(_pp.passives, _cleanPassives);   // v1.127.2: numbers only (they go into the page)
     // Pictures (v1.127.1): before, a roster picture lived only in memory or on a
     // matching player's card, so after a reload a party without cards in the
     // encounter (a saved party loaded, a new encounter) came back blank.
@@ -11841,7 +11864,7 @@ function renderTagDrop(key) {
   const available = cfg.options.filter(o => !cfg.tags.includes(o));
   drop.innerHTML = available.length === 0
     ? '<div class="tag-opt" style="color:var(--text3);font-style:italic">All selected</div>'
-    : available.map(o => `<button class="tag-opt" type="button" data-action="addTag" data-tagkey="${key}" data-tagval="${escapeHtml(o)}">${o}</button>`).join('');
+    : available.map(o => `<button class="tag-opt" type="button" data-action="addTag" data-tagkey="${escapeHtml(key)}" data-tagval="${escapeHtml(o)}">${escapeHtml(o)}</button>`).join('');
   drop.classList.add('on');
 }
 
@@ -11868,7 +11891,7 @@ function renderTagList(key) {
     const base = t.split(',')[0].toLowerCase().trim();
     const col  = cfg.colours[base] || '#888';
     return `<span class="tag-item" style="background:${col}22;color:${col};border:1px solid ${col}">
-      ${t}<span class="tag-x" role="button" tabindex="0" data-action="removeTag" data-tagkey="${key}" data-tagval="${escapeHtml(t)}" title="Remove">×</span>
+      ${escapeHtml(t)}<span class="tag-x" role="button" tabindex="0" data-action="removeTag" data-tagkey="${escapeHtml(key)}" data-tagval="${escapeHtml(t)}" title="Remove">×</span>
     </span>`;
   }).join('');
 }
@@ -13193,8 +13216,20 @@ function setSBMode(mode) {
 // Each group: { id, name, monsters: [{slug, name, count}] }
 // Stored in localStorage as enc_groups
 
+// A monster group in the shape the tracker writes (v1.127.2): from storage or a
+// backup, anything else is dropped. Before, a group's id and counts went into
+// the page as they came, so a crafted backup could run script.
+function _cleanGroup(g) {
+  if (!g || typeof g !== 'object' || g.id == null) return null;
+  const id = String(g.id).replace(/[^A-Za-z0-9_-]/g, '').slice(0, 40);
+  if (!id) return null;
+  const monsters = (Array.isArray(g.monsters) ? g.monsters : []).filter(m => m && typeof m === 'object' && m.slug)
+    .slice(0, 100).map(m => ({ slug: String(m.slug).slice(0, 120), name: String(m.name || m.slug).slice(0, 120),
+      count: Math.max(1, Math.min(999, parseInt(m.count, 10) || 1)) }));
+  return { id, name: String(g.name || 'Group').slice(0, 200), monsters };
+}
 function loadGroups() {
-  try { return JSON.parse(localStorage.getItem('enc_groups') || '[]'); } catch(e) { return []; }
+  try { const g = JSON.parse(localStorage.getItem('enc_groups') || '[]'); return Array.isArray(g) ? g.map(_cleanGroup).filter(Boolean) : []; } catch(e) { return []; }
 }
 function saveGroups(groups) {
   try { localStorage.setItem('enc_groups', JSON.stringify(groups)); stampCustomChange(); } catch(e) {
@@ -13210,12 +13245,12 @@ function renderGroupsList() {
   empty.style.display = 'none';
   el.innerHTML = groups.map(g => {
     const monsterPills = g.monsters.map(m =>
-      `<span class="group-monster-pill">${m.count > 1 ? m.count + '× ' : ''}${escapeHtml(m.name)}</span>`
+      `<span class="group-monster-pill">${+m.count > 1 ? (+m.count) + '× ' : ''}${escapeHtml(m.name)}</span>`
     ).join('');
-    return `<div class="group-card" id="grp-${g.id}">
+    return `<div class="group-card" id="grp-${escapeHtml(g.id)}">
       <div class="group-card-header">
         <span class="group-name">${escapeHtml(g.name)}</span>
-        <span class="group-count">${g.monsters.reduce((s,m)=>s+m.count,0)} monsters</span>
+        <span class="group-count">${g.monsters.reduce((s,m)=>s+(+m.count||0),0)} monsters</span>
       </div>
       <div class="group-monsters">${monsterPills}</div>
       <div class="group-actions">
@@ -13369,7 +13404,7 @@ function groupMonsterSearchResults(query) {
   el.innerHTML = hits.map(m => {
     const customBadge = m._custom ? '<span class="custom-badge">Custom</span>' : '';
     const _srcSlug = m.document__slug || (m.document__title ? m.document__title.replace(/[^A-Z0-9]/gi,'').slice(0,8) : '');
-    const srcBadge = (m._custom || !_srcSlug) ? '' : `<span class="source-badge">${_srcSlug.toUpperCase()}</span>`;
+    const srcBadge = (m._custom || !_srcSlug) ? '' : `<span class="source-badge">${escText(String(_srcSlug).toUpperCase())}</span>`;
     const countId = 'gqc_' + m.slug.replace(/-/g,'_');
     // Mirror renderMonsterSearchItem: a non-interactive wrapper with the
     // "open stat block" button and the add controls as SIBLINGS (no nested
@@ -13378,12 +13413,12 @@ function groupMonsterSearchResults(query) {
       <div class="msearch-add">
         <button class="btn-primary msearch-addbtn"
           data-action="quickAddMonsterToGroup" data-slug="${escapeHtml(m.slug)}" data-name="${escapeHtml(m.name)}" data-countid="${escapeHtml(countId)}">+ Add</button>
-        <input type="number" inputmode="numeric" id="${countId}" class="msearch-qc" value="1" min="1" max="20"
+        <input type="number" inputmode="numeric" id="${escapeHtml(countId)}" class="msearch-qc" value="1" min="1" max="20"
           title="How many to add" aria-label="How many ${escapeHtml(m.name)} to add">
       </div>
       <button class="msearch-open" type="button" data-action="showStatBlockForGroup" data-slug="${escapeHtml(m.slug)}" title="View stat block for ${escapeHtml(m.name)}">
         <span class="m-name">${escapeHtml(m.name)}${customBadge}${hasMiniPhoto(m.slug)?' <span class="mini-badge" title="You have a photo of this miniature">\u{1F4F7}</span>':''}</span>
-        <span class="m-meta">${m.size||''} ${m.type||''} · ${m.alignment||''}${m.hazard?' · Hazard':''} ${srcBadge}</span>
+        <span class="m-meta">${escText(m.size||'')} ${escText(m.type||'')} · ${escText(m.alignment||'')}${m.hazard?' · Hazard':''} ${srcBadge}</span>
       </button>
       <div class="m-cr">CR ${m.challenge_rating||'?'} · ${m.hit_points||'?'} HP</div>
     </div>`;
@@ -13487,7 +13522,7 @@ function renderGroupMonsterList() {
       <span style="flex:1;font-size:13px;color:var(--text)">${escapeHtml(m.name)}</span>
       <button data-action="decGroupMonsterCount" data-idx="${i}"
         style="background:var(--bg3);border:1px solid var(--border2);border-radius:3px;color:var(--text2);width:22px;height:22px;cursor:pointer;font-size:14px;line-height:1">−</button>
-      <span style="font-size:13px;color:var(--text);min-width:20px;text-align:center">${m.count}</span>
+      <span style="font-size:13px;color:var(--text);min-width:20px;text-align:center">${+m.count || 1}</span>
       <button data-action="incGroupMonsterCount" data-idx="${i}"
         style="background:var(--bg3);border:1px solid var(--border2);border-radius:3px;color:var(--text2);width:22px;height:22px;cursor:pointer;font-size:14px;line-height:1">＋</button>
       <button data-action="removeGroupMonster" data-idx="${i}"
@@ -13980,15 +14015,17 @@ function parseMod(score) {
 function renderParserResult(r) {
   const conf = r._confidence;
   const confCol = conf >= 80 ? 'var(--green)' : conf >= 50 ? 'var(--amber)' : 'var(--red)';
+  // v1.127.2: everything the reader found is shown as text (it reads pasted text and files).
+  const E = v => escapeHtml(String(v));
   const fmtBadge = r._format !== 'Unknown'
-    ? `<span class="parse-fmt-badge parse-fmt-known">${r._format}</span>`
+    ? `<span class="parse-fmt-badge parse-fmt-known">${E(r._format)}</span>`
     : `<span class="parse-fmt-badge parse-fmt-unknown">Unknown format</span>`;
 
   const pf = (label, val) => {
     const found = val !== null && val !== undefined && val !== '';
     return `<div class="parse-result-field ${found?'found':'missing'}">
       <div class="parse-result-label">${label}</div>
-      <div class="parse-result-value">${found ? val : '—'}</div>
+      <div class="parse-result-value">${found ? E(val) : '—'}</div>
     </div>`;
   };
 
@@ -13999,14 +14036,14 @@ function renderParserResult(r) {
     <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap">
       ${fmtBadge}
       <div class="parse-conf" style="flex:1;min-width:120px">
-        <div class="parse-conf-bar"><div class="parse-conf-fill" style="width:${conf}%;background:${confCol}"></div></div>
-        <span style="font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:11px;color:${confCol};min-width:28px">${conf}%</span>
-        <span style="font-size:11px;color:var(--text3)">${r._fieldsFound}/${r._fieldsTotal}</span>
+        <div class="parse-conf-bar"><div class="parse-conf-fill" style="width:${+conf || 0}%;background:${confCol}"></div></div>
+        <span style="font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:11px;color:${confCol};min-width:28px">${+conf || 0}%</span>
+        <span style="font-size:11px;color:var(--text3)">${+r._fieldsFound || 0}/${+r._fieldsTotal || 0}</span>
       </div>
     </div>
 
     <div style="font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:16px;color:var(--gold2);margin-bottom:2px">${escapeHtml(r.name)||'(name not found)'}</div>
-    <div style="font-size:13px;color:var(--text2);margin-bottom:8px">${[r.size,r.type,r.subtype?'('+r.subtype+')':null,r.alignment?'·':null,r.alignment].filter(Boolean).join(' ')||'—'}</div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:8px">${E([r.size,r.type,r.subtype?'('+r.subtype+')':null,r.alignment?'·':null,r.alignment].filter(Boolean).join(' ')||'—')}</div>
 
     <div class="parse-result-section">
       <div class="parse-result-title">COMBAT</div>
@@ -14026,8 +14063,8 @@ function renderParserResult(r) {
           const found = v !== null && v !== undefined;
           return `<div class="parse-ab-box ${found?'found':''}">
             <div class="parse-ab-name">${ab}</div>
-            <div class="parse-ab-score">${found?v:'—'}</div>
-            <div class="parse-ab-mod">${found?parseMod(v):''}</div>
+            <div class="parse-ab-score">${found?E(v):'—'}</div>
+            <div class="parse-ab-mod">${found?E(parseMod(v)):''}</div>
           </div>`;
         }).join('')}
       </div>
@@ -14064,7 +14101,7 @@ function renderParserResult(r) {
       <div style="display:flex;flex-direction:column;gap:4px">
         ${items.map(a => `<div class="parse-action-item">
           <div class="parse-action-name">${escapeHtml(a.name)}</div>
-          <div class="parse-action-desc">${a.desc}</div>
+          <div class="parse-action-desc">${E(a.desc == null ? '' : a.desc)}</div>
         </div>`).join('')}
       </div>
     </div>`;
@@ -14144,10 +14181,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.127.1] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.127.2] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.127.1)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.127.1] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.127.2)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.127.2] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -14581,6 +14618,33 @@ function _normaliseCbTypes(c, list) {
   }
   if (c.deathSaves && typeof c.deathSaves === 'object') {
     ['success','failure'].forEach(k => { if (typeof c.deathSaves[k] !== 'number') { const n = Number(c.deathSaves[k]); c.deathSaves[k] = Number.isFinite(n) ? n : 0; } });
+  }
+  // v1.127.2: a condition's rounds, save DC and timing, and spell slot levels and
+  // counts, go into the card as numbers and fixed words.
+  const int = (v, lo, hi) => { const n = parseInt(v, 10); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : null; };
+  if (Array.isArray(c.conditions)) {
+    c.conditions = c.conditions.filter(x => typeof x === 'string' || (x && typeof x === 'object')).map(x => {
+      if (typeof x === 'string') return x;
+      if (x.n != null) x.n = String(x.n);
+      if (x.dur != null) { const d = int(x.dur, 0, 9999); if (d == null) delete x.dur; else x.dur = d; }
+      if (x.when != null && x.when !== 'start' && x.when !== 'end') delete x.when;
+      if (x.save != null) {
+        const dc = x.save && int(x.save.dc, 1, 99);
+        if (dc == null) delete x.save; else x.save = { ab: String(x.save.ab || '').slice(0, 12), dc };
+      }
+      if (x.label != null) x.label = String(x.label).slice(0, 60);
+      return x;
+    });
+  } else if (c.conditions != null) c.conditions = [];
+  if (c.spellSlots && typeof c.spellSlots === 'object') {
+    const ss = {};
+    Object.keys(c.spellSlots).forEach(k => {
+      const lv = int(k, 1, 9), v = c.spellSlots[k];
+      if (lv == null || String(lv) !== String(k).trim() || !v || typeof v !== 'object') return;
+      const total = int(v.total, 0, 20) || 0;
+      ss[lv] = Object.assign({}, v, { total, used: Math.min(total, int(v.used, 0, 20) || 0) });
+    });
+    c.spellSlots = ss;
   }
 }
 
@@ -15225,7 +15289,7 @@ function generateEncounter() {
     ${grouped.map(m => `
       <div class="regen-monster-row">
         <span class="regen-monster-name">${countMap[m.slug]>1?countMap[m.slug]+'× ':''}${escapeHtml(m.name)}</span>
-        <span class="regen-monster-cr">CR ${m.challenge_rating}</span>
+        <span class="regen-monster-cr">CR ${escText(m.challenge_rating)}</span>
         <button class="regen-add-btn" data-action="addGeneratedMonster" data-slug="${escapeHtml(m.slug)}" data-count="${countMap[m.slug]}">+ Add</button>
       </div>`).join('')}
     <div style="margin-top:8px;display:flex;gap:8px">
@@ -16140,8 +16204,8 @@ function exportParties() {
 // tracker writes: names trimmed, levels 1–20, sane AC/HP, real pictures only.
 function _cleanPartyConfig(p) {
   if (!p || !p.name || !Array.isArray(p.party)) return null;
-  const party = p.party.slice(0, 10).filter(m => m && typeof m === 'object').map(m => ({
-    name: String(m.name || '').slice(0, 60), level: Math.max(1, Math.min(20, parseInt(m.level, 10) || 1)),
+  const party = p.party.slice(0, 30).filter(m => m && typeof m === 'object').map(m => ({
+    name: String(m.name || '').slice(0, 120), level: Math.max(1, Math.min(20, parseInt(m.level, 10) || 1)),
     ac: _posNum(m.ac) ?? 10, maxHP: _posNum(m.maxHP) ?? 10,
     avatar: _okPic(m.avatar) ? m.avatar : null, passives: _cleanPassives(m.passives) }));
   return party.length ? { name: String(p.name).slice(0, 80), savedAt: typeof p.savedAt === 'string' ? p.savedAt : new Date().toISOString(), party } : null;
@@ -16549,7 +16613,8 @@ function parseSpellBlock(raw) {
 }
 
 function runSpellParse() {
-  const raw = document.getElementById('spParseInput').value.trim();
+  // v1.127.2: a spell is a few thousand characters; past 15,000 the reader slows sharply.
+  const raw = document.getElementById('spParseInput').value.trim().slice(0, 15000);
   if (!raw) return;
   const r = parseSpellBlock(raw);
   _parsedSpell = r;
@@ -16564,7 +16629,7 @@ function runSpellParse() {
   const colMiss = 'color:var(--amber2)';
   const row = (label, val) =>
     `<div><span style="color:var(--text3);font-size:11px;min-width:90px;display:inline-block">${label}</span>` +
-    `<span style="${val ? colOk : colMiss}">${val || '— not found'}</span></div>`;
+    `<span style="${val ? colOk : colMiss}">${val ? escapeHtml(String(val)) : '— not found'}</span></div>`;
 
   document.getElementById('spParsePreviewContent').innerHTML = [
     row('Name', r.name),
@@ -16860,7 +16925,7 @@ function _restoreGroups(list) {
   if (!Array.isArray(list)) return null;
   const existing = loadGroups();
   const ids = new Set(existing.map(g => g.id));
-  const toAdd = list.filter(g => g && g.id != null && !ids.has(g.id));
+  const toAdd = list.map(_cleanGroup).filter(g => g && !ids.has(g.id));   // v1.127.2
   saveGroups([...existing, ...toAdd]);
   return { added: toAdd.length, skipped: list.length - toAdd.length };
 }
@@ -17421,7 +17486,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.127.1</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.127.2</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -17469,6 +17534,7 @@ function closeGuidePanel() {
     <p>Once the library is downloaded and cached, the tracker&rsquo;s combat features and the cached reference libraries work with no connection at all. (A completely fresh browser, or one whose storage has been cleared, needs one online visit, with your agreement, to fetch the library again.)</p>
     <p><b>The mini-shop link <span style="color:var(--gold)">(v1.116)</span>:</b> stat blocks in the Monster DB end with one optional "Looking for a mini?" link to the MitzNSimz shop. It is an ordinary link: nothing is sent anywhere unless you click it, and clicking it simply opens the shop's search page in a new tab. The only thing the shop receives is the search words shown in the link (e.g. "Goblin"). The tracker adds <b>no tracking code</b>, and the link is set so your browser doesn't even say which page you came from — the visit looks exactly as if you had searched the shop yourself. Once you're on the shop you're an ordinary visitor to that website, covered by its own privacy policy. Don't want it? <b>⋯ More → 🛒 Mini Shop Links: Off</b>.</p>
     <p><b>Shared files are just data <span style="color:var(--gold)">(v1.119)</span>:</b> encounters, saved parties, custom monsters and spells that someone else gives you — and stat blocks you paste from the web — are only ever shown as text. A name or description containing code is displayed as plain characters; it can't run in your browser.</p>
+    <p><b>Checked on the way in, and a safety net <span style="color:var(--gold)">(v1.127.1–v1.127.2)</span>:</b> a security review went through every way information reaches the tracker: files (encounters, the library, parties, monsters, spells, groups, backups), what&rsquo;s already saved in your browser, pasted or loaded stat blocks and spells, and the Open5e library. Numbers are taken as numbers, pictures only as the small images the tracker makes itself, and anything else is dropped. As a safety net, the page also carries a <i>security policy</i> that tells your browser to run only the tracker&rsquo;s own code, to show pictures only from the tracker itself, and to contact no site but Open5e, so even if something slipped through it could neither run nor send anything anywhere.</p>
     <p>The tracker is designed to minimise privacy concerns: there are no accounts, no analytics, no third-party advertising and no server-side storage, and everything you enter stays in your browser on your own device. <b>MitzNSimz does not collect, receive or process any of it</b> — so there is nothing held about you for us to disclose, delete or export. Note that anything you type in (player names, for example) is still personal data <i>on your device</i>, and remains under your control: you are responsible for what you choose to enter and for any backup files you export. Clearing your browser storage removes it all.</p>
 
     <h3>Local Storage &amp; Offline Use</h3>
