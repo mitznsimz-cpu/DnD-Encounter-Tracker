@@ -173,6 +173,24 @@ const BAD = `x');" data-pwned="1" onfocus="window.__pwned=1" x="`;
   }, PNG);
   t('with storage full, the party is saved without its pictures rather than not at all', quota);
 
+  // 12. Existing data stays as it was (v1.144): everything the live v1.127.1 saved — a
+  // mid-fight encounter with conditions, repeat saves, exhaustion, an Other label, spell
+  // slots and innate spells; a 12-strong party with long names; a group of 120 goblins;
+  // a library entry — loads and saves back unchanged under the new checks.
+  {
+    const saved = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'saved-v1.127.1.json'), 'utf8'));
+    const c2 = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+    await c2.addInitScript(d => { if (!sessionStorage.getItem('seeded')) { for (const k in d) { localStorage.setItem(k, d[k]); localStorage.setItem('dev_' + k, d[k]); } sessionStorage.setItem('seeded', '1'); } }, saved);
+    const q = await c2.newPage(); const e2 = []; q.on('pageerror', e => e2.push(e.message));
+    await q.goto(url); await q.waitForTimeout(900);
+    const now = await q.evaluate(() => { save(); persistParty(); saveGroups(loadGroups());
+      return Object.fromEntries(['enc_state', 'enc_groups', 'enc_parties', 'enc_party', 'enc_library'].map(k => [k, localStorage.getItem(k)])); });
+    const norm = s => { const o = JSON.parse(s); if (o && o.combatLog) delete o.combatLog; return JSON.stringify(o); };
+    const changed = Object.keys(now).filter(k => norm(now[k]) !== norm(saved[k]));
+    t('data saved by the live v1.127.1 loads and saves back unchanged (encounter, groups, parties, roster, library)', changed.length === 0 && !e2.length, 'changed: ' + changed.join(', ') + ' ' + e2.join(' | '));
+    await c2.close();
+  }
+
   t('no page errors', errs.length === 0, errs.join(' | '));
 
   let pass = 0, fail = 0;
