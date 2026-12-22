@@ -22,19 +22,20 @@ Both are also built into the app under **Help**.
 - **Absent players** — mark someone absent and they're skipped in turn order while still counting toward party size for XP.
 - **Undo** — Ctrl/Cmd+Z reverses the last twenty actions, including clearing the whole encounter by accident.
 - **Conditions with rule reminders** — apply any of the 5e conditions to a combatant. Tap the ⓘ on a condition for a short, plain‑language reminder of what it does, with **2014 / 2024** edition pills for the conditions whose rules changed between editions. Durations end at the **start or end** of the creature's turn — the distinction the rules draw — and can carry a repeat saving throw (e.g. CON 13) as a reminder. Add your own custom “Other” marker for anything the list doesn’t cover.
-- **Monster database (Open5e)** — search thousands of monsters with full stat blocks, cached offline after first load. Filter by ruleset (2014 / 2024) and by **source book** (e.g. SRD only, or specific bestiaries) with a multi‑select Sources filter.
+- **Monster database (Open5e)** — search thousands of monsters with full stat blocks, cached offline after first load. The Monster DB, the Groups preview and a combatant's stat block all show the same stat block, with the same details in the same order. Filter by ruleset (2014 / 2024) and by **source book** (e.g. SRD only, or specific bestiaries) with a multi‑select Sources filter.
 - **Spell reference** — full spell stat blocks, including 2014 / 2024 versions where they differ, viewable inline.
 - **Monster machinery tracked for you** — legendary action budgets (multi‑cost actions spend correctly), lair actions on initiative count 20 which can be promoted to their own combatant card, recharge abilities, spell slots, innate and at‑will casting, X/Day abilities, and wild shape / polymorph that swaps the stat block and swaps it back. Small reminder pills flag each creature's defences, easily forgotten traits (Multiattack, bonus actions, reactions, Magic Resistance, Pack Tactics) and start‑ or end‑of‑turn abilities such as regeneration. A creature's bonus action reminder lights up on its own turn.
-- **Concentration & death saves** — concentration prompts the saving throw with the right DC when the caster takes damage. A hit entered in parts (slashing, then fire) still gets one save, casters caught in the same blast each get their check in turn, and the 2024 cap of DC 30 applies when you play by the 2024 rules. Death saves track successes, failures, stabilisation and a Revivify countdown.
+- **Concentration & death saves** — concentration prompts the saving throw with the right DC when the caster takes damage. A hit entered in parts (slashing, then fire) still gets one save, casters caught in the same blast each get their check in turn, and the 2024 cap of DC 30 applies when you play by the 2024 rules. Death saves track successes, failures, stabilisation and a Revivify countdown. A monster that makes death saves goes *Down* at 0 HP and is only defeated on its third failed save.
 - **Combat log & quick notes** — a timestamped log by round that runs for the whole session, with a divider for each new fight. A floating **📝 Notes** box (or **L**) lets you jot things down mid-fight without opening the log; each note is stamped with whose turn it is. Exportable as plain text, Markdown (Obsidian‑ready) or JSON, plus an AI‑ready recap prompt and an end‑of‑session summary for your players.
 - **Custom content** — create your own monsters and spells, or paste a stat block (D&D Beyond, PDF, Homebrewery, plain text or **Tetra‑cube** Markdown / `.monster` JSON) and let the parser do the work — it's a time‑saver rather than a guarantee, so give AC, HP, attacks and recharge text a glance before saving. Your own monsters can be edited in place (✏ Edit) or copied first (⎘ Clone & Edit); library monsters are cloned. Tick **Hazard** on one of your own monsters (a stampede, say) and it joins as an Other card that keeps its stat block: no XP, its own initiative, hit points that can be whittled down.
 - **Random encounter generator** — a bit of cheeky fun for when you can't decide what to throw at the party. Build by difficulty and shape (horde, skirmish, boss, boss + minions), filtered by environment and by its own independent source‑book selection. Every result is checked against the real XP thresholds for *your* party before it's offered, and minions are picked to suit the boss — a Hobgoblin Captain arrives with hobgoblins, not random wildlife. It's a prompt to run or adapt, not a ruling.
+- **Bosses** — the 👑 button on any monster card marks it as a boss, with a crown by its name. Monsters with legendary actions or death saves count as bosses until you unmark them, and the encounter generator crowns the boss in its Boss and Boss + Minions builds.
 - **Parties** — save your regular party once (levels, AC, HP, portraits, and optionally passive Perception, Investigation and Insight, which then show on each player's card), then drop them into any encounter at full health. Your roster is remembered between sessions, so XP thresholds and generated encounters always use your real party. Update a saved party in place, and export / import parties between devices.
 - **XP & difficulty** — live Easy / Medium / Hard / Deadly readout that updates as monsters fall, for both the 2014 and 2024 rulesets.
 - **Encounter library** — save an encounter mid‑session (**📚 Encounters → Save Current Encounter**) and resume later exactly where you left off — HP, conditions, round and all. **Quick Save** in the More menu downloads the fight as a file instead, to carry it to another device.
 - **Photos of your painted minis** — attach a photo of your own miniature to any monster and it appears in the stat block and on that creature's card, so the table sees the real thing. Photos are cropped, shrunk and kept on your device only.
 - **Backup & transfer** — everything you create (encounters, parties, monster groups, custom monsters and custom spells) can be exported to a JSON file and re‑imported on another device.
-- **Appearance** — Day / Night themes, six accent colours, a high‑legibility font option, and respect for your device’s reduce‑motion and text‑size settings.
+- **Appearance** — Day / Night themes, six accent colours, a high‑legibility font option, **High Contrast** (plain, strong colours and firmer lines), and respect for your device’s reduce‑motion and text‑size settings. Cards without a portrait or mini photo get a lettered icon, and **More → Defeated monsters** gives a fallen monster's card the look you choose: Plain, Fade, Blood drip, Skull or Paw stamp.
 - **Keyboard** — **N** next turn, **H** hide/show defeated, **S** the active creature's stat block, **/** search the Monster DB, **L** quick notes, **Space** pause the turn timer, **Ctrl/Cmd+Z** undo, **Esc** close.
 
 ## Designed for the table
@@ -66,6 +67,7 @@ Stat blocks in the Monster DB end with one optional link that searches the MitzN
 | `index.html` | The entire application |
 | `dev/index.html` | Development build — the same app with its own separate storage (so testing never touches your real data) and “DEV” in the tab title |
 | `tests/` | Automated release checks (below) |
+| `tools/` | `csp.py` (the security policy's script fingerprints), and `build_guide_pdf.py` / `build_table_card_pdf.py`, which build the two PDFs below from the live `index.html` (needs `pip install reportlab beautifulsoup4`) |
 | `MitzNSimz_Encounter_Tracker_User_Guide.pdf` | User guide, linked from inside the app |
 | `MitzNSimz_Encounter_Tracker_Table_Card.pdf` | One‑page quick reference, linked from inside the app |
 
@@ -99,6 +101,15 @@ node tests/run-hostile.js     index.html   # hostile data in every stored record
 ```
 
 The page's Content Security Policy names its two inline scripts by fingerprint, so **after every edit, and after building the live `index.html` from `dev/index.html`, run `python3 tools/csp.py <file>`** (it rewrites the fingerprints in place; `--check` only reports). A page whose fingerprints are out of step will not run, and the invariants and `run-hostile.js` fail.
+
+For a live release, rebuild the guide PDFs from the new `index.html`:
+
+```bash
+python3 tools/build_guide_pdf.py      index.html MitzNSimz_Encounter_Tracker_User_Guide.pdf
+python3 tools/build_table_card_pdf.py index.html MitzNSimz_Encounter_Tracker_Table_Card.pdf
+```
+
+The User Guide is the in-app guide (Help ▸ User Guide), less anything shown on the dev build only; the Table Card's words live in its script.
 
 `run-cardhtml.js --record` deliberately re‑records the golden hashes when card markup is meant to
 change. The invariants mostly encode lessons from real bugs — for instance, that every action wired

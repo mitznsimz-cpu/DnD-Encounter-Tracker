@@ -14,6 +14,8 @@
 //    Init, earns no XP, and is marked defeated at 0 HP.
 //  - Bosses (v1.137): 👑 on the card marks any creature outside the party; legendary
 //    actions or death saves count until unmarked; an old display-only mark moves over.
+//  - One stat block (v1.146): the Monster DB, a card's stat block and the Groups
+//    preview show the same details, from the name and type line down.
 // Usage: node tests/run-monsters.js <file.html>
 const { chromium } = require('playwright');
 const fs = require('fs');
@@ -84,7 +86,7 @@ const target = process.argv[2] || 'tracker.html';
     document.getElementById('cmModal').classList.remove('on');
     showStatBlock('lib-test-goblin'); await w(60);
     const libBtns = [...document.querySelectorAll('#sbContent [data-action=editCustomMonster], #sbContent [data-action=cloneMonsterToEditor]')].map(b => b.dataset.action);
-    const libSaves = (document.getElementById('sbContent').innerText.match(/Saving Throws[^\n]*/) || [''])[0];
+    const libSaves = ([...document.querySelectorAll('#sbContent .isb-prop')].map(e => e.textContent.trim()).find(x => /^Saves/.test(x)) || '');
     editCustomMonster('lib-test-goblin');
     const libEditOpened = document.getElementById('cmModal').classList.contains('on');
     cloneMonsterToEditor('lib-test-goblin'); await w(160);
@@ -104,7 +106,7 @@ const target = process.argv[2] || 'tracker.html';
   t('cards in the encounter: asked before updating', ed.ask && /1 card in this encounter uses Barrow Warden/.test(ed.askText), ed.askText);
   t('cards updated: new AC and max HP, damage taken kept', ed.card2.ac === 18 && ed.card2.max === 90 && ed.card2.cur === 80, JSON.stringify(ed.card2));
   t('library monster: Clone & Edit only', ed.libBtns.join() === 'cloneMonsterToEditor' && !ed.libEditOpened, ed.libBtns.join());
-  t('library monster: its saving throws show, signed', ed.libSaves === 'Saving Throws Con +2, Wis -1', ed.libSaves);
+  t('library monster: its saving throws show, signed', ed.libSaves === 'Saves Con +2, Wis -1', ed.libSaves);
   t('clone: a variant, keeping other speeds, saves and the bonus action', ed.clone.name === 'Lib Goblin (variant)' && ed.clone.sp2 === 'climb 20 ft.' && ed.clone.ba && ed.clone.con === '2',
     JSON.stringify(ed.clone));
 
@@ -171,7 +173,7 @@ const target = process.argv[2] || 'tracker.html';
     document.getElementById('cmModal').classList.remove('on');
     // Stat block and list say Hazard
     showStatBlock(m.slug); await w(60);
-    const sbSays = /· Hazard/.test(document.getElementById('sbMeta').textContent);
+    const sbSays = /· Hazard/.test((document.querySelector('#sbContent .isb-meta') || {}).textContent || '');
     const listSays = /· Hazard/.test(renderMonsterSearchItem(m));
     // Damage to 0 → defeated
     applyDmg(c.id, 999); await w(40);
@@ -221,6 +223,82 @@ const target = process.argv[2] || 'tracker.html';
   t('boss: 👑 marks a bandit captain without death saves', bs.marked);
   t('boss: 👑 unmarks a dragon; Undo brings it back', bs.unmarked && bs.undo);
   t('boss: the mark is saved with the encounter', bs.saved === true, String(bs.saved));
+
+  // ── One stat block everywhere (v1.146): the Monster DB, a card's stat block and
+  //    the Groups preview show the same details, from the name and type line down.
+  const one = await ev(async () => {
+    const w = ms => new Promise(r => setTimeout(r, ms));
+    const m = { slug: 'lib-test-dragon', name: 'Lib Dragon', size: 'Large', type: 'dragon', subtype: 'chromatic', alignment: 'lawful evil',
+      armor_class: 18, armor_desc: 'natural armor', hit_points: 178, hit_dice: '17d10+85', speed: { walk: 40, fly: 80, swim: 40 },
+      strength: 23, dexterity: 10, constitution: 21, intelligence: 14, wisdom: 11, charisma: 19,
+      dexterity_save: 4, constitution_save: 9, skills: { perception: 10, stealth: 4 },
+      damage_vulnerabilities: 'thunder', damage_resistances: 'cold', damage_immunities: 'fire', condition_immunities: 'frightened',
+      senses: 'blindsight 30 ft., darkvision 120 ft., passive Perception 20', languages: 'Common, Draconic', challenge_rating: '10',
+      special_abilities: [{ name: 'Amphibious', desc: 'The dragon can breathe air and water.' },
+                          { name: 'Lair Actions', desc: 'On initiative count 20 the dragon takes a lair action.' }],
+      actions: [{ name: 'Bite', desc: 'Melee Weapon Attack: +10 to hit, reach 10 ft.', attack_bonus: 10 }],
+      bonus_actions: [{ name: 'Tail Flick', desc: 'The dragon flicks its tail.' }],
+      reactions: [{ name: 'Wing Guard', desc: 'The dragon adds 2 to its AC.' }],
+      legendary_desc: 'The dragon can take 3 legendary actions.', legendary_actions: [{ name: 'Detect', desc: 'The dragon makes a Wisdom (Perception) check.' }],
+      document__title: 'Test Book' };
+    monsterDB.push(m); dbReady = true; clearSBCache();
+    const txt = el => el ? el.innerText.replace(/\s+/g, ' ').trim() : '';
+    const block = root => {   // the stat block from its title down, without the photo buttons or the lair button
+      if (!root) return '';
+      const c = root.cloneNode(true);
+      c.querySelectorAll('.isb-mini, [data-action=spawnLair]').forEach(e => e.remove());
+      [...c.querySelectorAll('div')].filter(d => /^⛰/.test(d.textContent.trim()) && !d.children.length).forEach(d => d.remove());
+      document.body.appendChild(c); const t = txt(c); c.remove(); return t;
+    };
+    const out = {};
+    // Monster DB
+    openMonsterSearch(); showStatBlock(m.slug); await w(60);
+    const db = document.querySelector('#sbContent .sb-shared');
+    out.db = block(db);
+    out.dbHeader = document.getElementById('sbName').textContent;
+    out.dbTitle = txt(db && db.querySelector('.isb-title'));
+    out.dbMeta = txt(db && db.querySelector('.isb-meta'));
+    out.dbMini = !!(db && db.querySelector('[data-action=pickMiniPhoto]'));
+    out.dbLair = !!document.querySelector('#sbContent [data-action=spawnLair]');
+    out.dbControls = ['addOrTransform', 'cloneMonsterToEditor', 'backToMonsterList'].every(a => document.querySelector(`#sbContent [data-action=${a}]`));
+    const sc = document.getElementById('sbContent').cloneNode(true);   // the shop link names it too; count the rest
+    sc.querySelectorAll('.sb-shop-link').forEach(e => e.remove());
+    document.body.appendChild(sc); out.dbOnce = (sc.innerText.match(/Lib Dragon/g) || []).length; sc.remove();
+    // A card's stat block
+    closeSBPanel(); await w(30);
+    cbs = [Object.assign({ id: ++uid, name: 'Lib Dragon', type: 'monster', statSlug: m.slug, initiative: 12, ac: 18, maxHP: 178, currentHP: 178,
+      tempHP: 0, conditions: [], concentrating: false, note: '', dead: false, absent: false })];
+    cbs.forEach(c => ensureCbDefaults(c)); active = -1; render();
+    toggleSB(cbs[0].id); await w(60);
+    const card = document.getElementById('cbSBPanelBody');
+    out.card = block(card);
+    out.cardLair = !!(card && card.querySelector('[data-action=spawnLair]'));
+    toggleSB(cbs[0].id); await w(30);
+    // Groups preview
+    openMonsterSearch(); setSBMode('groups'); openNewGroupModal(); await w(30);
+    showStatBlockForGroup(m.slug); await w(60);
+    const gp = document.querySelector('#groupSBPreviewContent .sb-shared');
+    out.group = block(gp);
+    out.groupBar = document.getElementById('groupSBPreviewName').textContent;
+    out.groupExtras = !!(gp && gp.querySelector('[data-action=pickMiniPhoto], [data-action=spawnLair]'));
+    closeGroupSBPreview(); closeSBPanel();
+    monsterDB.splice(monsterDB.indexOf(m), 1); clearSBCache(); cbs = []; render();
+    return out;
+  });
+  t('one stat block: the Monster DB shows the card\'s stat block, word for word', one.db && one.db === one.card,
+    one.db === one.card ? '' : JSON.stringify({ db: one.db.slice(0, 160), card: one.card.slice(0, 160) }));
+  t('one stat block: the Groups preview shows it too', one.group && one.group === one.card,
+    one.group === one.card ? '' : JSON.stringify({ group: one.group.slice(0, 160), card: one.card.slice(0, 160) }));
+  t('one stat block: the Monster DB names the monster in its stat block, with its type line',
+    one.dbTitle === 'Lib Dragon' && /^Large dragon \(chromatic\), lawful evil · CR 10 ·/.test(one.dbMeta) && one.dbOnce === 1 && one.dbHeader === 'Monster Database',
+    JSON.stringify({ t: one.dbTitle, m: one.dbMeta, n: one.dbOnce, h: one.dbHeader }));
+  t('one stat block: every section is there', ['AC 18 (natural armor)', 'Saves Dex +4, Con +9', 'Skills perception +10, stealth +4', 'Vulnerabilities thunder',
+    'Resistances cold', 'Immunities fire', 'Condition Immunities frightened', 'Languages Common, Draconic', 'Amphibious', 'ACTIONS', 'BONUS ACTIONS', 'Tail Flick',
+    'REACTIONS', 'Wing Guard', 'LEGENDARY ACTIONS', 'The dragon can take 3 legendary actions.', 'Detect', 'Source: Test Book'].every(x => one.db.includes(x)), one.db.slice(0, 200));
+  t('one stat block: the Monster DB keeps its photo button and its own controls, without the lair button', one.dbMini && one.dbControls && !one.dbLair,
+    JSON.stringify({ mini: one.dbMini, ctl: one.dbControls, lair: one.dbLair }));
+  t('one stat block: the card keeps its lair button; the Groups preview has neither extra', one.cardLair && !one.groupExtras && one.groupBar === 'Preview',
+    JSON.stringify({ lair: one.cardLair, extras: one.groupExtras, bar: one.groupBar }));
 
   let pass = 0, fail = 0;
   res.forEach(([name, ok, extra]) => { if (ok) pass++; else { fail++; console.log('  ✗', name, extra); } });

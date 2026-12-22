@@ -6,14 +6,14 @@
      their fingerprints, kept in step by tools/csp.py); pictures only from the page
      itself or data the tracker made; network only to Open5e, the monster data it
      asks before using; no plugins, forms or base-address changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvbpvguus2w+zCHAiTBjcVrrH6PpKHm4q5/XA9glcV8=' 'sha256-SpUncNLlEZPgx94frowCnKl/yIYi1JznHj28DMCg6aM='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvbpvguus2w+zCHAiTBjcVrrH6PpKHm4q5/XA9glcV8=' 'sha256-Eiuot69jp61yzTBUJommFUx6TeCNsGT77aC9nxKXG5o='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Encounter Tracker">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.145 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.146 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display'||(location.hash==='#table-display-preview'&&window.parent!==window))document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -2474,7 +2474,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.145</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.146</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2885,7 +2885,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.145</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.146</p>
   </div>
   <div class="help-body">
 
@@ -5232,49 +5232,13 @@ function showStatBlock(slug) {
   const sbBack = document.getElementById('sbBackBtn');
   if (sbBack) sbBack.style.display = ''; // show to allow closing stat block
 
-  document.getElementById('sbName').textContent = m.name;
-  document.getElementById('sbMeta').textContent =
-    `${m.size||''} ${m.type||''}${m.subtype?` (${m.subtype})`:''}${m.alignment?` · ${m.alignment}`:''}${m.hazard?' · Hazard':''}`;
+  // The stat block carries the monster's name and type line (v1.146), so the
+  // panel header keeps saying what the panel is, as it does in the list.
+  document.getElementById('sbName').textContent = 'Monster Database';
+  document.getElementById('sbMeta').textContent = `${monsterDB.length.toLocaleString()} creatures available`;
 
-  const mod = v => { const m = Math.floor((v-10)/2); return (m>=0?'+':'')+m; };
-
-  const speeds = m.speed ? Object.entries(m.speed).map(([k,v])=>`${k} ${v} ft.`).join(', ') : '—';
-
-  const saves = [];
-  ['strength','dexterity','constitution','intelligence','wisdom','charisma'].forEach(ab => {
-    const v = monsterSave(m, ab);
-    if (v !== null) saves.push(`${ab.slice(0,3)[0].toUpperCase()+ab.slice(0,3).slice(1)} ${fmtSigned(v)}`);
-  });
-
-  const skills = m.skills ? Object.entries(m.skills).filter(([k,v]) => v != null).map(([k,v])=>`${k.replace(/_/g,' ')} ${fmtSigned(v)}`).join(', ') : '';
-
-  const prop = (lbl, val) => val ? `<div class="sb-section"><span class="lbl">${lbl}</span> <span>${escText(val)}</span></div>` : '';
-
-  const renderActions = (actions, legendary=false) => {
-    if (!actions || !actions.length) return '';
-    return actions.map(a => `
-      <div class="sb-action${legendary?' sb-legendary':''}">
-        <div class="sb-action-name">${escapeHtml(a.name)}${a.attack_bonus!==undefined?`<em> +${a.attack_bonus} to hit</em>`:''}</div>
-        <div class="sb-action-desc">${fmtSpellText(a.desc||'', _spellEdFromMonster(m))}</div>
-      </div>`).join('');
-  };
-
-  const _miniHas = hasMiniPhoto(m.slug);
-  const _miniBlock = `<div class="sb-mini-row">
-      ${_miniHas ? `<span class="sb-mini-img" data-mini-slot="${escapeHtml(m.slug)}" role="img" aria-label="Photo of your ${escapeHtml(m.name)} miniature"></span>` : ''}
-      <div class="sb-mini-actions">
-        <button class="btn-ghost isb-mini-btn" data-action="pickMiniPhoto" data-slug="${escapeHtml(m.slug)}">📷 ${_miniHas ? 'Replace photo' : 'Add mini photo'}</button>
-        ${_miniHas ? `<button class="btn-ghost isb-mini-btn" data-action="dropMiniPhoto" data-slug="${escapeHtml(m.slug)}">✕ Remove</button>` : ''}
-      </div>
-    </div>`;
   document.getElementById('sbContent').innerHTML = `
-    ${_miniBlock}
     <div style="margin-bottom:10px;background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:10px 12px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <span class="sb-cr">CR ${escText(m.challenge_rating||'?')} · ${escText(getXP(m.challenge_rating))} · ${escText(m.hit_points||'?')} avg HP (${escText(m.hit_dice||'')}) · Initiative ${escText(getInitBonus(m))}</span>
-        <button data-action="backToMonsterList" title="Close stat block"
-          style="background:transparent;border:none;color:var(--text3);font-size:18px;cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0">✕</button>
-      </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
         <div style="display:flex;flex-direction:column;gap:3px">
           <label style="font-size:12px;color:var(--text2);font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;letter-spacing:.04em">Count</label>
@@ -5304,54 +5268,11 @@ function showStatBlock(slug) {
           <button class="btn-ghost" style="font-size:13px;padding:6px 14px"
             data-action="cloneMonsterToEditor" data-slug="${escapeHtml(m.slug)}" title="${m._custom ? 'Make a copy to change, and keep this one as it is' : 'Make your own copy of this monster to change. Library monsters can\'t be edited directly.'}">⎘ Clone &amp; Edit</button>
         </div>
+        <button data-action="backToMonsterList" title="Close stat block" aria-label="Close stat block"
+          style="margin-left:auto;align-self:flex-start;background:transparent;border:none;color:var(--text3);font-size:18px;cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0">✕</button>
       </div>
     </div>
-    ${prop('Armour Class', m.armor_class+(m.armor_desc?` (${m.armor_desc})`:''  ))}
-    ${prop('Speed', speeds)}
-    <div class="sb-rule"></div>
-    <div class="sb-scores">
-      ${['strength','dexterity','constitution','intelligence','wisdom','charisma'].map(ab=>`
-        <div class="sb-score">
-          <label>${ab.slice(0,3).toUpperCase()}</label>
-          <div class="score-val">${m[ab]||10}</div>
-          <div class="score-mod">${mod(m[ab]||10)}</div>
-        </div>`).join('')}
-    </div>
-    <div class="sb-rule"></div>
-    ${saves.length ? prop('Saving Throws', saves.join(', ')) : ''}
-    ${skills ? prop('Skills', skills) : ''}
-    ${prop('Damage Vulnerabilities', m.damage_vulnerabilities)}
-    ${prop('Damage Resistances', m.damage_resistances)}
-    ${prop('Damage Immunities', m.damage_immunities)}
-    ${prop('Condition Immunities', m.condition_immunities)}
-    ${prop('Senses', m.senses)}
-    ${prop('Languages', m.languages)}
-    <div class="sb-rule"></div>
-    ${m.special_abilities && m.special_abilities.length ? `
-      <div style="margin-bottom:10px">
-        ${m.special_abilities.map(a=>`
-          <div class="sb-action">
-            <div class="sb-action-name">${escapeHtml(a.name)}</div>
-            <div class="sb-action-desc">${fmtSpellText(a.desc||'', _spellEdFromMonster(m))}</div>
-          </div>`).join('')}
-      </div><div class="sb-rule"></div>` : ''}
-    ${m.actions && m.actions.length ? `
-      <div style="font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:13px;color:var(--gold);letter-spacing:.08em;margin-bottom:8px">ACTIONS</div>
-      ${renderActions(m.actions)}` : ''}
-    ${m.bonus_actions && m.bonus_actions.length ? `
-      <div class="sb-rule"></div>
-      <div style="font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:13px;color:var(--gold);letter-spacing:.08em;margin-bottom:8px">BONUS ACTIONS</div>
-      ${renderActions(m.bonus_actions)}` : ''}
-    ${m.reactions && m.reactions.length ? `
-      <div class="sb-rule"></div>
-      <div style="font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:13px;color:var(--gold);letter-spacing:.08em;margin-bottom:8px">REACTIONS</div>
-      ${renderActions(m.reactions)}` : ''}
-    ${m.legendary_desc ? `
-      <div class="sb-rule"></div>
-      <div style="font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:13px;color:var(--gold2);letter-spacing:.08em;margin-bottom:8px">LEGENDARY ACTIONS</div>
-      <div class="sb-action-desc" style="margin-bottom:10px;font-style:italic">${escText(m.legendary_desc)}</div>
-      ${renderActions(m.legendary_actions, true)}` : ''}
-    ${m.document__title ? `<div class="sb-thin-rule"></div><div style="font-size:12px;color:var(--text3)">Source: ${escText(m.document__title)}</div>` : ''}
+    <div class="sb-shared">${buildInlineSB(m, { lair: false })}</div>
     ${shopLinkHTML(m)}
   `;
 }
@@ -7236,13 +7157,24 @@ function _applyLairSlot(html, m) {
   return html.replace('<!--LAIR_SLOT-->', slot);
 }
 
-function buildInlineSB(m) {
+// The stat block's live slots (v1.146): a card's stat block gets the lair
+// button and the photo block; the Monster DB leaves out the lair button (the
+// monster may not be in the fight) and the Groups preview leaves out both.
+function _sbSlots(html, m, opts) {
+  const o = opts || {};
+  html = o.lair === false ? html.replace('<!--LAIR_SLOT-->', '') : _applyLairSlot(html, m);
+  return o.mini === false ? html.replace('<!--MINI_SLOT-->', '') : _applyMiniSlot(html, m);
+}
+
+// One stat block everywhere (v1.146): a card's stat block, the Monster DB and
+// the Groups preview all draw it here, so they show the same details.
+function buildInlineSB(m, opts) {
   if (!m) return '';
   // Return cached HTML if already built — avoids re-running linkSpells on
   // every render() call (damage, heal, conditions etc) when stat block is open.
   // Only cache by slug when one exists: slug-less objects (e.g. raw parsed
   // previews) must not collide under the shared 'undefined' key.
-  if (m.slug && _sbHTMLCache[m.slug]) return _applyMiniSlot(_applyLairSlot(_sbHTMLCache[m.slug], m), m);
+  if (m.slug && _sbHTMLCache[m.slug]) return _sbSlots(_sbHTMLCache[m.slug], m, opts);
   const mod = v => { const m = Math.floor((v-10)/2); return (m>=0?'+':'')+m; };
   const speeds = m.speed ? Object.entries(m.speed).map(([k,v])=>`${k} ${v}ft`).join(', ') : '—';
   const saves = ['strength','dexterity','constitution','intelligence','wisdom','charisma']
@@ -7296,7 +7228,7 @@ function buildInlineSB(m) {
     ${m.document__title ? `<div class="isb-thin"></div><div style="font-size:13px;color:var(--text3)">Source: ${escText(m.document__title)}</div>` : ''}
   `;
   if (m.slug) _sbHTMLCache[m.slug] = html;
-  return _applyMiniSlot(_applyLairSlot(html, m), m);
+  return _sbSlots(html, m, opts);
 }
 
 function editName(id) {
@@ -9536,7 +9468,7 @@ function openCardDfxChooser() {
   }).join('');
   mtzAlertHTML('\u2620 Defeated monsters on your cards',
     '<div role="radiogroup" aria-label="Defeated monsters on your cards">' + rows + '</div>' +
-    '<p class="sb-mode-desc" style="margin-top:8px">It plays once as the monster falls, then stays. Monsters only, never the party. A monster with no picture carries the mark on its lettered icon. This is just for your screen: the table display has its own choice.</p>');
+    '<p class="sb-mode-desc" style="margin-top:8px">It plays once as the monster falls, then stays. Monsters only, never the party. A monster with no picture carries the mark on its lettered icon. This is just for your screen' + (TD_ENABLED ? ': the table display has its own choice.' : '.') + '</p>');
 }
 function setCardDfx(mode) {
   if (!CARD_DFX.includes(mode)) return;
@@ -14731,43 +14663,13 @@ function showStatBlockForGroup(slug) {
   if (!m) return;
   _groupSBPreviewSlug = slug;
 
-  document.getElementById('groupSBPreviewName').textContent = m.name;
+  document.getElementById('groupSBPreviewName').textContent = 'Preview';   // the stat block names it (v1.146)
   document.getElementById('groupSBPreviewCount').value = 1;
 
-  const mod = v => { const n = Math.floor((v-10)/2); return (n>=0?'+':'')+n; };
-  const scores = ['strength','dexterity','constitution','intelligence','wisdom','charisma'];
-  const prop = (lbl, val) => val ? `<div style="margin-bottom:4px"><span style="color:var(--text3)">${lbl}:</span> <span style="color:var(--text2)">${escText(val)}</span></div>` : '';
-  const section = (title) => `<div style="font-size:11px;color:var(--text3);letter-spacing:.06em;margin:10px 0 4px;border-top:1px solid var(--border);padding-top:6px">${title}</div>`;
-  const actions = (list) => (list||[]).map(a =>
-    `<div style="margin-bottom:6px"><div style="color:var(--text);font-weight:600">${escapeHtml(a.name)}</div><div style="color:var(--text2);font-size:12px;line-height:1.45">${escText(a.desc||'')}</div></div>`
-  ).join('');
-
-  document.getElementById('groupSBPreviewContent').innerHTML = `
-    <div style="color:var(--text3);font-size:12px;margin-bottom:8px">
-      ${escText(m.size||'')} ${escText(m.type||'')}${m.subtype?' ('+escText(m.subtype)+')':''} · ${escText(m.alignment||'')}
-    </div>
-    <div style="background:var(--bg4);border-radius:5px;padding:8px 10px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:12px">
-      <span><strong style="color:var(--text)">CR</strong> <span style="color:var(--gold)">${escText(m.challenge_rating||'?')}</span></span>
-      <span><strong style="color:var(--text)">HP</strong> <span style="color:var(--green2)">${escText(m.hit_points||'?')}</span> <span style="color:var(--text3)">(${escText(m.hit_dice||'')})</span></span>
-      <span><strong style="color:var(--text)">AC</strong> ${escText(m.armor_class||'?')}${m.armor_desc?' ('+escText(m.armor_desc)+')':''}</span>
-      <span><strong style="color:var(--text)">Speed</strong> ${escText(m.speed?Object.entries(m.speed).map(([k,v])=>k==='walk'?v+' ft':k+' '+v+' ft').join(', '):'—')}</span>
-    </div>
-    <div style="display:flex;justify-content:space-between;margin-bottom:10px">
-      ${scores.map(ab=>`<div style="text-align:center">
-        <div style="font-size:10px;color:var(--text3);letter-spacing:.05em">${ab.slice(0,3).toUpperCase()}</div>
-        <div style="font-size:14px;color:var(--text)">${m[ab]||10}</div>
-        <div style="font-size:12px;color:var(--text3)">${mod(m[ab]||10)}</div>
-      </div>`).join('')}
-    </div>
-    ${prop('Senses', m.senses)}
-    ${prop('Languages', m.languages)}
-    ${prop('Damage Immunities', m.damage_immunities)}
-    ${prop('Condition Immunities', m.condition_immunities)}
-    ${prop('Resistances', m.damage_resistances)}
-    ${m.special_abilities&&m.special_abilities.length ? section('TRAITS') + actions(m.special_abilities) : ''}
-    ${m.actions&&m.actions.length ? section('ACTIONS') + actions(m.actions) : ''}
-    ${m.legendary_actions&&m.legendary_actions.length ? section('LEGENDARY ACTIONS') + actions(m.legendary_actions) : ''}
-  `;
+  // The same stat block as a card's and the Monster DB's (v1.146), without
+  // the photo or lair buttons, which belong to those views.
+  document.getElementById('groupSBPreviewContent').innerHTML =
+    '<div class="sb-shared">' + buildInlineSB(m, { lair: false, mini: false }) + '</div>';
 
   // Widen sbpanel and show right column
   document.getElementById('sbpanel').classList.add('split-mode');
@@ -15481,10 +15383,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.145] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.146] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.145)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.145] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.146)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.146] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -18830,7 +18732,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.145</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.146</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -18934,6 +18836,7 @@ function closeGuidePanel() {
     <p><b>Moving the pop-ups <span style="color:var(--gold)">(v1.87)</span>:</b> drag a pop-up by its title bar to park it wherever suits you — with a mouse, a finger or a stylus. This works for both the stat-block pop-up and the spell pop-up. Double-click or double-tap the title bar to send it back to where it started. The stat block remembers where you put it; the spell pop-up doesn't, because it deliberately opens next to whichever spell link you tapped. Dragging is switched off on phone-sized screens, where there is nowhere useful to move a pop-up anyway.</p>
     <p>The combatant cards now measure the space they actually have rather than the size of the screen, so they rearrange themselves neatly however wide or narrow the stat block is — on a squeezed layout the row of buttons simply moves onto its own line.</p>
     <p><b>The stat block follows the turn <span style="color:var(--gold)">(v1.124)</span>:</b> while a stat block is open, pressing <b>Next Turn</b> onto a monster or NPC that has a stat block switches it to that creature, so the one acting is always the one in view. Players&rsquo; turns, and anyone without a stat block, leave it as it is. To keep one creature in view, a boss with legendary actions say, press the <b>📌</b> pin at the top of the stat block; press it again to follow the turn once more. The same switch is in the More menu as <b>📖 Stat block follows the turn: On/Off</b> (and under <b>More ▸ Stat block</b>), which also covers stat blocks shown below the card. Your choice is remembered.</p>
+    <p><b>The same stat block everywhere <span style="color:var(--gold)">(v1.146)</span>:</b> a combatant&rsquo;s stat block, the <b>Monster DB</b> and the preview in <b>Groups</b> all show the same stat block, with the same details in the same order: the name and type line, CR, XP, hit points and initiative, then AC, speed, ability scores, saves, skills, defences, senses, languages, traits and every kind of action. The Monster DB keeps its own buttons for adding the monster above it.</p>
     <h3>When a Condition Ends <span style="color:var(--gold)">(v1.100)</span></h3>
     <p>Fifth edition distinguishes two very similar-sounding durations, and which one applies changes whether a creature gets to act under the effect:</p>
     <ul>
@@ -19041,7 +18944,7 @@ function closeGuidePanel() {
     <p><b>3 successes → Stable:</b> no more death save prompts. Damage while stable resumes saves (2014 + 2024 rules). 3 failures → Dead + ✦ Revive button.</p>
     <p><b>Revivify countdown:</b> after 3 failures, a countdown shows rounds remaining before Revivify is no longer viable (10 rounds = 1 minute). Pulses red in last 3 rounds. Shown in red bold when expired.</p>
     <p><b>Boss DS:</b> click ☠ DS button on any monster card to enable death saves instead of instant death at 0 HP.</p>
-    <p><b>👑 Bosses</b> <span style="color:var(--gold)">(v1.137)</span>: click <b>👑</b> beside ☠ DS on a monster&rsquo;s card to mark it as a boss, and a 👑 shows by its name so you can spot it at a glance. A monster with legendary actions or death saves counts as a boss until you click 👑 to unmark it, so a bandit captain can be the big bad at level 2 without death saves, and a dragon can be just another dragon. The mark is saved with the encounter, and Undo takes it back. With the table display open, a boss&rsquo;s fall can get a big &ldquo;Defeated!&rdquo; moment there.</p>
+    <p><b>👑 Bosses</b> <span style="color:var(--gold)">(v1.137)</span>: click <b>👑</b> beside ☠ DS on a monster&rsquo;s card to mark it as a boss, and a 👑 shows by its name so you can spot it at a glance. A monster with legendary actions or death saves counts as a boss until you click 👑 to unmark it, so a bandit captain can be the big bad at level 2 without death saves, and a dragon can be just another dragon. The mark is saved with the encounter, and Undo takes it back.<span class="td-only"> With the table display open, a boss&rsquo;s fall can get a big &ldquo;Defeated!&rdquo; moment there.</span></p>
     <h3>Wild Shape / Transformation</h3>
     <p>Click ⇄ on any card. Monster DB opens in transform mode. Search new form and click ⇄ Transform. HP and AC swap. Click ↩ Revert to restore original stats.</p>
 
@@ -19414,8 +19317,8 @@ function closeGuidePanel() {
     <p>Choose from six accent colours — <b>Gold</b> (the classic), <b>Red</b>, <b>Blue</b>, <b>Green</b>, <b>Purple</b> and <b>Silver</b> — from the swatch row in the More menu. The accent recolours headings, links, buttons, the active-turn highlight and the player initials chips all at once. It applies in <b>both Day and Night</b>, so you can switch base freely and keep your colour. Tapping a swatch leaves the menu open, so you can flick between colours and compare. Health bars always stay green/amber/red regardless of accent — health colour means health, never decoration.</p>
 
     <h3>Legible Font</h3>
-    <p><b>☠ Defeated monsters</b> <span style="color:var(--gold)">(v1.132)</span>: in the More menu, choose how a defeated monster&rsquo;s card looks on your screen. <b>Plain</b> fades it back, as always. <b>Fade</b>, <b>Blood drip</b>, <b>Skull</b> and <b>Paw stamp</b> mark its picture too: greyed with a red line, turned red with a drip, skull and crossbones, or the gold MitzNSimz paw. A monster with no picture carries it on its lettered icon (&ldquo;G3&rdquo; for Goblin 3). The effect plays once on the card as the monster falls (<span style="color:var(--gold)">v1.133</span>; not when the page loads, and not with reduce motion), the party&rsquo;s cards never change, and healing a monster back up (or Undo) brings its card back. It&rsquo;s just for your screen; the Table Display has its own choice.</p>
-    <p><b>◐ High Contrast</b> <span style="color:var(--gold)">(v1.134)</span>: in the More menu, plain strong colours and firmer lines on your screen, for a bright room or weaker eyesight. By night it&rsquo;s white on black with a yellow accent; by day, black on white with a deep blue accent. Badges, the header counts and condition tags go plain too, since their words carry the meaning. While it&rsquo;s on it takes the place of the accent colour you chose; turn it off and your accent comes back. Like Legible Font, the menu stays open so you can compare. The Table Display has its own High contrast setting, for the players&rsquo; screen.</p>
+    <p><b>☠ Defeated monsters</b> <span style="color:var(--gold)">(v1.132)</span>: in the More menu, choose how a defeated monster&rsquo;s card looks on your screen. <b>Plain</b> fades it back, as always. <b>Fade</b>, <b>Blood drip</b>, <b>Skull</b> and <b>Paw stamp</b> mark its picture too: greyed with a red line, turned red with a drip, skull and crossbones, or the gold MitzNSimz paw. A monster with no picture carries it on its lettered icon (&ldquo;G3&rdquo; for Goblin 3). The effect plays once on the card as the monster falls (<span style="color:var(--gold)">v1.133</span>; not when the page loads, and not with reduce motion), the party&rsquo;s cards never change, and healing a monster back up (or Undo) brings its card back. It&rsquo;s just for your screen.<span class="td-only"> The Table Display has its own choice.</span></p>
+    <p><b>◐ High Contrast</b> <span style="color:var(--gold)">(v1.134)</span>: in the More menu, plain strong colours and firmer lines on your screen, for a bright room or weaker eyesight. By night it&rsquo;s white on black with a yellow accent; by day, black on white with a deep blue accent. Badges, the header counts and condition tags go plain too, since their words carry the meaning. While it&rsquo;s on it takes the place of the accent colour you chose; turn it off and your accent comes back. Like Legible Font, the menu stays open so you can compare.<span class="td-only"> The Table Display has its own High contrast setting, for the players&rsquo; screen.</span></p>
     <p>The <b>Legible Font</b> toggle in the More menu swaps the decorative display type for a clean system sans-serif on the highest-traffic text — names, headers, menu items and badges. Useful in low light or for faster reading at a glance. Like the accent swatches, the toggle leaves the menu open so you can compare on and off instantly.</p>
 
     <h3>Device Accessibility Settings</h3>
@@ -19433,7 +19336,7 @@ function closeGuidePanel() {
       <li><b>Backups</b> — mini photos are included in <b>Full Backup</b>, so they travel with everything else. Restoring with <i>Merge</i> keeps the photos you already have; <i>Clear &amp; Replace</i> swaps in the ones from the file.</li>
     </ul>
     <h3>Player Portraits</h3>
-    <p>You can give a player a <b>portrait</b> in the XP / party panel: use the avatar control on that player's row to pick an image. It then appears as a small rounded thumbnail on the left of that combatant's card during combat. Players without a portrait show a tidy <b>initials chip</b> instead (which follows your accent colour). Since v1.132 every card without a picture gets one, as on the Table Display: monsters in red (&ldquo;G3&rdquo; for Goblin 3) and lair, hazard and timer cards in teal, unless a monster has a mini photo. Portraits are handled privately and efficiently — the image is shrunk to a small thumbnail in your own browser and only that compact version is stored; the original file is never kept or uploaded, and nothing leaves your device. Portraits travel with their party through Export / Import and Quick Save / Load.</p>
+    <p>You can give a player a <b>portrait</b> in the XP / party panel: use the avatar control on that player's row to pick an image. It then appears as a small rounded thumbnail on the left of that combatant's card during combat. Players without a portrait show a tidy <b>initials chip</b> instead (which follows your accent colour). Since v1.132 every card without a picture gets one<span class="td-only">, as on the Table Display</span>: monsters in red (&ldquo;G3&rdquo; for Goblin 3) and lair, hazard and timer cards in teal, unless a monster has a mini photo. Portraits are handled privately and efficiently — the image is shrunk to a small thumbnail in your own browser and only that compact version is stored; the original file is never kept or uploaded, and nothing leaves your device. Portraits travel with their party through Export / Import and Quick Save / Load.</p>
 
     <h2 id="g-keys">Keyboard Shortcuts</h2>
     <table><tr><th>Key</th><th>Action</th></tr>
