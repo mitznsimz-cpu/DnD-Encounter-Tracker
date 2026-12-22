@@ -117,7 +117,8 @@ t('parser-editor path stashes legendary_desc', /populateCustomMonsterFromParser\
 t('lair pip live-checks for existing lair card', /cbs\.some\(x => x\.statSlug === 'lair-' \+ c\.statSlug\)/.test(html));
 // ── 16. Lair button state must be live, not cached (v1.59 guard)
 t('lair slot placeholder in cached SB html', /<!--LAIR_SLOT-->/.test(html));
-t('lair slot substituted on both return paths', (html.match(/_applyLairSlot\(/g)||[]).length >= 3);
+t('lair slot substituted on both return paths', /function _sbSlots\(html, m, opts\)[\s\S]{0,300}_applyLairSlot\(html, m\)/.test(html) &&
+  (html.slice(html.indexOf('function buildInlineSB('), html.indexOf('function buildInlineSB(') + 9000).match(/return _sbSlots\(/g)||[]).length >= 2);   // both via _sbSlots (v1.146)
 // ── 17. Hide-defeated (v1.60 guards)
 t('hideDead persisted with try-guard', /try \{ localStorage\.setItem\('enc_hide_dead'/.test(html));
 t('hide-defeated wired: pill, dispatcher, keyboard', /data-action="toggleHideDead"/.test(html) && /toggleHideDead: \(\) => toggleHideDead\(\)/.test(html) && /e\.key==='h'\|\|e\.key==='H'/.test(html));
@@ -193,14 +194,18 @@ t('photo helpers never touch IDB_STORE', !/_photoTx[\s\S]{0,200}IDB_STORE/.test(
 t('caps enforced with a route to the manager', /MINI_MAX_PHOTOS = \d+/.test(html) && /MINI_MAX_BYTES/.test(html) && /Manage Mini Photos/.test(html));
 t('photo capture is EXIF-aware', /imageOrientation: 'from-image'/.test(html));
 t('mini photos included in full backup', /miniPhotos/.test(html) && /_restoreMiniPhotos/.test(html));
-t('stat block photo slot substituted live', /_applyMiniSlot/.test(html) && (html.match(/_applyMiniSlot\(/g)||[]).length >= 3);
+t('stat block photo slot substituted live', /function _sbSlots\(html, m, opts\)[\s\S]{0,300}_applyMiniSlot\(html, m\)/.test(html) &&
+  (html.slice(html.indexOf('function buildInlineSB('), html.indexOf('function buildInlineSB(') + 9000).match(/return _sbSlots\(/g)||[]).length >= 2);   // both via _sbSlots (v1.146)
 // Photo actions must be reachable from EVERY surface that shows a stat block:
 // the Monster DB panel, the combatant side panel (wide screens) and the inline
 // card block (narrow screens). v1.77 shipped wired to only one of them.
 t('photo actions wired on all stat-block surfaces (v1.78)',
   (html.match(/pickMiniPhoto:\s*\(el\) => pickMiniPhoto/g)||[]).length >= 3 &&
   /cbSBPanel'\)[\s\S]{0,400}pickMiniPhoto/.test(html));
-t('DB panel renders its own photo block (v1.78)', /_miniBlock/.test(html) && /sb-mini-img/.test(html));
+t('DB panel shows the photo block (v1.78; from the shared stat block since v1.146)', (() => {
+  const sb = html.slice(html.indexOf('function showStatBlock('), html.indexOf('function linkSpells('));
+  return sb.includes('buildInlineSB(m, { lair: false })') && /setTimeout\(hydrateMiniPhotos, 0\)/.test(sb);
+})());
 // ── 28. Group tie-break (v1.79 guards)
 t('group move works on blocks within one initiative', /function moveGroup/.test(html) && /function _tieBlocks/.test(html) && /c\.initiative === init/.test(html));
 t('group move buttons wired and whole control exempt from collapse', /data-action="moveGroupUp"/.test(html) && /moveGroupUp:\s*\(el, e\)/.test(html) && /closest\('\.group-move-btns'\)\) return;/.test(html));
@@ -518,6 +523,14 @@ t('custom monsters: mini search term round-trips', /id="cmMiniSearch"/.test(html
 t('DB stat block refreshes after a photo is added or removed',
   (html.match(/refreshOpenStatBlock\(slug\);/g) || []).length >= 2);
 t('guide explains the shop link in the privacy section', /<b>The mini-shop link[\s\S]{0,600}no tracking code/.test(html));
+// ── v1.146: one stat block everywhere — the Monster DB and the Groups preview draw buildInlineSB
+t('Monster DB and Groups preview draw the shared stat block', (() => {
+  const sb = html.slice(html.indexOf('function showStatBlock('), html.indexOf('function linkSpells('));
+  const gp = html.slice(html.indexOf('function showStatBlockForGroup('), html.indexOf('function closeGroupSBPreview('));
+  return sb.includes("buildInlineSB(m, { lair: false })") && gp.includes("buildInlineSB(m, { lair: false, mini: false })") &&
+    !/prop\('Armour Class'|prop\('Damage Immunities'/.test(sb + gp) && /function _sbSlots\(html, m, opts\)/.test(html);
+})());
+t('guide: the same stat block everywhere', /<b>The same stat block everywhere <span style="color:var\(--gold\)">\(v1\.146\)<\/span>:<\/b>/.test(html));
 
 // ── v1.117: concentration — one attack, one save; nothing lost
 t('concentration DC: min 10, capped at 30 only under 2024 rules',
