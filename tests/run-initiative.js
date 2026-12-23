@@ -213,6 +213,63 @@ const target = process.argv[2] || 'tracker.html';
   t('+1: it says so in the log', /Black Pudding 2 joined the encounter on initiative 14, after Black Pudding 1/.test(r1.log), r1.log);
   t('+1: a copy of the copy lands after that copy', JSON.stringify(r1.order2) === '["Paladin:18","Black Pudding 1:14","Black Pudding 2:14","Black Pudding 3:14","Orc:14","Wizard:9"]', JSON.stringify(r1.order2));
 
+  // ── v1.151: a NEW pill on anyone added mid-fight
+  const np = await page.evaluate(async (bad) => {
+    const w = ms => new Promise(r => setTimeout(r, ms));
+    const mk = (id, name, type, init) => Object.assign({ id, name, type, initiative: init, ac: 10, maxHP: 85, currentHP: 85, tempHP: 0, conditions: [], concentrating: false, note: '', dead: false, absent: false });
+    const pills = () => [...document.querySelectorAll('#listArea .cb .new-pill')].map(b => b.closest('.cb').querySelector('.cb-name').textContent);
+    cbs = [mk(1, 'Paladin', 'player', 18), mk(2, 'Black Pudding', 'monster', 14), mk(3, 'Wizard', 'player', 9)];
+    uid = 10; round = 1; active = -1; cbs.forEach(c => ensureCbDefaults(c)); sortInit(); render();
+    const out = {};
+    reinforceCb(2); await w(30);                    // before the fight: no pill
+    out.before = pills();
+    cbs = cbs.filter(c => c.name !== 'Black Pudding 2'); cbs[1].name = 'Black Pudding'; sortInit();
+    nextTurn(); await w(30);                         // the Paladin's turn: the fight is under way
+    reinforceCb(cbs.find(c => c.name === 'Black Pudding').id); await w(30);
+    out.after = pills();
+    out.pillText = (document.querySelector('#listArea .new-pill') || {}).textContent;
+    // a collapsed group opens for its new member, and its header says NEW
+    const key = 'Black Pudding||14'; collapsedGroups.add(key); render();
+    reinforceCb(cbs.find(c => c.name === 'Black Pudding 1').id); await w(30);
+    out.groupOpen = !collapsedGroups.has(key);
+    out.groupHdrNew = [...document.querySelectorAll('.group-hdr .new-pill')].length;
+    out.three = pills();
+    // the pill goes when that creature's turn ends
+    // order now: Paladin, Black Pudding 1, Black Pudding 3 (split from 1, so straight after it), Black Pudding 2, Wizard
+    nextTurn(); await w(20);                         // Black Pudding 1's turn
+    nextTurn(); await w(20);                         // Black Pudding 3's turn
+    out.during2 = pills();
+    nextTurn(); await w(20);                         // 3's turn ends; Black Pudding 2's begins
+    out.after2 = pills();
+    // clicking it clears it
+    document.querySelector('#listArea .new-pill').click(); await w(20);
+    out.clicked = pills();
+    // Monster DB adds, Add Combatant and groups mark too; Restart clears all
+    document.getElementById('fName').value = 'Late Ogre'; document.getElementById('fInit').value = '7'; document.getElementById('fHP').value = '59'; addCb(); await w(20);
+    out.addCb = pills();
+    const m = { slug: 'x-np-goblin', name: 'Np Goblin', size: 'Small', type: 'humanoid', armor_class: 15, hit_points: 7, challenge_rating: '1/4' };
+    monsterDB.push(m); quickAddMonster(m.slug); await w(20);
+    out.quick = pills();
+    // a defeated new arrival loses its pill when the turn moves on
+    const og = cbs.find(c => c.name === 'Late Ogre'); og.dead = true; og.currentHP = 0; nextTurn(); await w(20);
+    out.deadGone = !cbs.find(c => c.name === 'Late Ogre').isNew;
+    restartEncounterConfirmed(); await w(20);
+    out.restart = pills().length;
+    // saved with the encounter, and a hostile value can't put markup on the card
+    const c0 = cbs[0]; c0.isNew = bad; render();
+    out.hostile = document.querySelectorAll('#listArea [data-xss]').length === 0 && (document.querySelector('#listArea .new-pill') || {}).textContent === 'NEW';
+    monsterDB.splice(monsterDB.indexOf(m), 1); cbs = []; active = -1; render();
+    return out;
+  }, '<img src=x data-xss onerror="window.__npx=1">');
+  t('NEW: nothing is marked before the fight starts', np.before.length === 0, JSON.stringify(np));
+  t('NEW: a +1 mid-fight gets the pill', JSON.stringify(np.after) === '["Black Pudding 2"]' && np.pillText === 'NEW', JSON.stringify(np));
+  t('NEW: a collapsed group opens for its new member, and its header says NEW', np.groupOpen && np.groupHdrNew === 1 && np.three.length === 2, JSON.stringify(np));
+  t('NEW: the pill goes when that creature\'s turn ends, not before', np.during2.includes('Black Pudding 3') && np.during2.includes('Black Pudding 2') && JSON.stringify(np.after2) === '["Black Pudding 2"]', JSON.stringify(np));
+  t('NEW: clicking the pill clears it', np.clicked.length === 0, JSON.stringify(np.clicked));
+  t('NEW: Add Combatant and the Monster DB mark new arrivals too', np.addCb.includes('Late Ogre') && np.quick.includes('Np Goblin'), JSON.stringify([np.addCb, np.quick]));
+  t('NEW: a new arrival that\'s defeated loses its pill; Restart clears them all', np.deadGone && np.restart === 0, JSON.stringify([np.deadGone, np.restart]));
+  t('NEW: a stored value can only ever show the word NEW', np.hostile);
+
   let pass = 0, fail = 0;
   res.forEach(([name, ok, extra]) => { if (ok) pass++; else { fail++; console.log('  ✗', name, extra); } });
   if (errs.length) { fail++; console.log('  ✗ page errors:', errs.slice(0, 2).join(' | ')); } else pass++;

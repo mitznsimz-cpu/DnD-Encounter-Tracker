@@ -6,14 +6,14 @@
      their fingerprints, kept in step by tools/csp.py); pictures only from the page
      itself or data the tracker made; network only to Open5e, the monster data it
      asks before using; no plugins, forms or base-address changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvbpvguus2w+zCHAiTBjcVrrH6PpKHm4q5/XA9glcV8=' 'sha256-spFiEOZYKlfDwtVZAN3IIgy+ORskVRmvCOcfA9nhRso='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvbpvguus2w+zCHAiTBjcVrrH6PpKHm4q5/XA9glcV8=' 'sha256-or3dyz6DKutej4gx5lThxegUF2I+1R40W73VyQhB4Ro='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Encounter Tracker">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.150 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.151 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display'||(location.hash==='#table-display-preview'&&window.parent!==window))document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -1738,6 +1738,14 @@ button:focus-visible,
 .boss-toggle-btn.active{opacity:1;filter:none;border-color:var(--gold);background:var(--bg4)}
 .boss-toggle-btn:hover,.boss-toggle-btn:focus-visible{opacity:1;filter:none;border-color:var(--amber)}
 .boss-badge{font-size:14px;margin-left:5px;flex-shrink:0;line-height:1}
+/* v1.151: NEW pill on combatants added mid-fight; pulses three times on arrival */
+.new-pill{display:inline-block;margin-left:6px;flex-shrink:0;font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:10.5px;font-weight:700;letter-spacing:.08em;line-height:1;padding:3px 7px;border-radius:10px;background:var(--green,#2e7d32);color:#fff;border:1px solid var(--green2,#4caf50);cursor:pointer;vertical-align:middle;animation:newPillPulse 1.1s ease-in-out 3}
+.new-pill:hover{filter:brightness(1.1)}
+.cb .new-pill,.group-hdr .new-pill{height:auto;min-height:0;min-width:0;width:auto;margin-top:0;margin-bottom:0;box-sizing:border-box}
+.new-pill-static{cursor:inherit;animation:none;font-size:9.5px;padding:2px 6px}
+@keyframes newPillPulse{0%,100%{box-shadow:0 0 0 0 rgba(76,175,80,.0)}50%{box-shadow:0 0 0 5px rgba(76,175,80,.45)}}
+@media (prefers-reduced-motion: reduce){.new-pill{animation:none}}
+:root[data-contrast="high"] .new-pill{background:var(--bg)!important;color:var(--text)!important;border:1.5px solid var(--text)!important}
 .resurrect-btn{font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:12px;font-weight:600;padding:5px 12px;border-radius:5px;cursor:pointer;background:#2A6B42;border:none;color:#FFFFFF;transition:all .15s;letter-spacing:.04em}
 .resurrect-btn:hover{background:#1F5233;color:#FFFFFF}
 
@@ -2542,7 +2550,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.150</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.151</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2955,7 +2963,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.150</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.151</p>
   </div>
   <div class="help-body">
 
@@ -5230,7 +5238,8 @@ function renderMonsterSearchItem(m) {
     : '');
   const srcBadge = (m._custom || !_srcSlug) ? ''
     : `<span class="source-badge">${escText(_srcSlug.toUpperCase())}</span>`;
-  return `<div class="msearch-item">
+  // v1.151: the whole row opens the stat block (its count box and buttons keep their own jobs)
+  return `<div class="msearch-item" data-action="openSBRow" data-slug="${escapeHtml(m.slug)}">
     <div class="msearch-add">${addControls}</div>
     <button class="msearch-open" type="button" data-action="showStatBlock" data-slug="${escapeHtml(m.slug)}" title="View stat block for ${escapeHtml(m.name)}">
       <span class="m-name">${escapeHtml(m.name)}${customBadge}${hasMiniPhoto(m.slug)?' <span class="mini-badge" title="You have a photo of this miniature">\u{1F4F7}</span>':''}</span>
@@ -5525,6 +5534,7 @@ function resolveHP(m, mode) {
 }
 
 function addFromStatBlock(slug) {
+  const _newBefore = _cbIds();   // v1.151
   const m = monsterDB.find(x => x.slug === slug);
   if (!m) return;
   const safeSlug = slug.replace(/-/g,'_');
@@ -5569,6 +5579,7 @@ function addFromStatBlock(slug) {
   // Roll initiative once for the group — all same-type added together share a roll
   // Initiative left at 0 — DM rolls and enters manually
   // Keep panel open so DM can keep adding monsters
+  _markNewSince(_newBefore);
   logEvent('note', '➕ ' + (count === 1 ? m.name : count + '× ' + m.name) + ' added to encounter (CR ' + (m.challenge_rating||'?') + ', AC ' + (m.armor_class||'?') + ', avg HP ' + resolveHP(m,'avg') + ')');
   showAddToast(count === 1 ? m.name + ' added' : count + '× ' + m.name + ' added');
   render();
@@ -5576,6 +5587,7 @@ function addFromStatBlock(slug) {
 }
 
 function quickAddMonster(slug) {
+  const _newBefore = _cbIds();   // v1.151
   const m = monsterDB.find(x => x.slug === slug);
   if (!m) return;
   const safeSlug = slug.replace(/-/g,'_');
@@ -5608,6 +5620,7 @@ function quickAddMonster(slug) {
   _hazardCards(m, _hz0);
   // Initiative left at 0 — DM rolls and enters manually
   // Keep panel open so DM can keep adding monsters
+  _markNewSince(_newBefore);
   logEvent('note', '➕ ' + (count === 1 ? m.name : count + '× ' + m.name) + ' added to encounter (CR ' + (m.challenge_rating||'?') + ', AC ' + (m.armor_class||'?') + ', avg HP ' + (m.hit_points||'?') + ')');
   showAddToast(count === 1 ? m.name + ' added' : count + '× ' + m.name + ' added');
   render();
@@ -5627,6 +5640,7 @@ function closeSBPanel() {
 
 // ── COMBATANT MANAGEMENT ──────────────────────────────────────
 function addCb() {
+  const _newBefore = _cbIds();   // v1.151
   const name  = document.getElementById('fName').value.trim();
   const type  = document.getElementById('fType').value;
   const init  = parseInt(document.getElementById('fInit').value)||0;
@@ -5656,6 +5670,7 @@ function addCb() {
       spellSlots:{},innateSpells:{},atWillSpells:[],xDayAbilities:{}};
   cbs.push(_cb);
   }
+  _markNewSince(_newBefore);
   document.getElementById('fName').value='';
   document.getElementById('fInit').value='';
   document.getElementById('fHP').value='';
@@ -6103,6 +6118,9 @@ function nextTurn() {
     // expire at the start of a creature's turn is gone before they act.
     _tickConditions(cbs[active], 'end');
     _tickConditions(alive[ni], 'start');
+    // v1.151: a NEW pill goes once its creature's turn ends (or it's out of the fight)
+    if (cbs[active]) delete cbs[active].isNew;
+    cbs.forEach(x => { if (x.isNew && (x.dead || x.absent)) delete x.isNew; });
 
     // ── Increment round when wrapping ─────────────────────────────
     if (ni === 0) { round++; logEvent('round', '━━ Round ' + round + ' begins ━━'); cbs.forEach(x => { if (x.lairMax) x.lairUsed = 0; }); }
@@ -6238,6 +6256,7 @@ function _restartCombatant(c) {
 function restartEncounterConfirmed() {
   pushHistory();                      // recoverable, unlike the old sort
   cbs.forEach(_restartCombatant);
+  cbs.forEach(c => { delete c.isNew; });   // v1.151
   round = 1;
   active = -1;
   selectedIds.clear();
@@ -6796,9 +6815,31 @@ function bulkCondOpen(event) {
 }
 
 // ── REINFORCE ─────────────────────────────────────────────────────
+// New arrivals (v1.151). A combatant added once the fight is under way (a turn
+// has started) carries a NEW pill until its own turn ends, or until the pill is
+// clicked, so a split pudding or a late reinforcement is easy to spot. If its
+// group is collapsed, the group opens so the new card shows. Each way of adding
+// takes the ids before it adds, and marks whatever is new afterwards.
+const _cbIds = () => new Set(cbs.map(c => c.id));
+function _markNewSince(before) {
+  if (active < 0) return;
+  cbs.forEach(c => {
+    if (before.has(c.id)) return;
+    c.isNew = true;
+    collapsedGroups.delete(c.name.replace(/\s+\d+$/, '') + '||' + c.initiative);
+  });
+}
+function clearNew(id) {
+  const c = cbs.find(x => x.id === id);
+  if (!c || !c.isNew) return;
+  delete c.isNew;
+  render(); save();
+}
+
 function reinforceCb(id) {
   const source = cbs.find(c => c.id === id);
   if (!source) return;
+  const _newBefore = _cbIds();
 
   // Find highest existing number for this base name
   const baseName = source.name.replace(/\s+\d+$/, '');
@@ -6854,6 +6895,7 @@ function reinforceCb(id) {
 
   cbs.push(newCb);
   logEvent('note', '➕ ' + newCb.name + ' joined the encounter on initiative ' + newCb.initiative + ', after ' + source.name);
+  _markNewSince(_newBefore);
   sortInit();
   render(); save();
 }
@@ -8129,6 +8171,10 @@ const MONSTER_DB_ACTIONS = {
   applyTransformFromSearch:(el)    => applyTransformFromSearch(el.dataset.slug),
   quickAddMonster:         (el)    => quickAddMonster(el.dataset.slug),
   showStatBlock:           (el)    => showStatBlock(el.dataset.slug),
+  // v1.151: a click anywhere on a search result opens its stat block, except in
+  // its count box (buttons inside the row match their own action first).
+  openSBRow:               (el, e) => { if (e && e.target && e.target.closest && e.target.closest('input, select, textarea, label, a')) return;
+                                        (el.dataset.view === 'group' ? showStatBlockForGroup : showStatBlock)(el.dataset.slug); },
   // B1 extensions — also render into #sbpanel
   loadParsedIntoEditor:    ()      => loadParsedIntoEditor(),
   dropGroup:               (el)    => dropGroup(el.dataset.gid),
@@ -9049,6 +9095,7 @@ const CARD_ACTIONS = {
   toggleDeathSaves: (el)    => toggleDeathSaves(+el.dataset.id),
   toggleBoss:       (el)    => toggleBoss(+el.dataset.id),
   reinforceCb:      (el)    => reinforceCb(+el.dataset.id),
+  clearNew:         (el)    => clearNew(+el.dataset.id),   // v1.151
   removeCb:         (el)    => removeCb(+el.dataset.id),
   toggleCondRule:   (el, e) => toggleCondRule(+el.dataset.id, el.dataset.cond, e),
   tdPop:            (el)    => tdOpenPop(+el.dataset.id, el),
@@ -9668,7 +9715,7 @@ function buildCardHTML(c, ctx) {
 ${cardControlsHTML(c)}
       <div class="cb-main">
         <div class="cb-top">
-          ${avatarHTML}<span class="cb-name" data-action="editName" data-id="${c.id}" role="button" tabindex="0" title="Click to rename">${escapeHtml(c.name)}</span>${isBoss(c) ? '<span class="boss-badge" role="img" aria-label="Boss" title="Boss">👑</span>' : ''}${transformBadge}${c.absent?'<span class="absent-badge">absent</span>':''}${cardTdChipHTML(c)}
+          ${avatarHTML}<span class="cb-name" data-action="editName" data-id="${c.id}" role="button" tabindex="0" title="Click to rename">${escapeHtml(c.name)}</span>${isBoss(c) ? '<span class="boss-badge" role="img" aria-label="Boss" title="Boss">👑</span>' : ''}${c.isNew ? `<button type="button" class="new-pill" data-action="clearNew" data-id="${c.id}" title="Added during this fight. It clears when this creature's turn ends; click to clear it now." aria-label="New: added during this fight. Click to clear.">NEW</button>` : ''}${transformBadge}${c.absent?'<span class="absent-badge">absent</span>':''}${cardTdChipHTML(c)}
           ${conc}
           <span class="type-b ${c.type}">${isLair?"⛰ Lair":c.type==="monster"?"💀 Monster":c.type==="player"?"🛡️ Player":c.type==="other"?"🌍 Other":"💬 Ally"}</span>
           ${isLair?'':`<span class="ac-b" data-action="editAC" data-id="${c.id}" role="button" tabindex="0" title="Click to edit AC">AC <strong>${c.ac}</strong></span>`}
@@ -9705,7 +9752,7 @@ function buildGroupHeaderHTML(ctx) {
        >
       <span class="group-toggle${isCollapsed?'':' open'}">▶</span>
 
-      <span class="group-hdr-title">${escapeHtml(base)} <span style="color:var(--text3)">(${members.length}${deadCount?' · '+deadCount+' dead':''} · init ${members[0].initiative})</span></span>
+      <span class="group-hdr-title">${escapeHtml(base)} <span style="color:var(--text3)">(${members.length}${deadCount?' · '+deadCount+' dead':''} · init ${members[0].initiative})</span>${members.some(m => m.isNew) ? ' <span class="new-pill new-pill-static" title="Someone in this group was added during this fight">NEW</span>' : ''}</span>
       <span class="group-hdr-info">
         <span class="group-hdr-hp" style="color:${hpCol2}">${members.reduce((s,m)=>s+m.currentHP,0)}/${members.reduce((s,m)=>s+m.maxHP,0)} HP</span>
       </span>
@@ -13548,6 +13595,7 @@ function _afterMonsterEdit(old, m) {
 }
 
 function saveAndAddCustomMonster() {
+  const _newBefore = _cbIds();   // v1.151
   const m = buildCustomMonsterObj(); if(!m) return;
   if (cmEditSlug) { delete _sbHTMLCache[m.slug]; cbs.forEach(c => { if (c.statSlug === m.slug) invalidateCombatTags(c); }); }
   const customs = getCustomMonsters();
@@ -13569,6 +13617,7 @@ function saveAndAddCustomMonster() {
     spellSlots:_sc1.slots,innateSpells:_sc1.innate,atWillSpells:_sc1.atWill,
     xDayAbilities:detectXPerDay(m)});
   _hazardCards(m, _hz0);
+  _markNewSince(_newBefore);
   closeModal('cmModal'); render(); save();
   searchMonsters();
 }
@@ -14633,6 +14682,7 @@ function renderGroupsList() {
 }
 
 function dropGroup(id) {
+  const _newBefore = _cbIds();   // v1.151
   const groups = loadGroups();
   const g = groups.find(x => x.id === id);
   if (!g) return;
@@ -14672,6 +14722,7 @@ function dropGroup(id) {
   });
   const asSingular = addAsType === 'ally' ? 'ally' : 'monster';
   const asPlural = addAsType === 'ally' ? 'allies' : 'monsters';
+  _markNewSince(_newBefore);
   logEvent('note', '📦 Group "' + g.name + '" added — ' + added + ' ' + (added !== 1 ? asPlural : asSingular));
   render(); save();
   mtzToast(`${g.name} — ${added} ${added !== 1 ? asPlural : asSingular} added`);
@@ -14775,7 +14826,7 @@ function groupMonsterSearchResults(query) {
     // Mirror renderMonsterSearchItem: a non-interactive wrapper with the
     // "open stat block" button and the add controls as SIBLINGS (no nested
     // interactive elements inside a button — that is invalid HTML).
-    return `<div class="msearch-item">
+    return `<div class="msearch-item" data-action="openSBRow" data-view="group" data-slug="${escapeHtml(m.slug)}">
       <div class="msearch-add">
         <button class="btn-primary msearch-addbtn"
           data-action="quickAddMonsterToGroup" data-slug="${escapeHtml(m.slug)}" data-name="${escapeHtml(m.name)}" data-countid="${escapeHtml(countId)}">+ Add</button>
@@ -15557,10 +15608,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.150] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.151] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.150)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.150] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.151)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.151] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -16105,6 +16156,7 @@ function toggleLair(id) {
 // effects (as traits), and hands the once-per-round tracking to the initiative
 // order itself — so the source monster's LAIR pip is retired.
 function spawnLairCard(slug) {
+  const _newBefore = _cbIds();   // v1.151
   const srcM = findMonster(slug);
   if (!srcM || !srcM.special_abilities) return;
   const lairSlug = 'lair-' + slug;
@@ -16141,6 +16193,7 @@ function spawnLairCard(slug) {
   cbs.forEach(c => { if (c.statSlug === slug) { c.lairMax = 0; c.lairSpawned = true; } });
   clearSBCache();
   cbs.sort((a,b) => b.initiative - a.initiative || (a.order||0) - (b.order||0) || a.name.localeCompare(b.name));
+  _markNewSince(_newBefore);
   logEvent('note', '⛰ ' + lairM.name + ' added at initiative 20 (loses ties)');
   mtzToast(lairM.name + ' added at initiative 20');
   render(); save();
@@ -16695,6 +16748,7 @@ function generateEncounter() {
 }
 
 function addGeneratedMonster(slug, count, boss) {
+  const _newBefore = _cbIds();   // v1.151
   const m = monsterDB.find(x => x.slug === slug);
   if (!m) return;
   const _addAs = addAsType;
@@ -16711,6 +16765,7 @@ function addGeneratedMonster(slug, count, boss) {
   if (boss) cbs.slice(_hz0).forEach(c => { c.boss = true; });     // the generated boss, marked 👑 (v1.138)
   // Initiative left at 0 — DM rolls and enters manually
   addAsType = _addAs;
+  _markNewSince(_newBefore);
   sortInit(); render(); save();
 }
 
@@ -17540,6 +17595,7 @@ function addPartyToEncounter(idx) {
   mtzConfirm('Add Party to Encounter',
     'Add '+pc.party.length+' players from "'+pc.name+'" to the current encounter?',
     () => {
+      const _newBefore = _cbIds();   // v1.151
       pc.party.forEach((p,i) => {
         cbs.push({
           passives: _cleanPassives(p.passives),
@@ -17563,6 +17619,7 @@ function addPartyToEncounter(idx) {
       xpPassives = pc.party.map(p => _cleanPassives(p.passives));
       persistParty();
       _xpSkipFlush = true;
+      _markNewSince(_newBefore);
       sortInit(); render(); save();
       _xpSkipFlush = false;
       closeModal('xpModal');
@@ -19811,7 +19868,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.150</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.151</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -19918,6 +19975,7 @@ function closeGuidePanel() {
     <p><b>The same stat block everywhere <span style="color:var(--gold)">(v1.146)</span>:</b> a combatant&rsquo;s stat block, the <b>Monster DB</b> and the preview in <b>Groups</b> all show the same stat block, with the same details in the same order: the name and type line, CR, XP, hit points and initiative, then AC, speed, ability scores, saves, skills, defences, senses, languages, traits and every kind of action. The Monster DB keeps its own buttons for adding the monster above it.</p>
     <p><b>Lists on their own lines <span style="color:var(--gold)">(v1.149)</span>:</b> spell lists, bullet lists and paragraphs inside a trait or action now keep their own lines, so &ldquo;Cantrips (at will): &hellip;&rdquo; and &ldquo;1st level (3 slots): &hellip;&rdquo; each start a new line, and a list of weaknesses reads as a list. Markdown bullets (<code>-</code> or <code>*</code>) show as &bull;. This is the same in every stat block, the reminder pop-ups and the printable page; one-line text looks as it always did.</p>
     <p><b>Easier to read <span style="color:var(--gold)">(v1.150)</span>:</b> the Monster DB&rsquo;s stat block has its roomier spacing back (larger labels and more space between lines, as before v1.146), while the stat block beside your cards stays compact. Speeds read as a printed stat block writes them (&ldquo;30 ft., climb 30 ft.&rdquo;). And a spellcaster pasted from D&amp;D Beyond into <b>⚗ Parse Block</b> now comes through cleanly: spell actions with long names such as <i>Magic Missile (1st-Level Spell; Requires a Spell Slot)</i> stay actions of their own, the footnote asterisks (<code>magic missile*</code>) are dropped, and each spell list keeps its own line, so the card gets its spell slot pips.</p>
+    <p><b>Click anywhere on a result <span style="color:var(--gold)">(v1.151)</span>:</b> in the Monster Database and in a group&rsquo;s monster search, clicking anywhere on a result opens its stat block, not just its name. Its count box and <b>+ Add</b> button still do their own jobs.</p>
     <h3>When a Condition Ends <span style="color:var(--gold)">(v1.100)</span></h3>
     <p>Fifth edition distinguishes two very similar-sounding durations, and which one applies changes whether a creature gets to act under the effect:</p>
     <ul>
@@ -20075,6 +20133,7 @@ function closeGuidePanel() {
     <p><b>Fireball example:</b> 8 goblins hit for 28. 6 fail the save, 2 succeed. Select the <b>6 who failed</b> → type 28 → DMG All. Then select only the <b>2 who saved</b> → ½ DMG (they take 14). Done in seconds. <i>(Don't include the savers in the first step — that would give them full damage plus the half.)</i></p>
     <p><b>Damage type for the group</b> <span style="color:var(--gold)">(v1.115)</span> — optional, next to the amount box. Leave it on <b>Untyped</b> and nothing changes. Choose a type and each selected creature applies <i>its own</i> stat block: in one Fireball the fire elemental takes nothing, the resistant devil takes half and the goblins take it in full. The choice stays set for both DMG All and ½ DMG (so the failed-then-saved routine needs choosing once) and resets when the turn advances. Conditional defences ("from nonmagical attacks", "damage from spells") are <b>never</b> applied automatically here — the log notes them so you can adjust by hand if they apply.</p>
     <div class="tip">💡 Use +1 button on any monster card to add a reinforcement of the same type mid-combat. Since v1.150 it joins on the same initiative, straight after the original: right for a black pudding that splits. Change its initiative on its card if it should act at another time.</div>
+    <p><b>New arrivals <span style="color:var(--gold)">(v1.151)</span>:</b> anyone added once the fight is under way (after the first <b>Next Turn</b>) gets a green <b>NEW</b> pill after its name, which pulses a few times as it arrives. That covers +1, the Monster Database, groups, Add Combatant, a custom monster&rsquo;s Save &amp; Add, the encounter generator, a party and a lair card. If it joins a collapsed group, the group opens, and the group&rsquo;s header says NEW too. The pill goes when that creature&rsquo;s turn ends, when you click it, if the creature is defeated or marked absent first, or on Restart Encounter.<span class="td-only"> Players never see it on the Table Display.</span></p>
 
     <h2 id="g-other">Other Combatant Type</h2>
     <p>For lair actions, hazards, traps, ritual timers, reinforcements — anything needing a turn slot that isn't a creature. Teal styling. Excluded from XP and Alive counts.</p>
