@@ -127,6 +127,11 @@ const seed = {
     await step('libLoad', () => { loadFromLibrary(0); render(); });
     await step('about', () => { openAbout(); openHelpPanel && openHelpPanel(); openGuidePanel && openGuidePanel(); });
     await step('mini', () => openMiniPhotoManager());
+    // Export (v1.147): every format of a hostile stored monster and spell, and the printable pages
+    await step('exportFormats', () => { ['print', 'text', 'md', 'json'].forEach(f => { openExport('monster', 'c-fz'); exportPickFormat(f); }); closeExport(); });
+    await step('exportSpell', () => { const sp = JSON.parse(localStorage.getItem('custom_spells'))[0]; ['text', 'md', 'json'].forEach(f => { openExport('spell', sp); exportPickFormat(f); }); closeExport(); });
+    await step('printSheet', async () => { await openPrintSheet({ title: 'x', items: [{ kind: 'monster', m: findMonster('c-fz'), count: 3 }, { kind: 'spell', s: JSON.parse(localStorage.getItem('custom_spells'))[0] }] }); });
+    await step('printEncounter', async () => { psClose(); openEncounterSheet(); await new Promise(r => setTimeout(r, 80)); });
     await step('conc', () => showConcCheck(cbs[0], 12));
     const HX = t => `"'><img src=x data-xss=${t} onerror="__x.push('${t}')">`;
     await step('parserText', () => {

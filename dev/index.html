@@ -6,14 +6,14 @@
      their fingerprints, kept in step by tools/csp.py); pictures only from the page
      itself or data the tracker made; network only to Open5e, the monster data it
      asks before using; no plugins, forms or base-address changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvbpvguus2w+zCHAiTBjcVrrH6PpKHm4q5/XA9glcV8=' 'sha256-Eiuot69jp61yzTBUJommFUx6TeCNsGT77aC9nxKXG5o='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvbpvguus2w+zCHAiTBjcVrrH6PpKHm4q5/XA9glcV8=' 'sha256-Vw4GRqJns5gi0VWGj9r7Jgr40XUh/Si2ZcyFfs3IeC4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Encounter Tracker">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.146 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.147 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display'||(location.hash==='#table-display-preview'&&window.parent!==window))document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -874,6 +874,7 @@ select option{background:var(--bg4)}
 .sppop .sp-meta{font-size:15px;color:var(--text2);margin-bottom:8px;font-style:italic}
 .sppop .sp-desc{font-size:15px;color:var(--text);line-height:1.7}
 .sppop .sp-close{float:right;background:transparent;border:none;color:var(--text3);font-size:18px;cursor:pointer;line-height:1;padding:0}
+.sppop .sp-export{float:right;background:transparent;border:none;color:var(--text3);font-size:15px;cursor:pointer;line-height:1;padding:1px 10px 0 0}   /* v1.147 */
 .sppop .sp-close:hover{color:var(--red2)}
 .sppop .sp-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .sppop .sp-chip{font-size:13px;background:var(--bg4);border:1px solid var(--border2);border-radius:3px;padding:3px 9px;color:var(--text2)}
@@ -2385,6 +2386,58 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 .tdd-fell-word{font-family:var(--font-display);font-weight:700;font-size:10vh;letter-spacing:.12em;text-transform:uppercase;color:#e24b4a;text-shadow:0 0 3vh rgba(226,75,74,.55)}
 .tdd-fell.on .tdd-fell-word{animation:tdd-fell-word .7s .5s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes tdd-fell-word{from{opacity:0;transform:scale(1.8);letter-spacing:.5em}to{opacity:1;transform:none;letter-spacing:.12em}}
+/* ── Export dialog and printable sheet (v1.147) ── */
+#exportModal [hidden],#printSheet [hidden]{display:none!important}
+.export-modal{max-width:560px}
+.export-fmts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.export-fmts button{font-size:13px;padding:8px 6px;border-radius:6px;background:var(--bg4);border:1px solid var(--border2);color:var(--text);cursor:pointer}
+.export-fmts button[aria-pressed="true"]{border-color:var(--gold);background:var(--bg3);color:var(--gold2);box-shadow:0 0 0 1px var(--gold) inset}
+.export-hint{font-size:14px;color:var(--text2);margin:0 0 8px}
+.export-photo{display:flex;align-items:center;gap:8px;font-size:14px;margin:0 0 8px;cursor:pointer}
+.export-photo.dim{opacity:.55}
+.export-preview{max-height:240px;overflow:auto;background:var(--bg4);border:1px solid var(--border);border-radius:6px;padding:8px 10px;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;color:var(--text);margin:0 0 10px}
+.export-acts{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+@media (max-width:520px){.export-fmts{grid-template-columns:repeat(2,1fr)}}
+#printSheet{display:none;position:fixed;inset:0;z-index:9500;background:rgba(20,16,10,.9);overflow:auto;-webkit-overflow-scrolling:touch}
+#printSheet.on{display:block}
+.ps-bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:var(--bg2);border-bottom:1px solid var(--border)}
+.ps-bar-title{font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:15px;color:var(--gold2);margin-right:auto}
+.ps-photo-opt{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--text);cursor:pointer}
+.ps-hint{max-width:210mm;margin:10px auto 0;color:#f3ead6;font-size:13px;text-align:center;padding:0 12px}
+.ps-pages{background:#fff;color:#1a1208;width:210mm;max-width:calc(100vw - 24px);box-sizing:border-box;margin:10px auto 40px;padding:12mm;box-shadow:0 6px 30px rgba(0,0,0,.45)}
+.ps-grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-flow:row dense;gap:7mm;align-items:start}
+.ps-pages.single .ps-grid{grid-template-columns:1fr}
+.ps-pages.single .ps-sb,.ps-pages.single .ps-sp{max-width:112mm;margin:0 auto;width:100%}
+.ps-pages.single .ps-sb.two{max-width:none}
+.ps-sb,.ps-sp{background:#fdf1dc;color:#1a1208;font-family:'Crimson Pro',Georgia,'Times New Roman',serif;font-size:10.5pt;line-height:1.32;padding:3mm 4mm 3mm;border-top:5px solid #e69a28;border-bottom:5px solid #e69a28;box-shadow:0 0 0 1px #d9b98a;break-inside:avoid;page-break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box;min-width:0}
+.ps-sb.two{grid-column:1/-1;column-count:2;column-gap:7mm;break-inside:auto;page-break-inside:auto}
+.ps-sb.two .ps-act,.ps-sb.two .ps-prop{break-inside:avoid}
+.ps-name{font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-variant:small-caps;font-weight:700;font-size:17pt;line-height:1.1;color:#7a200d;margin:0;letter-spacing:.02em}
+.ps-count{font-family:'Crimson Pro',Georgia,serif;font-variant:normal;font-size:10pt;font-weight:400;font-style:italic;color:#5a4630;letter-spacing:0}
+.ps-type{font-style:italic;margin:1px 0 2px}
+.ps-rule{height:4px;margin:5px 0;overflow:hidden;background:linear-gradient(to right,#922610 0%,#922610 40%,rgba(146,38,16,0) 100%);-webkit-print-color-adjust:exact;print-color-adjust:exact;break-after:avoid}
+.ps-prop{color:#7a200d;margin:1px 0}
+.ps-prop b{font-weight:700}
+.ps-scores{display:grid;grid-template-columns:repeat(6,1fr);text-align:center;color:#7a200d;break-inside:avoid}
+.ps-scores b{display:block;font-weight:700;font-size:9.5pt}
+.ps-scores span{display:block;font-size:9.5pt;white-space:nowrap}
+.ps-hdr{font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-variant:small-caps;font-weight:400;font-size:13.5pt;color:#7a200d;border-bottom:1px solid #7a200d;margin:8px 0 4px;padding-bottom:1px;break-after:avoid}
+.ps-act{margin:3px 0 5px}
+.ps-act b i{font-weight:700}
+.ps-src{margin-top:7px;font-size:9pt;color:#5a4630;font-style:italic}
+.ps-photo{float:right;width:34mm;height:34mm;object-fit:cover;border-radius:4px;border:2px solid #922610;margin:0 0 4px 4mm;background:#fff}
+.ps-sb.two .ps-photo{width:40mm;height:40mm}
+.ps-spgrid{display:grid;grid-template-columns:1fr 1fr;gap:2px 10px;color:#1a1208}
+.ps-spgrid b{display:block;color:#7a200d;font-size:9pt}
+.ps-foot{margin-top:8mm;text-align:center;font-size:8.5pt;color:#8a7a62;font-family:'Crimson Pro',Georgia,serif;font-style:italic}
+@media print{
+  html,body.ps-printing{height:auto!important;overflow:visible!important;display:block!important;background:#fff!important}
+  body.ps-printing > *:not(#printSheet){display:none!important}
+  body.ps-printing #printSheet{display:block!important;position:static;background:none;overflow:visible}
+  body.ps-printing .ps-bar,body.ps-printing .ps-hint{display:none!important}
+  body.ps-printing .ps-pages{width:auto;max-width:none;margin:0;padding:0;box-shadow:none}
+  @page{margin:12mm}
+}
 </style>
 </head>
 <body>
@@ -2474,7 +2527,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.146</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.147</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2524,6 +2577,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
         <button class="more-menu-item" data-action="mSaveEnc">💾 Quick Save</button>
         <button class="more-menu-item" data-action="mLoadEnc">📂 Quick Load</button>
         <button class="more-menu-item" data-action="mSessionSummary">📝 Session Summary</button>
+        <button class="more-menu-item" data-action="mPrintEncounter" title="Every stat block in this encounter on one printable page">🖨 Print Stat Blocks</button>
         <button class="more-menu-item td-only" data-action="mTableDisplay" title="A second window for a screen the players can see">📺 Table Display… <span class="td-badge">preview</span></button>
         <div class="more-menu-sep"></div>
         <button class="more-menu-item" data-action="mInitMode" id="mInitModeItem">🎲 Initiative rolls: Grouped</button>
@@ -2668,6 +2722,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
       <div id="sbResizeGrip" role="separator" aria-orientation="vertical" aria-label="Drag to resize the stat block; double-tap to reset" title="Drag to resize · double-tap to reset"><span></span></div>
       <div class="cb-sb-panel-bar">
         <button data-action="toggleSbFollow" class="cb-sb-panel-pin" id="sbFollowBtn" aria-pressed="false" title="Follows the turn: click to pin this stat block" aria-label="Follows the turn: click to pin this stat block">📌</button>
+        <button data-action="exportSB" class="cb-sb-panel-pin" id="sbExportBtn" title="Export or print this stat block" aria-label="Export or print this stat block">📤</button>
         <button data-action="closeCbSBPanel" class="cb-sb-panel-close" title="Close stat block" aria-label="Close stat block">✕</button>
       </div>
       <div class="cb-sb-panel-body" id="cbSBPanelBody"></div>
@@ -2885,7 +2940,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.146</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.147</p>
   </div>
   <div class="help-body">
 
@@ -3186,6 +3241,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <!-- Spell Popup -->
 <div class="sppop" id="sppop">
   <button class="sp-close" data-action="closeSppop">×</button>
+  <button class="sp-export" data-action="exportSppop" title="Export or print this spell" aria-label="Export or print this spell">📤</button>
   <h2 id="spName"></h2>
   <div class="sp-meta" id="spMeta"></div>
   <div class="sp-row" id="spChips"></div>
@@ -5267,6 +5323,8 @@ function showStatBlock(slug) {
             data-action="editCustomMonster" data-slug="${escapeHtml(m.slug)}" title="Edit this monster. Changes are saved to it.">✏ Edit</button>` : ''}
           <button class="btn-ghost" style="font-size:13px;padding:6px 14px"
             data-action="cloneMonsterToEditor" data-slug="${escapeHtml(m.slug)}" title="${m._custom ? 'Make a copy to change, and keep this one as it is' : 'Make your own copy of this monster to change. Library monsters can\'t be edited directly.'}">⎘ Clone &amp; Edit</button>
+          <button class="btn-ghost" data-action="exportSB" data-slug="${escapeHtml(m.slug)}" title="Export or print this stat block"
+            style="font-size:12px;padding:5px 12px">📤 Export</button>
         </div>
         <button data-action="backToMonsterList" title="Close stat block" aria-label="Close stat block"
           style="margin-left:auto;align-self:flex-start;background:transparent;border:none;color:var(--text3);font-size:18px;cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0">✕</button>
@@ -5376,7 +5434,9 @@ function showSpell(key, edition) {
   pop.classList.add('on');
 }
 
+let _sppopSpell = null, _spellSBShown = null;   // the spells on show, for Export (v1.147)
 function _fillSppop(s, key) {
+  _sppopSpell = s;
   document.getElementById('spName').textContent = s.name;
   document.getElementById('spMeta').textContent =
     `${s.level||'Cantrip'} ${s.school||''}${s.ritual?' (Ritual)':''}${s.requires_concentration?' · Concentration':''}`;
@@ -7112,6 +7172,7 @@ function renderCbSBPanel() {
   const m = c ? findMonster(c.statSlug) : null;
   if (!c || !m) { panel.classList.remove('on'); return; }
   document.getElementById('cbSBPanelBody').innerHTML = buildInlineSB(m);
+  { const _xb = document.getElementById('sbExportBtn'); if (_xb) _xb.dataset.slug = c.statSlug; }   // v1.147
   setTimeout(hydrateMiniPhotos, 0);   // fill the side-panel photo slot (v1.78)
   panel.classList.add('on');
   applySbMode();
@@ -7980,6 +8041,7 @@ function removeGroupMonster(i) {
 
 // -- MONSTER DB EVENT DISPATCHER
 const MONSTER_DB_ACTIONS = {
+  exportSB:        (el) => openExport('monster', el.dataset.slug),   // v1.147
   pickMiniPhoto:   (el) => pickMiniPhoto(el.dataset.slug),
   dropMiniPhoto:   (el) => dropMiniPhoto(el.dataset.slug),
   spawnLair:       (el) => spawnLairCard(el.dataset.slug),
@@ -8037,6 +8099,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // -- SPELL PANEL EVENT DISPATCHER
 const SPELL_PANEL_ACTIONS = {
+  exportSpellSB:       ()   => openExport('spell', _spellSBShown),   // v1.147
   closeSpellPanel:     ()   => closeSpellPanel(),
   closeSpellSB:        ()   => closeSpellSB(),
   exportCustomSpells:  ()   => exportCustomSpells(),
@@ -8550,6 +8613,7 @@ const TOOLBAR_ACTIONS = {
   tdSpotDock:      (el) => { if (_tdSpot) tdSpotClear(); else tdOpenPop('spot', el); },
   tdFloatToggle:   () => tdFloatToggle(),
   mAbout:          () => { closeMoreMenu(); openAbout(); },
+  mPrintEncounter: () => { closeMoreMenu(); openEncounterSheet(); },   // v1.147
   mInitMode:       () => { toggleInitRollMode(); closeMoreMenu(); },
   mSbMode:         () => { closeMoreMenu(); openSbModeChooser(); },
   mDfx:            () => { closeMoreMenu(); openCardDfxChooser(); },
@@ -8597,6 +8661,7 @@ const HPMODE_ACTIONS = {
 };
 
 const SPPOP_ACTIONS = {
+  exportSppop: () => openExport('spell', _sppopSpell),   // v1.147
   closeSppop: () => closeSppop(),
   sppopVariant: (el, e) => { if (e) e.stopPropagation(); const v = (spellVariants[el.dataset.key]||[]).find(x => x.slug === el.dataset.slug); if (v) _fillSppop(v, el.dataset.key); },
 };
@@ -8716,6 +8781,15 @@ document.addEventListener('DOMContentLoaded', () => {
   wireDispatcher(document.getElementById('overlay'),      OVERLAY_ACTIONS);
   wireDispatcher(document.getElementById('libModal'),     LIB_ACTIONS);
   wireDispatcher(document.getElementById('initModal'),    INIT_ACTIONS);
+  // Export and printable sheet (v1.147)
+  wireDispatcher(document.getElementById('exportModal'), EXPORT_ACTIONS);
+  wireDispatcher(document.getElementById('printSheet'),  PRINT_ACTIONS);
+  document.getElementById('exportModal').addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); closeExport(); }
+  });
+  document.getElementById('printSheet').addEventListener('keydown', e => {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); psClose(); }
+  });
   wireDispatcher(document.getElementById('qnotes'),       QN_ACTIONS);
   initQuickNotes();
   // Table display (v1.121): the panel, the chip pop-up, and the sync itself.
@@ -8773,6 +8847,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (IS_DEV_BUILD) { const _d = document.getElementById('devDiagBtn'); if (_d) _d.style.display = ''; }
   wireDispatcher(document.getElementById('cbSBPanel'), {
     closeCbSBPanel: () => closeCbSBPanel(),
+    exportSB:       (el) => openExport('monster', el.dataset.slug),   // v1.147
     toggleSbFollow: () => toggleSbFollow(),
     spawnLair:      (el) => spawnLairCard(el.dataset.slug),
     showSpellLink:  (el, e) => { e.stopPropagation(); showSpell(el.dataset.key, el.dataset.edition); },
@@ -14164,6 +14239,7 @@ function showSpellStatBlock(name, edition) {
 }
 
 function _renderSpellSB(s, name) {
+  _spellSBShown = s;
   const panel  = document.getElementById('spellSBPanel');
   const spPane = document.getElementById('spellPanel');
   if (!panel) return;
@@ -14199,6 +14275,7 @@ function _renderSpellSB(s, name) {
     higher,
     '<div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap">',
       '<button class="btn-ghost" style="font-size:11px;padding:3px 10px" data-action="cloneSpell" data-name="' + escapeHtml(name) + '" data-clone="false">Clone to Custom</button>',
+      '<button class="btn-ghost" style="font-size:11px;padding:3px 10px" data-action="exportSpellSB" title="Export or print this spell">📤 Export</button>',
       classes,
     '</div>',
   ].join('');
@@ -14348,6 +14425,7 @@ function populateCustomMonsterFromParser(p) {
 
   // Languages
   set('cmLangs', p.languages || '');
+  { const hz = document.getElementById('cmHazard'); if (hz && p.hazard) hz.checked = true; }   // an exported hazard (v1.147)
 
   // Skills — parse "Perception +2, Stealth +6" and set proficiency selects
   if (p.skills) {
@@ -14915,9 +14993,23 @@ function parseStatBlock(raw) {
   // Tetra-cube / markdown stat blocks: strip emphasis + reverse-indent so the
   // engine sees clean text (spell names inside _.._ / **..** are preserved).
   raw = raw.replace(/^>\s?/gm, '');
+  // v1.147: the full Homebrewery / Tetra-cube Markdown layout (and the tracker's
+  // own Markdown export): rules, headings and bullets go, the score table's
+  // alignment row goes, and its rows become plain "STR DEX …" / "15 (+2) …" lines.
+  raw = raw.replace(/^[ \t]*(?:_{3,}|-{3,}|\*{3,})[ \t]*$/gm, '')
+           .replace(/^[ \t]*#{1,6}[ \t]+/gm, '')
+           .replace(/^[ \t]*[-*][ \t]+(?=\S)/gm, '')
+           .replace(/^[ \t]*(?:\|[ \t]*)?:?-{3,}:?[ \t]*(?:\|[ \t]*:?-{3,}:?[ \t]*)+(?:\|[ \t]*)?$/gm, '')
+           .replace(/^[ \t]*\|(.+)\|[ \t]*$/gm, (m0, row) => row.split('|').map(c => c.trim()).join(' '));
   raw = raw.replace(/\*\*\*([^*]+)\*\*\*/g, '$1');   // ***bold+italic*** (e.g. some exports' section headers)
   raw = raw.replace(/\*\*([^*]+)\*\*/g, '$1');
+  raw = raw.replace(/(^|[^\w*])\*([^*\n]+)\*(?=$|[^\w*])/g, '$1$2');   // *italic* (v1.147)
   raw = raw.replace(/(^|[^\w])_([^_\n]+)_(?=$|[^\w])/g, '$1$2');
+  // v1.147: an exported stat block ends with its Source line, and marks a hazard
+  // on its type line; neither is part of the creature's text.
+  raw = raw.replace(/(?:^|\n)[ \t]*Source\s*:[^\n]*\s*$/i, '');
+  let _hazard = false;
+  raw = raw.replace(/ ?\(hazard\)(?=[ \t]*(?:\n|$))/i, () => { _hazard = true; return ''; });
 
   const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
 
@@ -14936,6 +15028,7 @@ function parseStatBlock(raw) {
     senses:null, languages:null, challenge_rating:null, xp:null,
     special_abilities:[], actions:[], reactions:[], legendary_actions:[], bonus_actions:[],
   };
+  if (_hazard) r.hazard = true;   // v1.147
 
   // Format detection
   if (/Initiative\s*[+\-]?\d|Creature Type|\bAC\s+\d|\bHP\s+\d.*\(\d*d\d/i.test(fullText)) r._format = '2024 Monster Manual';
@@ -15383,10 +15476,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.146] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.147] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.146)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.146] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.147)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.147] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -17779,11 +17872,19 @@ function hideSpellParsePanel() {
 }
 
 function parseSpellBlock(raw) {
+  // v1.147: read Markdown too (Homebrewery-style spells, and the tracker's own
+  // Markdown export), and keep trailing Classes / Source lines out of the text.
+  raw = String(raw || '').replace(/\r/g, '')
+    .replace(/^[ \t]*(?:>[ \t]?)+/gm, '').replace(/^#{1,6}[ \t]*/gm, '').replace(/^[ \t]*_{3,}[ \t]*$/gm, '')
+    .replace(/^[ \t]*[-*][ \t]+(?=\*{0,3}[A-Z])/gm, '').replace(/\*{1,3}([^*\n]+?)\*{1,3}/g, '$1');
+  let _classes = null;
+  raw = raw.replace(/(?:^|\n)[ \t]*(?:Classes|Spell Lists?)\s*:\s*([^\n·]+?)(?:\s*·\s*Source\s*:[^\n]*)?[ \t]*(?=\n|$)/i, (m0, c) => { _classes = c.trim(); return ''; })
+           .replace(/(?:^|\n)[ \t]*Source\s*:[^\n]*(?=\n|$)/i, '').trimEnd();
   const lines = raw.split(/\r?\n|\s*·\s*/).map(l => l.trim()).filter(Boolean);
   const full = lines.join(' | ');
   const r = { name:null, level:null, school:null, casting_time:null,
     range:null, components:null, material:null, duration:null,
-    concentration:false, ritual:false, desc:null, higher_level:null, dnd_class:null };
+    concentration:false, ritual:false, desc:null, higher_level:null, dnd_class:_classes };
 
   // Name — stop at level indicator or keyword
   let nameLine = lines[0];
@@ -17819,7 +17920,9 @@ function parseSpellBlock(raw) {
     if (matM) r.material = matM[1];
     r.components = comp.replace(/\s*\([^)]+\)/,'').trim();
   }
-  const durM = full.match(/Duration:\s*([^|]+?)(?:\s*\||\s*[A-Z][a-z][a-z]\s|$)/i);
+  // v1.147: the stop must be a new capitalised word after a space; case-blind,
+  // it cut "Instantaneous" to "Instantane" and "1 minute" to "1 min".
+  const durM = full.match(/[Dd][Uu][Rr][Aa][Tt][Ii][Oo][Nn]:\s*([^|]+?)(?:\s*\||\s+[A-Z][a-z]*\s|$)/);
   if (durM) r.duration = durM[1].trim();
   r.concentration = /^concentration,/i.test(r.duration||'') || /concentration/i.test(r.duration||'');
   r.ritual = /ritual/i.test(full.split('Casting Time')[0] || full.split('Range')[0] || '');
@@ -17828,7 +17931,7 @@ function parseSpellBlock(raw) {
   const descM = raw.match(/Duration:[^\n]+\n+([\s\S]+?)(?:At Higher Levels|$)/i);
   if (descM) r.desc = descM[1].trim().replace(/\n+/g, '\n');
 
-  const hlM = raw.match(/At Higher Levels[:\s]+([\s\S]+?)$/i);
+  const hlM = raw.match(/At Higher Levels[.:\s]+([\s\S]+?)$/i);   // v1.147: "At Higher Levels." as the SRD writes it
   if (hlM) r.higher_level = hlM[1].trim();
 
   const coreFields = ['name','level','school','casting_time','range','components','duration'];
@@ -17892,6 +17995,7 @@ function applySpellParse() {
   document.getElementById('sp_material').value     = r.material || '';
   document.getElementById('sp_desc').value         = r.desc || '';
   document.getElementById('sp_higher').value       = r.higher_level || '';
+  { const _c = document.getElementById('sp_dnd_class'); if (_c && r.dnd_class) _c.value = r.dnd_class; }   // v1.147
   if (r.components) {
     document.getElementById('sp_comp_v').checked = r.components.includes('V');
     document.getElementById('sp_comp_s').checked = r.components.includes('S');
@@ -17945,9 +18049,22 @@ function importCustomMonsters() {
         });
         saveCustomMonsters(existing);
         loadCustomMonstersIntoDB();
-        mtzAlert('Import Complete',
-          added + ' monster(s) imported.' +
-          (skipped ? ' ' + skipped + ' skipped (already exist).' : ''));
+        // v1.147: an exported stat block can carry its mini photo; only one of
+        // the tracker's own small pictures is kept, against a monster just added.
+        const addedSlugs = new Set(monsters.filter(m => m && m.slug && !existingSlugs.has(m.slug)).map(m => m.slug));
+        const photos = data && typeof data.photos === 'object' && data.photos ? data.photos : {};
+        (async () => {
+          let pics = 0;
+          for (const slug of Object.keys(photos)) {
+            if (!addedSlugs.has(slug) || !_okPic(photos[slug])) continue;
+            const r = await setMiniPhoto(slug, photos[slug]);
+            if (r && r.ok) pics++;
+          }
+          if (pics) { clearSBCache(); render(); }
+          mtzAlert('Import Complete',
+            added + ' monster(s) imported.' + (pics ? ' ' + pics + ' mini photo(s) added.' : '') +
+            (skipped ? ' ' + skipped + ' skipped (already exist).' : ''));
+        })();
       } catch(e) {
         mtzAlert('Invalid File', 'Could not read the file. Make sure it is a valid JSON export.');
       }
@@ -18019,6 +18136,385 @@ function importCustomSpells() {
 // importers use. Does NOT change how any individual export/import works.
 // Preferences (theme/font/ruleset) are intentionally NOT included — they are
 // few and quick to reset, and a data backup should stay device-agnostic.
+// ════════════════════════════════════════════════════════════════
+// STAT BLOCK AND SPELL EXPORT (v1.147)
+// Any monster or spell — from the database, custom or parsed — can be
+// exported as a printable page (Print, then Save as PDF), plain text,
+// Markdown or the tracker's own JSON. Text and Markdown read straight back
+// through Parse Block; JSON goes back in through Import, with the mini photo
+// if it was included. Nothing leaves the device.
+// ════════════════════════════════════════════════════════════════
+const _X_ABS = ['strength','dexterity','constitution','intelligence','wisdom','charisma'];
+const _xMod = v => { const n = Math.floor(((+v || 10) - 10) / 2); return (n >= 0 ? '+' : '') + n; };
+const _xCap = s => String(s || '').replace(/\b\w/g, c => c.toUpperCase());
+const _xStr = v => (v == null ? '' : String(v)).trim();
+
+// The stat block's lines in the order a printed stat block uses.
+function _sbExportFields(m) {
+  const sp = m.speed;
+  let speed = '';
+  if (sp && typeof sp === 'object') {
+    speed = Object.entries(sp).filter(([k, v]) => k !== 'hover' && v != null && v !== '' && v !== 0)
+      .map(([k, v]) => {
+        const val = /^\d+$/.test(String(v)) ? v + ' ft.' : String(v);
+        return (k === 'walk' ? '' : k + ' ') + val + (k === 'fly' && sp.hover ? ' (hover)' : '');
+      }).join(', ');
+  } else speed = _xStr(sp);
+  const saves = _X_ABS.filter(ab => monsterSave(m, ab) !== null)
+    .map(ab => _xCap(ab.slice(0, 3)) + ' ' + fmtSigned(monsterSave(m, ab))).join(', ');
+  const skills = m.skills && typeof m.skills === 'object'
+    ? Object.entries(m.skills).filter(([k, v]) => v != null && v !== '').map(([k, v]) => _xCap(k.replace(/_/g, ' ')) + ' ' + fmtSigned(v)).join(', ')
+    : _xStr(m.skills);
+  const cr = _xStr(m.challenge_rating);
+  const xp = getXP(cr);
+  const typeLine = [_xStr(m.size), _xStr(m.type)].filter(Boolean).join(' ') +
+    (m.subtype ? ' (' + _xStr(m.subtype) + ')' : '') + (m.alignment ? ', ' + _xStr(m.alignment) : '');
+  const list = a => (Array.isArray(a) ? a : []).filter(x => x && (x.name || x.desc))
+    .map(x => ({ name: _xStr(x.name), desc: _xStr(x.desc) }));
+  let legendary = list(m.legendary_actions), legendaryDesc = _xStr(m.legendary_desc);
+  if (legendary.length && !legendary[0].name && legendary[0].desc) {      // a preamble kept as the first entry
+    if (!legendaryDesc) legendaryDesc = legendary[0].desc;
+    legendary = legendary.slice(1);
+  }
+  return {
+    name: _xStr(m.name) || 'Unnamed creature', typeLine,
+    ac: _xStr(m.armor_class) + (m.armor_desc ? ' (' + _xStr(m.armor_desc) + ')' : ''),
+    hp: _xStr(m.hit_points) + (m.hit_dice ? ' (' + _xStr(m.hit_dice) + ')' : ''),
+    speed,
+    scores: _X_ABS.map(ab => ({ ab: ab.slice(0, 3).toUpperCase(), v: +m[ab] || 10, mod: _xMod(m[ab]) })),
+    props: [
+      ['Saving Throws', saves], ['Skills', skills],
+      ['Damage Vulnerabilities', _xStr(m.damage_vulnerabilities)], ['Damage Resistances', _xStr(m.damage_resistances)],
+      ['Damage Immunities', _xStr(m.damage_immunities)], ['Condition Immunities', _xStr(m.condition_immunities)],
+      ['Senses', _xStr(m.senses)], ['Languages', _xStr(m.languages) || '—'],
+      ['Challenge', cr ? cr + (xp && xp !== '—' ? ' (' + xp + ')' : '') : ''],
+    ].filter(p => p[1]),
+    traits: list(m.special_abilities), actions: list(m.actions), bonus: list(m.bonus_actions),
+    reactions: list(m.reactions), legendary, legendaryDesc,
+    source: _xStr(m.document__title), hazard: !!m.hazard,
+  };
+}
+
+function monsterToText(m) {
+  const f = _sbExportFields(m), L = [];
+  L.push(f.name, f.typeLine + (f.hazard ? ' (hazard)' : ''), '');
+  L.push('Armor Class ' + f.ac, 'Hit Points ' + f.hp);
+  if (f.speed) L.push('Speed ' + f.speed);
+  L.push('', f.scores.map(s => s.ab).join(' '), f.scores.map(s => s.v + ' (' + s.mod + ')').join(' '), '');
+  f.props.forEach(([k, v]) => L.push(k + ' ' + v));
+  const items = arr => arr.forEach(a => L.push('', (a.name ? a.name.replace(/\.$/, '') + '. ' : '') + a.desc));
+  if (f.traits.length) items(f.traits);
+  [['Actions', f.actions], ['Bonus Actions', f.bonus], ['Reactions', f.reactions]].forEach(([h, arr]) => {
+    if (arr.length) { L.push('', h); items(arr); }
+  });
+  if (f.legendary.length || f.legendaryDesc) {
+    L.push('', 'Legendary Actions');
+    if (f.legendaryDesc) L.push(f.legendaryDesc);
+    items(f.legendary);
+  }
+  if (f.source) L.push('', 'Source: ' + f.source);
+  return L.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}
+
+function monsterToMarkdown(m) {
+  const f = _sbExportFields(m), L = [];
+  const q = s => L.push(s === '' ? '>' : '> ' + s);
+  L.push('___');
+  q('## ' + f.name);
+  q('*' + f.typeLine + (f.hazard ? ' (hazard)' : '') + '*');
+  q('___');
+  q('- **Armor Class** ' + f.ac);
+  q('- **Hit Points** ' + f.hp);
+  if (f.speed) q('- **Speed** ' + f.speed);
+  q('___');
+  q('|' + f.scores.map(s => s.ab).join('|') + '|');
+  q('|' + f.scores.map(() => ':---:').join('|') + '|');
+  q('|' + f.scores.map(s => s.v + ' (' + s.mod + ')').join('|') + '|');
+  q('___');
+  f.props.forEach(([k, v]) => q('- **' + k + '** ' + v));
+  q('___');
+  const items = arr => arr.forEach(a => { q((a.name ? '***' + a.name.replace(/\.$/, '') + '.*** ' : '') + a.desc.replace(/\n+/g, ' ')); q(''); });
+  items(f.traits);
+  [['Actions', f.actions], ['Bonus Actions', f.bonus], ['Reactions', f.reactions]].forEach(([h, arr]) => {
+    if (arr.length) { q('### ' + h); items(arr); }
+  });
+  if (f.legendary.length || f.legendaryDesc) {
+    q('### Legendary Actions');
+    if (f.legendaryDesc) { q(f.legendaryDesc); q(''); }
+    items(f.legendary);
+  }
+  if (f.source) q('*Source: ' + f.source + '*');
+  while (L.length && L[L.length - 1] === '>') L.pop();
+  return L.join('\n') + '\n';
+}
+
+// A copy of the monster in the tracker's own format. A database monster gets a
+// custom slug, so importing it adds a copy rather than replacing the original.
+function _monsterExportCopy(m) {
+  const o = {};
+  Object.keys(m).forEach(k => { if (k[0] !== '_' && typeof m[k] !== 'function') o[k] = m[k]; });
+  if (!m._custom && !String(m.slug || '').startsWith('custom_')) o.slug = 'custom_' + String(m.slug || m.name || 'monster').toLowerCase().replace(/[^a-z0-9]+/g, '_');
+  o._custom = true; o.isCustom = true;
+  return JSON.parse(JSON.stringify(o));
+}
+function monsterToJSON(m, photo) {
+  const c = _monsterExportCopy(m);
+  const out = { type: 'mitznsimz-custom-monsters', version: 1, exported: new Date().toISOString(), monsters: [c] };
+  if (_okPic(photo)) out.photos = { [c.slug]: photo };
+  return JSON.stringify(out, null, 2) + '\n';
+}
+
+// ── Spells ──
+const _X_ORD = n => n + (n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'));
+function _spellExportFields(s) {
+  let lvl = s.level_int != null && s.level_int !== '' ? +s.level_int : null;
+  if (lvl == null || isNaN(lvl)) {
+    const t = String(s.level == null ? '' : s.level);
+    lvl = /cantrip/i.test(t) || t === '0' ? 0 : (parseInt(t.replace(/\D+/g, ''), 10) || 0);
+  }
+  const school = _xStr(s.school).toLowerCase();
+  const ritual = s.ritual === true || /^yes$/i.test(String(s.ritual || s.can_be_cast_as_ritual || ''));
+  const levelLine = (lvl === 0 ? _xCap(school || 'spell') + ' cantrip' : _X_ORD(lvl) + '-level ' + (school || 'spell')) + (ritual ? ' (ritual)' : '');
+  let comps = _xStr(s.components);
+  if (!comps) comps = [s.components_verbal && 'V', s.components_somatic && 'S', s.components_material && 'M'].filter(Boolean).join(', ');
+  const mat = _xStr(s.material);
+  if (mat && !/\(/.test(comps)) comps = comps.replace(/\bM\b/, 'M (' + mat + ')') || 'M (' + mat + ')';
+  return {
+    name: _xStr(s.name) || 'Unnamed spell', levelLine,
+    casting: _xStr(s.casting_time), range: _xStr(s.range), comps, duration: _xStr(s.duration),
+    desc: _xStr(s.desc), higher: _xStr(s.higher_level), classes: _xStr(s.dnd_class),
+    source: _xStr(s.document__title || s.document_title || s.document),
+  };
+}
+function spellToText(s) {
+  const f = _spellExportFields(s), L = [f.name, f.levelLine];
+  if (f.casting) L.push('Casting Time: ' + f.casting);
+  if (f.range) L.push('Range: ' + f.range);
+  if (f.comps) L.push('Components: ' + f.comps);
+  if (f.duration) L.push('Duration: ' + f.duration);
+  L.push('', f.desc);
+  if (f.higher) L.push('', 'At Higher Levels. ' + f.higher);
+  if (f.classes || f.source) L.push('');
+  if (f.classes) L.push('Classes: ' + f.classes);
+  if (f.source) L.push('Source: ' + f.source);
+  return L.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+}
+function spellToMarkdown(s) {
+  const f = _spellExportFields(s), L = ['#### ' + f.name, '*' + f.levelLine + '*', '___'];
+  if (f.casting) L.push('- **Casting Time:** ' + f.casting);
+  if (f.range) L.push('- **Range:** ' + f.range);
+  if (f.comps) L.push('- **Components:** ' + f.comps);
+  if (f.duration) L.push('- **Duration:** ' + f.duration);
+  L.push('', f.desc.replace(/\n+/g, '\n\n'));
+  if (f.higher) L.push('', '***At Higher Levels.*** ' + f.higher);
+  const tail = [f.classes && 'Classes: ' + f.classes, f.source && 'Source: ' + f.source].filter(Boolean);
+  if (tail.length) L.push('', '*' + tail.join(' · ') + '*');
+  return L.join('\n') + '\n';
+}
+function spellToJSON(s) {
+  const o = {};
+  Object.keys(s).forEach(k => { if (k[0] !== '_' && typeof s[k] !== 'function') o[k] = s[k]; });
+  if (!s._custom && !String(s.slug || '').startsWith('custom_')) o.slug = 'custom_' + String(s.name || 'spell').toLowerCase().replace(/[^a-z0-9]/g, '_');
+  o._custom = true;
+  return JSON.stringify({ type: 'mitznsimz-custom-spells', version: 1, exported: new Date().toISOString(), spells: [JSON.parse(JSON.stringify(o))] }, null, 2) + '\n';
+}
+
+// ── Printable pages ──
+const _xP = t => escText(t).replace(/\n/g, '<br>');
+function monsterPrintHTML(m, photo, count) {
+  const f = _sbExportFields(m);
+  const items = arr => arr.map(a => '<p class="ps-act">' + (a.name ? '<b><i>' + escapeHtml(a.name.replace(/\.$/, '')) + '.</i></b> ' : '') + _xP(a.desc) + '</p>').join('');
+  const sec = (h, arr, pre) => (arr.length || pre) ? '<h3 class="ps-hdr">' + h + '</h3>' + (pre ? '<p class="ps-act">' + _xP(pre) + '</p>' : '') + items(arr) : '';
+  const prop = (k, v) => '<div class="ps-prop"><b>' + k + '</b> ' + escText(v) + '</div>';
+  const textLen = JSON.stringify([f.traits, f.actions, f.bonus, f.reactions, f.legendary, f.legendaryDesc]).length;
+  // Past about a troll's length a block reads better in two columns across the page.
+  return '<article class="ps-sb' + (textLen > 950 ? ' two' : '') + '">' +
+    (_okPic(photo) ? '<img class="ps-photo" src="' + escapeHtml(photo) + '" alt="">' : '') +
+    '<h2 class="ps-name">' + escapeHtml(f.name) + (count > 1 ? ' <span class="ps-count">×' + (+count) + ' in this fight</span>' : '') + '</h2>' +
+    '<div class="ps-type">' + escText(f.typeLine) + (f.hazard ? ' · hazard' : '') + '</div>' +
+    '<div class="ps-rule"></div>' +
+    prop('Armor Class', f.ac) + prop('Hit Points', f.hp) + (f.speed ? prop('Speed', f.speed) : '') +
+    '<div class="ps-rule"></div>' +
+    '<div class="ps-scores">' + f.scores.map(s => '<div><b>' + s.ab + '</b><span>' + s.v + ' (' + s.mod + ')</span></div>').join('') + '</div>' +
+    '<div class="ps-rule"></div>' +
+    f.props.map(([k, v]) => prop(k, v)).join('') +
+    (f.traits.length ? '<div class="ps-rule"></div>' + items(f.traits) : '') +
+    sec('Actions', f.actions) + sec('Bonus Actions', f.bonus) + sec('Reactions', f.reactions) +
+    sec('Legendary Actions', f.legendary, f.legendaryDesc) +
+    (f.source ? '<div class="ps-src">Source: ' + escText(f.source) + '</div>' : '') +
+  '</article>';
+}
+function spellPrintHTML(s) {
+  const f = _spellExportFields(s);
+  const cell = (k, v) => '<div><b>' + k + '</b><span>' + escText(v || '—') + '</span></div>';
+  const tail = [f.classes && 'Classes: ' + f.classes, f.source && 'Source: ' + f.source].filter(Boolean);
+  return '<article class="ps-sp">' +
+    '<h2 class="ps-name">' + escapeHtml(f.name) + '</h2>' +
+    '<div class="ps-type">' + escText(f.levelLine) + '</div>' +
+    '<div class="ps-rule"></div>' +
+    '<div class="ps-spgrid">' + cell('Casting Time', f.casting) + cell('Range', f.range) + cell('Components', f.comps) + cell('Duration', f.duration) + '</div>' +
+    '<div class="ps-rule"></div>' +
+    f.desc.split(/\n+/).filter(Boolean).map(p => '<p class="ps-act">' + escText(p) + '</p>').join('') +
+    (f.higher ? '<p class="ps-act"><b><i>At Higher Levels.</i></b> ' + escText(f.higher) + '</p>' : '') +
+    (tail.length ? '<div class="ps-src">' + escText(tail.join(' · ')) + '</div>' : '') +
+  '</article>';
+}
+
+// The print sheet: shown on screen first; Print prints only the sheet.
+let _psState = null;
+async function openPrintSheet(state) {
+  _psState = state;
+  const sheet = document.getElementById('printSheet');
+  document.getElementById('psTitle').textContent = state.title;
+  const anyPhoto = (state.items || []).some(it => it.kind === 'monster' && hasMiniPhoto(it.m.slug));
+  const opt = document.getElementById('psPhotoOpt');
+  opt.hidden = !anyPhoto;
+  document.getElementById('psPhoto').checked = anyPhoto && state.photos !== false;
+  await _psRender();
+  sheet.classList.add('on');
+  document.body.classList.add('ps-printing');
+  const btn = sheet.querySelector('[data-action="psPrint"]'); if (btn) btn.focus();
+}
+async function _psRender() {
+  if (!_psState) return;
+  const withPhotos = document.getElementById('psPhoto').checked && !document.getElementById('psPhotoOpt').hidden;
+  const parts = [];
+  for (const it of _psState.items) {
+    if (it.kind === 'spell') parts.push(spellPrintHTML(it.s));
+    else parts.push(monsterPrintHTML(it.m, withPhotos ? await getMiniPhoto(it.m.slug) : null, it.count));
+  }
+  // Full-width (two-column) stat blocks first, then the rest in turn order, two
+  // to a row: it packs the page far better than leaving a hole beside a short one.
+  const wide = h => h.startsWith('<article class="ps-sb two"');
+  parts.sort((a, b) => wide(b) - wide(a));
+  const pages = document.getElementById('psPages');
+  pages.className = 'ps-pages' + (_psState.items.length === 1 ? ' single' : '');
+  pages.innerHTML = '<div class="ps-grid">' + parts.join('') + '</div>' +
+    '<div class="ps-foot">From the MitzNSimz Encounter Tracker</div>';
+}
+function psPrint() { try { window.print(); } catch (e) {} }
+function psClose() {
+  document.getElementById('printSheet').classList.remove('on');
+  document.body.classList.remove('ps-printing');
+  document.getElementById('psPages').innerHTML = '';
+  _psState = null;
+}
+
+// Every creature in the current encounter with a stat block, once each, in turn order.
+function openEncounterSheet() {
+  const seen = new Map();
+  cbs.forEach(c => {
+    if (!c.statSlug) return;
+    const m = findMonster(c.statSlug);
+    if (!m) return;
+    if (seen.has(c.statSlug)) seen.get(c.statSlug).count++;
+    else seen.set(c.statSlug, { kind: 'monster', m, count: 1 });
+  });
+  if (!seen.size) { mtzAlert('Nothing to Print', 'No one in this encounter has a stat block yet. Add monsters from the Monster DB, then try again.'); return; }
+  openPrintSheet({ title: 'Stat blocks for this encounter', items: [...seen.values()] });
+}
+
+// ── The Export dialog ──
+let _xState = null;
+const _X_FORMATS = {
+  print: { label: '🖨 Printable', hint: 'A proper stat block page. Choose Print, then Save as PDF to keep it.' },
+  text:  { label: '📄 Plain text', hint: 'Laid out like a printed stat block. Pastes straight back into Parse Block.' },
+  md:    { label: '✍ Markdown', hint: 'Homebrewery style, for Homebrewery, GM Binder, Obsidian, Notion or Discord. Parse Block reads it too.' },
+  json:  { label: '{ } JSON', hint: 'The tracker’s own format. Import it on another device to add it as a custom entry.' },
+};
+function openExport(kind, ref) {
+  let obj = null;
+  if (kind === 'monster') obj = typeof ref === 'string' ? findMonster(ref) : ref;
+  else obj = ref;
+  if (!obj) { mtzAlert('Nothing to Export', 'That stat block is not available right now.'); return; }
+  _xState = { kind, obj, fmt: (_xState && _xState.kind === kind && _xState.fmt) || 'print' };
+  document.getElementById('exportTitle').textContent = 'Export ' + (obj.name || (kind === 'spell' ? 'spell' : 'stat block'));
+  const hasPhoto = kind === 'monster' && hasMiniPhoto(obj.slug);
+  const po = document.getElementById('exportPhotoRow');
+  po.hidden = !hasPhoto;
+  document.getElementById('exportPhoto').checked = hasPhoto;
+  _xRefresh();
+  document.getElementById('exportModal').classList.add('on');
+  const cur = document.querySelector('#exportModal [data-fmt="' + _xState.fmt + '"]'); if (cur) cur.focus();
+}
+function closeExport() { document.getElementById('exportModal').classList.remove('on'); }
+function exportPickFormat(fmt) { if (_xState && _X_FORMATS[fmt]) { _xState.fmt = fmt; _xRefresh(); } }
+function _xOutput(photo) {
+  const { kind, obj, fmt } = _xState;
+  if (kind === 'spell') return fmt === 'md' ? spellToMarkdown(obj) : fmt === 'json' ? spellToJSON(obj) : spellToText(obj);
+  return fmt === 'md' ? monsterToMarkdown(obj) : fmt === 'json' ? monsterToJSON(obj, photo) : monsterToText(obj);
+}
+function _xPhotoWanted() {
+  return _xState && _xState.kind === 'monster' && !document.getElementById('exportPhotoRow').hidden &&
+    document.getElementById('exportPhoto').checked && (_xState.fmt === 'print' || _xState.fmt === 'json');
+}
+function _xRefresh() {
+  if (!_xState) return;
+  const fmt = _xState.fmt;
+  document.querySelectorAll('#exportModal [data-fmt]').forEach(b => b.setAttribute('aria-pressed', b.dataset.fmt === fmt ? 'true' : 'false'));
+  document.getElementById('exportHint').textContent = _X_FORMATS[fmt].hint;
+  const photoRow = document.getElementById('exportPhotoRow');
+  const photoOk = fmt === 'print' || fmt === 'json';
+  document.getElementById('exportPhoto').disabled = !photoOk;
+  document.getElementById('exportPhotoNote').textContent = photoOk ? '' : ' (printable and JSON only)';
+  photoRow.classList.toggle('dim', !photoOk);
+  const pre = document.getElementById('exportPreview');
+  if (fmt === 'print') { pre.hidden = true; pre.textContent = ''; }
+  else {
+    // The preview names the photo rather than showing pages of picture data.
+    let txt = _xOutput(_xPhotoWanted() ? 'data:image/webp;base64,AAAA' : null);
+    if (fmt === 'json') txt = txt.replace('"data:image/webp;base64,AAAA"', '"(the mini photo)"');
+    pre.hidden = false; pre.textContent = txt;
+  }
+  document.getElementById('exportCopyBtn').hidden = fmt === 'print';
+  document.getElementById('exportDownloadBtn').hidden = fmt === 'print';
+  document.getElementById('exportPrintBtn').hidden = fmt !== 'print';
+}
+async function _xFinal() {
+  const photo = _xPhotoWanted() ? await getMiniPhoto(_xState.obj.slug) : null;
+  return _xOutput(photo);
+}
+async function exportCopy() {
+  if (!_xState) return;
+  const txt = await _xFinal();
+  const done = () => mtzToast('Copied — paste it wherever you like');
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => _copyFallback(txt, done));
+  else _copyFallback(txt, done);
+}
+async function exportDownload() {
+  if (!_xState) return;
+  const txt = await _xFinal();
+  const ext = { text: 'txt', md: 'md', json: 'json' }[_xState.fmt];
+  const type = { text: 'text/plain', md: 'text/markdown', json: 'application/json' }[_xState.fmt];
+  const base = String(_xState.obj.name || 'export').replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'export';
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([txt], { type }));
+  a.download = base + (_xState.kind === 'spell' ? '_spell' : '') + '.' + ext;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+}
+function exportPrint() {
+  if (!_xState) return;
+  const { kind, obj } = _xState;
+  const photos = _xPhotoWanted();
+  closeExport();
+  openPrintSheet({ title: 'Printable ' + (kind === 'spell' ? 'spell' : 'stat block'), photos,
+    items: [kind === 'spell' ? { kind: 'spell', s: obj } : { kind: 'monster', m: obj, count: 1 }] });
+}
+const EXPORT_ACTIONS = {
+  closeExport:    () => closeExport(),
+  exportFormat:   (el) => exportPickFormat(el.dataset.fmt),
+  exportPhoto:    () => _xRefresh(),
+  exportCopy:     () => exportCopy(),
+  exportDownload: () => exportDownload(),
+  exportPrint:    () => exportPrint(),
+};
+const PRINT_ACTIONS = {
+  psPrint:  () => psPrint(),
+  psClose:  () => psClose(),
+  psPhotos: () => _psRender(),
+};
+
 async function exportFullBackup() {
   const parties   = getPartyConfigs();
   const encounters= getLibrary();
@@ -18680,6 +19176,44 @@ function closeGuidePanel() {
 <div class="td-pop td-only" id="tdPop" role="dialog" aria-label="Table display for this creature"></div>
 
 <!-- ── ROLL INITIATIVE DIALOG (v1.120) ─────────────────────────── -->
+<!-- Export a stat block or spell (v1.147) -->
+<div class="modal-bg" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+  <div class="modal export-modal">
+    <div class="modal-hdr">
+      <h2 id="exportTitle">Export</h2>
+      <button class="btn-ghost" data-action="closeExport" aria-label="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="export-fmts" role="group" aria-label="Format">
+        <button data-action="exportFormat" data-fmt="print" aria-pressed="true">🖨 Printable</button>
+        <button data-action="exportFormat" data-fmt="text" aria-pressed="false">📄 Plain text</button>
+        <button data-action="exportFormat" data-fmt="md" aria-pressed="false">✍ Markdown</button>
+        <button data-action="exportFormat" data-fmt="json" aria-pressed="false">{ } JSON</button>
+      </div>
+      <p class="export-hint" id="exportHint"></p>
+      <label class="export-photo" id="exportPhotoRow" hidden><input type="checkbox" id="exportPhoto" data-action="exportPhoto"> Include the mini photo<span id="exportPhotoNote"></span></label>
+      <pre class="export-preview" id="exportPreview" hidden></pre>
+      <div class="export-acts">
+        <button class="btn-ghost" id="exportCopyBtn" data-action="exportCopy">📋 Copy</button>
+        <button class="btn-primary" id="exportDownloadBtn" data-action="exportDownload">⬇ Download</button>
+        <button class="btn-primary" id="exportPrintBtn" data-action="exportPrint">🖨 Open printable page</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Printable sheet (v1.147): shown on screen, and the only thing printed while open -->
+<div id="printSheet" role="dialog" aria-modal="true" aria-labelledby="psTitle">
+  <div class="ps-bar">
+    <span class="ps-bar-title" id="psTitle">Printable stat block</span>
+    <label class="ps-photo-opt" id="psPhotoOpt" hidden><input type="checkbox" id="psPhoto" data-action="psPhotos"> Mini photos</label>
+    <button class="btn-primary" data-action="psPrint">🖨 Print / Save as PDF</button>
+    <button class="btn-ghost" data-action="psClose" aria-label="Close the printable page">✕</button>
+  </div>
+  <p class="ps-hint">In the print window, choose <b>Save as PDF</b> to keep a copy. On an iPad or iPhone, the print screen&rsquo;s share button saves it as a PDF.</p>
+  <div class="ps-pages" id="psPages"></div>
+</div>
+
 <div class="modal-bg" id="initModal" role="dialog" aria-modal="true" aria-labelledby="initModalTitle">
   <div class="modal init-modal">
     <div class="modal-hdr">
@@ -18732,7 +19266,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.146</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.147</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -19083,6 +19617,18 @@ function closeGuidePanel() {
     <p><b>⚗ Parse Spell:</b> Open Spell Library → ⚗ Parse Spell. Paste any spell stat block (2014 or 2024 format). All fields extracted automatically.</p>
     <p><b>Spell split view (v1.17):</b> Click any spell to open its full stat block on the right — level, school, casting time, range, duration, components, description, source, and At Higher Levels. <b>Source pills (v1.23):</b> when a spell exists in more than one ruleset, a pill appears per source (e.g. 2014 / 2024) — tap to switch between versions. Opened from a creature, the sheet defaults to the version matching that creature. Clone to Custom creates an editable copy.</p>
     <p><b>Spell filters (v1.36):</b> The Spell Library has its own <b>⚙ Filters</b> panel: filter by <b>Level</b> (Cantrip–9), <b>School</b> (the eight schools), <b>Class</b> (which class can cast it), and the <b>Concentration</b> and <b>Ritual</b> flags. Chips toggle on tap and all combine with each other and the search box. A few spells from the Adventurer's Guide list no class; where the same spell exists elsewhere with class data the library fills it in automatically and merges the duplicate, and a <b>(no class)</b> chip catches any that remain so nothing is ever hidden by the class filter.</p>
+    <h3>Export and Print Stat Blocks <span style="color:var(--gold)">(v1.147)</span></h3>
+    <p>Every monster and spell has <b>📤 Export</b>: in the Monster DB beside <b>Clone &amp; Edit</b>, as 📤 at the top of a combatant&rsquo;s stat block, as 📤 in the spell pop-up, and beside <b>Clone to Custom</b> in the Spell Library. It works for database, custom and parsed entries alike. Pick a format:</p>
+    <table>
+      <tr><th>Format</th><th>What it&rsquo;s for</th></tr>
+      <tr><td>🖨 Printable</td><td>A classic stat block on parchment with red rules, or a spell card. It opens on screen first: choose <b>Print / Save as PDF</b>, then <b>Save as PDF</b> in the print window to keep a copy. Long stat blocks spread across two columns.</td></tr>
+      <tr><td>📄 Plain text</td><td>Laid out like a printed stat block. <b>Copy</b> it or <b>Download</b> a <code>.txt</code>. Paste it into <b>⚗ Parse Block</b> (or <b>⚗ Parse Spell</b>) and it reads straight back in.</td></tr>
+      <tr><td>✍ Markdown</td><td>In the Homebrewery style, for Homebrewery, GM Binder, Obsidian, Notion or Discord. The parsers read it back too.</td></tr>
+      <tr><td>{ } JSON</td><td>The tracker&rsquo;s own format. On another device, bring it in with <b>⬆ Import</b> in <b>＋ Custom Monster</b> (or <b>⬆ Import Spells</b> in the Spell Library) to add it as a custom entry. A monster from the database comes in as a copy, so the original is never replaced.</td></tr>
+    </table>
+    <p><b>Mini photos:</b> if a monster has a mini photo, tick <b>Include the mini photo</b> to put it on the printable page, or to carry it inside the JSON file. Importing that file puts the photo back. Plain text and Markdown stay text only.</p>
+    <p><b>Print the whole fight:</b> <b>⋯ More ▸ 🖨 Print Stat Blocks</b> puts every stat block in the current encounter on one printable page. Each creature appears once, marked &ldquo;&times;3 in this fight&rdquo; where there are several.</p>
+    <p>Every export keeps the stat block&rsquo;s <b>Source</b> line; for SRD creatures, that&rsquo;s the credit their licence asks for. Exporting happens on your device; nothing is sent anywhere. While making this, the spell reader also learned to keep whole durations (it used to cut &ldquo;Instantaneous&rdquo; short) and to find <i>At Higher Levels.</i> written with a full stop.</p>
     <div class="tip">💡 The tracker supports official, third-party, and fully homebrewed content equally well.</div>
 
     <h2 id="g-encounter">Encounter Tools</h2>
@@ -19445,6 +19991,8 @@ function closeGuidePanel() {
     <h3>How do I back up my custom monsters and spells?</h3>
     <p>Custom Monsters: + Custom Monster → ⬇ Export. Custom Spells: ✦ Spell Library → ⬇ Export Spells. Re-import on any device with the matching Import buttons.</p>
 
+    <h3>Can I print a stat block or share one with a friend? <span style="color:var(--gold)">(v1.147)</span></h3>
+    <p>Yes. Use <b>📤 Export</b> on any stat block or spell: <b>Printable</b> for a page you can print or save as a PDF, <b>Plain text</b> or <b>Markdown</b> to paste anywhere, or <b>JSON</b> for someone else&rsquo;s tracker. To print every stat block in tonight&rsquo;s fight, use <b>⋯ More ▸ 🖨 Print Stat Blocks</b>.</p>
     <h3>Will my data sync between devices?</h3>
     <p>No — by design. Export on old device, transfer the JSON file, Import on new device.</p>
 

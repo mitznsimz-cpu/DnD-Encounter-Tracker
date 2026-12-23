@@ -531,6 +531,22 @@ t('Monster DB and Groups preview draw the shared stat block', (() => {
     !/prop\('Armour Class'|prop\('Damage Immunities'/.test(sb + gp) && /function _sbSlots\(html, m, opts\)/.test(html);
 })());
 t('guide: the same stat block everywhere', /<b>The same stat block everywhere <span style="color:var\(--gold\)">\(v1\.146\)<\/span>:<\/b>/.test(html));
+// ── v1.147: stat block and spell export
+t('export: every format has its writer', ['function monsterToText(', 'function monsterToMarkdown(', 'function monsterToJSON(', 'function monsterPrintHTML(',
+  'function spellToText(', 'function spellToMarkdown(', 'function spellToJSON(', 'function spellPrintHTML(', 'function openEncounterSheet('].every(f => html.includes(f)));
+t('export: Export buttons on the Monster DB, a card, the spell pop-up and the Spell Library', [/data-action="exportSB" data-slug="\$\{escapeHtml\(m\.slug\)\}"/,
+  /id="sbExportBtn"/, /data-action="exportSppop"/, /data-action="exportSpellSB"/, /data-action="mPrintEncounter"/].every(r => r.test(html)));
+t('export: the dialog and the sheet are wired', /wireDispatcher\(document\.getElementById\('exportModal'\), EXPORT_ACTIONS\)/.test(html) &&
+  /wireDispatcher\(document\.getElementById\('printSheet'\),  PRINT_ACTIONS\)/.test(html) && /exportSB: +\(el\) => openExport\('monster', el\.dataset\.slug\)/.test(html));
+t('export: printing shows only the sheet', /body\.ps-printing > \*:not\(#printSheet\)\{display:none!important\}/.test(html) && /<div id="printSheet" role="dialog"/.test(html));
+t('export: hidden parts of the dialog stay hidden', /#exportModal \[hidden\],#printSheet \[hidden\]\{display:none!important\}/.test(html));
+t('export: a photo is checked before it is printed, exported or imported', /\(_okPic\(photo\) \? '<img class="ps-photo"/.test(html) &&
+  /if \(_okPic\(photo\)\) out\.photos = \{ \[c\.slug\]: photo \}/.test(html) && /if \(!addedSlugs\.has\(slug\) \|\| !_okPic\(photos\[slug\]\)\) continue;/.test(html));
+t('export: a database monster exports under a custom slug', /o\.slug = 'custom_' \+ String\(m\.slug \|\| m\.name \|\| 'monster'\)/.test(html));
+t('parser reads Homebrewery Markdown and skips the Source line', /\^\[ \\t\]\*\\\|\(\.\+\)\\\|\[ \\t\]\*\$\/gm/.test(html) && /\(\?:\^\|\\n\)\[ \\t\]\*Source\\s\*:\[\^\\n\]\*\\s\*\$\/i/.test(html));
+t('spell reader: whole durations and "At Higher Levels."', /\\s\+\[A-Z\]\[a-z\]\*\\s\|\$\)\/\);/.test(html) && /At Higher Levels\[\.:\\s\]\+/.test(html));
+t('guide: export and print', /<h3>Export and Print Stat Blocks <span style="color:var\(--gold\)">\(v1\.147\)<\/span><\/h3>/.test(html) &&
+  /Can I print a stat block or share one with a friend\?/.test(html));
 
 // ── v1.117: concentration — one attack, one save; nothing lost
 t('concentration DC: min 10, capped at 30 only under 2024 rules',
