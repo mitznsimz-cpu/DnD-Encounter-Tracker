@@ -13,6 +13,8 @@ through once — each guard below is a scar with a lesson.
 
 **Live v1.148 (23 Dec 2026):** the dev line goes live again, bringing v1.147's export and print and v1.148's 5etools import and export, Obsidian export and the two editor and parser fixes; the Table Display stays hidden. The live build passes the full current suite as prod (322 invariants), and data saved by live v1.146 (an encounter mid-fight, the library, a 12-player party, a 12-goblin group, theme and font) opens in v1.148 and is saved back unchanged.
 
+**Live v1.151 (23 Dec 2026):** v1.149–v1.151 go live: stat block line breaks, the roomier Monster DB, clean D&D Beyond spellcaster pastes, +1 on the same initiative, the NEW pill and whole-row Monster DB results. The Table Display stays hidden there. The live build passes the full current suite as prod (336 invariants), and data saved by live v1.148 opens in v1.151 and is saved back unchanged.
+
 ## What's here
 
 | File | Needs | What it checks |

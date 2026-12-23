@@ -50,6 +50,7 @@ SECTIONS = [
         ('Concentration', 'Mark the caster; damage brings up the save with the right DC. Two parts of one hit = one save.'),
         ('Death saves', 'Automatic for players at 0 HP. A monster with death saves goes Down at 0 HP and falls on its third failed save; switch on DS for any other.'),
         ('Bosses', "The crown on a monster's card marks a boss. Legendary actions or death saves count until you unmark it."),
+        ('Reinforcements', '+1 on a card adds another on the same initiative, straight after it (a pudding that splits). Anyone added mid-fight shows NEW until its turn ends.'),
         ('Find anyone', 'Click the name in the banner for the active card; the list button beside Next Turn jumps to anyone.'),
         ('Tidy the list', 'Press H to hide defeated creatures. Press again to show them.'),
         ('Absent player', 'The person button on their card — skipped in turn order, still counts for XP.'),
