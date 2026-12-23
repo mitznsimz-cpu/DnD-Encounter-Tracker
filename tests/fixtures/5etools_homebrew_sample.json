@@ -1,0 +1,134 @@
+{
+	"_meta": {
+		"sources": [
+			{
+				"json": "MNSTestBrew",
+				"abbreviation": "MNST",
+				"full": "MitzNSimz Test Brew",
+				"version": "1.0.0",
+				"authors": ["MitzNSimz"]
+			}
+		],
+		"dateAdded": 1766448000,
+		"dateLastModified": 1766448000,
+		"edition": "classic"
+	},
+	"monster": [
+		{
+			"name": "Cinder Warden",
+			"source": "MNSTestBrew",
+			"size": ["L"],
+			"type": {"type": "elemental", "tags": ["fire"]},
+			"alignment": ["L", "N"],
+			"ac": [{"ac": 16, "from": ["{@item plate armor|phb}"]}],
+			"hp": {"average": 119, "formula": "14d10 + 42"},
+			"speed": {"walk": 30, "fly": {"number": 40, "condition": "(hover)"}, "canHover": true},
+			"str": 19, "dex": 12, "con": 16, "int": 10, "wis": 14, "cha": 11,
+			"save": {"con": "+7", "wis": "+5"},
+			"skill": {"perception": "+5", "sleight of hand": "+4"},
+			"resist": ["cold", {"resist": ["bludgeoning", "piercing", "slashing"], "note": "from nonmagical attacks", "cond": true}],
+			"immune": ["fire", "poison"],
+			"conditionImmune": ["exhaustion", "poisoned"],
+			"senses": ["darkvision 60 ft."],
+			"passive": 15,
+			"languages": ["Common", "Ignan"],
+			"cr": "7",
+			"trait": [
+				{"name": "Ember Aura", "entries": ["At the start of each of the warden's turns, each creature within 5 feet of it takes 5 ({@damage 1d10}) fire damage."]}
+			],
+			"spellcasting": [
+				{
+					"type": "spellcasting",
+					"name": "Spellcasting",
+					"headerEntries": ["The warden casts spells, using Wisdom as the spellcasting ability (spell save {@dc 13}):"],
+					"will": ["{@spell light}", "{@spell produce flame}"],
+					"daily": {"1e": ["{@spell burning hands}", "{@spell shield}"]},
+					"ability": "wis",
+					"displayAs": "action"
+				}
+			],
+			"action": [
+				{"name": "Multiattack", "entries": ["The warden makes two Brand attacks."]},
+				{"name": "Brand", "entries": ["{@atk mw} {@hit 7} to hit, reach 10 ft., one target. {@h}13 ({@damage 2d8 + 4}) slashing damage plus 4 ({@damage 1d8}) fire damage."]},
+				{"name": "Flare {@recharge 5}", "entries": ["Each creature in a 15-foot cone must make a {@dc 14} Dexterity saving throw, taking 27 ({@damage 6d8}) fire damage on a failed save, or half as much on a successful one."]}
+			],
+			"bonus": [
+				{"name": "Stoke", "entries": ["The warden regains 5 hit points."]}
+			],
+			"reaction": [
+				{"name": "Ash Veil", "entries": ["When hit by an attack, the warden adds 2 to its AC against that attack."]}
+			],
+			"legendary": [
+				{"name": "Step", "entries": ["The warden moves up to half its speed."]},
+				{"name": "Brand (Costs 2 Actions)", "entries": ["The warden makes one Brand attack."]}
+			],
+			"legendaryActions": 3
+		},
+		{
+			"name": "Mire Skitterlings",
+			"source": "MNSTestBrew",
+			"size": ["M"],
+			"type": {"type": "beast", "swarmSize": "T"},
+			"alignment": ["U"],
+			"ac": [12],
+			"hp": {"average": 22, "formula": "5d8"},
+			"speed": {"walk": 20, "swim": 30, "climb": true},
+			"str": 6, "dex": 14, "con": 10, "int": 1, "wis": 10, "cha": 3,
+			"resist": ["bludgeoning", "piercing", "slashing"],
+			"conditionImmune": ["charmed", "frightened", "grappled", "paralyzed", "petrified", "prone", "restrained", "stunned"],
+			"senses": ["blindsight 10 ft."],
+			"passive": 10,
+			"cr": "1/2",
+			"trait": [
+				{"name": "Swarm", "entries": ["The swarm can occupy another creature's space. It can't regain hit points or gain temporary hit points.", {"type": "list", "items": ["It moves through gaps an inch wide.", {"type": "item", "name": "Muddy", "entry": "It leaves a slick trail."}]}]}
+			],
+			"action": [
+				{"name": "Bites", "entries": ["{@atkr m} {@hit 4}, reach 5 ft. {@h}7 ({@damage 2d6}) piercing damage."]}
+			]
+		},
+		{
+			"name": "Ashen Warden Initiate",
+			"source": "MNSTestBrew",
+			"_copy": {"name": "Cinder Warden", "source": "MNSTestBrew"},
+			"hp": {"average": 60, "formula": "8d10 + 16"},
+			"cr": "4"
+		},
+		{
+			"name": "Borrowed Brute",
+			"source": "MNSTestBrew",
+			"_copy": {"name": "Some Book Creature", "source": "SomeOtherBook"}
+		}
+	],
+	"spell": [
+		{
+			"name": "Ember Lattice",
+			"source": "MNSTestBrew",
+			"level": 2,
+			"school": "V",
+			"time": [{"number": 1, "unit": "action"}],
+			"range": {"type": "point", "distance": {"type": "feet", "amount": 60}},
+			"components": {"v": true, "s": true, "m": "a pinch of soot"},
+			"duration": [{"type": "timed", "duration": {"type": "minute", "amount": 1}, "concentration": true}],
+			"entries": [
+				"A glowing lattice fills a 10-foot cube you can see. Each creature in it must make a {@dc 13} Dexterity saving throw, taking {@damage 3d6} fire damage on a failed save, or half as much on a success.",
+				"The lattice sheds dim light in a 10-foot radius."
+			],
+			"entriesHigherLevel": [
+				{"type": "entries", "name": "At Higher Levels", "entries": ["The damage increases by {@scaledamage 3d6|2-9|1d6} for each slot level above 2nd."]}
+			],
+			"classes": {"fromClassList": [{"name": "Sorcerer", "source": "PHB"}, {"name": "Wizard", "source": "PHB"}]}
+		},
+		{
+			"name": "Quiet Hearth",
+			"source": "MNSTestBrew",
+			"level": 0,
+			"school": "C",
+			"time": [{"number": 10, "unit": "minute"}],
+			"range": {"type": "radius", "distance": {"type": "feet", "amount": 15}},
+			"components": {"s": true, "m": {"text": "a warm stone worth 5 gp", "cost": 500}},
+			"duration": [{"type": "timed", "duration": {"type": "hour", "amount": 8}}],
+			"meta": {"ritual": true},
+			"entries": ["You and your companions rest unseen by passing travellers."]
+		}
+	]
+}

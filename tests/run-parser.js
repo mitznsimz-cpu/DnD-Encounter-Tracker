@@ -74,6 +74,8 @@ for (const [file, exp] of Object.entries(expectations)) {
     else if (key === 'bonus_actions_min') check(`bonus_actions >= ${want}`, (p.bonus_actions||[]).length >= want, (p.bonus_actions||[]).length);
     else if (key === 'reactions_min')     check(`reactions >= ${want}`, (p.reactions||[]).length >= want, (p.reactions||[]).length);
     else if (key === 'legendary_min')     check(`legendary >= ${want}`, (p.legendary_actions||[]).length >= want, (p.legendary_actions||[]).length);
+    else if (key === 'traits_exact')      check(`traits === ${want}`, (p.special_abilities||[]).length === want, (p.special_abilities||[]).length);   // v1.148
+    else if (key === 'trait_names')       check(`trait names "${want}"`, (p.special_abilities||[]).map(a => a.name).join('|') === want, (p.special_abilities||[]).map(a => a.name).join('|'));
     else if (key.endsWith('_not_contains')) {
       const field = key.slice(0, -'_not_contains'.length);
       check(`${field} NOT containing "${want}"`, !String(p[field]||'').includes(want), p[field]);

@@ -300,6 +300,23 @@ const target = process.argv[2] || 'tracker.html';
   t('one stat block: the card keeps its lair button; the Groups preview has neither extra', one.cardLair && !one.groupExtras && one.groupBar === 'Preview',
     JSON.stringify({ lair: one.cardLair, extras: one.groupExtras, bar: one.groupBar }));
 
+  // ── v1.148: the editor starts each monster with clear save and skill rows
+  const fresh = await ev(async (raw) => {
+    const w = ms => new Promise(r => setTimeout(r, ms));
+    const rows = () => ({ prof: [...document.querySelectorAll('#cmSavesBody .cm-prof-sel, #cmSkillsBody .cm-prof-sel')].filter(s => s.value !== 'none').length,
+      ov: [...document.querySelectorAll('#cmSavesBody .cm-override, #cmSkillsBody .cm-override')].filter(i => i.value !== '').length });
+    openCustomMonster(); await w(80);
+    populateCustomMonsterFromParser(parseStatBlock(raw)); await w(200);
+    const before = rows();
+    document.getElementById('cmModal').classList.remove('on');
+    openCustomMonster(); await w(120);
+    const blank = rows(); document.getElementById('cmName').value = 'Blank Test'; const m = buildCustomMonsterObj() || {};
+    document.getElementById('cmModal').classList.remove('on');
+    return { before, blank, saves: Object.keys(m).filter(k => /_save$/.test(k) && m[k] != null), skills: Object.keys(m.skills || {}) };
+  }, fs.readFileSync(path.join(__dirname, 'fixtures', 'archmage.txt'), 'utf8'));
+  t('editor: a new monster after another starts with no saves or skills of the last one', fresh.before.prof > 0 && fresh.blank.prof === 0 && fresh.blank.ov === 0 &&
+    fresh.saves.length === 0 && fresh.skills.length === 0, JSON.stringify(fresh));
+
   let pass = 0, fail = 0;
   res.forEach(([name, ok, extra]) => { if (ok) pass++; else { fail++; console.log('  ✗', name, extra); } });
   if (errs.length) { fail++; console.log('  ✗ page errors:', errs.slice(0, 2).join(' | ')); } else pass++;

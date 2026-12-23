@@ -300,6 +300,175 @@ const BAD = `x" data-xss="1" onerror="window.__xss=1" y="`;
   t('hostile values stay text in the Export dialog', hx.inDialog === 0 && hx.title, JSON.stringify(hx));
   t('Escape closes the dialog and the printable page', hx.escClosed && hx.escSheet, JSON.stringify(hx));
 
+
+  // ── 7. 5etools in and out, and Obsidian (v1.148) ──
+  const brew = path.resolve(__dirname, 'fixtures', '5etools_homebrew_sample.json');
+  const [ch5] = await Promise.all([p.waitForEvent('filechooser'), ev(() => importCustomMonsters())]);
+  await ch5.setFiles(brew); await p.waitForTimeout(400);
+  const fe = await ev(() => {
+    const msg = document.getElementById('mtzModalBg').classList.contains('on') ? document.getElementById('mtzModalBg').innerText : '';
+    const c = getCustomMonsters(), by = n => c.find(m => m.name === n), w = by('Cinder Warden'), sw = by('Mire Skitterlings'), cp = by('Ashen Warden Initiate');
+    const sps = getCustomSpells(), lat = sps.find(x => x.name === 'Ember Lattice'), qh = sps.find(x => x.name === 'Quiet Hearth');
+    const txt = a => (a || []).map(x => x.name + '. ' + x.desc).join('\n');
+    return { msg, n: c.filter(m => /mnstestbrew/.test(m.slug)).length, borrowed: !!by('Borrowed Brute'),
+      w: w && { slug: w.slug, inDB: !!findMonster(w.slug), size: w.size, type: w.type, sub: w.subtype, al: w.alignment, ac: w.armor_class, acd: w.armor_desc,
+        hp: w.hit_points, hd: w.hit_dice, speed: w.speed, con: w.constitution_save, wis: w.wisdom_save, skills: w.skills, res: w.damage_resistances,
+        imm: w.damage_immunities, ci: w.condition_immunities, senses: w.senses, langs: w.languages, cr: w.challenge_rating, src: w.document__title,
+        traits: txt(w.special_abilities), actions: txt(w.actions), bonus: txt(w.bonus_actions), reactions: txt(w.reactions), legendary: w.legendary_actions.map(x => x.name) },
+      sw: sw && { type: sw.type, speed: sw.speed, trait: txt(sw.special_abilities), act: txt(sw.actions) },
+      cp: cp && { hp: cp.hit_points, hd: cp.hit_dice, cr: cp.challenge_rating, actions: cp.actions.length, ac: cp.armor_class },
+      lat: lat && { level: lat.level, school: lat.school, ct: lat.casting_time, range: lat.range, comps: lat.components, dur: lat.duration, conc: lat.requires_concentration,
+        cls: lat.dnd_class, desc: lat.desc, hl: lat.higher_level, slug: lat.slug, inDB: !!spellDB['ember lattice'] },
+      qh: qh && { level: qh.level, school: qh.school, ct: qh.casting_time, range: qh.range, comps: qh.components, dur: qh.duration, ritual: qh.ritual } };
+  });
+  await ev(() => mtzModalClose(true));
+  t('5etools file: Import brings in its creatures and spells, and says what it skipped',
+    fe.n === 3 && !fe.borrowed && /3 monster\(s\) and 2 spell\(s\) imported from 5etools/.test(fe.msg) && /1 skipped: they build on a creature from a book that isn’t in this file/.test(fe.msg), fe.msg);
+  t('5etools creature: size, type and tags, alignment, AC with its armour, HP and dice', fe.w && fe.w.inDB && fe.w.size === 'Large' && fe.w.type === 'elemental' && fe.w.sub === 'fire' &&
+    fe.w.al === 'lawful neutral' && fe.w.ac === 16 && fe.w.acd === 'plate armor' && fe.w.hp === 119 && fe.w.hd === '14d10 + 42' && fe.w.slug === 'custom_cinder_warden_mnstestbrew', JSON.stringify(fe.w).slice(0, 300));
+  t('5etools creature: speeds (numbers only, as the tracker keeps them), saves, skills, defences with notes, senses and passive, CR, source',
+    JSON.stringify(fe.w.speed) === '{"walk":30,"fly":40}' && fe.w.con === 7 && fe.w.wis === 5 && JSON.stringify(fe.w.skills) === '{"perception":5,"sleight_of_hand":4}' &&
+    fe.w.res === 'cold; bludgeoning, piercing, slashing from nonmagical attacks' && fe.w.imm === 'fire, poison' && fe.w.ci === 'exhaustion, poisoned' &&
+    fe.w.senses === 'darkvision 60 ft., passive Perception 15' && fe.w.langs === 'Common, Ignan' && fe.w.cr === '7' && fe.w.src === 'MitzNSimz Test Brew', JSON.stringify(fe.w).slice(0, 500));
+  t('5etools tags become plain words: attacks, hits, damage, DCs, recharge',
+    /Brand\. Melee Weapon Attack: \+7 to hit, reach 10 ft\., one target\. Hit: 13 \(2d8 \+ 4\) slashing damage plus 4 \(1d8\) fire damage\./.test(fe.w.actions) &&
+    /Flare \(Recharge 5–6\)\. Each creature in a 15-foot cone must make a DC 14 Dexterity saving throw/.test(fe.w.actions) && !/\{@/.test(JSON.stringify(fe.w)), fe.w.actions);
+  t('5etools spellcasting lands where the file says (here, the actions), with its spells by frequency',
+    /Spellcasting\. The warden casts spells, using Wisdom as the spellcasting ability \(spell save DC 13\):\nAt will: light, produce flame\n1\/day each: burning hands, shield/.test(fe.w.actions) &&
+    !/Spellcasting/.test(fe.w.traits), fe.w.actions);
+  t('5etools: bonus actions, reactions and legendary actions come through',
+    /^Stoke\. /.test(fe.w.bonus) && /^Ash Veil\. /.test(fe.w.reactions) && JSON.stringify(fe.w.legendary) === '["Step","Brand (Costs 2 Actions)"]', JSON.stringify([fe.w.bonus, fe.w.reactions, fe.w.legendary]));
+  t('5etools swarm, "climb equal to walking", lists and newer attack rolls', fe.sw && fe.sw.type === 'swarm of Tiny beasts' && fe.sw.speed.climb === 20 && fe.sw.speed.swim === 30 &&
+    /\n• It moves through gaps an inch wide\.\n• Muddy\. It leaves a slick trail\./.test(fe.sw.trait) && /Bites\. Melee Attack Roll: \+4, reach 5 ft\. Hit: 7 \(2d6\) piercing damage\./.test(fe.sw.act), JSON.stringify(fe.sw));
+  t('5etools: a creature built on another in the same file comes in complete', fe.cp && fe.cp.hp === 60 && fe.cp.hd === '8d10 + 16' && fe.cp.cr === '4' && fe.cp.actions === 4 && fe.cp.ac === 16, JSON.stringify(fe.cp));
+  t('5etools spell: level, school, time, range, components, concentration, classes, higher levels', fe.lat && fe.lat.inDB && fe.lat.level === '2nd-level' && fe.lat.school === 'Evocation' &&
+    fe.lat.ct === '1 action' && fe.lat.range === '60 feet' && fe.lat.comps === 'V, S, M (a pinch of soot)' && fe.lat.dur === 'Concentration, up to 1 minute' && fe.lat.conc === true &&
+    fe.lat.cls === 'Sorcerer, Wizard' && /taking 3d6 fire damage/.test(fe.lat.desc) && fe.lat.hl === 'The damage increases by 1d6 for each slot level above 2nd.' && fe.lat.slug === 'custom_ember_lattice', JSON.stringify(fe.lat));
+  t('5etools cantrip ritual with an area range and a costed material', fe.qh && fe.qh.level === 'Cantrip' && fe.qh.school === 'Conjuration' && fe.qh.ct === '10 minutes' &&
+    fe.qh.range === 'Self (15-foot radius)' && fe.qh.comps === 'S, M (a warm stone worth 5 gp)' && fe.qh.dur === '8 hours' && fe.qh.ritual === true, JSON.stringify(fe.qh));
+  const [ch6] = await Promise.all([p.waitForEvent('filechooser'), ev(() => importCustomSpells())]);
+  await ch6.setFiles(brew); await p.waitForTimeout(400);
+  const fe2 = await ev(() => ({ msg: document.getElementById('mtzModalBg').innerText, n: getCustomMonsters().filter(m => /mnstestbrew/.test(m.slug)).length }));
+  await ev(() => mtzModalClose(true));
+  t('the same file through Import Spells adds nothing new, and says so', fe2.n === 3 && /0 monster\(s\) and 0 spell\(s\) imported/.test(fe2.msg) && /5 skipped \(already here\)/.test(fe2.msg), fe2.msg);
+
+  // Pasted into the readers
+  const pasted = await ev(raw => {
+    const fx = JSON.parse(raw);
+    document.getElementById('parserInput').value = JSON.stringify(fx.monster[0]); runParser();
+    const r = window._parsedBlock;
+    showSpellParsePanel(); document.getElementById('spParseInput').value = JSON.stringify(fx.spell[1]); runSpellParse();
+    const s = _parsedSpell; hideSpellParsePanel();
+    return { fmt: r._format, name: r.name, ac: r.armor_class, hp: r.hit_points, cr: r.challenge_rating, acts: (r.actions || []).length, badge: /5etools JSON/.test(document.getElementById('parserResult').innerText),
+      spName: s.name, spRange: s.range, spRitual: !!s.ritual, spDur: s.duration };
+  }, fs.readFileSync(brew, 'utf8'));
+  t('Parse Block reads a pasted 5etools creature, and names the format', pasted.fmt === '5etools JSON' && pasted.badge && pasted.name === 'Cinder Warden' && pasted.ac === 16 &&
+    pasted.hp === 119 && pasted.cr === '7' && pasted.acts === 4, JSON.stringify(pasted));
+  t('Parse Spell reads a pasted 5etools spell', pasted.spName === 'Quiet Hearth' && pasted.spRange === 'Self (15-foot radius)' && pasted.spRitual && pasted.spDur === '8 hours', JSON.stringify(pasted));
+
+  // Out to 5etools and Obsidian
+  const fo = await ev(() => {
+    const strip = t => t.split('\n').filter(l => !/^Source:/.test(l)).join('\n').trimEnd();   // a spell with no source gets the tracker's name
+    const back = (m) => fromFiveEtoolsFile(JSON.parse(monsterTo5etools(m))).monsters[0];
+    const spBack = (s) => fromFiveEtoolsFile(JSON.parse(spellTo5etools(s))).spells[0];
+    const out = { rt: {}, srt: {} };
+    for (const k of ['dragon', 'goblin', 'stampede']) out.rt[k] = monsterToText(back(__X[k])) === monsterToText(__X[k]).replace(' (hazard)', '');
+    for (const k of ['fireball', 'thoughts', 'bolt']) out.srt[k] = strip(spellToText(spBack(__X[k]))) === strip(spellToText(__X[k]));
+    const f = JSON.parse(monsterTo5etools(__X.dragon)), d = f.monster[0], sp = JSON.parse(spellTo5etools(__X.fireball)).spell[0];
+    out.meta = f._meta; out.d = d; out.sp = sp;
+    out.ownNot5e = !looksLike5etools(JSON.parse(monsterToJSON(__X.goblin))) && !looksLike5etools(JSON.parse(spellToJSON(__X.fireball))) && !looksLike5etools([__X.goblin]);
+    out.obs = monsterToObsidian(__X.dragon);
+    openExport('monster', 'x-goblin');
+    out.btns = [...document.querySelectorAll('#exportModal [data-fmt]')].filter(b => !b.hidden).map(b => b.dataset.fmt);
+    exportPickFormat('fivee'); out.fiveePrev = document.getElementById('exportPreview').textContent; out.fiveeHint = document.getElementById('exportHint').textContent;
+    out.fiveePhoto = document.getElementById('exportPhoto').disabled;
+    exportPickFormat('obsidian'); out.obsPrev = document.getElementById('exportPreview').textContent;
+    closeExport();
+    openExport('spell', __X.fireball);
+    out.spBtns = [...document.querySelectorAll('#exportModal [data-fmt]')].filter(b => !b.hidden).map(b => b.dataset.fmt);
+    exportPickFormat('obsidian'); out.spFmt = _xState.fmt;
+    closeExport();
+    return out;
+  });
+  t('5etools export reads back to the same stat block (the hazard tick is the tracker’s own)', Object.values(fo.rt).every(Boolean), JSON.stringify(fo.rt));
+  t('5etools spell export reads back to the same spell', Object.values(fo.srt).every(Boolean), JSON.stringify(fo.srt));
+  t('5etools file: its _meta names the source, with dates and the edition', fo.meta.sources.length === 1 && fo.meta.sources[0].json === 'MitzNSimzExport' &&
+    fo.meta.sources[0].full === 'Systems Reference Document 5.1' && fo.meta.sources[0].version === '1.0.0' && Number.isInteger(fo.meta.dateAdded) && fo.meta.edition === 'classic' && fo.d.source === 'MitzNSimzExport', JSON.stringify(fo.meta));
+  t('5etools file: codes and shapes the format asks for', JSON.stringify(fo.d.size) === '["L"]' && JSON.stringify(fo.d.type) === '{"type":"dragon","tags":["chromatic"]}' &&
+    JSON.stringify(fo.d.alignment) === '["L","E"]' && JSON.stringify(fo.d.ac) === '[{"ac":18,"from":["natural armor"]}]' && JSON.stringify(fo.d.hp) === '{"average":178,"formula":"17d10+85"}' &&
+    JSON.stringify(fo.d.save) === '{"dex":"+4","con":"+9"}' && JSON.stringify(fo.d.immune) === '["fire"]' && fo.d.passive === 20 && fo.d.cr === '10' && fo.d.legendaryActions === 3 &&
+    fo.sp.level === 3 && fo.sp.school === 'V' && JSON.stringify(fo.sp.range) === '{"type":"point","distance":{"type":"feet","amount":150}}' && JSON.stringify(fo.sp.duration) === '[{"type":"instant"}]',
+    JSON.stringify([fo.d.size, fo.d.type, fo.d.alignment, fo.d.ac, fo.d.hp, fo.d.save, fo.d.immune, fo.d.passive, fo.sp.range]));
+  t('the tracker’s own JSON is never mistaken for a 5etools file', fo.ownNot5e);
+  t('Export offers 5etools and Obsidian for a monster; Obsidian is off for a spell', JSON.stringify(fo.btns) === '["print","text","md","json","fivee","obsidian"]' &&
+    JSON.stringify(fo.spBtns) === '["print","text","md","json","fivee"]' && fo.spFmt !== 'obsidian', JSON.stringify([fo.btns, fo.spBtns, fo.spFmt]));
+  t('the 5etools preview is the homebrew file; photos stay out of it', /^\{\n  "_meta": \{/.test(fo.fiveePrev) && /"name": "Goblin"/.test(fo.fiveePrev) && fo.fiveePhoto && /Manage Homebrew/.test(fo.fiveeHint), fo.fiveePrev.slice(0, 80));
+  {
+    let y = null; try { y = require('js-yaml').load(fo.obs.replace(/^```statblock\n/, '').replace(/\n```\n?$/, '')); } catch (e) { y = { err: e.message }; }
+    t('Obsidian: a Fantasy Statblocks block that reads as YAML, with the plugin\'s field names', /^```statblock\nlayout: Basic 5e Layout\nname: "Lib Dragon"\n/.test(fo.obs) && /\n```\n$/.test(fo.obs) &&
+      y && y.name === 'Lib Dragon' && y.ac === 18 && y.ac_class === 'natural armor' && y.hp === 178 && y.cr === '10' && JSON.stringify(y.stats) === '[23,10,21,14,11,19]' &&
+      JSON.stringify(y.saves) === '[{"dexterity":4},{"constitution":9}]' && JSON.stringify(y.skillsaves) === '[{"perception":10},{"stealth":4}]' &&
+      y.legendary_description === 'The dragon can take 3 legendary actions, choosing from the options below.' && y.legendary_actions.length === 2 && y.bonus_actions.length === 1, JSON.stringify(y).slice(0, 300));
+    t('Obsidian preview in the dialog', /^```statblock\n/.test(fo.obsPrev) && /name: "Goblin"/.test(fo.obsPrev), fo.obsPrev.slice(0, 60));
+  }
+  await ev(() => { openExport('monster', 'x-goblin'); exportPickFormat('fivee'); });
+  const [dl5] = await Promise.all([p.waitForEvent('download'), p.click('#exportDownloadBtn')]);
+  const dl5j = JSON.parse(fs.readFileSync(await dl5.path(), 'utf8'));
+  await ev(() => exportPickFormat('obsidian'));
+  const [dlo] = await Promise.all([p.waitForEvent('download'), p.click('#exportDownloadBtn')]);
+  const dloT = fs.readFileSync(await dlo.path(), 'utf8');
+  await ev(() => closeExport());
+  t('Download names the 5etools file and the Obsidian note', dl5.suggestedFilename() === 'Goblin_5etools.json' && dl5j.monster[0].name === 'Goblin' &&
+    dlo.suggestedFilename() === 'Goblin_statblock.md' && /^```statblock\n/.test(dloT), dl5.suggestedFilename() + ' ' + dlo.suggestedFilename());
+
+  // Hostile 5etools files, and hostile text in the Obsidian block
+  const hb = await ev(async (bad) => {
+    const w = ms => new Promise(r => setTimeout(r, ms));
+    let deep = 'x'; for (let i = 0; i < 3000; i++) deep = [deep];
+    const evil = { _meta: { sources: [{ json: 'Evil', full: '<img src=x onerror="window.__xss=1">', abbreviation: 'E', version: '1' }] },
+      monster: [
+        { name: '<img src=x onerror="window.__xss=1">' + bad, source: 'Evil', size: ['constructor', '__proto__', 'M'], type: { type: { choose: ['<b>x</b>'] }, tags: [{ tag: bad }] },
+          alignment: ['toString', { special: bad }], ac: [{ special: bad }], hp: { special: '<i>9</i>' }, speed: { walk: '<b>', fly: { number: 1e9 } },
+          str: 'NaN', dex: Infinity, con: -50, save: JSON.parse('{"__proto__": {"polluted": 1}, "constructor": "+3", "dex": "+2"}'),
+          skill: JSON.parse('{"__proto__": "+1", "constructor": "+2", "stealth": "+5"}'), senses: [bad], passive: bad, languages: [bad], cr: { cr: bad },
+          trait: [{ name: '{@spell x|y|<img src=x onerror="window.__xss=1">}', entries: [deep, '{@atk mw', '{@{@{@', { type: 'table', colLabels: [bad], rows: [[bad, { roll: { min: 1, max: 2 } }]] }] }],
+          action: [{ name: bad, entries: [{ type: 'list', items: [bad, { type: 'item', name: bad, entry: bad }] }] }],
+          spellcasting: [{ name: bad, headerEntries: [bad], will: [bad], daily: { '1e': [bad], '__proto__': [bad] }, spells: { '1': { slots: 2, spells: [bad] }, 'x': null } }] },
+        { name: 'Copy', source: 'Evil', _copy: JSON.parse('{"name": "<img src=x onerror=\\"window.__xss=1\\">' + bad.replace(/"/g, '\\"') + '", "source": "Evil"}'), __proto__: null },
+        null, 7, 'string', { name: 42 },
+      ],
+      spell: [{ name: bad, source: 'Evil', level: 99, school: '__proto__', time: [{ number: -1, unit: bad }], range: { type: bad, distance: { type: bad, amount: 'x' } },
+        components: { m: { text: bad } }, duration: [{ type: 'timed', duration: { type: bad, amount: 1e9 }, concentration: true }], entries: [bad], classes: { fromClassList: [{ name: bad }] } }] };
+    let err = null, got = null;
+    try { got = fromFiveEtoolsFile(evil); } catch (e) { err = e.message; }
+    let r = null; try { r = _import5etools(evil); } catch (e) { err = err || e.message; }
+    try { mtzModalClose(true); } catch (e) {}
+    const m = got && got.monsters[0];
+    if (m) { m.slug = 'custom_x_hostile5e'; monsterDB.push(m); }
+    try { openSBPanel && openSBPanel(); } catch (e) {}
+    try { renderCbSBPanel; } catch (e) {}
+    document.body.insertAdjacentHTML('beforeend', '<div id="__hx">' + buildInlineSB(m, { lair: false }) + '</div>');
+    await w(50);
+    const inBlock = document.querySelectorAll('#__hx img, #__hx [data-xss], #__hx b, #__hx i').length;
+    document.getElementById('__hx').remove();
+    const y = monsterToObsidian({ name: 'a"b\\c\nd: #e\u2028f```g\u0007h', type: '- x', alignment: '{x}', armor_class: '15 (natural)', hit_points: 'abc', actions: [{ name: '"', desc: '\\"\n\tx' }] });
+    const yLines = y.split('\n').slice(1, -2).every(l => !/^```/.test(l));
+    const out = { err, n: got ? got.monsters.length : -1, spells: got ? got.spells.length : -1, skipped: got ? got.skipped : -1, polluted: ({}).polluted, ran: !!window.__xss, inBlock,
+      size: m && m.size, scores: m && [m.strength, m.dexterity, m.constitution], fly: m && m.speed.fly, save: m && Object.keys(m).filter(k => /_save$/.test(k)),
+      skills: m && JSON.stringify(m.skills), spellLevel: got && got.spells[0] && got.spells[0].level, y, yLines, r: r && r.addM };
+    monsterDB.splice(monsterDB.indexOf(m), 1);
+    return out;
+  }, BAD);
+  t('a hostile 5etools file imports without errors, as text, and pollutes nothing', !hb.err && hb.n === 2 && hb.spells === 1 && hb.polluted === undefined && !hb.ran && hb.inBlock === 0, JSON.stringify(hb).slice(0, 400));
+  t('hostile 5etools values are cut down to sense: sizes, scores, speeds, saves, skills, spell level',
+    hb.size === 'Medium' && JSON.stringify(hb.scores) === '[10,10,0]' && hb.fly === 999 && JSON.stringify(hb.save) === '["dexterity_save"]' && hb.skills === '{"stealth":5}' && hb.spellLevel === '9th-level',
+    JSON.stringify([hb.size, hb.scores, hb.fly, hb.save, hb.skills, hb.spellLevel]));
+  {
+    let y = null; try { y = require('js-yaml').load(hb.y.replace(/^```statblock\n/, '').replace(/\n```\n?$/, '')); } catch (e) { y = { err: e.message }; }
+    t('Obsidian: quotes, backslashes, line breaks and fences in a value stay inside the value', hb.yLines && y && y.name === 'a"b\\c\nd: #e\nf```gh' && y.type === '- x' &&
+      y.ac === '15 (natural)' && !('hp' in y) && y.actions[0].name === '"' && y.actions[0].desc === '\\"\n\tx', JSON.stringify(y).slice(0, 300));
+  }
+
   t('no page errors', errs.length === 0, errs.join(' | '));
 
   let pass = 0, fail = 0;

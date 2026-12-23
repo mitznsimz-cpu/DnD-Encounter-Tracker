@@ -548,6 +548,29 @@ t('spell reader: whole durations and "At Higher Levels."', /\\s\+\[A-Z\]\[a-z\]\
 t('guide: export and print', /<h3>Export and Print Stat Blocks <span style="color:var\(--gold\)">\(v1\.147\)<\/span><\/h3>/.test(html) &&
   /Can I print a stat block or share one with a friend\?/.test(html));
 
+// ── v1.148: 5etools import and export, Obsidian export
+t('5etools and Obsidian: every reader and writer is there', ['function fromFiveEtoolsFile(', 'function fromFiveEtoolsMonster(', 'function fromFiveEtoolsSpell(',
+  'function toFiveEtoolsMonster(', 'function toFiveEtoolsSpell(', 'function monsterTo5etools(', 'function spellTo5etools(', 'function monsterToObsidian(',
+  'function _import5etools(', 'function looksLike5etools('].every(f => html.includes(f)));
+t('5etools: both Import buttons take a 5etools file', (html.match(/if \(looksLike5etools\(data\)\) \{ _import5etools\(data\); return; \}/g) || []).length === 2);
+t('5etools: Parse Block and Parse Spell read pasted 5etools JSON through the text readers',
+  /else if \(looksLike5etools\(obj\)\) \{[\s\S]{0,200}result = parseStatBlock\(monsterToText\(got\.monsters\[0\]\)\); result\._format = '5etools JSON';/.test(html) &&
+  /if \(looksLike5etools\(o\)\) \{ const got = fromFiveEtoolsFile\(o\); if \(got\.spells\.length\) raw = spellToText\(got\.spells\[0\]\)\.slice\(0, 15000\); \}/.test(html));
+t('export: 5etools and Obsidian formats; Obsidian is for monsters only', /data-fmt="fivee"/.test(html) && /data-fmt="obsidian"/.test(html) &&
+  /if \(fmt === 'obsidian' && _xState\.kind !== 'monster'\) return;/.test(html) && /if \(obs\) obs\.hidden = kind !== 'monster';/.test(html));
+t('5etools: lookups never read inherited properties, and merges skip __proto__',
+  /const _5eGet = \(o, k\) => \(typeof k === 'string' && Object\.prototype\.hasOwnProperty\.call\(o, k\) \? o\[k\] : undefined\);/.test(html) &&
+  /if \(k !== '__proto__' && k !== '_copy' && k !== '_mod'\) src\[k\] = o\[k\];/.test(html) && !/Object\.assign\(\{\}, base, m\)/.test(html));
+t('5etools: entries stop at a set depth and size', /if \(e == null \|\| d > 24 \|\| out\.length > 400\) return;/.test(html) && /mons\.slice\(0, 2000\)/.test(html));
+t('Obsidian: every text value is double-quoted with its breaks and quotes escaped',
+  html.includes(`const _yq = s => '"' + String(s == null ? '' : s).replace(/\\\\/g, '\\\\\\\\').replace(/"/g, '\\\\"').replace(/\\r?\\n/g, '\\\\n')`));
+t('editor: a new, edited or cloned monster starts with clear save and skill rows',
+  /document\.querySelectorAll\('#cmSavesBody \.cm-prof-sel, #cmSkillsBody \.cm-prof-sel'\)\.forEach\(el => \{ el\.value = 'none'; \}\);/.test(html));
+t('parser: spell list lines stay inside the Spellcasting entry', /const SPELL_LIST_LINE_RE = \/\^\(\?:Cantrips\?/.test(html) &&
+  /if \(cur && \/spell\/i\.test\(cur\.name \+ ' ' \+ cur\.desc\) && SPELL_LIST_LINE_RE\.test\(line\)\) \{ cur\.desc \+= ' ' \+ line; continue; \}/.test(html));
+t('guide: 5etools and Obsidian', /<h3>5etools and Obsidian <span style="color:var\(--gold\)">\(v1\.148\)<\/span><\/h3>/.test(html) &&
+  /Can I use monsters from 5etools, or send mine to Obsidian\?/.test(html));
+
 // ── v1.117: concentration — one attack, one save; nothing lost
 t('concentration DC: min 10, capped at 30 only under 2024 rules',
   /const dc = Math\.max\(10, Math\.floor\(total \/ 2\)\);\s+return xpRuleset === '2024' \? Math\.min\(30, dc\) : dc;/.test(html));
