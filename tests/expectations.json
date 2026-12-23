@@ -196,5 +196,16 @@
     "trait_names": "Hedge Sense|Spellcasting|Innate Spellcasting",
     "actions_min": 1,
     "challenge_rating": "4"
+  },
+  "dndbeyond_spellcaster.txt": {
+    "name": "Mirror Apprentice",
+    "challenge_rating": "2",
+    "intelligence": 16,
+    "traits_exact": 2,
+    "trait_names": "Mirrored Step|Spellcasting",
+    "action_names": "Quarterstaff|Fire Bolt (Cantrip)|Magic Missile (1st-Level Spell; Requires a Spell Slot)",
+    "trait_desc_contains": "\nCantrips (at will): fire bolt, mage hand, prestidigitation\n1st level (4 slots): mage armor, shield, magic missile\n2nd level (3 slots): mirror image, misty step\n3rd level (2 slots): counterspell\nSee “Actions” below.",
+    "trait_desc_not_contains": "*",
+    "spell_slots": "1:4,2:3,3:2"
   }
 }

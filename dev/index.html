@@ -6,14 +6,14 @@
      their fingerprints, kept in step by tools/csp.py); pictures only from the page
      itself or data the tracker made; network only to Open5e, the monster data it
      asks before using; no plugins, forms or base-address changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvbpvguus2w+zCHAiTBjcVrrH6PpKHm4q5/XA9glcV8=' 'sha256-2Cx8qqMScPQb4G0/Eub4XOBJ/pQdt258krjrjHzKznw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvbpvguus2w+zCHAiTBjcVrrH6PpKHm4q5/XA9glcV8=' 'sha256-spFiEOZYKlfDwtVZAN3IIgy+ORskVRmvCOcfA9nhRso='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Encounter Tracker">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.149 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.150 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display'||(location.hash==='#table-display-preview'&&window.parent!==window))document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -610,6 +610,19 @@ html[data-theme="light"] .btn-next:hover{background:var(--gold2);color:var(--bg)
 .isb-action-desc{font-size:15px;color:var(--text);line-height:1.6}
 .sb-pgap{display:block;height:6px}
 .sb-li{display:block;padding-left:1em;text-indent:-1em}
+/* v1.150: the Monster DB's stat block (and the Groups preview beside it) gets
+   back the roomier spacing it had before v1.146 moved it onto the card's
+   compact stat block. The words and their order stay the same as the card's. */
+.sb-shared .isb-title{font-size:20px}
+.sb-shared .isb-meta{font-size:16px;line-height:1.5;margin-bottom:10px}
+.sb-shared .isb-prop{font-size:16px;line-height:1.6;margin-bottom:8px}
+.sb-shared .isb-rule{margin:12px 0}
+.sb-shared .isb-thin{margin:8px 0}
+.sb-shared .isb-scores{gap:4px;padding:10px 6px;margin:10px 0;border-radius:6px}
+.sb-shared .isb-section-hdr{font-size:15px;margin:12px 0 6px}
+.sb-shared .isb-action{margin-bottom:10px}
+.sb-shared .isb-action-name{font-size:16px;margin-bottom:3px}
+.sb-shared .isb-action-desc{line-height:1.7}
 .isb-action-desc button.spell-link{color:var(--blue2);text-decoration:underline;cursor:pointer;border:none;background:none;font-family:inherit;font-size:inherit;padding:0}
 .isb-action-desc button.spell-link:hover{color:var(--gold)}
 .isb-legendary{background:rgba(201,168,76,.06);border:1px solid var(--gold-dim);border-radius:5px;padding:8px 10px;margin-bottom:6px}
@@ -2529,7 +2542,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.149</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.150</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2942,7 +2955,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.149</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.150</p>
   </div>
   <div class="help-body">
 
@@ -6802,7 +6815,10 @@ function reinforceCb(id) {
     id: ++uid,
     name: `${baseName} ${nextNum}`,
     type: source.type,
-    initiative: 0,
+    // v1.150: the copy acts on the original's initiative, straight after it
+    // (a black pudding's split, a summoned twin). It used to come in at 0.
+    initiative: Number.isFinite(+source.initiative) ? +source.initiative : 0,
+    order: (source.order || 0) + 0.5,
     ac: cohortAC,
     maxHP: source.maxHP,
     currentHP: source.maxHP,
@@ -6837,6 +6853,7 @@ function reinforceCb(id) {
   }
 
   cbs.push(newCb);
+  logEvent('note', '➕ ' + newCb.name + ' joined the encounter on initiative ' + newCb.initiative + ', after ' + source.name);
   sortInit();
   render(); save();
 }
@@ -7268,7 +7285,13 @@ function buildInlineSB(m, opts) {
   // previews) must not collide under the shared 'undefined' key.
   if (m.slug && _sbHTMLCache[m.slug]) return _sbSlots(_sbHTMLCache[m.slug], m, opts);
   const mod = v => { const m = Math.floor((v-10)/2); return (m>=0?'+':'')+m; };
-  const speeds = m.speed ? Object.entries(m.speed).map(([k,v])=>`${k} ${v}ft`).join(', ') : '—';
+  // v1.150: written as a printed stat block writes it ("30 ft., climb 30 ft."), not "walk 30ft".
+  const speeds = m.speed && typeof m.speed === 'object'
+    ? Object.entries(m.speed).filter(([k, v]) => v != null && v !== '' && typeof v !== 'boolean' && k !== 'unit')
+        .sort((a, b) => (b[0] === 'walk') - (a[0] === 'walk'))
+        .map(([k, v]) => (k === 'walk' ? '' : k + ' ') + (/^\d+$/.test(String(v).trim()) ? String(v).trim() + ' ft.' : String(v)) +
+          (k === 'fly' && m.speed.hover === true ? ' (hover)' : '')).join(', ') || '—'
+    : (m.speed ? String(m.speed) : '—');
   const saves = ['strength','dexterity','constitution','intelligence','wisdom','charisma']
     .filter(ab => monsterSave(m, ab) !== null)
     .map(ab => `${ab.slice(0,3)[0].toUpperCase()+ab.slice(0,3).slice(1)} ${fmtSigned(monsterSave(m, ab))}`)
@@ -15238,6 +15261,7 @@ function parseStatBlock(raw) {
 // is genuinely undecidable — there is no way to tell where the name ends and the
 // prose begins — so it is left alone rather than guessed at.
 const ACTION_RE       = /^([A-Z].*?)\s*(?:[.!?]|:|\s[\u2013\u2014-]\s)[ \t]*(.*)/;
+const NAME_PAREN_RE = /^(?:\d|Cantrip|Recharge|Costs?\b)|\b(?:Spell|Level|Day|Rest|Slot|Form|Only|Mythic|Lair|Actions?)\b/i;   // v1.150
 const SPELL_LIST_LINE_RE = /^(?:Cantrips?[ \t]*\(at will\)|At will|Constant|Rituals?|\d+\/(?:day|rest|long rest|week)(?:[ \t]+each)?|\d+(?:st|nd|rd|th)(?:[\u2013\u2014-]\d+(?:st|nd|rd|th))?[- ]level(?:[ \t]*\([^)\n]{0,40}\))?)[ \t]*:/i;   // v1.148
 // A line that is ONLY a name: short, capitalised, no sentence punctuation. Used
 // when the next line carries the description.
@@ -15290,10 +15314,19 @@ const ACTION_OWNLINE_RE = /^([A-Z][^.!?:]{1,44}(?:\([^)]*\))?)$/;
     line = line.replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1').trim();
     // v1.148: a spell list line ("Cantrips (at will): …", "At will: …", "1st level
     // (4 slots): …") belongs to the Spellcasting entry above it, not a new entry.
-    if (cur && /spell/i.test(cur.name + ' ' + cur.desc) && SPELL_LIST_LINE_RE.test(line)) { cur.desc += ' ' + line; continue; }
+    // v1.150: it keeps its own line, D&D Beyond's footnote asterisks go
+    // ("magic missile*", "acid splash,*"), and so does the asterisk on the
+    // footnote itself ("*See “Actions” below."), which stays as a line.
+    const inSpells = cur && /spell/i.test(cur.name + ' ' + cur.desc);
+    if (inSpells && SPELL_LIST_LINE_RE.test(line)) { cur.desc += '\n' + line.replace(/([^\s*])\*+(?=[\s,;.]|$)/g, '$1'); continue; }
+    if (inSpells && /^\*[^\s*]/.test(line) && !/\*\s*$/.test(line) && line.length <= 160) { cur.desc += '\n' + line.slice(1); continue; }
     const am = ACTION_RE.exec(line);
-    const nameWords = am ? am[1].trim().split(/\s+/).length : 0;
-    const looksLikeName = am && nameWords <= 6 && am[1].trim().length <= 45;
+    // v1.150: a name may end in a parenthetical such as "(1st-Level Spell;
+    // Requires a Spell Slot)" or "(3/Day, or 4/Day in Lair)"; that part doesn't
+    // count towards a name's length, so the entry isn't run into the one before.
+    const nameCore = am ? am[1].trim().replace(/\s*\(([^()]{1,60})\)$/, (all, inner) => NAME_PAREN_RE.test(inner) ? '' : all) : '';
+    const nameWords = am ? nameCore.split(/\s+/).length : 0;
+    const looksLikeName = am && nameWords <= 6 && nameCore.length <= 45;
     if (looksLikeName) {
       if (cur) buf[section].push(cur);
       cur = { name: am[1].trim(), desc: am[2].trim() };
@@ -15315,7 +15348,9 @@ const ACTION_OWNLINE_RE = /^([A-Z][^.!?:]{1,44}(?:\([^)]*\))?)$/;
   if (cur) buf[section].push(cur);
 
   // Clean descriptions
-  const clean = s => s ? s.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\[\/?\w+\]/g,'').replace(/\s+/g,' ').trim() : s;
+  // v1.150: line breaks the reader put in (spell lists) are kept; other runs of
+  // spaces become one.
+  const clean = s => s ? s.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1').replace(/\[\/?\w+\]/g,'').replace(/[^\S\n]+/g,' ').replace(/ ?\n ?/g,'\n').replace(/\n{2,}/g,'\n').trim() : s;
   ['traits','actions','reactions','legendary_actions','bonus_actions','legendary_lair','regional_effects'].forEach(k => {
     buf[k] = buf[k].map(a => ({...a, desc: clean(a.desc)}));
   });
@@ -15522,10 +15557,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.149] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.150] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.149)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.149] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.150)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.150] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -19776,7 +19811,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.149</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.150</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -19882,6 +19917,7 @@ function closeGuidePanel() {
     <p><b>The stat block follows the turn <span style="color:var(--gold)">(v1.124)</span>:</b> while a stat block is open, pressing <b>Next Turn</b> onto a monster or NPC that has a stat block switches it to that creature, so the one acting is always the one in view. Players&rsquo; turns, and anyone without a stat block, leave it as it is. To keep one creature in view, a boss with legendary actions say, press the <b>📌</b> pin at the top of the stat block; press it again to follow the turn once more. The same switch is in the More menu as <b>📖 Stat block follows the turn: On/Off</b> (and under <b>More ▸ Stat block</b>), which also covers stat blocks shown below the card. Your choice is remembered.</p>
     <p><b>The same stat block everywhere <span style="color:var(--gold)">(v1.146)</span>:</b> a combatant&rsquo;s stat block, the <b>Monster DB</b> and the preview in <b>Groups</b> all show the same stat block, with the same details in the same order: the name and type line, CR, XP, hit points and initiative, then AC, speed, ability scores, saves, skills, defences, senses, languages, traits and every kind of action. The Monster DB keeps its own buttons for adding the monster above it.</p>
     <p><b>Lists on their own lines <span style="color:var(--gold)">(v1.149)</span>:</b> spell lists, bullet lists and paragraphs inside a trait or action now keep their own lines, so &ldquo;Cantrips (at will): &hellip;&rdquo; and &ldquo;1st level (3 slots): &hellip;&rdquo; each start a new line, and a list of weaknesses reads as a list. Markdown bullets (<code>-</code> or <code>*</code>) show as &bull;. This is the same in every stat block, the reminder pop-ups and the printable page; one-line text looks as it always did.</p>
+    <p><b>Easier to read <span style="color:var(--gold)">(v1.150)</span>:</b> the Monster DB&rsquo;s stat block has its roomier spacing back (larger labels and more space between lines, as before v1.146), while the stat block beside your cards stays compact. Speeds read as a printed stat block writes them (&ldquo;30 ft., climb 30 ft.&rdquo;). And a spellcaster pasted from D&amp;D Beyond into <b>⚗ Parse Block</b> now comes through cleanly: spell actions with long names such as <i>Magic Missile (1st-Level Spell; Requires a Spell Slot)</i> stay actions of their own, the footnote asterisks (<code>magic missile*</code>) are dropped, and each spell list keeps its own line, so the card gets its spell slot pips.</p>
     <h3>When a Condition Ends <span style="color:var(--gold)">(v1.100)</span></h3>
     <p>Fifth edition distinguishes two very similar-sounding durations, and which one applies changes whether a creature gets to act under the effect:</p>
     <ul>
@@ -20038,7 +20074,7 @@ function closeGuidePanel() {
     <p><b>Removing several at once</b> <span style="color:var(--gold)">(v1.122)</span>: <b>🗑 Remove</b>, at the end of the bar, takes every selected combatant out of the encounter after one question, as one undo step and one line in the log. Handy for clearing out a defeated group or a wave that ran away. Tick a group&rsquo;s header checkbox to select all of it at once. Whoever is acting keeps the turn; if they&rsquo;re among those removed, the turn passes to the next one still in the fight. The ✕ on a single card can be undone too.</p>
     <p><b>Fireball example:</b> 8 goblins hit for 28. 6 fail the save, 2 succeed. Select the <b>6 who failed</b> → type 28 → DMG All. Then select only the <b>2 who saved</b> → ½ DMG (they take 14). Done in seconds. <i>(Don't include the savers in the first step — that would give them full damage plus the half.)</i></p>
     <p><b>Damage type for the group</b> <span style="color:var(--gold)">(v1.115)</span> — optional, next to the amount box. Leave it on <b>Untyped</b> and nothing changes. Choose a type and each selected creature applies <i>its own</i> stat block: in one Fireball the fire elemental takes nothing, the resistant devil takes half and the goblins take it in full. The choice stays set for both DMG All and ½ DMG (so the failed-then-saved routine needs choosing once) and resets when the turn advances. Conditional defences ("from nonmagical attacks", "damage from spells") are <b>never</b> applied automatically here — the log notes them so you can adjust by hand if they apply.</p>
-    <div class="tip">💡 Use +1 button on any monster card to add a reinforcement of the same type mid-combat.</div>
+    <div class="tip">💡 Use +1 button on any monster card to add a reinforcement of the same type mid-combat. Since v1.150 it joins on the same initiative, straight after the original: right for a black pudding that splits. Change its initiative on its card if it should act at another time.</div>
 
     <h2 id="g-other">Other Combatant Type</h2>
     <p>For lair actions, hazards, traps, ritual timers, reinforcements — anything needing a turn slot that isn't a creature. Teal styling. Excluded from XP and Alive counts.</p>

@@ -193,6 +193,26 @@ const target = process.argv[2] || 'tracker.html';
   t('stat block: pinned, it stays on its creature', sb.pinnedStays);
   t('stat block: the More menu switch turns following back on', sb.menuOn && sb.followsAgain, JSON.stringify(sb));
 
+  // ── v1.150: +1 joins on the original's initiative, straight after it (a black pudding splits)
+  const r1 = await page.evaluate(async () => {
+    const mk = (id, name, type, init) => Object.assign({ id, name, type, initiative: init, ac: 10, maxHP: 85, currentHP: 85, tempHP: 0, conditions: [], concentrating: false, note: '', dead: false, absent: false });
+    cbs = [mk(1, 'Paladin', 'player', 18), mk(2, 'Black Pudding', 'monster', 14), mk(3, 'Orc', 'monster', 14), mk(4, 'Wizard', 'player', 9)];
+    uid = 10; cbs.forEach(c => ensureCbDefaults(c)); sortInit(); active = cbs.findIndex(c => c.name === 'Paladin'); render();
+    const logBefore = combatLog.length;
+    reinforceCb(2);
+    const order = cbs.map(c => c.name + ':' + c.initiative);
+    const out = { order, active: cbs[active] && cbs[active].name, log: combatLog.slice(logBefore).map(e => e.text || e.msg || JSON.stringify(e)).join(' | ') };
+    // a second split of the copy lands after that copy
+    reinforceCb(cbs.find(c => c.name === 'Black Pudding 2').id);
+    out.order2 = cbs.map(c => c.name + ':' + c.initiative);
+    cbs = []; active = -1; render();
+    return out;
+  });
+  t('+1: the copy joins on the same initiative, straight after the original; the turn stays put',
+    JSON.stringify(r1.order) === '["Paladin:18","Black Pudding 1:14","Black Pudding 2:14","Orc:14","Wizard:9"]' && r1.active === 'Paladin', JSON.stringify(r1));
+  t('+1: it says so in the log', /Black Pudding 2 joined the encounter on initiative 14, after Black Pudding 1/.test(r1.log), r1.log);
+  t('+1: a copy of the copy lands after that copy', JSON.stringify(r1.order2) === '["Paladin:18","Black Pudding 1:14","Black Pudding 2:14","Black Pudding 3:14","Orc:14","Wizard:9"]', JSON.stringify(r1.order2));
+
   let pass = 0, fail = 0;
   res.forEach(([name, ok, extra]) => { if (ok) pass++; else { fail++; console.log('  ✗', name, extra); } });
   if (errs.length) { fail++; console.log('  ✗ page errors:', errs.slice(0, 2).join(' | ')); } else pass++;

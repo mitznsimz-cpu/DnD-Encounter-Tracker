@@ -41,10 +41,12 @@ function extractFunction(source, name) {
   throw new Error('unbalanced braces extracting ' + name);
 }
 
-let parseStatBlock;
+let parseStatBlock, detectSpellcasting = null;
 try {
   // eslint-disable-next-line no-eval
   parseStatBlock = new Function(extractFunction(html, 'parseStatBlock') + '; return parseStatBlock;')();
+  // v1.150: the card's spell slot finder, for the spell_slots expectation (builds before it lack it)
+  try { detectSpellcasting = new Function(extractFunction(html, 'detectSpellcasting(') + '; return detectSpellcasting;')(); } catch (e) {}
 } catch (e) {
   console.error('Could not extract parseStatBlock:', e.message);
   process.exit(2);
@@ -74,6 +76,14 @@ for (const [file, exp] of Object.entries(expectations)) {
     else if (key === 'bonus_actions_min') check(`bonus_actions >= ${want}`, (p.bonus_actions||[]).length >= want, (p.bonus_actions||[]).length);
     else if (key === 'reactions_min')     check(`reactions >= ${want}`, (p.reactions||[]).length >= want, (p.reactions||[]).length);
     else if (key === 'legendary_min')     check(`legendary >= ${want}`, (p.legendary_actions||[]).length >= want, (p.legendary_actions||[]).length);
+    else if (key === 'action_names')      check(`action names "${want}"`, (p.actions||[]).map(a => a.name).join('|') === want, (p.actions||[]).map(a => a.name).join('|'));   // v1.150
+    else if (key === 'trait_desc_contains')     check(`trait text contains ${JSON.stringify(want)}`, (p.special_abilities||[]).map(a => a.desc).join('\n').includes(want), JSON.stringify((p.special_abilities||[]).map(a => a.desc).join('\n')));
+    else if (key === 'trait_desc_not_contains') check(`trait text has no ${JSON.stringify(want)}`, !(p.special_abilities||[]).map(a => a.desc).join('\n').includes(want), JSON.stringify((p.special_abilities||[]).map(a => a.desc).join('\n')));
+    else if (key === 'spell_slots') {
+      const sc = detectSpellcasting ? detectSpellcasting(p) : { slots: {} };
+      const got = Object.keys(sc.slots).map(l => l + ':' + sc.slots[l].total).join(',');
+      check(`spell slots ${want}`, got === want, got);
+    }
     else if (key === 'traits_exact')      check(`traits === ${want}`, (p.special_abilities||[]).length === want, (p.special_abilities||[]).length);   // v1.148
     else if (key === 'trait_names')       check(`trait names "${want}"`, (p.special_abilities||[]).map(a => a.name).join('|') === want, (p.special_abilities||[]).map(a => a.name).join('|'));
     else if (key.endsWith('_not_contains')) {
