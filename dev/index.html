@@ -6,14 +6,14 @@
      their fingerprints, kept in step by tools/csp.py); pictures only from the page
      itself or data the tracker made; network only to Open5e, the monster data it
      asks before using; no plugins, forms or base-address changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvbpvguus2w+zCHAiTBjcVrrH6PpKHm4q5/XA9glcV8=' 'sha256-Vw4GRqJns5gi0VWGj9r7Jgr40XUh/Si2ZcyFfs3IeC4='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvbpvguus2w+zCHAiTBjcVrrH6PpKHm4q5/XA9glcV8=' 'sha256-Sn7o59OPptCPa4ejt+2vArjrrR1i6pPysgEJnOmcK2Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Encounter Tracker">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.147 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.148 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display'||(location.hash==='#table-display-preview'&&window.parent!==window))document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -2389,7 +2389,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 /* ── Export dialog and printable sheet (v1.147) ── */
 #exportModal [hidden],#printSheet [hidden]{display:none!important}
 .export-modal{max-width:560px}
-.export-fmts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.export-fmts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}
 .export-fmts button{font-size:13px;padding:8px 6px;border-radius:6px;background:var(--bg4);border:1px solid var(--border2);color:var(--text);cursor:pointer}
 .export-fmts button[aria-pressed="true"]{border-color:var(--gold);background:var(--bg3);color:var(--gold2);box-shadow:0 0 0 1px var(--gold) inset}
 .export-hint{font-size:14px;color:var(--text2);margin:0 0 8px}
@@ -2527,7 +2527,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.147</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.148</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2803,7 +2803,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     <p style="font-size:13px;color:var(--text3);margin-top:4px">Custom spells auto-link in stat block action text</p>
     <div style="display:flex;gap:6px;margin-top:8px">
       <button class="btn-ghost" style="font-size:11px;padding:3px 10px" data-action="exportCustomSpells" title="Export custom spells as JSON backup">⬇ Export Spells</button>
-      <button class="btn-ghost" style="font-size:11px;padding:3px 10px" data-action="importCustomSpells" title="Import custom spells from JSON file">⬆ Import Spells</button>
+      <button class="btn-ghost" style="font-size:11px;padding:3px 10px" data-action="importCustomSpells" title="Import custom spells from a JSON file: the tracker’s own, or a 5etools homebrew file">⬆ Import Spells</button>
     </div>
     <div class="db-filter" style="margin-top:8px">
       <button class="db-filter-btn active" id="spf-all"      data-action="setSpellFilter" data-filter="all">All</button>
@@ -2940,7 +2940,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.147</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.148</p>
   </div>
   <div class="help-body">
 
@@ -13084,6 +13084,10 @@ function clearCMForm() {
   ['cmSTR','cmDEX','cmCON','cmINT','cmWIS','cmCHA'].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=10; });
   // Reset prof cache
   window._cmProfCache = {}; window._cmOvCache = {};
+  // v1.148: the save and skill rows keep their choices when they are rebuilt, so
+  // a new, edited or cloned monster used to start with the last one's proficiencies.
+  document.querySelectorAll('#cmSavesBody .cm-prof-sel, #cmSkillsBody .cm-prof-sel').forEach(el => { el.value = 'none'; });
+  document.querySelectorAll('#cmSavesBody .cm-override, #cmSkillsBody .cm-override').forEach(el => { el.value = ''; });
 }
 
 let _cmLegendaryDesc = '';   // carried invisibly through the form (no UI field)
@@ -14848,8 +14852,15 @@ function runParser() {
   const raw = document.getElementById('parserInput').value.trim();
   if (!raw) return;
   let result = null;
-  if (raw[0] === '{') {
-    try { const obj = JSON.parse(raw); if (looksLikeTetraCube(obj)) result = parseTetraCubeMonster(obj); }
+  if (raw[0] === '{' || raw[0] === '[') {
+    try {
+      const obj = JSON.parse(raw);
+      if (looksLikeTetraCube(obj)) result = parseTetraCubeMonster(obj);
+      else if (looksLike5etools(obj)) {                    // v1.148: 5etools JSON, read through the tracker's own text
+        const got = fromFiveEtoolsFile(obj);
+        if (got.monsters.length) { result = parseStatBlock(monsterToText(got.monsters[0])); result._format = '5etools JSON'; }
+      }
+    }
     catch (e) { /* not valid JSON — fall through to the text parser */ }
   }
   if (!result) result = parseStatBlock(raw);
@@ -15196,6 +15207,7 @@ function parseStatBlock(raw) {
 // is genuinely undecidable — there is no way to tell where the name ends and the
 // prose begins — so it is left alone rather than guessed at.
 const ACTION_RE       = /^([A-Z].*?)\s*(?:[.!?]|:|\s[\u2013\u2014-]\s)[ \t]*(.*)/;
+const SPELL_LIST_LINE_RE = /^(?:Cantrips?[ \t]*\(at will\)|At will|Constant|Rituals?|\d+\/(?:day|rest|long rest|week)(?:[ \t]+each)?|\d+(?:st|nd|rd|th)(?:[\u2013\u2014-]\d+(?:st|nd|rd|th))?[- ]level(?:[ \t]*\([^)\n]{0,40}\))?)[ \t]*:/i;   // v1.148
 // A line that is ONLY a name: short, capitalised, no sentence punctuation. Used
 // when the next line carries the description.
 // True when the line after index i reads as description prose rather than another
@@ -15245,6 +15257,9 @@ const ACTION_OWNLINE_RE = /^([A-Z][^.!?:]{1,44}(?:\([^)]*\))?)$/;
     // Markdown stat blocks bold the ability name; strip emphasis so '**Name.**'
     // and '**Name** desc' match the same way as plain text (v1.113).
     line = line.replace(/\*\*(.+?)\*\*/g, '$1').replace(/__(.+?)__/g, '$1').trim();
+    // v1.148: a spell list line ("Cantrips (at will): …", "At will: …", "1st level
+    // (4 slots): …") belongs to the Spellcasting entry above it, not a new entry.
+    if (cur && /spell/i.test(cur.name + ' ' + cur.desc) && SPELL_LIST_LINE_RE.test(line)) { cur.desc += ' ' + line; continue; }
     const am = ACTION_RE.exec(line);
     const nameWords = am ? am[1].trim().split(/\s+/).length : 0;
     const looksLikeName = am && nameWords <= 6 && am[1].trim().length <= 45;
@@ -15476,10 +15491,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.147] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.148] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.147)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.147] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.148)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.148] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -17942,8 +17957,13 @@ function parseSpellBlock(raw) {
 function runSpellParse() {
   // v1.144: a spell is a few thousand characters; past 15,000 the reader slows
   // sharply on long runs of digits or spaces, so it reads only the start.
-  const raw = document.getElementById('spParseInput').value.trim().slice(0, 15000);
+  const full = document.getElementById('spParseInput').value.trim();
+  let raw = full.slice(0, 15000);
   if (!raw) return;
+  if (full[0] === '{' || full[0] === '[') {            // v1.148: a 5etools spell, read through the tracker's own text
+    try { const o = JSON.parse(full); if (looksLike5etools(o)) { const got = fromFiveEtoolsFile(o); if (got.spells.length) raw = spellToText(got.spells[0]).slice(0, 15000); } }
+    catch (e) { /* not JSON — read it as text */ }
+  }
   const r = parseSpellBlock(raw);
   _parsedSpell = r;
 
@@ -18033,6 +18053,7 @@ function importCustomMonsters() {
     reader.onload = ev => {
       try {
         const data = JSON.parse(ev.target.result);
+        if (looksLike5etools(data)) { _import5etools(data); return; }   // v1.148: a 5etools homebrew file
         // Accept both wrapped format and raw array
         const monsters = data.monsters || (Array.isArray(data) ? data : null);
         if (!monsters || !monsters.length) {
@@ -18101,6 +18122,7 @@ function importCustomSpells() {
     reader.onload = ev => {
       try {
         const data = JSON.parse(ev.target.result);
+        if (looksLike5etools(data)) { _import5etools(data); return; }   // v1.148: a 5etools homebrew file
         const spells = data.spells || (Array.isArray(data) ? data : null);
         if (!spells || !spells.length) {
           mtzAlert('Invalid File', 'This does not appear to be a valid custom spells export.');
@@ -18421,6 +18443,8 @@ const _X_FORMATS = {
   text:  { label: '📄 Plain text', hint: 'Laid out like a printed stat block. Pastes straight back into Parse Block.' },
   md:    { label: '✍ Markdown', hint: 'Homebrewery style, for Homebrewery, GM Binder, Obsidian, Notion or Discord. Parse Block reads it too.' },
   json:  { label: '{ } JSON', hint: 'The tracker’s own format. Import it on another device to add it as a custom entry.' },
+  fivee: { label: '🐉 5etools', hint: 'A 5etools homebrew file. Load it in 5etools (Manage Homebrew), or in tools that read 5etools files, such as Fantasy Statblocks. The tracker imports it too.' },
+  obsidian: { label: '🔮 Obsidian', hint: 'A Fantasy Statblocks block for Obsidian. Paste it into a note, and the plugin draws the stat block there.' },
 };
 function openExport(kind, ref) {
   let obj = null;
@@ -18428,6 +18452,8 @@ function openExport(kind, ref) {
   else obj = ref;
   if (!obj) { mtzAlert('Nothing to Export', 'That stat block is not available right now.'); return; }
   _xState = { kind, obj, fmt: (_xState && _xState.kind === kind && _xState.fmt) || 'print' };
+  const obs = document.querySelector('#exportModal [data-fmt="obsidian"]');
+  if (obs) obs.hidden = kind !== 'monster';
   document.getElementById('exportTitle').textContent = 'Export ' + (obj.name || (kind === 'spell' ? 'spell' : 'stat block'));
   const hasPhoto = kind === 'monster' && hasMiniPhoto(obj.slug);
   const po = document.getElementById('exportPhotoRow');
@@ -18438,11 +18464,16 @@ function openExport(kind, ref) {
   const cur = document.querySelector('#exportModal [data-fmt="' + _xState.fmt + '"]'); if (cur) cur.focus();
 }
 function closeExport() { document.getElementById('exportModal').classList.remove('on'); }
-function exportPickFormat(fmt) { if (_xState && _X_FORMATS[fmt]) { _xState.fmt = fmt; _xRefresh(); } }
+function exportPickFormat(fmt) {
+  if (!_xState || !Object.prototype.hasOwnProperty.call(_X_FORMATS, fmt)) return;
+  if (fmt === 'obsidian' && _xState.kind !== 'monster') return;       // v1.148: Fantasy Statblocks draws creatures only
+  _xState.fmt = fmt; _xRefresh();
+}
 function _xOutput(photo) {
   const { kind, obj, fmt } = _xState;
-  if (kind === 'spell') return fmt === 'md' ? spellToMarkdown(obj) : fmt === 'json' ? spellToJSON(obj) : spellToText(obj);
-  return fmt === 'md' ? monsterToMarkdown(obj) : fmt === 'json' ? monsterToJSON(obj, photo) : monsterToText(obj);
+  if (kind === 'spell') return fmt === 'md' ? spellToMarkdown(obj) : fmt === 'json' ? spellToJSON(obj) : fmt === 'fivee' ? spellTo5etools(obj) : spellToText(obj);
+  return fmt === 'md' ? monsterToMarkdown(obj) : fmt === 'json' ? monsterToJSON(obj, photo) : fmt === 'fivee' ? monsterTo5etools(obj)
+    : fmt === 'obsidian' ? monsterToObsidian(obj) : monsterToText(obj);
 }
 function _xPhotoWanted() {
   return _xState && _xState.kind === 'monster' && !document.getElementById('exportPhotoRow').hidden &&
@@ -18484,12 +18515,12 @@ async function exportCopy() {
 async function exportDownload() {
   if (!_xState) return;
   const txt = await _xFinal();
-  const ext = { text: 'txt', md: 'md', json: 'json' }[_xState.fmt];
-  const type = { text: 'text/plain', md: 'text/markdown', json: 'application/json' }[_xState.fmt];
+  const ext = { text: 'txt', md: 'md', json: 'json', fivee: 'json', obsidian: 'md' }[_xState.fmt];
+  const type = { text: 'text/plain', md: 'text/markdown', json: 'application/json', fivee: 'application/json', obsidian: 'text/markdown' }[_xState.fmt];
   const base = String(_xState.obj.name || 'export').replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'export';
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([txt], { type }));
-  a.download = base + (_xState.kind === 'spell' ? '_spell' : '') + '.' + ext;
+  a.download = base + (_xState.kind === 'spell' ? '_spell' : '') + ({ fivee: '_5etools', obsidian: '_statblock' }[_xState.fmt] || '') + '.' + ext;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
 }
@@ -18514,6 +18545,452 @@ const PRINT_ACTIONS = {
   psClose:  () => psClose(),
   psPhotos: () => _psRender(),
 };
+
+// ════════════════════════════════════════════════════════════════
+// 5ETOOLS HOMEBREW JSON, IN AND OUT, AND OBSIDIAN EXPORT (v1.148)
+// 5etools' homebrew format is how most community homebrew travels. Import
+// reads its monsters and spells (a whole homebrew file, an array or a single
+// entry) into custom entries; export writes a homebrew file 5etools and the
+// tools built on it load. The Obsidian export writes a Fantasy Statblocks
+// block. Everything from a file is rebuilt as plain text and numbers: 5etools'
+// {@tags} become words, and nothing is ever shown as markup.
+// ════════════════════════════════════════════════════════════════
+const _5E_SRC = 'MitzNSimzExport';
+const _5E_SIZE = { F: 'Fine', D: 'Diminutive', T: 'Tiny', S: 'Small', M: 'Medium', L: 'Large', H: 'Huge', G: 'Gargantuan', C: 'Colossal', V: 'Varies' };
+const _5E_SCHOOL = { A: 'Abjuration', C: 'Conjuration', D: 'Divination', E: 'Enchantment', V: 'Evocation', I: 'Illusion', N: 'Necromancy', T: 'Transmutation', P: 'Psychic' };
+const _5E_ALIGN = { L: 'lawful', N: 'neutral', NX: 'neutral', NY: 'neutral', C: 'chaotic', G: 'good', E: 'evil', U: 'unaligned', A: 'any alignment' };
+const _5E_ABIL = { str: 'strength', dex: 'dexterity', con: 'constitution', int: 'intelligence', wis: 'wisdom', cha: 'charisma' };
+const _5E_ABIL_WORD = { str: 'Strength', dex: 'Dexterity', con: 'Constitution', int: 'Intelligence', wis: 'Wisdom', cha: 'Charisma' };
+const _5E_DAMAGE = ['acid', 'bludgeoning', 'cold', 'fire', 'force', 'lightning', 'necrotic', 'piercing', 'poison', 'psychic', 'radiant', 'slashing', 'thunder'];
+const _5E_CONDS = ['blinded', 'charmed', 'deafened', 'exhaustion', 'frightened', 'grappled', 'incapacitated', 'invisible', 'paralyzed', 'petrified', 'poisoned', 'prone', 'restrained', 'stunned', 'unconscious', 'disease'];
+const _5E_SKILLS = ['acrobatics', 'animal handling', 'arcana', 'athletics', 'deception', 'history', 'insight', 'intimidation', 'investigation', 'medicine', 'nature', 'perception', 'performance', 'persuasion', 'religion', 'sleight of hand', 'stealth', 'survival'];
+const _5E_ATK = { mw: 'Melee Weapon Attack:', rw: 'Ranged Weapon Attack:', 'mw,rw': 'Melee or Ranged Weapon Attack:', ms: 'Melee Spell Attack:', rs: 'Ranged Spell Attack:',
+  'ms,rs': 'Melee or Ranged Spell Attack:', m: 'Melee Attack Roll:', r: 'Ranged Attack Roll:', 'm,r': 'Melee or Ranged Attack Roll:' };
+const _5eGet = (o, k) => (typeof k === 'string' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined);   // never reads an inherited property
+const _5eNum = (v, lo, hi, dflt) => { const n = Math.round(+v); return Number.isFinite(n) ? Math.max(lo, Math.min(hi, n)) : dflt; };
+const _5eSigned = v => { const n = parseInt(String(v).replace(/\s+/g, ''), 10); return Number.isFinite(n) ? n : null; };
+
+// One {@tag body} as words.
+function _5eTagText(tag, body) {
+  const parts = String(body == null ? '' : body).split('|').map(s => s.trim());
+  const a = parts[0] || '';
+  switch (tag) {
+    case 'atk': case 'atkr': return _5eGet(_5E_ATK, a.replace(/\s+/g, '')) || 'Attack:';
+    case 'hit': case 'd20': { const n = parseInt(a, 10); return Number.isFinite(n) ? (n >= 0 ? '+' : '') + n : a; }
+    case 'h': return 'Hit: ';
+    case 'm': return 'Miss: ';
+    case 'hom': return 'Hit or Miss: ';
+    case 'dc': return 'DC ' + a;
+    case 'recharge': return '(Recharge ' + (a && a !== '6' ? a + '–6' : '6') + ')';
+    case 'chance': return a + ' percent';
+    case 'actSave': return (_5eGet(_5E_ABIL_WORD, a) || _xCap(a)) + ' Saving Throw:';
+    case 'actSaveFail': return a ? 'Failure by ' + a + ' or More:' : 'Failure:';
+    case 'actSaveSuccess': return 'Success:';
+    case 'actSaveSuccessOrFail': return 'Failure or Success:';
+    case 'actSaveFailBy': return 'Failure by ' + a + ' or More:';
+    case 'actTrigger': return 'Trigger:';
+    case 'actResponse': return 'Response:';
+    case 'scaledice': case 'scaledamage': return parts[2] || a;
+    case 'filter': case 'quickref': case 'b': case 'bold': case 'i': case 'italic': case 'u': case 'underline': case 's': case 'strike':
+    case 'note': case 'color': case 'highlight': case 'damage': case 'dice': case 'autodice': case 'skillCheck': case 'savingThrow':
+      return a;
+    default: return parts[2] || a;   // links: {@spell fireball|xphb|Fireball} shows its own text when it gives one
+  }
+}
+function _5eText(s) {
+  let t = String(s == null ? '' : s);
+  for (let i = 0; i < 12 && t.indexOf('{@') !== -1; i++)
+    t = t.replace(/\{@(\w+)(?: ([^{}]*))?\}/g, (m0, tag, body) => _5eTagText(tag, body));
+  return t.replace(/\{@\w*/g, '').replace(/ {2,}/g, ' ').trim();
+}
+// 5etools "entries" (strings, lists, nested sections, tables) as lines of text.
+function _5eEntries(arr, depth) {
+  const out = [], d0 = depth || 0;
+  const walk = (e, d) => {
+    if (e == null || d > 24 || out.length > 400) return;
+    if (typeof e === 'string' || typeof e === 'number') { out.push(_5eText(e)); return; }
+    if (Array.isArray(e)) { e.forEach(x => walk(x, d + 1)); return; }
+    if (typeof e !== 'object') return;
+    const name = e.name ? _5eText(e.name) : '';
+    if (e.type === 'image' || e.type === 'gallery' || e.type === 'statblock' || e.type === 'statblockInline') return;
+    if (e.type === 'list') {
+      (e.items || []).forEach(it => {
+        if (typeof it === 'string') out.push('• ' + _5eText(it));
+        else if (it && typeof it === 'object') {
+          const sub = _5eEntries(it.entry != null ? [it.entry] : (it.entries || []), d + 1);
+          out.push('• ' + (it.name ? _5eText(it.name).replace(/[.:]?$/, '. ') : '') + sub.join(' '));
+        }
+      });
+      return;
+    }
+    if (e.type === 'table') {
+      if (e.caption) out.push(_5eText(e.caption));
+      if (Array.isArray(e.colLabels)) out.push(e.colLabels.map(x => _5eText(x)).join(' | '));
+      (e.rows || []).forEach(r => {
+        const cells = Array.isArray(r) ? r : (r && Array.isArray(r.row) ? r.row : []);
+        out.push(cells.map(c => c && typeof c === 'object' && c.roll ? (c.roll.exact != null ? c.roll.exact : c.roll.min + '–' + c.roll.max) : _5eEntries([c], d + 1).join(' ')).join(' | '));
+      });
+      return;
+    }
+    if (e.type === 'inline' || e.type === 'inlineBlock') { out.push(_5eEntries(e.entries || [], d + 1).join('')); return; }
+    if (e.type === 'bonus' || e.type === 'bonusSpeed') { out.push(String(e.value)); return; }
+    if (e.type === 'dice') { out.push(String(e.displayText || '')); return; }
+    const inner = _5eEntries(e.entries || (e.entry != null ? [e.entry] : []), d + 1);
+    if (name && inner.length) { out.push(name.replace(/[.:]?$/, '. ') + inner[0]); inner.slice(1).forEach(x => out.push(x)); }
+    else if (name) out.push(name);
+    else inner.forEach(x => out.push(x));
+  };
+  walk(arr, d0);
+  return out.filter(x => x && String(x).trim());
+}
+function _5eItems(arr) {
+  return (Array.isArray(arr) ? arr : []).filter(a => a && typeof a === 'object')
+    .map(a => ({ name: _5eText(a.name || ''), desc: _5eEntries(a.entries || (a.entry != null ? [a.entry] : [])).join('\n') }))
+    .filter(a => a.name || a.desc);
+}
+function _5eAlign(al, prefix) {
+  if (!Array.isArray(al) || !al.length) return '';
+  const NAMED = { 'L,NX,C,E': 'any non-good alignment', 'L,NX,C,G': 'any non-evil alignment', 'NX,C,G,NY,E': 'any non-lawful alignment',
+    'L,NX,G,NY,E': 'any non-chaotic alignment', 'C,G,NY,E': 'any chaotic alignment', 'L,G,NY,E': 'any lawful alignment',
+    'L,NX,C,NY,E': 'any non-good alignment', 'L,NX,C,G,NY,E': 'any alignment', 'L,NX,C': 'any lawful or chaotic alignment' };
+  const one = codes => _5eGet(NAMED, codes.join(',')) || codes.map(c => _5eGet(_5E_ALIGN, c) || String(c).toLowerCase()).join(' ');
+  const pre = prefix ? _5eText(prefix) : '';
+  if (al.every(x => typeof x === 'string')) return pre + one(al);
+  return pre + al.map(x => typeof x === 'string' ? (_5eGet(_5E_ALIGN, x) || x) : x && x.special ? _5eText(x.special)
+    : x && Array.isArray(x.alignment) ? one(x.alignment) + (x.chance ? ' (' + (+x.chance) + '%)' : '') + (x.note ? ' ' + _5eText(x.note) : '') : '').filter(Boolean).join(' or ');
+}
+function _5eType(t) {
+  if (!t) return { type: '', subtype: '' };
+  if (typeof t === 'string') return { type: t, subtype: '' };
+  let base = t.type;
+  if (base && typeof base === 'object' && Array.isArray(base.choose)) base = base.choose.join(' or ');
+  base = String(base || '');
+  if (t.swarmSize) base = 'swarm of ' + (_5eGet(_5E_SIZE, t.swarmSize) || String(t.swarmSize)) + ' ' + (/y$/.test(base) ? base.slice(0, -1) + 'ies' : base + 's');
+  const tags = (Array.isArray(t.tags) ? t.tags : []).map(x => typeof x === 'string' ? x : x && x.tag ? (x.prefix ? x.prefix + ' ' : '') + x.tag : '').filter(Boolean);
+  return { type: base, subtype: tags.join(', ') };
+}
+function _5eAC(ac) {
+  const a = Array.isArray(ac) ? ac : (ac != null ? [ac] : []);
+  let main = null; const desc = [];
+  a.forEach(x => {
+    if (typeof x === 'number') { if (main == null) main = x; else desc.push(String(x)); return; }
+    if (!x || typeof x !== 'object') return;
+    if (x.special) { if (main == null) main = parseInt(x.special, 10) || null; desc.push(_5eText(x.special)); return; }
+    const from = (Array.isArray(x.from) ? x.from : []).map(_5eText).join(', ');
+    if (main == null) { main = x.ac; if (from) desc.push(from); if (x.condition) desc.push(_5eText(x.condition)); }
+    else desc.push(x.ac + (from ? ' from ' + from : '') + (x.condition ? ' ' + _5eText(x.condition) : ''));
+  });
+  return { armor_class: main == null ? null : _5eNum(main, 0, 99, 10), armor_desc: desc.join('; ') || null };
+}
+function _5eSpeed(sp) {
+  if (sp == null) return {};
+  if (typeof sp === 'number') return { walk: _5eNum(sp, 0, 999, 30) };
+  const o = {}, walk = typeof sp.walk === 'number' ? sp.walk : (sp.walk && typeof sp.walk.number === 'number' ? sp.walk.number : null);
+  ['walk', 'burrow', 'climb', 'fly', 'swim'].forEach(k => {
+    const v = sp[k];
+    if (v === true && walk != null) o[k] = walk;                   // "equal to its walking speed"
+    else if (typeof v === 'number') o[k] = _5eNum(v, 0, 999, 0);
+    else if (v && typeof v === 'object' && typeof v.number === 'number') o[k] = _5eNum(v.number, 0, 999, 0);
+  });
+  return o;
+}
+function _5eDefences(arr, key) {
+  if (!Array.isArray(arr)) return null;
+  const parts = arr.map(x => {
+    if (typeof x === 'string') return _5eText(x);
+    if (!x || typeof x !== 'object') return '';
+    if (x.special) return _5eText(x.special);
+    return [x.preNote && _5eText(x.preNote), Array.isArray(x[key]) ? _5eDefences(x[key], key) : '', x.note && _5eText(x.note)].filter(Boolean).join(' ');
+  }).filter(Boolean);
+  return parts.length ? parts.join(arr.every(x => typeof x === 'string') ? ', ' : '; ') : null;
+}
+function _5eSpellcasting(sc) {
+  const lines = _5eEntries(sc.headerEntries || []);
+  const list = a => (Array.isArray(a) ? a : []).map(x => typeof x === 'string' ? _5eText(x) : x && x.entry ? _5eText(x.entry) : '').filter(Boolean).join(', ');
+  if (sc.constant) lines.push('Constant: ' + list(sc.constant));
+  if (sc.will) lines.push('At will: ' + list(sc.will));
+  [['daily', 'day'], ['rest', 'rest'], ['restLong', 'long rest'], ['weekly', 'week'], ['monthly', 'month'], ['yearly', 'year'], ['charges', 'charges'], ['legendary', 'legendary']].forEach(([k, unit]) => {
+    const f = sc[k];
+    if (f && typeof f === 'object') Object.keys(f).sort((x, y) => parseInt(y, 10) - parseInt(x, 10))
+      .forEach(n => lines.push(parseInt(n, 10) + '/' + unit + (/e$/.test(n) ? ' each' : '') + ': ' + list(f[n])));
+  });
+  if (sc.recharge && typeof sc.recharge === 'object') Object.keys(sc.recharge).forEach(n => lines.push('Recharge ' + n + ': ' + list(sc.recharge[n])));
+  if (sc.ritual) lines.push('Rituals: ' + list(sc.ritual));
+  if (sc.spells && typeof sc.spells === 'object') Object.keys(sc.spells).sort((x, y) => x - y).forEach(l => {
+    const v = sc.spells[l]; if (!v || typeof v !== 'object') return;
+    const lv = +l, slots = Number.isFinite(+v.slots) && v.slots != null ? +v.slots : null;
+    const head = lv === 0 ? 'Cantrips (at will)'
+      : v.lower ? _X_ORD(+v.lower) + '–' + _X_ORD(lv) + ' level' + (slots != null ? ' (' + slots + ' ' + _X_ORD(lv) + '-level slot' + (slots === 1 ? '' : 's') + ')' : '')
+      : _X_ORD(lv) + ' level' + (slots != null ? ' (' + slots + ' slot' + (slots === 1 ? '' : 's') + ')' : '');
+    lines.push(head + ': ' + list(v.spells));
+  });
+  lines.push(..._5eEntries(sc.footerEntries || []));
+  return { name: _5eText(sc.name || 'Spellcasting'), desc: lines.join('\n'), displayAs: sc.displayAs || 'trait' };
+}
+
+// One 5etools monster → the tracker's monster shape.
+function fromFiveEtoolsMonster(m, srcName) {
+  const t = _5eType(m.type), ac = _5eAC(m.ac), hp = m.hp && typeof m.hp === 'object' ? m.hp : {};
+  const sizes = (Array.isArray(m.size) ? m.size : m.size ? [m.size] : [])
+    .map(c => _5eGet(_5E_SIZE, c) || Object.values(_5E_SIZE).find(v => v.toLowerCase() === String(c).toLowerCase())).filter(Boolean);   // codes, or a size written out
+  const out = {
+    name: _5eText(m.name) || 'Unnamed creature', size: sizes.join(' or ') || 'Medium', type: t.type, subtype: t.subtype || null,
+    alignment: _5eAlign(m.alignment, m.alignmentPrefix) || null, armor_class: ac.armor_class, armor_desc: ac.armor_desc,
+    hit_points: typeof hp.average === 'number' ? _5eNum(hp.average, 0, 99999, 1) : (parseInt(hp.special, 10) || null),
+    hit_dice: hp.formula ? _5eText(hp.formula) : null,
+    speed: _5eSpeed(m.speed),
+    strength: _5eNum(m.str, 0, 99, 10), dexterity: _5eNum(m.dex, 0, 99, 10), constitution: _5eNum(m.con, 0, 99, 10),
+    intelligence: _5eNum(m.int, 0, 99, 10), wisdom: _5eNum(m.wis, 0, 99, 10), charisma: _5eNum(m.cha, 0, 99, 10),
+    damage_vulnerabilities: _5eDefences(m.vulnerable, 'vulnerable'), damage_resistances: _5eDefences(m.resist, 'resist'),
+    damage_immunities: _5eDefences(m.immune, 'immune'), condition_immunities: _5eDefences(m.conditionImmune, 'conditionImmune'),
+    senses: [(Array.isArray(m.senses) ? m.senses : []).map(_5eText).join(', '), m.passive != null && m.passive !== '' ? 'passive Perception ' + _5eText(m.passive) : '']
+      .filter(Boolean).join(', ') || null,
+    languages: (Array.isArray(m.languages) ? m.languages : []).map(_5eText).join(', ') || null,
+    challenge_rating: m.cr == null ? null : _5eText(typeof m.cr === 'object' ? m.cr.cr : m.cr) || null,
+    special_abilities: _5eItems(m.trait), actions: _5eItems(m.action), bonus_actions: _5eItems(m.bonus),
+    reactions: _5eItems(m.reaction), legendary_actions: _5eItems(m.legendary), legendary_desc: null,
+    document__title: srcName || _xStr(m.source) || '5etools homebrew', _custom: true, isCustom: true,
+  };
+  Object.entries(m.save && typeof m.save === 'object' ? m.save : {}).forEach(([k, v]) => { const n = _5eSigned(v), ab = _5eGet(_5E_ABIL, k); if (ab && n != null) out[ab + '_save'] = n; });
+  if (m.skill && typeof m.skill === 'object') {
+    const sk = {};
+    Object.entries(m.skill).forEach(([k, v]) => { const n = _5eSigned(v), name = k.toLowerCase(); if (_5E_SKILLS.includes(name) && n != null) sk[name.replace(/\s+/g, '_')] = n; });
+    if (Object.keys(sk).length) out.skills = sk;
+  }
+  (Array.isArray(m.spellcasting) ? m.spellcasting : []).forEach(sc => {
+    if (!sc || typeof sc !== 'object' || sc.hidden === true) return;
+    const s = _5eSpellcasting(sc);
+    const into = { action: 'actions', bonus: 'bonus_actions', reaction: 'reactions', legendary: 'legendary_actions' }[s.displayAs] || 'special_abilities';
+    out[into].push({ name: s.name, desc: s.desc });
+  });
+  if (Array.isArray(m.mythic)) _5eItems(m.mythic).forEach(a => out.legendary_actions.push({ name: a.name + ' (Mythic)', desc: a.desc }));
+  if (Array.isArray(m.legendaryHeader)) out.legendary_desc = _5eEntries(m.legendaryHeader).join('\n') || null;
+  else if (out.legendary_actions.length && m.legendaryActions != null && +m.legendaryActions !== 3) {   // the tracker counts 3 unless told
+    const who = m.isNamedCreature ? out.name : 'The ' + (typeof m.shortName === 'string' ? m.shortName : out.name).toLowerCase();
+    out.legendary_desc = who + ' can take ' + _5eNum(m.legendaryActions, 1, 9, 3) + ' legendary actions, choosing from the options below. Only one legendary action option can be used at a time and only at the end of another creature’s turn. ' + who + ' regains spent legendary actions at the start of its turn.';
+  }
+  return out;
+}
+// One 5etools spell → the tracker's custom spell shape.
+function fromFiveEtoolsSpell(s, srcName) {
+  const lvl = _5eNum(s.level, 0, 9, 0), school = _5eGet(_5E_SCHOOL, s.school) || _xCap(_5eText(s.school).toLowerCase()) || 'Evocation';
+  const t = (Array.isArray(s.time) ? s.time : [])[0] || {};
+  const n = _5eNum(t.number, 1, 999, 1), unit = t.unit === 'bonus' ? 'bonus action' : _xStr(t.unit);
+  const casting = unit ? n + ' ' + unit + (n > 1 && unit !== 'bonus action' ? 's' : '') + (t.condition ? ', ' + _5eText(t.condition) : '') : '';
+  const r = s.range && typeof s.range === 'object' ? s.range : {}, d = r.distance && typeof r.distance === 'object' ? r.distance : {};
+  const dt = _xStr(d.type), amt = d.amount != null ? _5eNum(d.amount, 0, 99999, 0) : null;
+  let range = '';
+  if (r.type === 'special') range = 'Special';
+  else if (r.type === 'point') range = _5eGet({ self: 'Self', touch: 'Touch', sight: 'Sight', unlimited: 'Unlimited' }, dt) || (amt != null ? amt + ' ' + (amt === 1 ? dt.replace(/s$/, '').replace(/^feet$/, 'foot') : dt) : _xCap(dt));
+  else if (typeof r.type === 'string') range = 'Self (' + (amt != null ? amt + '-' + (dt === 'feet' ? 'foot' : dt.replace(/s$/, '')) + ' ' : '') + r.type + ')';
+  const c = s.components && typeof s.components === 'object' ? s.components : {};
+  const mat = typeof c.m === 'string' ? _5eText(c.m) : c.m && typeof c.m === 'object' ? _5eText(c.m.text) : '';
+  const comps = [c.v && 'V', c.s && 'S', c.m && (mat ? 'M (' + mat + ')' : 'M')].filter(Boolean);
+  const du = (Array.isArray(s.duration) ? s.duration : [])[0] || {};
+  let duration = '', conc = false;
+  if (du.type === 'instant') duration = 'Instantaneous';
+  else if (du.type === 'timed' && du.duration) {
+    const a = _5eNum(du.duration.amount, 1, 9999, 1), u = _xStr(du.duration.type);
+    conc = !!du.concentration;
+    duration = (conc ? 'Concentration, up to ' : du.duration.upTo ? 'Up to ' : '') + a + ' ' + u + (a > 1 ? 's' : '');
+  } else if (du.type === 'permanent') duration = Array.isArray(du.ends) && du.ends.length
+    ? 'Until ' + du.ends.map(e => _5eGet({ dispel: 'dispelled', trigger: 'triggered', discharge: 'discharged' }, e) || _5eText(e)).join(' or ') : 'Permanent';
+  else if (du.type === 'special') duration = 'Special';
+  const higher = (Array.isArray(s.entriesHigherLevel) ? s.entriesHigherLevel : [])
+    .map(e => e && typeof e === 'object' && Array.isArray(e.entries) ? _5eEntries(e.entries).join('\n') : _5eEntries([e]).join('\n')).filter(Boolean).join('\n');
+  const classes = s.classes && Array.isArray(s.classes.fromClassList) ? s.classes.fromClassList.map(x => _5eText(x && x.name)).filter(Boolean).join(', ') : '';
+  const name = _5eText(s.name) || 'Unnamed spell';
+  return { name, slug: 'custom_' + name.toLowerCase().replace(/[^a-z0-9]/g, '_'),
+    level: lvl === 0 ? 'Cantrip' : _X_ORD(lvl) + '-level', level_int: lvl, school, casting_time: casting, range,
+    components: comps.join(', '), components_verbal: !!c.v, components_somatic: !!c.s, components_material: !!c.m, material: mat,
+    duration, dnd_class: classes, desc: _5eEntries(s.entries || []).join('\n'), higher_level: higher,
+    concentration: conc, requires_concentration: conc, ritual: !!(s.meta && s.meta.ritual),
+    edition: 'custom', source: 'Custom', document__title: srcName || _xStr(s.source) || '5etools homebrew', _custom: true };
+}
+function looksLike5etools(o) {
+  if (Array.isArray(o)) return o.length > 0 && o.every(x => looksLike5etools(x));
+  return !!o && typeof o === 'object' && (Array.isArray(o.monster) || Array.isArray(o.spell) ||
+    (typeof o.name === 'string' && typeof o.source === 'string' &&
+      (Array.isArray(o.ac) || (o.hp && typeof o.hp === 'object') || Array.isArray(o.size) || (typeof o.level === 'number' && Array.isArray(o.time)) || !!o._copy)));
+}
+// A homebrew file, an array of entries or one entry → tracker monsters and spells.
+// A creature that copies another (_copy) is built when that creature is in the
+// same file; one copying a book that isn't here is skipped and counted.
+function fromFiveEtoolsFile(data) {
+  const names = {};
+  ((data && data._meta && Array.isArray(data._meta.sources)) ? data._meta.sources : []).forEach(s => { if (s && s.json) names[s.json] = _5eText(s.full || s.abbreviation || s.json); });
+  let mons = data && Array.isArray(data.monster) ? data.monster : [], spells = data && Array.isArray(data.spell) ? data.spell : [];
+  if (Array.isArray(data)) data.forEach(x => (typeof x.level === 'number' && Array.isArray(x.time) ? spells : mons).push(x));
+  else if (!mons.length && !spells.length && data && typeof data.name === 'string') (typeof data.level === 'number' && Array.isArray(data.time) ? spells : mons).push(data);
+  const key = x => String(x && x.name || '').toLowerCase() + '|' + String(x && x.source || '').toLowerCase();
+  const byKey = new Map(mons.filter(x => x && !x._copy).map(x => [key(x), x]));
+  const out = { monsters: [], spells: [], skipped: 0, copies: 0 };
+  mons.slice(0, 2000).forEach(m => {
+    if (!m || typeof m !== 'object' || typeof m.name !== 'string') return;
+    let src = m;
+    if (m._copy) {
+      const base = byKey.get(key(m._copy));
+      if (!base) { out.skipped++; out.copies++; return; }
+      src = {};
+      [base, m].forEach(o => Object.keys(o).forEach(k => { if (k !== '__proto__' && k !== '_copy' && k !== '_mod') src[k] = o[k]; }));
+    }
+    try {
+      const c = fromFiveEtoolsMonster(src, names[src.source]);
+      c.slug = 'custom_' + (c.name + ' ' + (src.source || '5etools')).toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+      out.monsters.push(c);
+    } catch (e) { out.skipped++; }
+  });
+  spells.slice(0, 2000).forEach(s => {
+    if (!s || typeof s !== 'object' || typeof s.name !== 'string' || s._copy) { if (s && s._copy) out.skipped++; return; }
+    try { out.spells.push(fromFiveEtoolsSpell(s, names[s.source])); } catch (e) { out.skipped++; }
+  });
+  return out;
+}
+// Bring a 5etools file in as custom monsters and spells (from either Import button).
+function _import5etools(data) {
+  const r = fromFiveEtoolsFile(data);
+  const customs = getCustomMonsters(), have = new Set(customs.map(m => m.slug));
+  let addM = 0, dupM = 0;
+  r.monsters.forEach(m => { if (have.has(m.slug)) { dupM++; return; } customs.push(m); have.add(m.slug); addM++; });
+  if (addM) { saveCustomMonsters(customs); loadCustomMonstersIntoDB(); clearSBCache(); }
+  const sp = getCustomSpells(), haveS = new Set(sp.map(s => s.slug));
+  let addS = 0, dupS = 0;
+  r.spells.forEach(s => { if (haveS.has(s.slug)) { dupS++; return; } sp.push(s); haveS.add(s.slug); addS++; });
+  if (addS) { saveCustomSpells(sp); loadCustomSpellsIntoDB(); resetLinkSpellsCache(); clearSBCache(); rebuildSpellVariants(); try { renderCustomSpellList(); } catch (e) {} }
+  const lines = [addM + ' monster(s) and ' + addS + ' spell(s) imported from 5etools.'];
+  if (dupM || dupS) lines.push((dupM + dupS) + ' skipped (already here).');
+  if (r.copies) lines.push(r.copies + ' skipped: they build on a creature from a book that isn’t in this file.');
+  else if (r.skipped) lines.push(r.skipped + ' could not be read.');
+  mtzAlert('5etools Import', lines.join(' '));
+  return { addM, addS, dupM, dupS, skipped: r.skipped, copies: r.copies };
+}
+
+// ── Out to 5etools ──
+function _5eMeta(full) {
+  const now = Math.floor(Date.now() / 1000);
+  return { sources: [{ json: _5E_SRC, abbreviation: 'MNS', full: _xStr(full).slice(0, 200) || 'MitzNSimz Encounter Tracker', version: '1.0.0' }],
+    dateAdded: now, dateLastModified: now, edition: 'classic' };
+}
+const _5eParas = t => String(t || '').split(/\n+/).map(x => x.trim()).filter(Boolean);
+function toFiveEtoolsMonster(m) {
+  const f = _sbExportFields(m);
+  const SZ = { fine: 'F', diminutive: 'D', tiny: 'T', small: 'S', medium: 'M', large: 'L', huge: 'H', gargantuan: 'G', colossal: 'C' };
+  const sizes = String(m.size || '').toLowerCase().split(/\s+or\s+|\s*\/\s*/).map(s => SZ[s.trim()]).filter(Boolean);
+  const o = { name: f.name, source: _5E_SRC, size: sizes.length ? [...new Set(sizes)] : ['M'] };
+  const rawType = _xStr(m.type).toLowerCase(), swarm = rawType.match(/^swarm of (tiny|small|medium|large|huge|gargantuan) (\w+?)(?:ies|s)?$/);
+  const baseType = swarm ? (rawType.endsWith('ies') ? swarm[2] + 'y' : swarm[2]) : (rawType || 'monstrosity');
+  const tags = _xStr(m.subtype).split(/\s*,\s*/).filter(Boolean);
+  o.type = swarm || tags.length ? Object.assign({ type: baseType }, swarm ? { swarmSize: SZ[swarm[1]] } : {}, tags.length ? { tags } : {}) : baseType;
+  const AL = { 'lawful good': ['L', 'G'], 'neutral good': ['N', 'G'], 'chaotic good': ['C', 'G'], 'lawful neutral': ['L', 'N'], 'neutral': ['N'], 'true neutral': ['N'],
+    'chaotic neutral': ['C', 'N'], 'lawful evil': ['L', 'E'], 'neutral evil': ['N', 'E'], 'chaotic evil': ['C', 'E'], 'unaligned': ['U'], 'any alignment': ['A'], 'any': ['A'] };
+  const al = _xStr(m.alignment).toLowerCase();
+  o.alignment = AL[al] || (al ? [{ special: _xStr(m.alignment) }] : ['U']);
+  const acN = _5eNum(m.armor_class, 0, 99, 10);
+  o.ac = [m.armor_desc ? { ac: acN, from: [_xStr(m.armor_desc)] } : acN];
+  const hpN = _5eNum(m.hit_points, 0, 99999, 1);
+  o.hp = m.hit_dice ? { average: hpN, formula: _xStr(m.hit_dice) } : { special: String(hpN) };
+  const sp = {};
+  if (m.speed && typeof m.speed === 'object') ['walk', 'burrow', 'climb', 'fly', 'swim'].forEach(k => { const v = parseInt(m.speed[k], 10); if (Number.isFinite(v) && v > 0) sp[k] = v; });
+  if (m.speed && m.speed.hover && sp.fly) sp.canHover = true;
+  o.speed = Object.keys(sp).length ? sp : { walk: 30 };
+  Object.entries(_5E_ABIL).forEach(([k, ab]) => { o[k] = _5eNum(m[ab], 0, 99, 10); });
+  const save = {};
+  Object.entries(_5E_ABIL).forEach(([k, ab]) => { const v = monsterSave(m, ab); if (v !== null) save[k] = fmtSigned(v); });
+  if (Object.keys(save).length) o.save = save;
+  if (m.skills && typeof m.skills === 'object') {
+    const sk = {};
+    Object.entries(m.skills).forEach(([k, v]) => { const name = k.replace(/_/g, ' ').toLowerCase(); if (_5E_SKILLS.includes(name) && v != null && v !== '' && Number.isFinite(+v)) sk[name] = fmtSigned(v); });
+    if (Object.keys(sk).length) o.skill = sk;
+  }
+  const defs = (txt, list) => {
+    const t = _xStr(txt); if (!t) return null;
+    const parts = t.split(/\s*[,;]\s*|\s+and\s+/i).map(x => x.trim().toLowerCase().replace(/^and\s+/, '')).filter(Boolean);
+    return parts.every(p => list.includes(p)) ? [...new Set(parts)] : [{ special: t }];
+  };
+  const v = defs(m.damage_vulnerabilities, _5E_DAMAGE), r = defs(m.damage_resistances, _5E_DAMAGE), im = defs(m.damage_immunities, _5E_DAMAGE), ci = defs(m.condition_immunities, _5E_CONDS);
+  if (v) o.vulnerable = v; if (r) o.resist = r; if (im) o.immune = im; if (ci) o.conditionImmune = ci;
+  const senses = _xStr(m.senses), pm = senses.match(/passive Perception\s*(\d+)/i);
+  const sl = senses.split(/\s*,\s*/).filter(x => x && !/passive Perception/i.test(x));
+  if (sl.length) o.senses = sl;
+  if (pm) o.passive = +pm[1];
+  else if (sl.length) o.passive = 10 + (o.skill && o.skill.perception ? parseInt(o.skill.perception, 10) : Math.floor((o.wis - 10) / 2));
+  const langs = _xStr(m.languages);
+  if (langs && langs !== '—' && langs !== '-') o.languages = langs.split(/\s*,\s*/).filter(Boolean);
+  o.cr = _xStr(m.challenge_rating) || '0';
+  const items = arr => arr.filter(a => a.name || a.desc).map(a => ({ name: a.name || '—', entries: _5eParas(a.desc).length ? _5eParas(a.desc) : [''] }));
+  if (f.traits.length) o.trait = items(f.traits);
+  if (f.actions.length) o.action = items(f.actions);
+  if (f.bonus.length) o.bonus = items(f.bonus);
+  if (f.reactions.length) o.reaction = items(f.reactions);
+  if (f.legendary.length) {
+    o.legendary = items(f.legendary);
+    if (f.legendaryDesc) o.legendaryHeader = _5eParas(f.legendaryDesc);
+    o.legendaryActions = Math.max(1, detectLegendaryMax(m) || 3);
+  }
+  return o;
+}
+function toFiveEtoolsSpell(s) {
+  const f = _spellExportFields(s);
+  let lvl = s.level_int != null && s.level_int !== '' ? +s.level_int : NaN;
+  if (!Number.isFinite(lvl)) { const tx = String(s.level == null ? '' : s.level); lvl = /cantrip/i.test(tx) ? 0 : (parseInt(tx.replace(/\D+/g, ''), 10) || 0); }
+  const SC = { abjuration: 'A', conjuration: 'C', divination: 'D', enchantment: 'E', evocation: 'V', illusion: 'I', necromancy: 'N', transmutation: 'T', psychic: 'P' };
+  const o = { name: f.name, source: _5E_SRC, level: _5eNum(lvl, 0, 9, 0), school: SC[_xStr(s.school).toLowerCase()] || 'V' };
+  const ct = f.casting.match(/^(\d+)\s+(bonus action|action|reaction|minute|hour|round)s?\b(?:,\s*(.+))?/i);
+  o.time = [ct ? Object.assign({ number: +ct[1], unit: ct[2].toLowerCase() === 'bonus action' ? 'bonus' : ct[2].toLowerCase() }, ct[3] ? { condition: ct[3] } : {})
+    : Object.assign({ number: 1, unit: 'special' }, f.casting ? { note: f.casting } : {})];
+  const rg = f.range, rgN = rg.match(/^(\d+)\s*(feet|foot|ft\.?|miles?|yards?)$/i), self = rg.match(/^self\s*\((\d+)[- ](foot|feet|mile|yard)[- ]?(?:radius\s+)?(radius|cone|cube|line|sphere|emanation|hemisphere|cylinder)\)/i);
+  if (rgN) o.range = { type: 'point', distance: { type: /mile/i.test(rgN[2]) ? 'miles' : /yard/i.test(rgN[2]) ? 'yards' : 'feet', amount: +rgN[1] } };
+  else if (/^(self|touch|sight|unlimited)$/i.test(rg)) o.range = { type: 'point', distance: { type: rg.toLowerCase() } };
+  else if (self) o.range = { type: self[3].toLowerCase(), distance: { type: /mile/i.test(self[2]) ? 'miles' : 'feet', amount: +self[1] } };
+  else o.range = { type: 'special' };
+  const cm = f.comps, mat = (cm.match(/M\s*\(([^)]*)\)/) || [])[1] || _xStr(s.material);
+  o.components = {};
+  if (/\bV\b/.test(cm)) o.components.v = true;
+  if (/\bS\b/.test(cm)) o.components.s = true;
+  if (/\bM\b/.test(cm)) o.components.m = mat || true;
+  const du = f.duration, dm = du.match(/^(concentration,\s*)?(?:up to\s+)?(\d+)\s+(round|minute|hour|day|week|month|year|turn)s?$/i);
+  o.duration = [/^instant/i.test(du) ? { type: 'instant' }
+    : dm ? Object.assign({ type: 'timed', duration: { type: dm[3].toLowerCase(), amount: +dm[2] } }, dm[1] || /concentration/i.test(du) ? { concentration: true } : {})
+    : /^until dispelled/i.test(du) ? { type: 'permanent', ends: /triggered/i.test(du) ? ['dispel', 'trigger'] : ['dispel'] }
+    : /^permanent/i.test(du) ? { type: 'permanent' } : { type: 'special' }];
+  o.entries = _5eParas(f.desc).length ? _5eParas(f.desc) : [''];
+  if (f.higher) o.entriesHigherLevel = [{ type: 'entries', name: 'At Higher Levels', entries: _5eParas(f.higher) }];
+  const ritual = s.ritual === true || /^yes$/i.test(String(s.ritual || s.can_be_cast_as_ritual || ''));
+  if (ritual) o.meta = { ritual: true };
+  const CLASSES = ['artificer', 'barbarian', 'bard', 'cleric', 'druid', 'fighter', 'monk', 'paladin', 'ranger', 'rogue', 'sorcerer', 'warlock', 'wizard'];
+  const cls = f.classes.split(/\s*,\s*/).map(c => c.trim()).filter(Boolean);
+  if (cls.length) o.classes = { fromClassList: cls.map(c => ({ name: _xCap(c.toLowerCase()), source: CLASSES.includes(c.toLowerCase()) ? (c.toLowerCase() === 'artificer' ? 'TCE' : 'PHB') : _5E_SRC })) };
+  return o;
+}
+function monsterTo5etools(m) { return JSON.stringify({ _meta: _5eMeta(m.document__title), monster: [toFiveEtoolsMonster(m)] }, null, 2) + '\n'; }
+function spellTo5etools(s) { return JSON.stringify({ _meta: _5eMeta(_spellExportFields(s).source), spell: [toFiveEtoolsSpell(s)] }, null, 2) + '\n'; }
+
+// ── Out to Obsidian (Fantasy Statblocks) ──
+const _yq = s => '"' + String(s == null ? '' : s).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\r?\n/g, '\\n').replace(/\t/g, '\\t').replace(/[\u0085\u2028\u2029]/g, '\\n').replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '') + '"';
+function monsterToObsidian(m) {
+  const f = _sbExportFields(m), L = ['```statblock', 'layout: Basic 5e Layout'];
+  const kv = (k, v) => { if (v !== '' && v != null) L.push(k + ': ' + (typeof v === 'number' ? v : _yq(v))); };
+  kv('name', f.name); kv('size', _xStr(m.size)); kv('type', _xStr(m.type)); kv('subtype', _xStr(m.subtype)); kv('alignment', _xStr(m.alignment));
+  kv('ac', Number.isFinite(+m.armor_class) && _xStr(m.armor_class) !== '' ? +m.armor_class : _xStr(m.armor_class));
+  kv('ac_class', _xStr(m.armor_desc));
+  kv('hp', Number.isFinite(+m.hit_points) && _xStr(m.hit_points) !== '' ? +m.hit_points : null);
+  kv('hit_dice', _xStr(m.hit_dice)); kv('speed', f.speed);
+  L.push('stats: [' + _X_ABS.map(ab => _5eNum(m[ab], 0, 99, 10)).join(', ') + ']');
+  const sv = _X_ABS.filter(ab => monsterSave(m, ab) !== null);
+  if (sv.length) { L.push('saves:'); sv.forEach(ab => L.push('  - ' + ab + ': ' + monsterSave(m, ab))); }
+  const sk = m.skills && typeof m.skills === 'object' ? Object.entries(m.skills).filter(([k, v]) => v != null && v !== '' && Number.isFinite(+v)) : [];
+  if (sk.length) { L.push('skillsaves:'); sk.forEach(([k, v]) => L.push('  - ' + _yq(k.replace(/_/g, ' ').toLowerCase()) + ': ' + (+v))); }
+  kv('damage_vulnerabilities', _xStr(m.damage_vulnerabilities)); kv('damage_resistances', _xStr(m.damage_resistances));
+  kv('damage_immunities', _xStr(m.damage_immunities)); kv('condition_immunities', _xStr(m.condition_immunities));
+  kv('senses', _xStr(m.senses)); kv('languages', _xStr(m.languages) || '—'); kv('cr', _xStr(m.challenge_rating));
+  const sec = (k, arr) => { if (!arr.length) return; L.push(k + ':'); arr.forEach(a => { L.push('  - name: ' + _yq(a.name)); L.push('    desc: ' + _yq(a.desc)); }); };
+  sec('traits', f.traits); sec('actions', f.actions); sec('bonus_actions', f.bonus); sec('reactions', f.reactions);
+  if (f.legendary.length) kv('legendary_description', f.legendaryDesc);
+  sec('legendary_actions', f.legendary);
+  kv('source', f.source);
+  L.push('```');
+  return L.join('\n') + '\n';
+}
 
 async function exportFullBackup() {
   const parties   = getPartyConfigs();
@@ -18892,7 +19369,7 @@ function closeGuidePanel() {
       <h2 id="cmTitle">＋ Custom Monster</h2>
       <div style="display:flex;gap:6px;margin-left:auto;margin-right:8px">
         <button class="btn-ghost" style="font-size:11px;padding:3px 10px" data-action="exportCustomMonsters" title="Export custom monsters as JSON backup">⬇ Export</button>
-        <button class="btn-ghost" style="font-size:11px;padding:3px 10px" data-action="importCustomMonsters" title="Import custom monsters from JSON file">⬆ Import</button>
+        <button class="btn-ghost" style="font-size:11px;padding:3px 10px" data-action="importCustomMonsters" title="Import custom monsters from a JSON file: the tracker’s own, or a 5etools homebrew file">⬆ Import</button>
       </div>
       <button class="btn-ghost" data-action="closeModal" data-modal="cmModal" aria-label="Close">✕</button>
     </div>
@@ -19189,6 +19666,8 @@ function closeGuidePanel() {
         <button data-action="exportFormat" data-fmt="text" aria-pressed="false">📄 Plain text</button>
         <button data-action="exportFormat" data-fmt="md" aria-pressed="false">✍ Markdown</button>
         <button data-action="exportFormat" data-fmt="json" aria-pressed="false">{ } JSON</button>
+        <button data-action="exportFormat" data-fmt="fivee" aria-pressed="false">🐉 5etools</button>
+        <button data-action="exportFormat" data-fmt="obsidian" aria-pressed="false">🔮 Obsidian</button>
       </div>
       <p class="export-hint" id="exportHint"></p>
       <label class="export-photo" id="exportPhotoRow" hidden><input type="checkbox" id="exportPhoto" data-action="exportPhoto"> Include the mini photo<span id="exportPhotoNote"></span></label>
@@ -19266,7 +19745,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.147</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.148</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -19629,6 +20108,12 @@ function closeGuidePanel() {
     <p><b>Mini photos:</b> if a monster has a mini photo, tick <b>Include the mini photo</b> to put it on the printable page, or to carry it inside the JSON file. Importing that file puts the photo back. Plain text and Markdown stay text only.</p>
     <p><b>Print the whole fight:</b> <b>⋯ More ▸ 🖨 Print Stat Blocks</b> puts every stat block in the current encounter on one printable page. Each creature appears once, marked &ldquo;&times;3 in this fight&rdquo; where there are several.</p>
     <p>Every export keeps the stat block&rsquo;s <b>Source</b> line; for SRD creatures, that&rsquo;s the credit their licence asks for. Exporting happens on your device; nothing is sent anywhere. While making this, the spell reader also learned to keep whole durations (it used to cut &ldquo;Instantaneous&rdquo; short) and to find <i>At Higher Levels.</i> written with a full stop.</p>
+    <h3>5etools and Obsidian <span style="color:var(--gold)">(v1.148)</span></h3>
+    <p><b>Bring in 5etools homebrew:</b> much of the community&rsquo;s homebrew is shared as 5etools homebrew files. Choose <b>⬆ Import</b> in <b>＋ Custom Monster</b>, or <b>⬆ Import Spells</b> in the Spell Library, and pick the file. Every creature and spell in it comes in as a custom entry, whichever of the two buttons you use. To look at one before saving it, paste a single 5etools creature into <b>⚗ Parse Block</b>, or a spell into <b>⚗ Parse Spell</b>.</p>
+    <p>5etools&rsquo; links and dice tags become plain words (<code>{@hit 5}</code> reads &ldquo;+5&rdquo;), and spellcasting becomes a trait, or an action where the file says so. A creature that builds on another creature in the same file comes in complete. One that builds on a creature from a book that isn&rsquo;t in the file is skipped, and the import says how many were skipped.</p>
+    <p><b>Export to 5etools:</b> <b>🐉 5etools</b> in <b>📤 Export</b> writes a homebrew file. Load it in 5etools with <b>Manage Homebrew</b>, or in other tools that read 5etools files. The tracker reads it back too. The hazard tick and mini photos belong to the tracker, so they don&rsquo;t travel in this format.</p>
+    <p><b>Obsidian:</b> <b>🔮 Obsidian</b> writes a stat block for the Fantasy Statblocks plugin. Paste it into a note and the plugin draws the stat block there. It&rsquo;s for creatures; a spell can go into Obsidian as Markdown.</p>
+    <p><b>Fixed:</b> a new custom monster, or one you edit or clone, no longer starts with the saving throw and skill proficiencies of the last monster you had open.</p>
     <div class="tip">💡 The tracker supports official, third-party, and fully homebrewed content equally well.</div>
 
     <h2 id="g-encounter">Encounter Tools</h2>
@@ -19993,6 +20478,8 @@ function closeGuidePanel() {
 
     <h3>Can I print a stat block or share one with a friend? <span style="color:var(--gold)">(v1.147)</span></h3>
     <p>Yes. Use <b>📤 Export</b> on any stat block or spell: <b>Printable</b> for a page you can print or save as a PDF, <b>Plain text</b> or <b>Markdown</b> to paste anywhere, or <b>JSON</b> for someone else&rsquo;s tracker. To print every stat block in tonight&rsquo;s fight, use <b>⋯ More ▸ 🖨 Print Stat Blocks</b>.</p>
+    <h3>Can I use monsters from 5etools, or send mine to Obsidian? <span style="color:var(--gold)">(v1.148)</span></h3>
+    <p>Yes. <b>⬆ Import</b> in <b>＋ Custom Monster</b> (or <b>⬆ Import Spells</b>) reads 5etools homebrew files, and <b>📤 Export</b> writes them, as <b>🐉 5etools</b>. For Obsidian with the Fantasy Statblocks plugin, export a creature as <b>🔮 Obsidian</b> and paste it into a note.</p>
     <h3>Will my data sync between devices?</h3>
     <p>No — by design. Export on old device, transfer the JSON file, Import on new device.</p>
 
