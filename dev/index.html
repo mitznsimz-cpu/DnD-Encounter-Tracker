@@ -6,14 +6,14 @@
      their fingerprints, kept in step by tools/csp.py); pictures only from the page
      itself or data the tracker made; network only to Open5e, the monster data it
      asks before using; no plugins, forms or base-address changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvbpvguus2w+zCHAiTBjcVrrH6PpKHm4q5/XA9glcV8=' 'sha256-Sn7o59OPptCPa4ejt+2vArjrrR1i6pPysgEJnOmcK2Y='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvbpvguus2w+zCHAiTBjcVrrH6PpKHm4q5/XA9glcV8=' 'sha256-2Cx8qqMScPQb4G0/Eub4XOBJ/pQdt258krjrjHzKznw='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Encounter Tracker">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.148 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.149 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display'||(location.hash==='#table-display-preview'&&window.parent!==window))document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -608,6 +608,8 @@ html[data-theme="light"] .btn-next:hover{background:var(--gold2);color:var(--bg)
 .isb-action-name{font-family:'Cinzel','Palatino Linotype',Palatino,'Times New Roman',serif;font-size:15px;font-weight:700;color:var(--text);margin-bottom:2px}
 .isb-action-name em{font-style:italic;font-family:'Crimson Pro',serif;font-weight:400;color:var(--text2);font-size:14px}
 .isb-action-desc{font-size:15px;color:var(--text);line-height:1.6}
+.sb-pgap{display:block;height:6px}
+.sb-li{display:block;padding-left:1em;text-indent:-1em}
 .isb-action-desc button.spell-link{color:var(--blue2);text-decoration:underline;cursor:pointer;border:none;background:none;font-family:inherit;font-size:inherit;padding:0}
 .isb-action-desc button.spell-link:hover{color:var(--gold)}
 .isb-legendary{background:rgba(201,168,76,.06);border:1px solid var(--gold-dim);border-radius:5px;padding:8px 10px;margin-bottom:6px}
@@ -2527,7 +2529,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.148</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.149</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2940,7 +2942,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.148</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.149</p>
   </div>
   <div class="help-body">
 
@@ -5381,6 +5383,35 @@ function fmtSpellText(text, edition){
     .replace(/(^|[^\w])_([^_\n]+)_(?![\w])/g, '$1<em>$2</em>');
   return linkSpells(t, edition);
 }
+// The same bold and italics without spell links, for the printable page (v1.149).
+function fmtMarkText(text){
+  if(!text) return '';
+  return escText(text)
+    .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/(^|[^\w*])\*([^*\n]+)\*(?![\w*])/g, '$1<em>$2</em>')
+    .replace(/(^|[^\w])_([^_\n]+)_(?![\w])/g, '$1<em>$2</em>');
+}
+// Stat block text keeps its own lines (v1.149). Open5e, 5etools and typed
+// descriptions put spell lists, bullet lists and paragraphs on lines of their
+// own, which the page used to run together ("…prepared: * Cantrips (at will):
+// light … * 1st level (3 slots): …"). Each line is formatted on its own by the
+// given formatter (which escapes it). A markdown bullet ("- ", "* " or "• ")
+// becomes a "•" line with a hanging indent; other lines are joined with <br>,
+// and a blank line becomes a small gap. Text on one line comes out exactly as
+// the formatter alone makes it.
+function fmtLines(text, fmtLine) {
+  const t = String(text == null ? '' : text).replace(/\r\n?/g, '\n').trim();
+  if (t.indexOf('\n') === -1) return fmtLine(t);
+  return t.split(/\n[ \t]*\n\s*/).map(para => {
+    let out = '', prevBlock = true;
+    para.split('\n').forEach(raw => {
+      const l = raw.trim(), bullet = /^[-*\u2022][ \t]+\S/.test(l);
+      if (bullet) { out += '<span class="sb-li">\u2022 ' + fmtLine(l.replace(/^[-*\u2022][ \t]+/, '')) + '</span>'; prevBlock = true; }
+      else { out += (prevBlock ? '' : '<br>') + fmtLine(l); prevBlock = false; }
+    });
+    return out;
+  }).join('<span class="sb-pgap"></span>');
+}
 
 // ── Spell source variants (2014 / 2024 / other) ──────────────────────────
 // Every spell definition is kept (not collapsed to one per name). The spell
@@ -7249,7 +7280,7 @@ function buildInlineSB(m, opts) {
   const acts = (arr, legendary=false) => (arr||[]).map(a => `
     <div class="isb-action${legendary?' isb-legendary':''}">
       <div class="isb-action-name">${escapeHtml(a.name)}${a.attack_bonus!==undefined?`<em> +${a.attack_bonus} to hit</em>`:''}</div>
-      <div class="isb-action-desc">${fmtSpellText(a.desc||'', _spellEdFromMonster(m))}</div>
+      <div class="isb-action-desc">${fmtLines(a.desc||'', l => fmtSpellText(l, _spellEdFromMonster(m)))}</div>
     </div>`).join('');
 
   const html = `
@@ -7285,7 +7316,7 @@ function buildInlineSB(m, opts) {
     ${m.actions&&m.actions.length ? `<div class="isb-rule"></div><div class="isb-section-hdr">ACTIONS</div>${acts(m.actions)}` : ''}
     ${m.bonus_actions&&m.bonus_actions.length ? `<div class="isb-thin"></div><div class="isb-section-hdr">BONUS ACTIONS</div>${acts(m.bonus_actions)}` : ''}
     ${m.reactions&&m.reactions.length ? `<div class="isb-thin"></div><div class="isb-section-hdr">REACTIONS</div>${acts(m.reactions)}` : ''}
-    ${m.legendary_actions&&m.legendary_actions.length ? `<div class="isb-thin"></div><div class="isb-section-hdr">LEGENDARY ACTIONS</div>${m.legendary_desc?`<div class="isb-action-desc" style="margin-bottom:6px;font-style:italic">${escText(m.legendary_desc)}</div>`:''}${acts(m.legendary_actions,true)}` : ''}
+    ${m.legendary_actions&&m.legendary_actions.length ? `<div class="isb-thin"></div><div class="isb-section-hdr">LEGENDARY ACTIONS</div>${m.legendary_desc?`<div class="isb-action-desc" style="margin-bottom:6px;font-style:italic">${fmtLines(m.legendary_desc, escText)}</div>`:''}${acts(m.legendary_actions,true)}` : ''}
     ${m.document__title ? `<div class="isb-thin"></div><div style="font-size:13px;color:var(--text3)">Source: ${escText(m.document__title)}</div>` : ''}
   `;
   if (m.slug) _sbHTMLCache[m.slug] = html;
@@ -8295,10 +8326,10 @@ function showCombatantInfo(id, which) {
         const head = t.kind === 'bonus' ? (t.items.length === 1 ? 'Bonus action' : 'Bonus actions')
                                         : (t.items.length === 1 ? 'Reaction' : 'Reactions') + (c.reactionUsed ? ' · used this round' : '');
         body += `<div class="ip-trait"><div class="ip-label">${escapeHtml(head)}</div>` +
-          t.items.map(i => `<div class="ip-trait-name">${escapeHtml(i.name)}</div>${i.desc ? `<div class="ip-trait-desc">${escapeHtml(i.desc)}</div>` : ''}`).join('') + `</div>`;
+          t.items.map(i => `<div class="ip-trait-name">${escapeHtml(i.name)}</div>${i.desc ? `<div class="ip-trait-desc">${fmtLines(i.desc, escapeHtml)}</div>` : ''}`).join('') + `</div>`;
         return;
       }
-      body += `<div class="ip-trait"><div class="ip-trait-name">${escapeHtml(t.label)}</div>${t.desc ? `<div class="ip-trait-desc">${escapeHtml(t.desc)}</div>` : ''}</div>`;
+      body += `<div class="ip-trait"><div class="ip-trait-name">${escapeHtml(t.label)}</div>${t.desc ? `<div class="ip-trait-desc">${fmtLines(t.desc, escapeHtml)}</div>` : ''}</div>`;
     });
     body += `<div class="ip-foot">Reminders — check the stat block for full details.</div>`;
     if (c.statSlug) body += `<button class="btn-ghost ip-sb-btn" data-action="infoOpenSB" data-id="${c.id}">📖 Open stat block</button>`;
@@ -15491,10 +15522,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.148] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.149] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.148)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.148] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.149)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.149] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -18342,7 +18373,7 @@ function spellToJSON(s) {
 }
 
 // ── Printable pages ──
-const _xP = t => escText(t).replace(/\n/g, '<br>');
+const _xP = t => fmtLines(t, fmtMarkText);   // v1.149: lines, bullets, gaps and bold, as on screen
 function monsterPrintHTML(m, photo, count) {
   const f = _sbExportFields(m);
   const items = arr => arr.map(a => '<p class="ps-act">' + (a.name ? '<b><i>' + escapeHtml(a.name.replace(/\.$/, '')) + '.</i></b> ' : '') + _xP(a.desc) + '</p>').join('');
@@ -19745,7 +19776,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.148</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.149</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -19850,6 +19881,7 @@ function closeGuidePanel() {
     <p>The combatant cards now measure the space they actually have rather than the size of the screen, so they rearrange themselves neatly however wide or narrow the stat block is — on a squeezed layout the row of buttons simply moves onto its own line.</p>
     <p><b>The stat block follows the turn <span style="color:var(--gold)">(v1.124)</span>:</b> while a stat block is open, pressing <b>Next Turn</b> onto a monster or NPC that has a stat block switches it to that creature, so the one acting is always the one in view. Players&rsquo; turns, and anyone without a stat block, leave it as it is. To keep one creature in view, a boss with legendary actions say, press the <b>📌</b> pin at the top of the stat block; press it again to follow the turn once more. The same switch is in the More menu as <b>📖 Stat block follows the turn: On/Off</b> (and under <b>More ▸ Stat block</b>), which also covers stat blocks shown below the card. Your choice is remembered.</p>
     <p><b>The same stat block everywhere <span style="color:var(--gold)">(v1.146)</span>:</b> a combatant&rsquo;s stat block, the <b>Monster DB</b> and the preview in <b>Groups</b> all show the same stat block, with the same details in the same order: the name and type line, CR, XP, hit points and initiative, then AC, speed, ability scores, saves, skills, defences, senses, languages, traits and every kind of action. The Monster DB keeps its own buttons for adding the monster above it.</p>
+    <p><b>Lists on their own lines <span style="color:var(--gold)">(v1.149)</span>:</b> spell lists, bullet lists and paragraphs inside a trait or action now keep their own lines, so &ldquo;Cantrips (at will): &hellip;&rdquo; and &ldquo;1st level (3 slots): &hellip;&rdquo; each start a new line, and a list of weaknesses reads as a list. Markdown bullets (<code>-</code> or <code>*</code>) show as &bull;. This is the same in every stat block, the reminder pop-ups and the printable page; one-line text looks as it always did.</p>
     <h3>When a Condition Ends <span style="color:var(--gold)">(v1.100)</span></h3>
     <p>Fifth edition distinguishes two very similar-sounding durations, and which one applies changes whether a creature gets to act under the effect:</p>
     <ul>

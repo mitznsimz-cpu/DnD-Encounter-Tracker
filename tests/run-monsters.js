@@ -317,6 +317,43 @@ const target = process.argv[2] || 'tracker.html';
   t('editor: a new monster after another starts with no saves or skills of the last one', fresh.before.prof > 0 && fresh.blank.prof === 0 && fresh.blank.ov === 0 &&
     fresh.saves.length === 0 && fresh.skills.length === 0, JSON.stringify(fresh));
 
+  // ── v1.149: stat block text keeps its own lines (spell lists, bullets, paragraphs)
+  const lb = await ev(async () => {
+    const w = ms => new Promise(r => setTimeout(r, ms));
+    const m = { slug: 'x-lines', name: 'Line Tester', size: 'Medium', type: 'humanoid', armor_class: 12, hit_points: 20, challenge_rating: '2',
+      strength: 10, dexterity: 10, constitution: 10, intelligence: 14, wisdom: 10, charisma: 10,
+      special_abilities: [
+        { name: 'Spellcasting', desc: 'The tester has these spells prepared:\n\n* Cantrips (at will): light, mage hand\n* 1st level (2 slots): shield, sleep' },
+        { name: 'Weaknesses', desc: 'It has these weaknesses:\n\n- **Sunlight:** It takes 5 damage.\n- **Running Water:** It takes 10 damage <img src=x onerror="window.__lbx=1">.' },
+        { name: 'Innate Spellcasting', desc: 'It casts these spells:\nAt will: light\n1/day each: fog cloud' },
+        { name: 'Plain', desc: 'One line, with **bold** and *italics*.' } ],
+      actions: [{ name: 'Hit', desc: 'Melee Weapon Attack: +4 to hit.' }],
+      legendary_desc: 'It can take 2 legendary actions.\nIt regains them at the start of its turn.', legendary_actions: [{ name: 'Step', desc: 'It moves.' }] };
+    const box = document.createElement('div'); box.innerHTML = buildInlineSB(m, { lair: false, mini: false }); document.body.appendChild(box);
+    const descs = [...box.querySelectorAll('.isb-action-desc')];
+    const d = i => descs[i], li = i => [...d(i).querySelectorAll('.sb-li')].map(x => x.textContent);
+    const out = {
+      sc: { li: li(0), gap: d(0).querySelectorAll('.sb-pgap').length, stars: /\* /.test(d(0).textContent) },
+      weak: { li: li(1), strong: [...d(1).querySelectorAll('.sb-li strong')].map(x => x.textContent), img: d(1).querySelectorAll('img').length, ran: !!window.__lbx },
+      innate: { br: d(2).querySelectorAll('br').length, li: d(2).querySelectorAll('.sb-li').length, text: d(2).innerText },
+      plain: { html: d(3).innerHTML, same: d(3).innerHTML === fmtSpellText('One line, with **bold** and *italics*.', '2014') },
+      leg: { br: d(5).querySelectorAll('br').length, text: d(5).innerText } };   // traits 0–3, the action 4, then the legendary preamble
+    box.remove();
+    // the printable page draws the same lines, with bold
+    openPrintSheet({ title: 'x', items: [{ kind: 'monster', m, count: 1 }] }); await w(80);
+    out.print = { li: document.querySelectorAll('#psPages .sb-li').length, strong: [...document.querySelectorAll('#psPages .sb-li strong')].map(x => x.textContent), img: document.querySelectorAll('#psPages img:not(.ps-photo)').length };
+    psClose();
+    return out;
+  });
+  t('lines: a spell list shows one line per list, with no stray "*"', JSON.stringify(lb.sc.li) === '["• Cantrips (at will): light, mage hand","• 1st level (2 slots): shield, sleep"]' &&
+    lb.sc.gap === 1 && !lb.sc.stars, JSON.stringify(lb.sc));
+  t('lines: "- " bullets become • lines that keep their bold, and stay text', JSON.stringify(lb.weak.strong) === '["Sunlight:","Running Water:"]' && lb.weak.li.length === 2 &&
+    lb.weak.img === 0 && !lb.weak.ran, JSON.stringify(lb.weak));
+  t('lines: plain line breaks (5etools spell lists) become line breaks', lb.innate.br === 2 && lb.innate.li === 0 && /casts these spells:\nAt will: light\n1\/day each: fog cloud/.test(lb.innate.text), JSON.stringify(lb.innate));
+  t('lines: one-line text comes out exactly as before', lb.plain.same && /<strong>bold<\/strong>/.test(lb.plain.html), lb.plain.html);
+  t('lines: the legendary preamble keeps its line break', lb.leg.br === 1 && /legendary actions\.\nIt regains/.test(lb.leg.text), JSON.stringify(lb.leg));
+  t('lines: the printable page draws the same lines, with bold', lb.print.li === 4 && JSON.stringify(lb.print.strong) === '["Sunlight:","Running Water:"]' && lb.print.img === 0, JSON.stringify(lb.print));
+
   let pass = 0, fail = 0;
   res.forEach(([name, ok, extra]) => { if (ok) pass++; else { fail++; console.log('  ✗', name, extra); } });
   if (errs.length) { fail++; console.log('  ✗ page errors:', errs.slice(0, 2).join(' | ')); } else pass++;

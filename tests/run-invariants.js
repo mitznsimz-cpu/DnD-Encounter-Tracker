@@ -571,6 +571,15 @@ t('parser: spell list lines stay inside the Spellcasting entry', /const SPELL_LI
 t('guide: 5etools and Obsidian', /<h3>5etools and Obsidian <span style="color:var\(--gold\)">\(v1\.148\)<\/span><\/h3>/.test(html) &&
   /Can I use monsters from 5etools, or send mine to Obsidian\?/.test(html));
 
+// ── v1.149: stat block text keeps its own lines
+t('lines: one formatter for multi-line text, used by every stat block, the pop-ups and the printable page',
+  /function fmtLines\(text, fmtLine\) \{/.test(html) && /if \(t\.indexOf\('\\n'\) === -1\) return fmtLine\(t\);/.test(html) &&
+  html.includes("<div class=\"isb-action-desc\">${fmtLines(a.desc||'', l => fmtSpellText(l, _spellEdFromMonster(m)))}</div>") &&
+  html.includes('${fmtLines(m.legendary_desc, escText)}') && (html.match(/fmtLines\((?:i|t)\.desc, escapeHtml\)/g) || []).length === 2 &&
+  /const _xP = t => fmtLines\(t, fmtMarkText\);/.test(html));
+t('lines: bullets and gaps are styled', /\.sb-pgap\{display:block;height:6px\}/.test(html) && /\.sb-li\{display:block;padding-left:1em;text-indent:-1em\}/.test(html));
+t('guide: lists on their own lines', /Lists on their own lines <span style="color:var\(--gold\)">\(v1\.149\)<\/span>/.test(html));
+
 // ── v1.117: concentration — one attack, one save; nothing lost
 t('concentration DC: min 10, capped at 30 only under 2024 rules',
   /const dc = Math\.max\(10, Math\.floor\(total \/ 2\)\);\s+return xpRuleset === '2024' \? Math\.min\(30, dc\) : dc;/.test(html));
