@@ -593,6 +593,18 @@ t('stat block speeds read "30 ft., climb 30 ft."', !html.includes('`${k} ${v}ft`
 t('+1 joins on the original\'s initiative, straight after it', /initiative: Number\.isFinite\(\+source\.initiative\) \? \+source\.initiative : 0,\n    order: \(source\.order \|\| 0\) \+ 0\.5,/.test(html));
 t('guide: easier to read (v1.150)', /Easier to read <span style="color:var\(--gold\)">\(v1\.150\)<\/span>/.test(html) && /Since v1\.150 it joins on the same initiative/.test(html));
 
+// ── v1.151: NEW pill for mid-fight arrivals; whole Monster DB results open the stat block
+t('NEW: every way of adding marks arrivals made mid-fight', /function _markNewSince\(before\) \{\n  if \(active < 0\) return;/.test(html) &&
+  (html.match(/const _newBefore = _cbIds\(\);/g) || []).length === 9 && (html.match(/_markNewSince\(_newBefore\);/g) || []).length === 9);
+t('NEW: it clears when its turn ends, for the defeated or absent, on click, and on Restart', html.includes('if (cbs[active]) delete cbs[active].isNew;') &&
+  html.includes('cbs.forEach(x => { if (x.isNew && (x.dead || x.absent)) delete x.isNew; });') && /clearNew: +\(el\) +=> clearNew\(\+el\.dataset\.id\)/.test(html) &&
+  html.includes('cbs.forEach(c => { delete c.isNew; });   // v1.151'));
+t('NEW: the pill is fixed text; the motion respects reduced motion', html.includes('${c.isNew ? `<button type="button" class="new-pill" data-action="clearNew" data-id="${c.id}"') &&
+  /@media \(prefers-reduced-motion: reduce\)\{\.new-pill\{animation:none\}\}/.test(html));
+t('Monster DB: a whole result opens its stat block, except its count box', (html.match(/class="msearch-item" data-action="openSBRow"/g) || []).length === 2 &&
+  html.includes("e.target.closest('input, select, textarea, label, a')) return;"));
+t('guide: new arrivals and whole-row results', /New arrivals <span style="color:var\(--gold\)">\(v1\.151\)<\/span>/.test(html) && /Click anywhere on a result <span style="color:var\(--gold\)">\(v1\.151\)<\/span>/.test(html));
+
 // ── v1.117: concentration — one attack, one save; nothing lost
 t('concentration DC: min 10, capped at 30 only under 2024 rules',
   /const dc = Math\.max\(10, Math\.floor\(total \/ 2\)\);\s+return xpRuleset === '2024' \? Math\.min\(30, dc\) : dc;/.test(html));

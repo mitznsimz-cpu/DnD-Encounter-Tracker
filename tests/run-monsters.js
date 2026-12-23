@@ -387,6 +387,32 @@ const target = process.argv[2] || 'tracker.html';
     JSON.stringify(ddb.acts) === '["Quarterstaff","Fire Bolt (Cantrip)","Magic Missile (1st-Level Spell; Requires a Spell Slot)"]' && ddb.lines === 5 && !ddb.stars && ddb.ems === 0,
     JSON.stringify(ddb));
 
+  // ── v1.151: a click anywhere on a Monster DB result opens its stat block
+  await ev(() => {
+    cbs = []; render(); try { closeGroupEditor(); } catch (e) {}   // the Groups check above leaves its editor open
+    monsterDB.push({ slug: 'x-row-troll', name: 'Rowtest Troll', size: 'Large', type: 'giant', alignment: 'chaotic evil', armor_class: 15, hit_points: 84, challenge_rating: '5' });
+    dbReady = true; openMonsterSearch(); setSBMode('search'); document.getElementById('msearchIn').value = 'rowtest'; searchMonsters();
+  });
+  await page.waitForTimeout(500);   // the panel slides in
+  const shown = () => ev(() => ({ open: document.getElementById('sbContent').classList.contains('on'), title: (document.querySelector('#sbContent .isb-title') || {}).textContent || '' }));
+  const back = () => ev(() => { openMonsterSearch(); setSBMode('search'); document.getElementById('msearchIn').value = 'rowtest'; searchMonsters(); });
+  const row = '#msearchResults .msearch-item';
+  await page.click(row + ' .m-cr'); await page.waitForTimeout(120);
+  const byCR = await shown(); await back(); await page.waitForTimeout(400);
+  const box = await page.$(row); const bb = await box.boundingBox();
+  await page.mouse.click(bb.x + bb.width - 6, bb.y + bb.height / 2); await page.waitForTimeout(120);   // the row's right-hand padding
+  const byEdge = await shown(); await back(); await page.waitForTimeout(400);
+  await page.click(row + ' .msearch-qc'); await page.waitForTimeout(120);
+  const byCount = await shown();
+  await page.click(row + ' .msearch-addbtn'); await page.waitForTimeout(150);
+  const byAdd = await shown(); const added = await ev(() => cbs.filter(c => c.name === 'Rowtest Troll').length);
+  await page.click(row + ' .m-name'); await page.waitForTimeout(120);
+  const byName = await shown();
+  await ev(() => { closeSBPanel(); monsterDB.splice(monsterDB.findIndex(m => m.slug === 'x-row-troll'), 1); cbs = []; render(); });
+  t('Monster DB: clicking anywhere on a result opens its stat block (its CR, its edge, its name)', byCR.open && byCR.title === 'Rowtest Troll' && byEdge.open && byName.open,
+    JSON.stringify({ byCR, byEdge, byName }));
+  t('Monster DB: the count box and + Add keep their own jobs', !byCount.open && !byAdd.open && added === 1, JSON.stringify({ byCount, byAdd, added }));
+
   let pass = 0, fail = 0;
   res.forEach(([name, ok, extra]) => { if (ok) pass++; else { fail++; console.log('  ✗', name, extra); } });
   if (errs.length) { fail++; console.log('  ✗ page errors:', errs.slice(0, 2).join(' | ')); } else pass++;
