@@ -605,6 +605,15 @@ t('Monster DB: a whole result opens its stat block, except its count box', (html
   html.includes("e.target.closest('input, select, textarea, label, a')) return;"));
 t('guide: new arrivals and whole-row results', /New arrivals <span style="color:var\(--gold\)">\(v1\.151\)<\/span>/.test(html) && /Click anywhere on a result <span style="color:var\(--gold\)">\(v1\.151\)<\/span>/.test(html));
 
+// ── v1.152: shortcuts answer plain presses only
+t('keys: not while typing or in a dropdown; Ctrl/Cmd+Z works with Caps Lock',
+  html.includes("if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT'||e.target.isContentEditable) return;") &&
+  html.includes("if((e.ctrlKey||e.metaKey) && !e.shiftKey && !e.altKey && (e.key==='z'||e.key==='Z')) { e.preventDefault(); undo(); return; }"));
+t('keys: every letter shortcut and Space need a plain, single press', html.includes('const _plain = !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat;') &&
+  (html.match(/if\(_plain && /g) || []).length === 7 && html.includes("if(e.key==='/' && !e.repeat && !e.metaKey && !(e.ctrlKey && !e.altKey)) {"));
+t('keys: Help and the guide list H for the defeated, and Ctrl/Cmd+Z', html.includes('<span class="help-kbd">H</span><span class="help-kbd-desc">Hide / show defeated creatures</span>') &&
+  html.includes('<tr><td><b>H</b></td><td>Hide / show defeated creatures') && /Plain presses only <span style="color:var\(--gold\)">\(v1\.152\)<\/span>/.test(html));
+
 // ── v1.117: concentration — one attack, one save; nothing lost
 t('concentration DC: min 10, capped at 30 only under 2024 rules',
   /const dc = Math\.max\(10, Math\.floor\(total \/ 2\)\);\s+return xpRuleset === '2024' \? Math\.min\(30, dc\) : dc;/.test(html));
@@ -655,7 +664,7 @@ t('Roll Initiative opens the dialog: three choices, roll everyone by default',
 t('every initiative path is one undo step', (html.match(/pushHistory\(\);\n\s+_doRollAll\(\);/g) || []).length === 1 && /function _initCommit\(blankMode\) \{\n  pushHistory\(\);/.test(html));
 t('no encounter path wipes the log', (html.match(/combatLog\s*=\s*\[\]/g) || []).length === 2 && (html.match(/_logEncounterStart\(/g) || []).length === 5);
 t('quick notes never block the shortcuts (not an overlay)', (() => { const m = html.match(/const _overlayOpen = \(([\s\S]*?)\);/); return !!m && !/qnotes/.test(m[1]); })());
-t('L leaves Ctrl/Cmd+L to the browser', /\(e\.key==='l'\|\|e\.key==='L'\) && !e\.ctrlKey && !e\.metaKey/.test(html));
+t('L leaves Ctrl/Cmd+L to the browser', /if\(_plain && \(e\.key==='l'\|\|e\.key==='L'\)/.test(html) && html.includes('const _plain = !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat;'));   // v1.152: via _plain
 t('quick notes shown as text', /'<span class="qn-t">' \+ escText\(/.test(html));
 t('DM notes are saved straight away', /function addDmNote\(text\) \{[\s\S]{0,300}\{ dm: true \}\);\n  save\(\);/.test(html));
 t('guide no longer claims Roll Init leaves players alone', !/players keep their own rolls/.test(html));
