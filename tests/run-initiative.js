@@ -270,6 +270,33 @@ const target = process.argv[2] || 'tracker.html';
   t('NEW: a new arrival that\'s defeated loses its pill; Restart clears them all', np.deadGone && np.restart === 0, JSON.stringify([np.deadGone, np.restart]));
   t('NEW: a stored value can only ever show the word NEW', np.hostile);
 
+  // ── v1.152: the shortcuts answer plain presses only
+  const ksetup = () => page.evaluate(() => {
+    document.querySelectorAll('.modal-bg.on').forEach(m => m.classList.remove('on')); try { closeSBPanel(); } catch (e) {}
+    const mk = (id, name, type, init) => Object.assign({ id, name, type, initiative: init, ac: 10, maxHP: 50, currentHP: 50, tempHP: 0, conditions: [], concentrating: false, note: '', dead: false, absent: false });
+    cbs = [mk(1, 'Ka', 'player', 18), mk(2, 'Kb', 'monster', 14), mk(3, 'Kc', 'player', 9)]; uid = 10; cbs.forEach(c => ensureCbDefaults(c)); sortInit(); active = 0;
+    hideDead = false; render(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+  });
+  const kst = () => page.evaluate(() => ({ active: cbs[active] && cbs[active].name, hide: hideDead, hp: cbs.find(c => c.name === 'Kb').currentHP, db: document.getElementById('sbpanel').classList.contains('on') }));
+  const fire = (o) => page.evaluate(o => document.dispatchEvent(new KeyboardEvent('keydown', Object.assign({ bubbles: true, cancelable: true }, o))), o);
+  const k = {};
+  await ksetup(); await page.keyboard.press('Control+h'); await page.keyboard.press('Control+s'); await page.keyboard.press('Alt+n'); k.mods = await kst();
+  await ksetup(); await page.keyboard.press('n'); await page.keyboard.press('h'); k.plain = await kst();
+  await ksetup(); await fire({ key: 'n' }); await fire({ key: 'n', repeat: true }); await fire({ key: 'n', repeat: true }); k.held = await kst();
+  await ksetup(); await page.evaluate(() => { const sel = document.createElement('select'); sel.id = '__ksel'; sel.innerHTML = '<option>fire</option><option>necrotic</option>'; document.body.appendChild(sel); sel.focus(); });
+  k.selFocused = await page.evaluate(() => document.activeElement && document.activeElement.id);
+  await page.keyboard.press('n'); k.select = await kst(); await page.evaluate(() => document.getElementById('__ksel').remove());
+  await ksetup(); await page.evaluate(() => { pushHistory(); cbs.find(c => c.name === 'Kb').currentHP = 10; render(); }); await fire({ key: 'Z', ctrlKey: true }); k.caps = await kst();
+  await ksetup(); await fire({ key: '/', ctrlKey: true }); k.ctrlSlash = await kst();
+  await ksetup(); await fire({ key: '/', ctrlKey: true, altKey: true }); await page.waitForTimeout(80); k.altGrSlash = await kst();
+  await page.evaluate(() => { try { closeSBPanel(); } catch (e) {} cbs = []; active = -1; hideDead = false; render(); });
+  t('keys: Ctrl, Cmd or Alt combinations are left to the browser', k.mods.active === 'Ka' && k.mods.hide === false, JSON.stringify(k.mods));
+  t('keys: a plain N and H still work', k.plain.active === 'Kb' && k.plain.hide === true, JSON.stringify(k.plain));
+  t('keys: a held N counts once', k.held.active === 'Kb', JSON.stringify(k.held));
+  t('keys: N does nothing while a dropdown has focus', k.selFocused === '__ksel' && k.select.active === 'Ka', JSON.stringify([k.selFocused, k.select]));
+  t('keys: Ctrl+Z undoes with Caps Lock on', k.caps.hp === 50, JSON.stringify(k.caps));
+  t('keys: Ctrl+/ is left alone; AltGr+/ (European keyboards) still opens the Monster DB', !k.ctrlSlash.db && k.altGrSlash.db, JSON.stringify([k.ctrlSlash, k.altGrSlash]));
+
   let pass = 0, fail = 0;
   res.forEach(([name, ok, extra]) => { if (ok) pass++; else { fail++; console.log('  ✗', name, extra); } });
   if (errs.length) { fail++; console.log('  ✗ page errors:', errs.slice(0, 2).join(' | ')); } else pass++;

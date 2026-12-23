@@ -6,14 +6,14 @@
      their fingerprints, kept in step by tools/csp.py); pictures only from the page
      itself or data the tracker made; network only to Open5e, the monster data it
      asks before using; no plugins, forms or base-address changes. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvbpvguus2w+zCHAiTBjcVrrH6PpKHm4q5/XA9glcV8=' 'sha256-or3dyz6DKutej4gx5lThxegUF2I+1R40W73VyQhB4Ro='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lvbpvguus2w+zCHAiTBjcVrrH6PpKHm4q5/XA9glcV8=' 'sha256-6FOp+IHk7vYi8IwQ6IqfMshDuZmNVCn7TR1ubjNmPb8='; style-src 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src https://api.open5e.com; frame-src 'self'; child-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Encounter Tracker">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="theme-color" content="#1E1B16">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>MitzNSimz D&D Encounter Tracker v1.151 - DEV</title>
+<title>MitzNSimz D&D Encounter Tracker v1.152 - DEV</title>
 <script>/* Table display window (v1.121): hide the tracker before it paints. */if(location.hash==='#table-display'||(location.hash==='#table-display-preview'&&window.parent!==window))document.documentElement.classList.add('td-display-mode');</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2032%2032%27%3E%3Crect%20width%3D%2732%27%20height%3D%2732%27%20rx%3D%277%27%20fill%3D%27%231E1B16%27%2F%3E%3Cpolygon%20points%3D%2716%2C3%2028%2C10%2028%2C22%2016%2C29%204%2C22%204%2C10%27%20fill%3D%27%23C9A227%27%20stroke%3D%27%238a6818%27%20stroke-width%3D%270.8%27%20stroke-linejoin%3D%27round%27%2F%3E%3Cg%20fill%3D%27%231E1B16%27%3E%3Cellipse%20cx%3D%2716%27%20cy%3D%2719.6%27%20rx%3D%276.1%27%20ry%3D%274.7%27%2F%3E%3Ccircle%20cx%3D%279.8%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2713.8%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2718.2%27%20cy%3D%2710.3%27%20r%3D%272.25%27%2F%3E%3Ccircle%20cx%3D%2722.2%27%20cy%3D%2713.8%27%20r%3D%272.25%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABO0lEQVR4nNVXuw2DMBA9W+mjNGkiZZA0mYCSLViACbJAtkiZCWgYBImGBrFAkooA5nwfG4LySmPfe/d8wncGEJxPxze2Houqboy7NllYi5gSYn9N7nLZWPIssfwmQsQulvh62QNABwAA9+dLHcdos58ST1GUeiFiByjiHsO3TixCJCBLLEmMC5G5QQrAsk7zlgz4uB2cM7QQtAZ8dnPkrogxfPUxc0BrtxS++hDVgDRzdz/mhAv2L6Il154lHfAF8GWG7U/zlnQi6E8Y44oL8gokd8iBi8HWQIyIRYowVIT0jEhAyJ1Lz4Q95gviPwRsXgNrYvPXkGzJtEI0xCIBnBAORcm3ZqK3YAjSiURomlMDoJsLluyKq7ox6tdw7EYvJKQd7/Gd0UKnoyyxQcT9fLj5cDobl9cUgo3nH5RtoHn/QqQ8AAAAAElFTkSuQmCC">
@@ -2550,7 +2550,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
 <header id="appHeader">
   <div class="header-row">
     <span class="header-title">⚔ Encounter Tracker</span>
-    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.151</span>
+    <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--text3);opacity:.55;letter-spacing:.04em;flex-shrink:0">v1.152</span>
     <div class="hstats" id="hstats" style="flex:1"></div>
     <div class="db-status-compact" id="dbStatus">
       <div class="db-dot loading" id="dbDot"></div>
@@ -2963,7 +2963,7 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
     </div>
     <img src="" class="js-logo" data-logo-loading="1" alt="MitzNSimz logo" style="height:48px;width:auto;margin:6px 0 4px;display:block">
     <h2>Help & About</h2>
-    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.151</p>
+    <p style="font-size:13px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.152</p>
   </div>
   <div class="help-body">
 
@@ -2974,11 +2974,14 @@ html.td-display-mode[data-td-contrast] .tdd-ac{background:#000;color:#fff;border
       <div class="help-kbd-row"><span class="help-kbd">Space</span><span class="help-kbd-desc">Pause / Resume turn timer (when timer is active)</span></div>
       <div class="help-kbd-row"><span class="help-kbd">/</span><span class="help-kbd-desc">Open Monster DB and focus search field</span></div>
       <div class="help-kbd-row"><span class="help-kbd">S</span><span class="help-kbd-desc">Show / hide the active combatant's stat block (if it has one)</span></div>
+      <div class="help-kbd-row"><span class="help-kbd">H</span><span class="help-kbd-desc">Hide / show defeated creatures</span></div>
       <div class="help-kbd-row"><span class="help-kbd">L</span><span class="help-kbd-desc">Quick notes: open the floating notes box</span></div>
+      <div class="help-kbd-row td-only"><span class="help-kbd">T</span><span class="help-kbd-desc">Table controls, while the Table Display is open</span></div>
+      <div class="help-kbd-row td-only"><span class="help-kbd">V</span><span class="help-kbd-desc">Players&rsquo; view, while the Table Display is open</span></div>
+      <div class="help-kbd-row"><span class="help-kbd">Ctrl/Cmd+Z</span><span class="help-kbd-desc">Undo last action (up to 20 steps)</span></div>
       <div class="help-kbd-row"><span class="help-kbd">Esc</span><span class="help-kbd-desc">Close open panels and pickers</span></div>
-      <div class="help-kbd-row"><span class="help-kbd">Enter</span><span class="help-kbd-desc">Apply damage (when damage field focused)</span></div>
-      <div class="help-kbd-row"><span class="help-kbd">H</span><span class="help-kbd-desc">Apply as healing (when damage field focused)</span></div>
-      <div class="help-kbd-row"><span class="help-kbd">Ctrl+Z</span><span class="help-kbd-desc">Undo last action (up to 20 steps)</span></div>
+      <div class="help-kbd-row"><span class="help-kbd">Enter / H</span><span class="help-kbd-desc">In a damage box: apply as damage / as healing</span></div>
+      <div class="help-kbd-row"><span class="help-kbd-desc" style="font-size:12px;color:var(--text3)">The letter keys work on a plain press only: not while you&rsquo;re typing or in a dropdown, not with Ctrl, Cmd or Alt held, and a held key counts once.</span></div>
     </div>
 
     <!-- Storage -->
@@ -11830,9 +11833,11 @@ function _qnSyncTableBtn() {
 
 // ── KEYBOARD ──────────────────────────────────────────────────
 document.addEventListener('keydown',e=>{
-  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
-  // Ctrl+Z / Cmd+Z — undo
-  if((e.ctrlKey||e.metaKey) && e.key==='z') { e.preventDefault(); undo(); return; }
+  // v1.152: a focused dropdown (or editable text) keeps its keys too; N used to
+  // change a dropdown's choice and advance the turn at the same time.
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'||e.target.tagName==='SELECT'||e.target.isContentEditable) return;
+  // Ctrl+Z / Cmd+Z — undo (v1.152: with Caps Lock on too; Shift+Z is left alone)
+  if((e.ctrlKey||e.metaKey) && !e.shiftKey && !e.altKey && (e.key==='z'||e.key==='Z')) { e.preventDefault(); undo(); return; }
   // Escape closes the info popover if open
   if(e.key==='Escape' && document.getElementById('infoPop').classList.contains('on')) {
     closeInfoPop(); return;
@@ -11890,16 +11895,21 @@ document.addEventListener('keydown',e=>{
     !!document.querySelector('.modal-bg.on')
   );
   if(_overlayOpen) return;
+  // v1.152: the letter shortcuts answer a plain press only. Ctrl, Cmd or Alt
+  // leaves the key to the browser (Ctrl+H used to hide the defeated as well as
+  // open the browser's history, Ctrl+S to open a stat block), and a held key
+  // counts once (holding N used to skip several turns).
+  const _plain = !e.ctrlKey && !e.metaKey && !e.altKey && !e.repeat;
   // N also blocked while the Monster DB panel is open (sbpanel is excluded from
   // the guard above so that '/' can re-focus its search, but advancing the turn
   // behind it would be wrong).
-  if((e.key==='n'||e.key==='N') && !document.getElementById('sbpanel').classList.contains('on')) nextTurn();
+  if(_plain && (e.key==='n'||e.key==='N') && !document.getElementById('sbpanel').classList.contains('on')) nextTurn();
   // H — show/hide defeated combatants (v1.60)
-  if((e.key==='h'||e.key==='H') && !document.getElementById('sbpanel').classList.contains('on')) toggleHideDead();
+  if(_plain && (e.key==='h'||e.key==='H') && !document.getElementById('sbpanel').classList.contains('on')) toggleHideDead();
   // S — toggle the active combatant's stat block (no-op if no active turn, or the
   // active combatant has no linked stat block). toggleSB handles the "no statSlug"
   // guard and the switch/toggle behaviour itself.
-  if((e.key==='s'||e.key==='S') && !document.getElementById('sbpanel').classList.contains('on')) {
+  if(_plain && (e.key==='s'||e.key==='S') && !document.getElementById('sbpanel').classList.contains('on')) {
     if(active >= 0 && active < cbs.length && cbs[active] && cbs[active].statSlug) {
       e.preventDefault();
       toggleSB(cbs[active].id);
@@ -11907,30 +11917,32 @@ document.addEventListener('keydown',e=>{
   }
   // L — quick notes: open the panel and focus its note box (v1.120). Ctrl/Cmd+L
   // is left to the browser.
-  if((e.key==='l'||e.key==='L') && !e.ctrlKey && !e.metaKey && !e.altKey && !document.getElementById('sbpanel').classList.contains('on')) {
+  if(_plain && (e.key==='l'||e.key==='L') && !document.getElementById('sbpanel').classList.contains('on')) {
     e.preventDefault();
     qnFocus();
   }
   // V — the players' view, while a table display is open (v1.141).
-  if((e.key==='v'||e.key==='V') && !e.ctrlKey && !e.metaKey && !e.altKey && TD_ENABLED && _tdLive && !document.getElementById('sbpanel').classList.contains('on')) {
+  if(_plain && (e.key==='v'||e.key==='V') && TD_ENABLED && _tdLive && !document.getElementById('sbpanel').classList.contains('on')) {
     e.preventDefault();
     tdViewToggle();
   }
   // T — the floating table controls, while a table display is open (v1.134).
-  if((e.key==='t'||e.key==='T') && !e.ctrlKey && !e.metaKey && !e.altKey && TD_ENABLED && _tdLive && !document.getElementById('sbpanel').classList.contains('on')) {
+  if(_plain && (e.key==='t'||e.key==='T') && TD_ENABLED && _tdLive && !document.getElementById('sbpanel').classList.contains('on')) {
     e.preventDefault();
     tdFloatToggle();
   }
   // Space — pause/resume timer (only when timer active and no input focused)
-  if(e.key===' ' && timerEnabled && timerInterval !== null) {
+  if(_plain && e.key===' ' && timerEnabled && timerInterval !== null) {
     const tag = document.activeElement ? document.activeElement.tagName : '';
     if(tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
       e.preventDefault();
       pauseResumeTimer();
     }
   }
-  // / — open Monster DB and focus search
-  if(e.key==='/') {
+  // / — open Monster DB and focus search. v1.152: not with Ctrl or Cmd, and not
+  // when held; AltGr (Ctrl+Alt on Windows) still works, since many European
+  // keyboards type "/" with it.
+  if(e.key==='/' && !e.repeat && !e.metaKey && !(e.ctrlKey && !e.altKey)) {
     const tag = document.activeElement ? document.activeElement.tagName : '';
     if(tag !== 'INPUT' && tag !== 'TEXTAREA') {
       e.preventDefault();
@@ -15608,10 +15620,10 @@ function loadSampleEncounter() {
   // real error; success leaves a version-stamped console breadcrumb.
   try {
     _loadSampleEncounterInner();
-    console.info('[MitzNSimz v1.151] sample encounter loaded:', cbs.length, 'combatants');
+    console.info('[MitzNSimz v1.152] sample encounter loaded:', cbs.length, 'combatants');
   } catch (err) {
-    try { mtzAlert('Sample Load Failed (v1.151)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
-    console.error('[MitzNSimz v1.151] sample load failed:', err);
+    try { mtzAlert('Sample Load Failed (v1.152)', 'The sample encounter hit an error: ' + (err && err.message ? err.message : String(err)) + ' — please screenshot this message.'); } catch(_) { alert('Sample load failed (v1.69): ' + err); }
+    console.error('[MitzNSimz v1.152] sample load failed:', err);
   }
 }
 function _loadSampleEncounterInner() {
@@ -19868,7 +19880,7 @@ function closeGuidePanel() {
   <div class="sb-header">
     <button class="sb-close" data-action="closeGuidePanel">✕ Close</button>
     <h2>📖 User Guide</h2>
-    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.151</p>
+    <p style="font-size:12px;color:var(--text3);margin-top:4px">MitzNSimz Encounter Tracker · v1.152</p>
   </div>
   <div class="guide-body" id="guideBody">
 
@@ -20502,14 +20514,15 @@ function closeGuidePanel() {
     <tr><td><b>Space</b></td><td>Pause / Resume turn timer (when timer is active)</td></tr>
     <tr><td><b>/</b></td><td>Open Monster DB and focus search field</td></tr>
     <tr><td><b>S</b></td><td>Show / hide the active combatant's stat block (if it has one) <span style="color:var(--gold)">(v1.33)</span></td></tr>
+    <tr><td><b>H</b></td><td>Hide / show defeated creatures <span style="color:var(--gold)">(v1.60)</span></td></tr>
     <tr><td><b>L</b></td><td>Quick notes: open the notes box and focus it <span style="color:var(--gold)">(v1.120)</span></td></tr>
     <tr class="td-only"><td><b>T</b></td><td>Table controls: open or close the floating box, while the Table Display is open <span style="color:var(--gold)">(v1.134)</span></td></tr>
     <tr class="td-only"><td><b>V</b></td><td>Players&rsquo; view: open or fold the small live copy of the display, while the Table Display is open <span style="color:var(--gold)">(v1.141)</span></td></tr>
+    <tr><td><b>Ctrl/Cmd+Z</b></td><td>Undo last action (up to 20 steps)</td></tr>
     <tr><td><b>Esc</b></td><td>Close any open panel</td></tr>
-    <tr><td><b>Enter</b></td><td>Apply damage (when field focused)</td></tr>
-    <tr><td><b>H</b></td><td>Apply as healing (when field focused)</td></tr>
-    <tr><td><b>Ctrl+Z</b></td><td>Undo last action (up to 20 steps)</td></tr>
+    <tr><td><b>Enter / H</b></td><td>In a damage box: apply as damage / as healing</td></tr>
     </table>
+    <p><b>Plain presses only <span style="color:var(--gold)">(v1.152)</span>:</b> the letter keys and Space answer a plain press. They do nothing while you&rsquo;re typing or have a dropdown open, they leave Ctrl, Cmd and Alt combinations to your browser (so Ctrl+H opens your history without hiding the defeated), and holding a key down counts once, so a held <b>N</b> can&rsquo;t skip several turns. <b>Ctrl/Cmd+Z</b> also works with Caps Lock on.</p>
 
     <h2 id="g-faq">Frequently Asked Questions</h2>
 
