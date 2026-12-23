@@ -259,6 +259,9 @@ const target = process.argv[2] || 'tracker.html';
     out.dbTitle = txt(db && db.querySelector('.isb-title'));
     out.dbMeta = txt(db && db.querySelector('.isb-meta'));
     out.dbMini = !!(db && db.querySelector('[data-action=pickMiniPhoto]'));
+    const cs = (el, p) => el ? getComputedStyle(el)[p] : '';   // v1.150: the Monster DB is roomier than a card's stat block
+    out.dbStyle = { prop: cs(db && db.querySelector('.isb-prop'), 'fontSize'), propLH: cs(db && db.querySelector('.isb-prop'), 'lineHeight'),
+      name: cs(db && db.querySelector('.isb-action-name'), 'fontSize'), descLH: cs(db && db.querySelector('.isb-action-desc'), 'lineHeight') };
     out.dbLair = !!document.querySelector('#sbContent [data-action=spawnLair]');
     out.dbControls = ['addOrTransform', 'cloneMonsterToEditor', 'backToMonsterList'].every(a => document.querySelector(`#sbContent [data-action=${a}]`));
     const sc = document.getElementById('sbContent').cloneNode(true);   // the shop link names it too; count the rest
@@ -273,6 +276,7 @@ const target = process.argv[2] || 'tracker.html';
     const card = document.getElementById('cbSBPanelBody');
     out.card = block(card);
     out.cardLair = !!(card && card.querySelector('[data-action=spawnLair]'));
+    out.cardStyle = { prop: getComputedStyle(card.querySelector('.isb-prop')).fontSize, descLH: getComputedStyle(card.querySelector('.isb-action-desc')).lineHeight };
     toggleSB(cbs[0].id); await w(30);
     // Groups preview
     openMonsterSearch(); setSBMode('groups'); openNewGroupModal(); await w(30);
@@ -353,6 +357,35 @@ const target = process.argv[2] || 'tracker.html';
   t('lines: one-line text comes out exactly as before', lb.plain.same && /<strong>bold<\/strong>/.test(lb.plain.html), lb.plain.html);
   t('lines: the legendary preamble keeps its line break', lb.leg.br === 1 && /legendary actions\.\nIt regains/.test(lb.leg.text), JSON.stringify(lb.leg));
   t('lines: the printable page draws the same lines, with bold', lb.print.li === 4 && JSON.stringify(lb.print.strong) === '["Sunlight:","Running Water:"]' && lb.print.img === 0, JSON.stringify(lb.print));
+
+  t('v1.150: the Monster DB stat block is roomier again; a card\'s stays compact', one.dbStyle.prop === '16px' && one.dbStyle.propLH === '25.6px' &&
+    one.dbStyle.name === '16px' && one.dbStyle.descLH === '25.5px' && one.cardStyle.prop === '15px' && one.cardStyle.descLH === '24px',
+    JSON.stringify({ db: one.dbStyle, card: one.cardStyle }));
+  t('v1.150: speeds read as a printed stat block ("40 ft., fly 80 ft., swim 40 ft.")', one.db.includes('Speed 40 ft., fly 80 ft., swim 40 ft.') && !/\d+ft\b/.test(one.db),
+    (one.db.match(/Speed[^A-Z]*/) || [''])[0]);
+
+  // ── v1.150: a D&D Beyond spellcaster pasted in reaches the card with its spell slots
+  const ddb = await ev(async (raw) => {
+    const w = ms => new Promise(r => setTimeout(r, ms));
+    cbs = []; uid = 0; active = -1; render();
+    openCustomMonster(); await w(80);
+    populateCustomMonsterFromParser(parseStatBlock(raw)); await w(200);
+    const m = buildCustomMonsterObj();
+    const cs = getCustomMonsters(); cs.push(m); saveCustomMonsters(cs); loadCustomMonstersIntoDB();
+    document.getElementById('cmModal').classList.remove('on');
+    quickAddMonster(m.slug); await w(120);
+    const c = cbs[0], box = document.createElement('div'); box.innerHTML = buildInlineSB(m, { lair: false, mini: false }); document.body.appendChild(box);
+    const sc = [...box.querySelectorAll('.isb-action-desc')].find(d => /spellcaster/.test(d.textContent));
+    const out = { slots: c && Object.keys(c.spellSlots).map(l => l + ':' + c.spellSlots[l].total).join(','),
+      pips: document.querySelectorAll('[data-action="toggleSpellSlot"]').length, acts: m.actions.map(a => a.name),
+      lines: sc ? sc.querySelectorAll('br').length : -1, stars: sc ? /\*/.test(sc.textContent) : true, ems: sc ? sc.querySelectorAll('em').length : -1 };
+    box.remove(); cbs = []; render();
+    return out;
+  }, fs.readFileSync(path.join(__dirname, 'fixtures', 'dndbeyond_spellcaster.txt'), 'utf8'));
+  t('v1.150: a pasted D&D Beyond spellcaster gets its spell slot pips on the card', ddb.slots === '1:4,2:3,3:2' && ddb.pips >= 3, JSON.stringify(ddb));
+  t('v1.150: its long spell action names stay actions; its spell list keeps its lines, with no stray * or italics',
+    JSON.stringify(ddb.acts) === '["Quarterstaff","Fire Bolt (Cantrip)","Magic Missile (1st-Level Spell; Requires a Spell Slot)"]' && ddb.lines === 5 && !ddb.stars && ddb.ems === 0,
+    JSON.stringify(ddb));
 
   let pass = 0, fail = 0;
   res.forEach(([name, ok, extra]) => { if (ok) pass++; else { fail++; console.log('  ✗', name, extra); } });

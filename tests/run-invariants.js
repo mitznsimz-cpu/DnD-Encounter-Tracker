@@ -567,7 +567,7 @@ t('Obsidian: every text value is double-quoted with its breaks and quotes escape
 t('editor: a new, edited or cloned monster starts with clear save and skill rows',
   /document\.querySelectorAll\('#cmSavesBody \.cm-prof-sel, #cmSkillsBody \.cm-prof-sel'\)\.forEach\(el => \{ el\.value = 'none'; \}\);/.test(html));
 t('parser: spell list lines stay inside the Spellcasting entry', /const SPELL_LIST_LINE_RE = \/\^\(\?:Cantrips\?/.test(html) &&
-  /if \(cur && \/spell\/i\.test\(cur\.name \+ ' ' \+ cur\.desc\) && SPELL_LIST_LINE_RE\.test\(line\)\) \{ cur\.desc \+= ' ' \+ line; continue; \}/.test(html));
+  html.includes("const inSpells = cur && /spell/i.test(cur.name + ' ' + cur.desc);") && html.includes('if (inSpells && SPELL_LIST_LINE_RE.test(line)) { cur.desc +='));   // v1.150: on their own lines
 t('guide: 5etools and Obsidian', /<h3>5etools and Obsidian <span style="color:var\(--gold\)">\(v1\.148\)<\/span><\/h3>/.test(html) &&
   /Can I use monsters from 5etools, or send mine to Obsidian\?/.test(html));
 
@@ -579,6 +579,19 @@ t('lines: one formatter for multi-line text, used by every stat block, the pop-u
   /const _xP = t => fmtLines\(t, fmtMarkText\);/.test(html));
 t('lines: bullets and gaps are styled', /\.sb-pgap\{display:block;height:6px\}/.test(html) && /\.sb-li\{display:block;padding-left:1em;text-indent:-1em\}/.test(html));
 t('guide: lists on their own lines', /Lists on their own lines <span style="color:var\(--gold\)">\(v1\.149\)<\/span>/.test(html));
+
+// ── v1.150: easier to read, and D&D Beyond spellcasters paste cleanly
+t('parser: a name\'s trailing parenthetical ("(1st-Level Spell; Requires a Spell Slot)") does not count towards its length',
+  /const NAME_PAREN_RE = \/\^\(\?:\\d\|Cantrip\|Recharge\|Costs\?\\b\)/.test(html) && /const looksLikeName = am && nameWords <= 6 && nameCore\.length <= 45;/.test(html));
+t('parser: spell list lines keep their line, without footnote asterisks; the footnote stays as a line',
+  html.includes("if (inSpells && SPELL_LIST_LINE_RE.test(line)) { cur.desc += '\\n' + line.replace(") &&
+  html.includes("if (inSpells && /^\\*[^\\s*]/.test(line) && !/\\*\\s*$/.test(line) && line.length <= 160) { cur.desc += '\\n' + line.slice(1); continue; }") &&
+  /replace\(\/\[\^\\S\\n\]\+\/g,' '\)\.replace\(\/ \?\\n \?\/g,'\\n'\)/.test(html));
+t('Monster DB stat block: the roomier spacing is back; the card keeps the compact one', /\.sb-shared \.isb-prop\{font-size:16px;line-height:1\.6;margin-bottom:8px\}/.test(html) &&
+  /\.sb-shared \.isb-action-desc\{line-height:1\.7\}/.test(html) && /\.isb-prop\{font-size:15px;line-height:1\.5;margin-bottom:3px\}/.test(html));
+t('stat block speeds read "30 ft., climb 30 ft."', !html.includes('`${k} ${v}ft`') && html.includes("(k === 'walk' ? '' : k + ' ') + (/^\\d+$/.test(String(v).trim()) ? String(v).trim() + ' ft.' : String(v))"));
+t('+1 joins on the original\'s initiative, straight after it', /initiative: Number\.isFinite\(\+source\.initiative\) \? \+source\.initiative : 0,\n    order: \(source\.order \|\| 0\) \+ 0\.5,/.test(html));
+t('guide: easier to read (v1.150)', /Easier to read <span style="color:var\(--gold\)">\(v1\.150\)<\/span>/.test(html) && /Since v1\.150 it joins on the same initiative/.test(html));
 
 // ── v1.117: concentration — one attack, one save; nothing lost
 t('concentration DC: min 10, capped at 30 only under 2024 rules',
